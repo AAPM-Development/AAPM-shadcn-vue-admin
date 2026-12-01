@@ -43,6 +43,8 @@
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
     "tokens:sync": "node scripts/sync-brand-tokens.mjs",
+    "theme:build": "node scripts/build-theme.mjs",
+    "theme:check": "node scripts/build-theme.mjs --check",
     "capabilities:doc": "node --experimental-strip-types --no-warnings scripts/capabilities-doc.ts",
     "release": "npx bumpp"
   },

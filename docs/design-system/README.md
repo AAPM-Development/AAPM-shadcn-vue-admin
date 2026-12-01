@@ -2,6 +2,8 @@
 
 This repository is the **AAPM Vue template**. A new internal AAPM app starts from a fork of it. The design-system layer is kept package-ready, so it can be extracted as `@aapm/ui-vue` once a second real consumer exists.
 
+The **tokens** are already shared beyond Vue: `packages/aapm-theme` (`@aapm/theme`, private, built by `pnpm theme:build`) serves the same values to every AAPM stack: plain CSS (Capacitor, static pages), Bootstrap 5.3 as compiled CSS or Sass (CodeIgniter, Laravel Blade, Dashly), Tailwind 4 (Vite, Next.js, Laravel, SvelteKit), Tailwind 3 (preset), JS / React Native (resolved values) and design tools (DTCG JSON), plus an overflow-safe layout layer and the AAPM status pages. Only the Vue components stay in this template until `@aapm/ui-vue` is extracted. See `packages/aapm-theme/README.md`.
+
 The brand layer follows **AAPM Ecosystem** (`AAPM_Ecosystem/docs/design-system`), which is the canonical source of the Brand Core, the Digital Extension, the status semantics and the icon semantics.
 
 ## Layers
@@ -68,6 +70,34 @@ Readiness, decisions, corrections and history live in `src/components/aapm/work/
 | Record overview             | `KeyValueList`, `RelatedObjects`, `Entity360` | Empty values read "—"; an empty list reads "Belum ada data."                                                                        |
 
 `/ui-kit` → **Siklus & keputusan** demos each one. **ERP** → **Koreksi penerimaan barang** (`#alur-koreksi`) chains them into one flow: readiness, a blocker resolved, a correction, an approval, then the revision in the history.
+
+## Navigation & context
+
+The shell lives in `src/components/aapm/shell/` and renders contracts from `src/design-system/contracts/navigation.ts`. It never imports the router or a store: the app builds a `ShellState` in `provideAppShell()` (`src/composables/use-app-shell.ts`) and the layer reads it with `useShell()`.
+
+One source feeds the menu, breadcrumb, command menu, bottom navigation and route guard:
+
+1. **Each page declares its own facts** in its `<route lang="yaml">` block: `title`, `icon`, `permission`, `parent` (for the breadcrumb and the safe "Kembali") and `bottomNav`.
+2. **`src/router/nav-outline.ts` orders the menu.** Groups list route paths; an inline link covers one entry of a dynamic route, a different menu label, or an external site.
+3. **The builders in `src/lib/navigation.ts`** (`buildNav`, `buildCrumbs`, `buildBottomNav`, `canOpen`) combine them with the user's permission keys. Forbidden pages are hidden, and empty groups disappear.
+4. **The permission guard uses the same `canOpen`.** A typed or shared URL the user may not open goes to `/errors/403?from=…`.
+
+To add a page: give it a `title` (and a `permission` if it is restricted) in its route block, add its path to the outline, and it appears everywhere it should.
+
+| Need                   | Component                          | Rule                                                                                                             |
+| ---------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| The frame              | `AppShell`                         | Skip link, labelled landmarks, the "Perubahan belum disimpan" dialog; bottom padding for the phone nav.          |
+| Company → site         | `ContextSwitcher`, `ContextBanner` | The active pair is always visible; a switch in another tab shows a banner instead of changing this tab silently. |
+| Where am I / go back   | `AppBreadcrumbs`, `SafeBack`       | Built from `parent`; "Kembali" goes to the parent page and asks first when the page is dirty (`useDirtyGuard`).  |
+| Page title and actions | `PageHeader`                       | One primary action always visible; the rest fold into "Aksi lain" on phones; blocked actions explain why.        |
+| Long pages             | `SectionNav`, `RouteTabs`          | Sections with scrollspy; tabs kept in `?tab=` so back/forward and shared links work.                             |
+| Phones                 | `BottomNav`                        | ≤ 5 of the role's destinations over the safe area; hidden while the keyboard is open.                            |
+| Filters and reports    | `ScopePicker`                      | Several sites across companies; company boxes check fully or "mixed".                                            |
+| Header menus           | `ProfileMenu`, `NotificationPanel` | Intents only; inbox rules (PC13) live in B4.                                                                     |
+| Sign-in                | `AuthShell`                        | Brand bumper + form slot; pause control for the brand motion.                                                    |
+| Density                | `DensityControl`                   | Otomatis / Nyaman / Ringkas / Padat via `data-density` on `<html>`; targets stay ≥ 24 px.                        |
+
+`/ui-kit` → **Shell & konteks** demos each one, with a role switch that re-filters the menu live.
 
 ## Adding a component
 
