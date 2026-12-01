@@ -1,0 +1,601 @@
+/*
+ * AAPM for Bootstrap 5.3: load after bootstrap.min.css (compiled CSS, no Sass needed).
+ *
+ *   <link rel="stylesheet" href="bootstrap.min.css">
+ *   <link rel="stylesheet" href="aapm-bootstrap.css">
+ *   <html data-bs-theme="light">   (or "dark"; the AAPM dark tokens follow it)
+ *
+ * Bootstrap reads most colours as CSS variables, so they point at AAPM semantic tokens and follow
+ * light/dark on their own. Utilities that need an "r, g, b" triplet (`rgba(var(--bs-primary-rgb), …)`,
+ * .text-secondary, .bg-body-tertiary…) get the triplets of the same tokens, computed by
+ * scripts/build-theme.mjs and written in the block above this file. Components Bootstrap compiles with
+ * fixed hex values (status buttons, list groups, accordions, range, focus shadows) are set here.
+ */
+:root,
+[data-bs-theme='light'] {
+  --bs-primary: var(--primary);
+  --bs-secondary: var(--muted-foreground);
+  --bs-success: var(--success);
+  --bs-warning: var(--warning);
+  --bs-danger: var(--danger);
+  --bs-info: var(--info);
+
+  --bs-primary-text-emphasis: var(--brand-deep);
+  --bs-primary-bg-subtle: var(--nav-active);
+  --bs-primary-border-subtle: var(--aapm-green-200);
+  --bs-secondary-text-emphasis: var(--foreground);
+  --bs-secondary-bg-subtle: var(--muted);
+  --bs-secondary-border-subtle: var(--border);
+  --bs-success-text-emphasis: var(--success);
+  --bs-success-bg-subtle: var(--success-soft);
+  --bs-success-border-subtle: color-mix(in oklab, var(--success) 30%, transparent);
+  --bs-warning-text-emphasis: var(--warning);
+  --bs-warning-bg-subtle: var(--warning-soft);
+  --bs-warning-border-subtle: color-mix(in oklab, var(--warning) 30%, transparent);
+  --bs-danger-text-emphasis: var(--danger);
+  --bs-danger-bg-subtle: var(--danger-soft);
+  --bs-danger-border-subtle: color-mix(in oklab, var(--danger) 30%, transparent);
+  --bs-info-text-emphasis: var(--info);
+  --bs-info-bg-subtle: var(--info-soft);
+  --bs-info-border-subtle: color-mix(in oklab, var(--info) 30%, transparent);
+
+  --bs-body-font-family: var(--font-sans);
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+  --bs-body-bg: var(--background);
+  --bs-body-color: var(--foreground);
+  --bs-secondary-color: var(--muted-foreground);
+  --bs-tertiary-color: var(--muted-foreground);
+  --bs-secondary-bg: var(--muted);
+  --bs-tertiary-bg: var(--surface-soft);
+  --bs-emphasis-color: var(--foreground);
+  --bs-heading-color: var(--foreground);
+  --bs-border-color: var(--border);
+  --bs-border-color-translucent: var(--border);
+  /* Brand green as TEXT on the off-white canvas is 4.49:1; text uses the deep green (Digital
+     extension) so links and outline labels pass 4.5:1. Fills keep the Brand Core green. */
+  --aapm-primary-ink: var(--brand-deep);
+  --bs-link-color: var(--aapm-primary-ink);
+  --bs-link-hover-color: var(--aapm-green-800);
+  --bs-code-color: var(--brand-accent-ink);
+  --bs-highlight-bg: color-mix(in oklab, var(--highlight) 35%, transparent);
+  --bs-highlight-color: var(--foreground);
+  --bs-form-valid-color: var(--success);
+  --bs-form-valid-border-color: var(--success);
+  --bs-form-invalid-color: var(--destructive);
+  --bs-form-invalid-border-color: var(--destructive);
+
+  --bs-border-radius: var(--radius-control);
+  --bs-border-radius-sm: calc(var(--radius) - 4px);
+  --bs-border-radius-lg: var(--radius-card);
+  --bs-border-radius-xl: var(--radius-shell);
+  --bs-border-radius-xxl: var(--radius-shell);
+  --bs-border-radius-pill: 999px;
+  --bs-box-shadow: var(--card-shadow);
+  --bs-box-shadow-sm: var(--card-shadow);
+  --bs-box-shadow-lg: var(--popover-shadow);
+
+  /* Bootstrap's ring is 25% alpha (about 1.5:1); AAPM draws it at full strength (3:1, WCAG 1.4.11) */
+  --bs-focus-ring-width: 3px;
+  --bs-focus-ring-opacity: 1;
+  --bs-focus-ring-color: var(--ring);
+}
+
+[data-bs-theme='dark'],
+[data-theme='dark'],
+.dark {
+  color-scheme: dark;
+  --bs-primary-bg-subtle: var(--nav-active);
+  --bs-primary-border-subtle: color-mix(in oklab, var(--primary) 35%, transparent);
+  --bs-primary-text-emphasis: var(--nav-active-foreground);
+  /* green 400 for links on dark surfaces */
+  --aapm-primary-ink: var(--primary);
+  --bs-link-color: var(--aapm-green-400);
+  --bs-link-hover-color: var(--nav-active-foreground);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bootstrap columns are flex items: without min-width 0 one long word widens the whole row (#98) */
+.row > * {
+  min-width: 0;
+}
+
+/* Long names, IDs and URLs wrap inside Bootstrap's text-bearing components instead of pushing the
+   page sideways (#41, #94): labels, nav, pagination, breadcrumbs, list groups, accordions, menus */
+.form-label,
+.form-check-label,
+.nav-link,
+.page-link,
+.breadcrumb-item,
+.list-group-item,
+.accordion-button,
+.dropdown-item,
+.navbar-brand,
+.toast-body,
+.card-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nav-item,
+.page-item,
+.form-check {
+  min-width: 0;
+}
+.pagination {
+  flex-wrap: wrap;
+}
+.dropdown-item {
+  white-space: normal;
+}
+
+/* Text in Bootstrap's primary colour follows the text ink (≥ 4.5:1 on the canvas) */
+.text-primary {
+  color: rgba(var(--aapm-primary-ink-rgb), var(--bs-text-opacity, 1)) !important;
+}
+
+/* A focused skip link sits above sticky headers and fixed bars (#287, #106) */
+.visually-hidden-focusable:is(:focus, :focus-within) {
+  position: relative;
+  z-index: var(--aapm-z-toast);
+}
+
+/* One focus ring for every Bootstrap control that compiles its own 25% blue shadow (#287) */
+.btn-close:focus,
+.nav-link:focus-visible,
+.page-link:focus,
+.accordion-button:focus,
+.navbar-toggler:focus,
+.list-group-item-action:focus-visible,
+.dropdown-item:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+  outline: 0;
+}
+
+/* ---------- Buttons: AAPM green, a step toward the text colour on hover, the AAPM curve ---------- */
+.btn {
+  /* Pressed states step toward the text colour: darker on light, lighter on dark, so the label keeps
+     its contrast in both modes */
+  --aapm-btn-tone: var(--primary);
+  --aapm-btn-ink: var(--primary-foreground);
+  --aapm-btn-hover: color-mix(in oklab, var(--aapm-btn-tone) 86%, var(--foreground));
+  --aapm-btn-active: color-mix(in oklab, var(--aapm-btn-tone) 74%, var(--foreground));
+  --bs-btn-font-weight: 500;
+  --bs-btn-focus-box-shadow: 0 0 0 3px var(--ring);
+  max-width: 100%; /* a long label wraps instead of pushing the button out (#101) */
+  overflow-wrap: anywhere;
+  transition-timing-function: var(--aapm-ease-out);
+}
+.btn-primary,
+.btn-success,
+.btn-warning,
+.btn-info,
+.btn-danger {
+  --bs-btn-color: var(--aapm-btn-ink);
+  --bs-btn-bg: var(--aapm-btn-tone);
+  --bs-btn-border-color: var(--aapm-btn-tone);
+  --bs-btn-hover-color: var(--aapm-btn-ink);
+  --bs-btn-hover-bg: var(--aapm-btn-hover);
+  --bs-btn-hover-border-color: var(--aapm-btn-hover);
+  --bs-btn-active-color: var(--aapm-btn-ink);
+  --bs-btn-active-bg: var(--aapm-btn-active);
+  --bs-btn-active-border-color: var(--aapm-btn-active);
+  --bs-btn-disabled-color: var(--aapm-btn-ink);
+  --bs-btn-disabled-bg: var(--aapm-btn-tone);
+  --bs-btn-disabled-border-color: var(--aapm-btn-tone);
+}
+.btn-outline-primary {
+  --aapm-btn-label: var(--aapm-primary-ink);
+}
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-warning,
+.btn-outline-info,
+.btn-outline-danger {
+  --bs-btn-color: var(--aapm-btn-label, var(--aapm-btn-tone));
+  --bs-btn-border-color: var(--aapm-btn-tone);
+  --bs-btn-hover-color: var(--aapm-btn-ink);
+  --bs-btn-hover-bg: var(--aapm-btn-tone);
+  --bs-btn-hover-border-color: var(--aapm-btn-tone);
+  --bs-btn-active-color: var(--aapm-btn-ink);
+  --bs-btn-active-bg: var(--aapm-btn-active);
+  --bs-btn-active-border-color: var(--aapm-btn-active);
+  --bs-btn-disabled-color: var(--aapm-btn-label, var(--aapm-btn-tone));
+  --bs-btn-disabled-border-color: var(--aapm-btn-tone);
+}
+/* Status inks are ≥ 4.5:1 against white in light mode and bright on dark, so the label is the
+   primary-foreground of each mode (near-white on light, near-black on dark) */
+.btn-success,
+.btn-outline-success {
+  --aapm-btn-tone: var(--success);
+}
+.btn-warning,
+.btn-outline-warning {
+  --aapm-btn-tone: var(--warning);
+}
+.btn-info,
+.btn-outline-info {
+  --aapm-btn-tone: var(--info);
+}
+.btn-danger,
+.btn-outline-danger {
+  --aapm-btn-tone: var(--destructive);
+  --aapm-btn-ink: var(--destructive-foreground);
+}
+.btn-outline-danger {
+  --aapm-btn-label: var(--danger); /* --destructive as text on the canvas is 4.41:1; the status ink passes */
+}
+.btn-secondary,
+.btn-light {
+  --bs-btn-color: var(--secondary-foreground);
+  --bs-btn-bg: var(--secondary);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--secondary-foreground);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--border);
+  --bs-btn-active-color: var(--secondary-foreground);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--border);
+  --bs-btn-disabled-color: var(--secondary-foreground);
+  --bs-btn-disabled-bg: var(--secondary);
+  --bs-btn-disabled-border-color: var(--border);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--foreground);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-hover-color: var(--foreground);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--border);
+  --bs-btn-active-color: var(--foreground);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--border);
+}
+.btn-link {
+  --bs-btn-color: var(--bs-link-color);
+  --bs-btn-hover-color: var(--bs-link-hover-color);
+  --bs-btn-active-color: var(--bs-link-hover-color);
+  --bs-btn-disabled-color: var(--muted-foreground);
+}
+/* A loading button keeps its size: <button class="btn btn-primary" aria-busy="true"> (#228) */
+.btn[aria-busy='true'] {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Bootstrap's .text-bg-* hardcode white or black text; AAPM pairs each fill with the mode's ink */
+.text-bg-primary,
+.text-bg-success,
+.text-bg-warning,
+.text-bg-info {
+  color: var(--primary-foreground) !important;
+}
+.text-bg-danger {
+  color: var(--destructive-foreground) !important;
+  background-color: var(--destructive) !important;
+}
+.text-bg-secondary {
+  color: var(--secondary-foreground) !important;
+  background-color: var(--secondary) !important;
+}
+
+/* ---------- Forms: hairline border, full-strength focus ring ---------- */
+.form-control,
+.form-select {
+  background-color: var(--card);
+  border-color: var(--input);
+  color: var(--foreground);
+}
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--muted);
+}
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus,
+.was-validated .form-control:invalid:focus {
+  box-shadow: 0 0 0 3px var(--destructive);
+}
+.form-control.is-valid:focus,
+.form-select.is-valid:focus {
+  box-shadow: 0 0 0 3px var(--success);
+}
+.form-check-input {
+  border-color: var(--muted-foreground); /* the unchecked box needs 3:1 against the card (WCAG 1.4.11) */
+}
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.form-switch .form-check-input:focus:not(:checked) {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23318139'/%3e%3c/svg%3e");
+}
+.form-range::-webkit-slider-thumb {
+  background-color: var(--primary);
+}
+.form-range::-moz-range-thumb {
+  background-color: var(--primary);
+}
+.form-range:focus::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--background),
+    0 0 0 4px var(--ring);
+}
+.form-range:focus::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px var(--background),
+    0 0 0 4px var(--ring);
+}
+.form-range::-webkit-slider-runnable-track {
+  background-color: var(--muted);
+}
+.form-range::-moz-range-track {
+  background-color: var(--muted);
+}
+.input-group-text {
+  background-color: var(--muted);
+  border-color: var(--input);
+  color: var(--muted-foreground);
+}
+.form-label {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+.form-text {
+  color: var(--muted-foreground);
+}
+.invalid-feedback {
+  color: var(--destructive);
+}
+.valid-feedback {
+  color: var(--success);
+}
+
+/* ---------- Surfaces: cards, dropdowns, modals, offcanvas, toasts, popovers ---------- */
+.card {
+  --bs-card-bg: var(--card);
+  --bs-card-color: var(--card-foreground);
+  --bs-card-border-color: var(--border);
+  --bs-card-border-radius: var(--radius-card);
+  --bs-card-inner-border-radius: calc(var(--radius-card) - 1px);
+  --bs-card-cap-bg: transparent;
+  --bs-card-title-color: var(--card-foreground);
+  --bs-card-subtitle-color: var(--muted-foreground);
+  min-width: 0;
+  box-shadow: var(--card-shadow);
+}
+.card-title {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+.dropdown-menu {
+  --bs-dropdown-bg: var(--popover);
+  --bs-dropdown-color: var(--popover-foreground);
+  --bs-dropdown-border-color: var(--border);
+  --bs-dropdown-border-radius: var(--radius-panel);
+  --bs-dropdown-link-color: var(--popover-foreground);
+  --bs-dropdown-link-hover-color: var(--popover-foreground);
+  --bs-dropdown-link-hover-bg: var(--accent);
+  --bs-dropdown-link-active-bg: var(--nav-active);
+  --bs-dropdown-link-active-color: var(--nav-active-foreground);
+  --bs-dropdown-link-disabled-color: var(--muted-foreground);
+  --bs-dropdown-header-color: var(--muted-foreground);
+  --bs-dropdown-divider-bg: var(--border);
+  --bs-dropdown-box-shadow: var(--popover-shadow);
+  box-shadow: var(--popover-shadow);
+}
+.modal {
+  --bs-modal-bg: var(--popover);
+  --bs-modal-color: var(--popover-foreground);
+  --bs-modal-border-color: var(--border);
+  --bs-modal-border-radius: var(--radius-card);
+  --bs-modal-inner-border-radius: calc(var(--radius-card) - 1px);
+  --bs-modal-box-shadow: var(--popover-shadow);
+  --bs-modal-header-border-color: var(--border);
+  --bs-modal-footer-border-color: var(--border);
+}
+.modal-backdrop {
+  --bs-backdrop-bg: oklch(0.145 0 0);
+  --bs-backdrop-opacity: 0.45;
+}
+.modal-title,
+.offcanvas-title {
+  font-family: var(--font-display);
+  overflow-wrap: anywhere;
+}
+.offcanvas,
+.offcanvas-lg,
+.offcanvas-md,
+.offcanvas-sm,
+.offcanvas-xl,
+.offcanvas-xxl {
+  --bs-offcanvas-bg: var(--popover);
+  --bs-offcanvas-color: var(--popover-foreground);
+  --bs-offcanvas-border-color: var(--border);
+  --bs-offcanvas-box-shadow: var(--popover-shadow);
+}
+.toast {
+  --bs-toast-bg: color-mix(in oklab, var(--popover) 94%, transparent);
+  --bs-toast-color: var(--popover-foreground);
+  --bs-toast-border-color: var(--border);
+  --bs-toast-border-radius: var(--radius-panel);
+  --bs-toast-box-shadow: var(--popover-shadow);
+  --bs-toast-header-bg: transparent;
+  --bs-toast-header-color: var(--muted-foreground);
+  --bs-toast-header-border-color: var(--border);
+}
+.popover {
+  --bs-popover-bg: var(--popover);
+  --bs-popover-border-color: var(--border);
+  --bs-popover-border-radius: var(--radius-panel);
+  --bs-popover-box-shadow: var(--popover-shadow);
+  --bs-popover-header-bg: var(--surface-soft);
+  --bs-popover-header-color: var(--foreground);
+  --bs-popover-body-color: var(--popover-foreground);
+}
+.tooltip {
+  --bs-tooltip-bg: var(--foreground);
+  --bs-tooltip-color: var(--background);
+  --bs-tooltip-border-radius: var(--radius-control);
+}
+
+/* ---------- Navigation: the active item is the soft AAPM green, as in the app sidebar ---------- */
+.nav {
+  --bs-nav-link-color: var(--muted-foreground);
+  --bs-nav-link-hover-color: var(--foreground);
+  --bs-nav-link-disabled-color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+.nav-pills {
+  --bs-nav-pills-border-radius: var(--radius-control);
+  --bs-nav-pills-link-active-bg: var(--nav-active);
+  --bs-nav-pills-link-active-color: var(--nav-active-foreground);
+}
+.nav-tabs {
+  --bs-nav-tabs-link-active-color: var(--foreground);
+  --bs-nav-tabs-link-active-bg: var(--card);
+  --bs-nav-tabs-border-color: var(--border);
+  --bs-nav-tabs-link-hover-border-color: var(--border) var(--border) var(--border);
+  --bs-nav-tabs-link-active-border-color: var(--border) var(--border) var(--card);
+}
+.nav-underline {
+  --bs-nav-underline-link-active-color: var(--foreground);
+}
+.nav-underline .nav-link.active,
+.nav-underline .show > .nav-link {
+  border-bottom-color: var(--nav-active-indicator);
+}
+.navbar {
+  --bs-navbar-color: var(--muted-foreground);
+  --bs-navbar-hover-color: var(--foreground);
+  --bs-navbar-active-color: var(--foreground);
+  --bs-navbar-brand-color: var(--foreground);
+  --bs-navbar-brand-hover-color: var(--foreground);
+  --bs-navbar-toggler-border-color: var(--border);
+  --bs-navbar-toggler-focus-width: 3px;
+}
+.breadcrumb {
+  --bs-breadcrumb-divider-color: var(--muted-foreground);
+  --bs-breadcrumb-item-active-color: var(--foreground);
+  font-size: 0.875rem;
+}
+.breadcrumb-item a {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+.breadcrumb-item a:hover {
+  color: var(--foreground);
+}
+.pagination {
+  --bs-pagination-color: var(--foreground);
+  --bs-pagination-bg: var(--card);
+  --bs-pagination-border-color: var(--border);
+  --bs-pagination-hover-bg: var(--accent);
+  --bs-pagination-hover-color: var(--foreground);
+  --bs-pagination-hover-border-color: var(--border);
+  --bs-pagination-focus-color: var(--foreground);
+  --bs-pagination-focus-bg: var(--accent);
+  --bs-pagination-active-bg: var(--primary);
+  --bs-pagination-active-border-color: var(--primary);
+  --bs-pagination-active-color: var(--primary-foreground);
+  --bs-pagination-disabled-color: var(--muted-foreground);
+  --bs-pagination-disabled-bg: var(--muted);
+  --bs-pagination-disabled-border-color: var(--border);
+  --bs-pagination-focus-box-shadow: 0 0 0 3px var(--ring);
+  font-variant-numeric: tabular-nums;
+}
+.list-group {
+  --bs-list-group-color: var(--foreground);
+  --bs-list-group-bg: var(--card);
+  --bs-list-group-border-color: var(--border);
+  --bs-list-group-border-radius: var(--radius-card);
+  --bs-list-group-action-color: var(--foreground);
+  --bs-list-group-action-hover-color: var(--foreground);
+  --bs-list-group-action-hover-bg: var(--accent);
+  --bs-list-group-action-active-color: var(--foreground);
+  --bs-list-group-action-active-bg: var(--accent);
+  --bs-list-group-disabled-color: var(--muted-foreground);
+  --bs-list-group-disabled-bg: var(--card);
+  --bs-list-group-active-color: var(--nav-active-foreground);
+  --bs-list-group-active-bg: var(--nav-active);
+  --bs-list-group-active-border-color: var(--border);
+}
+.accordion {
+  --bs-accordion-color: var(--foreground);
+  --bs-accordion-bg: var(--card);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-border-radius: var(--radius-card);
+  --bs-accordion-inner-border-radius: calc(var(--radius-card) - 1px);
+  --bs-accordion-btn-color: var(--foreground);
+  --bs-accordion-btn-bg: var(--card);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--ring);
+  --bs-accordion-active-color: var(--nav-active-foreground);
+  --bs-accordion-active-bg: var(--nav-active);
+  --bs-accordion-transition:
+    color 0.15s var(--aapm-ease-out), background-color 0.15s var(--aapm-ease-out),
+    border-color 0.15s var(--aapm-ease-out), border-radius 0.15s var(--aapm-ease-out);
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23215a28' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+[data-bs-theme='dark'] .accordion,
+[data-theme='dark'] .accordion,
+.dark .accordion {
+  --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23b4e3bd' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M2 5L8 11L14 5'/%3e%3c/svg%3e");
+}
+.progress,
+.progress-stacked {
+  --bs-progress-bar-bg: var(--primary);
+  --bs-progress-bg: var(--muted);
+  --bs-progress-border-radius: 999px;
+}
+.spinner-border,
+.spinner-grow {
+  --bs-spinner-animation-speed: 0.9s;
+}
+
+/* ---------- Tables: hairlines, tabular numbers ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--foreground);
+  --bs-table-border-color: var(--border);
+  --bs-table-striped-bg: var(--surface-soft);
+  --bs-table-striped-color: var(--foreground);
+  --bs-table-hover-bg: var(--accent);
+  --bs-table-hover-color: var(--foreground);
+  --bs-table-active-bg: var(--nav-active);
+  --bs-table-active-color: var(--nav-active-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.table > thead {
+  --bs-table-color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.table > thead th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Alerts and badges follow the AAPM status pairs (soft wash + dark ink) ---------- */
+.alert {
+  --bs-alert-border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
+.alert-primary {
+  --bs-alert-color: var(--nav-active-foreground);
+}
+.badge {
+  --bs-badge-font-weight: 500;
+  --bs-badge-border-radius: 999px;
+  max-width: 100%;
+  line-height: 1.25;
+  white-space: normal; /* Bootstrap's nowrap lets a long label escape its container (#102) */
+  overflow-wrap: anywhere;
+}

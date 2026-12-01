@@ -1,0 +1,40 @@
+{
+  "name": "@aapm/theme",
+  "version": "0.3.0",
+  "private": true,
+  "description": "AAPM design tokens and themes for every AAPM stack: plain CSS, Bootstrap 5.3 (CSS and Sass), Tailwind CSS 4 and 3, Vue, React / Next.js, Svelte, Laravel, CodeIgniter, React Native / Expo, Capacitor and design tools. Built from the AAPM Vue template.",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/aapm-theme.css",
+    "./tokens": "./dist/aapm-tokens.css",
+    "./core": "./dist/aapm-core.css",
+    "./components": "./dist/aapm-components.css",
+    "./motion": "./dist/aapm-motion.css",
+    "./fonts": "./dist/aapm-fonts.css",
+    "./theme": "./dist/aapm-theme.css",
+    "./layout": "./dist/aapm-layout.css",
+    "./bootstrap": "./dist/aapm-bootstrap.css",
+    "./scss": "./dist/_aapm.scss",
+    "./tailwind": "./dist/aapm-tailwind.css",
+    "./tailwind-preset": "./dist/tailwind-preset.cjs",
+    "./js": {
+      "types": "./dist/aapm-tokens.d.ts",
+      "import": "./dist/aapm-tokens.mjs",
+      "require": "./dist/aapm-tokens.cjs"
+    },
+    "./json": "./dist/aapm-tokens.json",
+    "./status-pages/*": "./dist/status-pages/*",
+    "./motion-js": {
+      "types": "./dist/aapm-motion.d.ts",
+      "import": "./dist/aapm-motion.mjs",
+      "default": "./dist/aapm-motion.js"
+    }
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ]
+}
