@@ -141,6 +141,7 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | '/errors/'
       | '/errors/[code]'
+      | '/errors/maintenance'
     >,
     '/errors/': RouteRecordInfo<
       '/errors/',
@@ -154,6 +155,13 @@ declare module 'vue-router/auto-routes' {
       '/errors/:code',
       { code: ParamValue<true> },
       { code: ParamValue<false> },
+      | never
+    >,
+    '/errors/maintenance': RouteRecordInfo<
+      '/errors/maintenance',
+      '/errors/maintenance',
+      Record<never, never>,
+      Record<never, never>,
       | never
     >,
     '/help-center': RouteRecordInfo<
@@ -376,6 +384,7 @@ declare module 'vue-router/auto-routes' {
         | '/errors'
         | '/errors/'
         | '/errors/[code]'
+        | '/errors/maintenance'
       views:
         | 'default'
       pathParamNames:
@@ -396,6 +405,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'code'
+    }
+    'src/pages/errors/maintenance.vue': {
+      routes:
+        | '/errors/maintenance'
+      views:
+        | never
+      pathParamNames:
+        | never
     }
     'src/pages/help-center.vue': {
       routes:

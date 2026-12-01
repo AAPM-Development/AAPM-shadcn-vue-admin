@@ -17,7 +17,7 @@ const loading = shallowRef(false)
 
 const filters = [
   { column: 'status', title: 'Status', options: callTypes },
-  { column: 'role', title: 'Role', options: userTypes },
+  { column: 'role', title: 'Peran', options: userTypes },
 ] satisfies DataTableToolbarFilter[]
 
 function mockLoading() {
@@ -30,15 +30,15 @@ function mockLoading() {
 
 <template>
   <BasicPage
-    title="Users"
-    description="Users description"
+    title="Pengguna"
+    description="Kelola akun pengguna aplikasi."
     sticky
   >
     <template #actions>
       <UserInvite />
       <UserCreate />
       <Button variant="outline" :disabled="loading" :aria-busy="loading" @click="mockLoading">
-        <LoaderIcon :data-loading="loading || undefined" />{{ loading ? 'Loading…' : 'Mock Loading' }}
+        <LoaderIcon :data-loading="loading || undefined" />{{ loading ? 'Memuat…' : 'Simulasi memuat' }}
       </Button>
     </template>
     <DataTable :loading :data="users" :columns="columns">
@@ -47,9 +47,16 @@ function mockLoading() {
           :table="table"
           :filters="filters"
           search-column="username"
-          search-placeholder="Filter users by username..."
+          search-placeholder="Filter pengguna berdasarkan username..."
         />
       </template>
     </DataTable>
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Pengguna'
+  icon: 'users'
+  permission: 'users.manage'
+</route>
