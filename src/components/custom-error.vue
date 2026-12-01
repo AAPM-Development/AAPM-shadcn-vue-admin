@@ -1,36 +1,24 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import StatusPage from '@/components/aapm/status-page/StatusPage.vue'
+import { resolveErrorPage } from '@/pages/errors/data/error-pages'
 
-defineProps<{
-  code: number
-  subtitle: string
-  error: string
-}>()
+/**
+ * Error page: the AAPM status page shared with ERP V2 (egg numerals, the requested path, the Jakarta
+ * clock). The copy table lives in components/aapm/status-page/pages.ts.
+ */
+const props = defineProps<{ code: number }>()
+
+const page = computed(() => resolveErrorPage(String(props.code)))
 </script>
 
 <template>
-  <div class="max-w-2xl mx-auto text-center">
-    <h1 class="font-bold text-8xl">
-      {{ code }}
-    </h1>
-    <h2 class="mt-4 text-2xl font-bold">
-      {{ subtitle }}
-    </h2>
-    <p class="text-stone-400">
-      {{ error }}
-    </p>
-
-    <footer class="mt-8">
-      <slot>
-        <div class="flex justify-center gap-2">
-          <Button variant="outline" @click="$router.back()">
-            Go Back
-          </Button>
-          <Button @click="$router.push('/')">
-            Back to Home
-          </Button>
-        </div>
-      </slot>
-    </footer>
-  </div>
+  <StatusPage
+    mark="code"
+    :code="page.code"
+    :mark-label="`Error ${page.code} ${page.copy.name}`"
+    :eyebrow="`Error ${page.code} · ${page.copy.name}`"
+    :heading="page.copy.heading"
+    :actions="page.copy.actions"
+    show-path
+  />
 </template>

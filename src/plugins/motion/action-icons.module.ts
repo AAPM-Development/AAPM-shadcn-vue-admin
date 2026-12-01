@@ -36,6 +36,8 @@ export const ICON_ACTIONS: Record<string, string> = {
   'printer': 'print',
   'send': 'submit',
   'refresh-cw': 'refresh',
+  'rotate-cw': 'refresh',
+  'house': 'hop',
   'funnel': 'filter',
   'arrow-up-down': 'sort',
   'check': 'approve',
