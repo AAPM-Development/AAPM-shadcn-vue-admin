@@ -3,8 +3,8 @@ import { CalendarDate, DateFormatter, getLocalTimeZone, today } from '@internati
 import { CalendarDaysIcon, CheckIcon, ChevronsUpDownIcon } from '@lucide/vue'
 import { useForm } from '@tanstack/vue-form'
 import { toDate } from 'reka-ui/date'
-import { toast } from 'vue-sonner'
 
+import { notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
@@ -47,9 +47,7 @@ const form = useForm({
     onBlur: accountValidator,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
-    })
+    notifySubmitted(rowsOf(value, { name: 'Nama', dob: 'Tanggal lahir', language: 'Bahasa' }))
   },
 })
 </script>
@@ -57,10 +55,10 @@ const form = useForm({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Account
+      Akun
     </h3>
     <p class="text-sm text-muted-foreground">
-      Update your account settings. Set your preferred language and timezone.
+      Perbarui pengaturan akun Anda. Atur bahasa dan zona waktu pilihan Anda.
     </p>
   </div>
   <Separator class="my-4" />
@@ -69,17 +67,17 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem>
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Name
+            Nama
           </Label>
           <Input
             type="text"
-            placeholder="Your name"
+            placeholder="Nama lengkap Anda"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
             @blur="field.handleBlur"
           />
           <FieldDescription>
-            This is the name that will be displayed on your profile and in emails.
+            Nama ini akan tampil di profil dan email Anda.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -90,7 +88,7 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem class="flex flex-col">
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Date of birth
+            Tanggal lahir
           </Label>
           <Popover>
             <PopoverTrigger as-child>
@@ -101,14 +99,14 @@ const form = useForm({
                 )"
               >
                 <CalendarDaysIcon class="size-4 opacity-50" />
-                <span>{{ field.state.value ? df.format(toDate(dateValue, getLocalTimeZone())) : 'Pick a date' }}</span>
+                <span>{{ field.state.value ? df.format(toDate(dateValue, getLocalTimeZone())) : 'Pilih tanggal' }}</span>
               </Button>
             </PopoverTrigger>
             <PopoverContent>
               <Calendar
                 v-model:placeholder="placeholder"
                 v-model="dateValue"
-                calendar-label="Date of birth"
+                calendar-label="Tanggal lahir"
                 initial-focus
                 :min-value="new CalendarDate(1900, 1, 1)"
                 :max-value="today(getLocalTimeZone())"
@@ -127,7 +125,7 @@ const form = useForm({
             </PopoverContent>
           </Popover>
           <FieldDescription>
-            Your date of birth is used to calculate your age.
+            Tanggal lahir Anda dipakai untuk menghitung usia.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -138,7 +136,7 @@ const form = useForm({
       <template #default="{ field, state }">
         <FormItem class="flex flex-col">
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Language
+            Bahasa
           </Label>
 
           <Popover v-model:open="open">
@@ -151,15 +149,15 @@ const form = useForm({
               >
                 {{ field.state.value ? languages.find(
                   (language) => language.value === field.state.value,
-                )?.label : 'Select language...' }}
+                )?.label : 'Pilih bahasa...' }}
 
                 <ChevronsUpDownIcon class="size-4 ml-2 opacity-50 shrink-0" />
               </Button>
             </PopoverTrigger>
             <PopoverContent class="w-[200px] p-0">
               <Command>
-                <CommandInput placeholder="Search language..." />
-                <CommandEmpty>No language found.</CommandEmpty>
+                <CommandInput placeholder="Cari bahasa..." />
+                <CommandEmpty>Bahasa tidak ditemukan.</CommandEmpty>
                 <CommandList>
                   <CommandGroup>
                     <CommandItem
@@ -185,7 +183,7 @@ const form = useForm({
           </Popover>
 
           <FieldDescription>
-            This is the language that will be used in the dashboard.
+            Bahasa ini dipakai di dasbor.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -194,7 +192,7 @@ const form = useForm({
 
     <div class="flex justify-start">
       <Button type="submit">
-        Update account
+        Perbarui akun
       </Button>
     </div>
   </form>

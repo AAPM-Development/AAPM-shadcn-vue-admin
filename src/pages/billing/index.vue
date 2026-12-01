@@ -7,10 +7,17 @@ import BillingPlan from './components/billing-plan/index.vue'
 
 <template>
   <BasicPage
-    title="Plans & Billing"
-    description="Manage your plan and billing history here."
+    title="Paket dan tagihan"
+    description="Kelola paket dan riwayat tagihan Anda di sini."
   >
     <BillingPlan />
     <BillingHistory class="mt-2" />
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Paket & harga'
+  icon: 'billing'
+  permission: 'billing.view'
+</route>

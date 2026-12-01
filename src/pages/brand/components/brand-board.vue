@@ -32,7 +32,7 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
       <!-- 01 · Light master on its real surface (always white) -->
       <article class="flex min-h-60 flex-col justify-between bg-white p-7 text-neutral-900">
         <span class="eyebrow text-neutral-500">01 · Logo utama</span>
-        <img src="/brand/aapm-logo.svg" alt="Logo AAPM horizontal untuk permukaan terang" class="h-14 w-auto self-start">
+        <img src="/brand/aapm-logo.svg" width="300" height="86" alt="Logo AAPM horizontal untuk permukaan terang" class="h-14 w-auto self-start">
         <p class="font-mono text-[11px] text-neutral-500">
           aapm-logo-horizontal.svg
         </p>
@@ -41,7 +41,7 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
       <!-- 02 · Dark master on its real surface (always near-black) -->
       <article class="flex min-h-60 flex-col justify-between bg-neutral-950 p-7 text-neutral-100">
         <span class="eyebrow text-neutral-400">02 · Permukaan gelap</span>
-        <img src="/brand/aapm-logo-dark.svg" alt="Logo AAPM untuk permukaan gelap" class="h-14 w-auto self-start">
+        <img src="/brand/aapm-logo-dark.svg" width="300" height="86" alt="Logo AAPM untuk permukaan gelap" class="h-14 w-auto self-start">
         <p class="font-mono text-[11px] text-neutral-400">
           aapm-logo-horizontal-dark.svg · tanpa filter invert
         </p>
@@ -112,9 +112,9 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
             <p class="text-sm font-semibold text-foreground">
               Inter
             </p>
-            <p>Sama dengan farm.aapm.co.id · 400–700</p>
+            <p>Sama dengan farm.aapm.co.id · 400-700</p>
             <p class="font-mono">
-              ui-monospace · SO-2611-0142
+              ui-monospace · SO-DEMO-001
             </p>
           </div>
         </div>
@@ -128,7 +128,7 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
         <span class="eyebrow text-muted-foreground">07 · Label peti telur</span>
         <div class="w-full max-w-[17rem] rounded-md border border-neutral-300 bg-white p-4 text-neutral-900">
           <div class="flex items-center justify-between border-b border-neutral-200 pb-2.5">
-            <img src="/brand/aapm-logo.svg" alt="" class="h-6 w-auto">
+            <img src="/brand/aapm-logo.svg" width="300" height="86" alt="" class="h-6 w-auto">
             <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Grade A</span>
           </div>
           <dl class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">

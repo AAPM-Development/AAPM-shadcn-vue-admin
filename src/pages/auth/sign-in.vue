@@ -5,3 +5,8 @@ import SignInSplit from './components/sign-in-split.vue'
 <template>
   <SignInSplit />
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Masuk'
+</route>

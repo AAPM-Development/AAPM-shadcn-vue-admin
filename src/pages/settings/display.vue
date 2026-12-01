@@ -8,3 +8,10 @@ import SettingsLayout from './components/settings-layout.vue'
     <DisplayForm />
   </SettingsLayout>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Layar'
+  icon: 'display'
+  parent: '/settings'
+</route>

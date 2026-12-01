@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 import z from 'zod'
 
+import { notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FieldDescription, FieldError } from '@/components/ui/field'
@@ -36,9 +36,7 @@ const form = useForm({
     onSubmit: schema,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
-    })
+    notifySubmitted(rowsOf(value, { type: 'Jenis notifikasi', mobile: 'Notifikasi ponsel' }))
   },
 })
 </script>
@@ -46,10 +44,10 @@ const form = useForm({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Notifications
+      Notifikasi
     </h3>
     <p class="text-sm text-muted-foreground">
-      Configure how you receive notifications.
+      Atur cara Anda menerima notifikasi.
     </p>
   </div>
   <Separator class="my-4" />
@@ -57,7 +55,7 @@ const form = useForm({
     <form.Field name="type">
       <template #default="{ field, state }">
         <FormItem class="space-y-3">
-          <Label>Notify me about...</Label>
+          <Label>Beri tahu saya tentang...</Label>
           <RadioGroup
             class="flex flex-col space-y-1"
             :model-value="field.state.value"
@@ -66,19 +64,19 @@ const form = useForm({
             <FormItem class="flex items-center  space-y-0">
               <RadioGroupItem value="all" />
               <Label class="font-normal">
-                All new messages
+                Semua pesan baru
               </Label>
             </FormItem>
             <FormItem class="flex items-center  space-y-0">
               <RadioGroupItem value="mentions" />
               <Label class="font-normal">
-                Direct messages and mentions
+                Pesan langsung dan sebutan
               </Label>
             </FormItem>
             <FormItem class="flex items-center  space-y-0">
               <RadioGroupItem value="none" />
               <Label class="font-normal">
-                Nothing
+                Tidak ada
               </Label>
             </FormItem>
           </RadioGroup>
@@ -89,7 +87,7 @@ const form = useForm({
 
     <div>
       <h3 class="mb-4 text-lg font-medium">
-        Email Notifications
+        Notifikasi email
       </h3>
       <div class="space-y-4">
         <form.Field name="communication_emails">
@@ -97,10 +95,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label class="text-base">
-                  Communication emails
+                  Email komunikasi
                 </Label>
                 <p class="text-muted-foreground text-sm">
-                  Receive emails about your account activity.
+                  Terima email tentang aktivitas akun Anda.
                 </p>
               </div>
               <Switch
@@ -116,10 +114,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label class="text-base">
-                  Marketing emails
+                  Email pemasaran
                 </Label>
                 <FieldDescription>
-                  Receive emails about new products, features, and more.
+                  Terima email tentang produk dan fitur baru.
                 </FieldDescription>
               </div>
               <Switch
@@ -135,10 +133,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label class="text-base">
-                  Social emails
+                  Email sosial
                 </Label>
                 <FieldDescription>
-                  Receive emails for friend requests, follows, and more.
+                  Terima email untuk permintaan pertemanan, pengikut, dan lainnya.
                 </FieldDescription>
               </div>
               <Switch
@@ -154,10 +152,10 @@ const form = useForm({
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
                 <Label class="text-base">
-                  Security emails
+                  Email keamanan
                 </Label>
                 <FieldDescription>
-                  Receive emails about your account activity and security.
+                  Terima email tentang aktivitas dan keamanan akun Anda.
                 </FieldDescription>
               </div>
               <Switch
@@ -179,13 +177,13 @@ const form = useForm({
           />
           <div class="space-y-1 leading-none">
             <Label>
-              Use different settings for my mobile devices
+              Gunakan pengaturan berbeda untuk perangkat seluler saya
             </Label>
             <FieldDescription>
-              You can manage your mobile notifications in the
+              Anda dapat mengelola notifikasi seluler di
               <a href="/examples/forms">
-                mobile settings
-              </a> page.
+                halaman pengaturan seluler
+              </a>.
             </FieldDescription>
           </div>
         </FormItem>
@@ -194,7 +192,7 @@ const form = useForm({
 
     <div class="flex justify-start">
       <Button type="submit">
-        Update notifications
+        Perbarui notifikasi
       </Button>
     </div>
   </form>

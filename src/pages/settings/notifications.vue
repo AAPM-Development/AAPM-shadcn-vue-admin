@@ -8,3 +8,10 @@ import SettingsLayout from './components/settings-layout.vue'
     <NotificationsForm />
   </SettingsLayout>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Notifikasi'
+  icon: 'notification'
+  parent: '/settings'
+</route>

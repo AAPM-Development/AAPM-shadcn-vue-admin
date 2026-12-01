@@ -20,7 +20,7 @@
     "plan": "Small Business",
     "status": "paid",
     "file": "invoice2.pdf",
-    "description": "Invoice for December 2023, small business plan",
+    "description": "Tagihan Desember 2023, paket usaha kecil",
     "orderId": "SAP0000000001"
   },
   {
@@ -29,6 +29,6 @@
     "amount": 0,
     "plan": "Free",
     "status": "cancelled",
-    "description": "Invoice for November 2023, free plan"
+    "description": "Tagihan November 2023, paket gratis"
   }
 ]

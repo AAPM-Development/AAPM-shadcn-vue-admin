@@ -86,7 +86,7 @@ const trendLabel = computed(() => `Tren ${props.kpi.label}, ${props.kpi.trend.le
           <span v-if="!unitBefore && kpi.unit" class="font-medium text-muted-foreground" :class="hero ? 'text-xl' : 'text-sm'">{{ kpi.unit }}</span>
         </p>
         <p v-else class="text-sm font-medium text-muted-foreground">
-          Belum tersedia — {{ kpi.stateNote }}
+          Belum tersedia. {{ kpi.stateNote }}
         </p>
         <TrendDelta
           v-if="state !== 'unavailable'"

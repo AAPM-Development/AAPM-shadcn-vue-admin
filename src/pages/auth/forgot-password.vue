@@ -8,16 +8,16 @@ import AuthTitle from './components/auth-title.vue'
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-screen p-4 min-w-screen">
+  <div class="flex items-center justify-center min-h-dvh p-4">
     <main class="flex flex-col gap-4">
       <AuthTitle />
       <Card>
         <CardHeader>
           <CardTitle class="text-2xl">
-            Forgot Password
+            {{ $t('forgotPasswordPage.title') }}
           </CardTitle>
           <CardDescription>
-            Enter your registered email and we will send you a link to reset your password.
+            {{ $t('forgotPasswordPage.description') }}
           </CardDescription>
         </CardHeader>
         <CardContent class="grid gap-4">
@@ -25,7 +25,7 @@ import AuthTitle from './components/auth-title.vue'
             <Label for="email">
               {{ $t('email') }}
             </Label>
-            <Input id="email" type="email" placeholder="m@example.com" required />
+            <Input id="email" type="email" placeholder="nama@example.com" autocomplete="email" required />
           </div>
         </CardContent>
         <CardFooter class="flex flex-col gap-2">
@@ -33,17 +33,19 @@ import AuthTitle from './components/auth-title.vue'
             {{ $t('forgotPasswordPage.continue') }}
           </Button>
 
-          <div>
-            Don't have an account?
-            <Button
-              variant="link" class="px-0 text-muted-foreground"
-              @click="$router.push('/auth/sign-up')"
-            >
-              Sign up.
-            </Button>
-          </div>
+          <p class="text-center text-sm text-muted-foreground">
+            {{ $t('forgotPasswordPage.access') }}
+            <RouterLink to="/auth/sign-in" class="font-medium text-foreground underline underline-offset-4 aapm-focus rounded-sm">
+              {{ $t('forgotPasswordPage.back') }}
+            </RouterLink>
+          </p>
         </CardFooter>
       </Card>
     </main>
   </div>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Lupa kata sandi'
+</route>

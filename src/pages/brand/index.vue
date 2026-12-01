@@ -22,3 +22,10 @@ import SystemSpecimen from './components/system-specimen.vue'
     </div>
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Brand & design system'
+  icon: 'brand'
+  permission: 'system.design'
+</route>

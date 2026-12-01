@@ -13,22 +13,22 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-screen p-4 min-w-screen">
+  <div class="flex items-center justify-center min-h-dvh p-4">
     <main class="flex flex-col gap-4">
       <AuthTitle />
       <Card class="max-w-sm mx-auto">
         <CardHeader>
           <CardTitle class="text-xl">
-            Sign Up
+            {{ $t('signUpPage.title') }}
           </CardTitle>
           <CardDescription>
-            Enter your email and password to create an account.
-            Already have an account?
+            {{ $t('signUpPage.description') }}
+            {{ $t('signUpPage.haveAccount') }}
             <Button
               variant="link" class="px-0 text-muted-foreground"
               @click="$router.push('/auth/sign-in')"
             >
-              Sign In
+              {{ $t('signUpPage.signIn') }}
             </Button>
           </CardDescription>
         </CardHeader>
@@ -37,45 +37,46 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
             <div class="grid grid-cols-2 gap-4">
               <div class="grid gap-2">
                 <Label for="first-name">
-                  First name
+                  {{ $t('signUpPage.firstName') }}
                 </Label>
-                <Input id="first-name" placeholder="Max" required />
+                <Input id="first-name" autocomplete="given-name" required />
               </div>
               <div class="grid gap-2">
                 <Label for="last-name">
-                  Last name
+                  {{ $t('signUpPage.lastName') }}
                 </Label>
-                <Input id="last-name" placeholder="Robinson" required />
+                <Input id="last-name" autocomplete="family-name" required />
               </div>
             </div>
             <div class="grid gap-2">
               <Label for="email">
-                Email
+                {{ $t('email') }}
               </Label>
               <Input
                 id="email"
                 type="email"
-                placeholder="m@example.com"
+                placeholder="nama@example.com"
+                autocomplete="email"
                 required
               />
             </div>
             <div class="grid gap-2">
               <Label for="password">
-                Password
+                {{ $t('signUpPage.password') }}
               </Label>
-              <Input id="password" type="password" placeholder="******" />
+              <Input id="password" type="password" autocomplete="new-password" />
             </div>
             <div class="grid gap-2">
-              <Label for="password">
-                Confirm Password
+              <Label for="confirm-password">
+                {{ $t('signUpPage.confirmPassword') }}
               </Label>
-              <Input id="password" type="password" placeholder="******" />
+              <Input id="confirm-password" type="password" autocomplete="new-password" />
             </div>
             <Button type="submit" class="w-full">
-              Create Account
+              {{ $t('signUpPage.create') }}
             </Button>
 
-            <Separator label="Or continue with" />
+            <Separator :label="$t('auth.orContinue')" />
 
             <div class="flex flex-col items-center justify-between gap-4">
               <GitHubButton />
@@ -83,9 +84,9 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
             </div>
 
             <CardDescription>
-              By creating an account, you agree to our
+              {{ $t('signUpPage.agree') }}
               <TermsOfServiceButton />
-              and
+              {{ $t('auth.and') }}
               <PrivacyPolicyButton />
             </CardDescription>
           </div>
@@ -94,3 +95,8 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
     </main>
   </div>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Daftar'
+</route>

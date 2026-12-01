@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 
+import { notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FieldDescription, FieldError } from '@/components/ui/field'
@@ -12,15 +12,15 @@ import { Separator } from '@/components/ui/separator'
 const items = [
   {
     id: 'recents',
-    label: 'Recents',
+    label: 'Terbaru',
   },
   {
     id: 'home',
-    label: 'Home',
+    label: 'Beranda',
   },
   {
     id: 'applications',
-    label: 'Applications',
+    label: 'Aplikasi',
   },
   {
     id: 'desktop',
@@ -28,11 +28,11 @@ const items = [
   },
   {
     id: 'downloads',
-    label: 'Downloads',
+    label: 'Unduhan',
   },
   {
     id: 'documents',
-    label: 'Documents',
+    label: 'Dokumen',
   },
 ] as const
 
@@ -41,9 +41,7 @@ const form = useForm({
     items: ['recents', 'home'] as string[],
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
-    })
+    notifySubmitted(rowsOf(value, { items: 'Item tampilan' }))
   },
 })
 </script>
@@ -51,10 +49,10 @@ const form = useForm({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Display
+      Layar
     </h3>
     <p class="text-sm text-muted-foreground">
-      Turn items on or off to control what's displayed in the app.
+      Atur item yang tampil di aplikasi.
     </p>
   </div>
   <Separator class="my-4" />
@@ -67,7 +65,7 @@ const form = useForm({
               Sidebar
             </Label>
             <FieldDescription>
-              Select the items you want to display in the sidebar.
+              Pilih item yang ingin ditampilkan di sidebar.
             </FieldDescription>
           </div>
 
@@ -92,7 +90,7 @@ const form = useForm({
 
     <div class="flex justify-start mt-4">
       <Button type="submit">
-        Update display
+        Perbarui layar
       </Button>
     </div>
   </form>
