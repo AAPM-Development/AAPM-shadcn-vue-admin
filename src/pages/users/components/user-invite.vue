@@ -15,7 +15,7 @@ const isOpen = shallowRef(false)
     <ModalTrigger as-child>
       <Button variant="outline">
         <MailPlusIcon />
-        Invite User
+        Undang pengguna
       </Button>
     </ModalTrigger>
 
@@ -24,7 +24,7 @@ const isOpen = shallowRef(false)
         <ModalTitle as-child>
           <div class="flex items-center gap-2">
             <MailPlusIcon />
-            <span>Invite User</span>
+            <span>Undang pengguna</span>
           </div>
         </ModalTitle>
         <ModalDescription>

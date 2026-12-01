@@ -97,6 +97,9 @@ body[style*='overflow: hidden'] {
   --shadow-card: var(--card-shadow);
   --shadow-card-hover: var(--card-shadow-hover);
   --shadow-pop: var(--popover-shadow);
+  /* shadcn menus, selects and dialogs take the AAPM elevation, not Tailwind's black shadows */
+  --shadow-md: var(--popover-shadow);
+  --shadow-lg: var(--popover-shadow);
 
   /* farm.aapm.co.id heading tracking is -0.015em; large figures tighten slightly more */
   --tracking-display: -0.022em;
@@ -105,6 +108,9 @@ body[style*='overflow: hidden'] {
 
   --ease-aapm: var(--aapm-ease-out);
   --ease-emphasis: var(--aapm-ease-emphasis);
+  /* shadcn defaults (transition-all, ease-in-out) take the AAPM curve, not Tailwind's */
+  --ease-in-out: var(--aapm-ease-out);
+  --default-transition-timing-function: var(--aapm-ease-out);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -182,11 +188,87 @@ body[style*='overflow: hidden'] {
 
 /* Uppercase micro label above titles and metrics. (Not `overline`: that is Tailwind's text-decoration utility.) */
 @utility eyebrow {
-  font-size: 0.6875rem;
-  line-height: 1rem;
+  font-size: var(--text-micro);
+  line-height: var(--text-micro--line-height);
   font-weight: 600;
   letter-spacing: var(--tracking-overline);
   text-transform: uppercase;
+}
+
+/* Shell tokens (B2a): the steps the navigation shell is built from. No shell component carries its
+ * own type size, radius, stacking value, motion timing or safe-area inset. `static` keeps them
+ * emitted even where only a var() reference reads them. */
+@theme static {
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-page: 1.5rem;
+  --text-page--line-height: 2rem;
+  --text-page-lg: 1.75rem;
+  --text-page-lg--line-height: 2.25rem;
+
+  --radius-island: 1.75rem;
+  --radius-island-core: calc(var(--radius-island) - 0.25rem);
+  --radius-island-item: calc(var(--radius-island) - 0.375rem);
+  --radius-surface-core: calc(var(--radius-card) - 0.375rem);
+
+  --motion-micro: 200ms;
+  --motion-state: 300ms;
+  --motion-island: 500ms;
+
+  --z-chrome: 40;
+  --z-sidebar: 50;
+  --z-skip: 60;
+
+  --shell-clearance: calc(6rem + env(safe-area-inset-bottom));
+  --shell-island-inset: calc(0.75rem + env(safe-area-inset-bottom));
+  --shell-island-hide: calc(100% + 1.5rem);
+  --shell-sheet-inset: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* One focus ring for every shell control (#287, #291): a 3px ring at half strength, never removed. */
+/* Full-strength ring: a 50% alpha ring measured 2.0:1 on the light canvas (WCAG 1.4.11 needs 3:1). */
+@utility aapm-focus {
+  &:focus-visible {
+    @apply outline-none ring-[3px] ring-ring;
+  }
+}
+
+/* shadcn primitives (components/ui) draw their focus ring at 50% alpha, which is 2:1 on the canvas
+   (WCAG 1.4.11 needs 3:1). Their classes stay as they are: this unlayered rule sets the focus colour to
+   the full AAPM ring for any focused data-slot element, and the destructive state at full strength. */
+[data-slot]:focus-visible:not([aria-invalid='true']) {
+  --tw-ring-color: var(--ring);
+}
+
+[data-slot][aria-invalid='true']:focus-visible {
+  --tw-ring-color: var(--destructive);
+}
+
+/* the input group draws its ring on the wrapper while the control inside has focus */
+[data-slot='input-group']:has([data-slot='input-group-control']:focus-visible) {
+  --tw-ring-color: var(--ring);
+}
+
+/* One press for every shell control: a 2% squeeze, never on a control that is disabled or blocked. */
+@utility aapm-press {
+  &:active:not(:disabled, [aria-disabled='true']) {
+    scale: 0.98;
+  }
+}
+
+/* One interaction step for every shell control: colour, surface, rotation, press and reveal share the
+ * state duration and the AAPM curve. Layout properties are deliberately absent (#331). */
+@utility aapm-motion {
+  transition-property: color, background-color, border-color, box-shadow, opacity, translate, scale, rotate;
+  transition-duration: var(--motion-state);
+  transition-timing-function: var(--aapm-ease-out);
+}
+
+/* Reveal for islands and overlays that slide in and out: translate and opacity over the island duration. */
+@utility aapm-reveal {
+  transition-property: translate, opacity;
+  transition-duration: var(--motion-island);
+  transition-timing-function: var(--aapm-ease-emphasis);
 }
 
 /* Tabular figures for columns, axes and aligned metrics. */

@@ -50,7 +50,7 @@ const TYPE_SCALE = [
   { name: 'Body', cls: 'text-sm', spec: '14 / 20 · 400', sample: 'Periksa ventilasi dan catatan nekropsi sebelum shift sore.' },
   { name: 'Caption', cls: 'text-xs text-muted-foreground', spec: '12 / 16 · 400', sample: 'Diperbarui 05/11/2026 06.00 WIB' },
   { name: 'Overline', cls: 'eyebrow text-muted-foreground', spec: '11 / 16 · 600 · +0,14em', sample: 'Antrean tindakan' },
-  { name: 'Mono', cls: 'font-mono text-xs', spec: 'ui-monospace 12', sample: 'SO-2611-0142' },
+  { name: 'Mono', cls: 'font-mono text-xs', spec: 'ui-monospace 12', sample: 'SO-DEMO-001' },
 ]
 
 const RADII = [
@@ -104,7 +104,7 @@ const iconGroups = Object.entries(ICON_GROUPS) as [string, Record<IconName, unkn
             Skala tipe
           </p>
           <CardTitle class="text-lg">
-            Inter — mengikuti farm.aapm.co.id
+            Inter, mengikuti farm.aapm.co.id
           </CardTitle>
         </CardHeader>
         <CardContent class="grid gap-4">

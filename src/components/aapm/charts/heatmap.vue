@@ -55,7 +55,7 @@ const legend = computed(() => [
         role="grid" :aria-label="label"
       >
         <div />
-        <div v-for="(col, c) in cols" :key="col" data-aapm-axis-label :data-active="hover?.c === c || undefined" :title="col" class="min-w-0 truncate pb-1 text-center text-[11px] text-muted-foreground numeric">
+        <div v-for="(col, c) in cols" :key="col" data-aapm-axis-label :data-active="hover?.c === c || undefined" :title="col" class="min-w-0 truncate pb-1 text-center text-micro text-muted-foreground numeric">
           {{ col }}
         </div>
         <template v-for="(row, r) in rows" :key="row">
@@ -67,7 +67,7 @@ const legend = computed(() => [
             role="gridcell" tabindex="0"
             data-aapm-cell
             :data-cross="hover && (hover.r === r || hover.c === c) && !(hover.r === r && hover.c === c) ? '' : undefined"
-            class="relative h-7 rounded-[4px] outline-none"
+            class="relative h-7 rounded-[4px] aapm-focus"
             :style="{ 'background': step(valueAt(r, c)), '--aapm-d': Math.min(r + c, 40) }"
             :aria-label="`${row}, ${col}: ${format(valueAt(r, c))} ${unit}`"
             @pointerenter="show($event, r, c)" @pointerleave="hover = null"
@@ -84,7 +84,7 @@ const legend = computed(() => [
         {{ format(valueAt(hover.r, hover.c)) }} {{ unit }}
       </div>
     </ChartTooltip>
-    <div class="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+    <div class="flex flex-wrap items-center gap-3 text-micro text-muted-foreground">
       <span class="eyebrow">Skala</span>
       <span v-for="item in legend" :key="item.label" class="flex items-center gap-1.5">
         <span class="size-3 rounded-[3px] border border-border/60" :style="{ background: item.color }" />

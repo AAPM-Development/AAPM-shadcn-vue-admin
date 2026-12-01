@@ -52,12 +52,12 @@ describe('progressLog / ApprovalDelegation / FeatureGate', () => {
   it('delegation shows "atas nama" and its window', () => {
     const w = mount(ApprovalDelegation, {
       props: {
-        approvers: [{ name: 'Rina Sari', role: 'Manajer gudang', onBehalfOf: 'Doni Pratama' }],
-        delegations: [{ delegator: 'Doni Pratama', delegate: 'Rina Sari', from: new Date('2026-11-04T00:00:00+07:00'), to: new Date('2026-11-08T00:00:00+07:00'), scope: 'Penerimaan barang' }],
+        approvers: [{ name: 'Pengguna D', role: 'Manajer gudang', onBehalfOf: 'Pengguna C' }],
+        delegations: [{ delegator: 'Pengguna C', delegate: 'Pengguna D', from: new Date('2026-11-04T00:00:00+07:00'), to: new Date('2026-11-08T00:00:00+07:00'), scope: 'Penerimaan barang' }],
       },
       attachTo: document.body,
     })
-    expect(w.text()).toContain('atas nama Doni Pratama')
+    expect(w.text()).toContain('atas nama Pengguna C')
     expect(w.text()).toMatch(/4 Nov.*8 Nov/)
   })
 

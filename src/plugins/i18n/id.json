@@ -5,7 +5,6 @@
   },
   "marketing": {
     "hero": {
-      "learnPeople": "Lebih dari 1.000 orang sudah bergabung",
       "getMore": "Selengkapnya",
       "title": "Siapkah Anda menyaksikan perubahan menyeluruh dalam 365 hari?",
       "subtitle": "Kerja keras yang konsisten setiap hari akan menumpuk menjadi lompatan besar. Saat perubahan kecil melewati titik kritis, semua usaha Anda akan berbuah."
@@ -28,10 +27,6 @@
         "title": "Dukungan komunitas",
         "description": "Temukan bantuan dan bagikan pengalaman Anda di komunitas"
       }
-    },
-    "evaluation": {
-      "title": "Ulasan",
-      "subtitle": "Ulasan ini adalah data simulasi, bukan data nyata"
     },
     "pricingPlans": {
       "title": "Paket harga",
@@ -105,14 +100,21 @@
   "forgotPassword": "Lupa kata sandi?",
   "register": "Daftar",
   "forgotPasswordPage": {
-    "continue": "lanjutkan"
+    "continue": "Kirim tautan",
+    "title": "Lupa kata sandi",
+    "description": "Masukkan email yang terdaftar. Kami akan mengirim tautan untuk mengatur ulang kata sandi.",
+    "access": "Akun dikelola oleh admin TI perusahaan.",
+    "back": "Kembali ke halaman masuk"
   },
   "homePage": {
-    "searchKeyWords": "Cari menu"
+    "searchKeyWords": "Cari menu",
+    "commandPlaceholder": "Ketik perintah atau cari halaman...",
+    "noResultTitle": "Menu tidak ditemukan.",
+    "noResultBody": "Coba kata lain atau periksa ejaannya."
   },
   "auth": {
     "title": "Masuk",
-    "subtitle": "Masukkan email dan kata sandi akun AAPM Anda.",
+    "subtitle": "Masukkan nama pengguna dan kata sandi akun AAPM Anda.",
     "access": "Belum punya akun? Akses diberikan oleh admin TI perusahaan.",
     "signingIn": "Memeriksa…",
     "orContinue": "Atau lanjutkan dengan",
@@ -120,5 +122,31 @@
     "and": "dan",
     "terms": "Ketentuan Layanan",
     "privacy": "Kebijakan Privasi"
+  },
+  "theme": {
+    "group": "Tema",
+    "toggle": "Ganti tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Ikuti sistem"
+  },
+  "otpPage": {
+    "title": "Verifikasi dua langkah",
+    "description": "Masukkan kode 6 digit yang kami kirim ke email Anda.",
+    "verify": "Verifikasi",
+    "notReceived": "Belum menerima kode?",
+    "resend": "Kirim ulang kode"
+  },
+  "signUpPage": {
+    "title": "Daftar",
+    "description": "Isi data berikut untuk membuat akun.",
+    "haveAccount": "Sudah punya akun?",
+    "signIn": "Masuk",
+    "firstName": "Nama depan",
+    "lastName": "Nama belakang",
+    "password": "Kata sandi",
+    "confirmPassword": "Konfirmasi kata sandi",
+    "create": "Buat akun",
+    "agree": "Dengan membuat akun, Anda menyetujui"
   }
 }

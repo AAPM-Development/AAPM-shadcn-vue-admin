@@ -3,13 +3,14 @@
  * docs) open the right tab and scroll to the section. Reka unmounts inactive tab content, so an
  * anchor only exists in the DOM once its tab is active. capabilities.test.ts proves the map.
  */
-export const KIT_TABS = ['kontrol', 'navigasi', 'data', 'erp', 'siklus', 'identitas', 'kapabilitas'] as const
+export const KIT_TABS = ['kontrol', 'navigasi', 'shell', 'data', 'erp', 'siklus', 'identitas', 'kapabilitas'] as const
 export type KitTab = (typeof KIT_TABS)[number]
 
 /** The kit components each tab renders (ui-kit/index.vue). */
 export const KIT_TAB_FILES: Record<KitTab, string[]> = {
   kontrol: ['kit-controls.vue'],
   navigasi: ['kit-overlays.vue'],
+  shell: ['kit-navigation.vue'],
   data: ['kit-tones.vue', 'kit-data.vue', 'kit-charts.vue'],
   erp: ['kit-erp.vue', 'kit-correction-flow.vue'],
   siklus: ['kit-lifecycle.vue'],
@@ -26,6 +27,18 @@ export const KIT_ANCHOR_TAB: Record<string, KitTab> = {
   'overlay': 'navigasi',
   'menu': 'navigasi',
   'umpan-balik': 'navigasi',
+  'shell': 'shell',
+  'navigasi-izin': 'shell',
+  'konteks': 'shell',
+  'remah-roti': 'shell',
+  'header-halaman': 'shell',
+  'bagian-halaman': 'shell',
+  'tab-rute': 'shell',
+  'navigasi-bawah': 'shell',
+  'lingkup': 'shell',
+  'menu-header': 'shell',
+  'autentikasi': 'shell',
+  'kepadatan': 'shell',
   'warna-kategori': 'data',
   'status-semantik': 'data',
   'freshness': 'data',

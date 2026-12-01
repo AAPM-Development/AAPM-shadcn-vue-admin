@@ -33,6 +33,8 @@ export default defineConfig({
         /\.[tj]sx?$/,
         /\.vue$/,
       ],
+      // @aapm/theme's built files are served as-is to the package examples (a classic <script>)
+      exclude: [/[\\/]node_modules[\\/]/, /[\\/]\.git[\\/]/, /[\\/]packages[\\/]aapm-theme[\\/]dist[\\/]/],
       imports: [
         'vue',
         VueRouterAutoImports,

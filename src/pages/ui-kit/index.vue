@@ -15,6 +15,7 @@ import KitData from './components/kit-data.vue'
 import KitErp from './components/kit-erp.vue'
 import KitIdentity from './components/kit-identity.vue'
 import KitLifecycle from './components/kit-lifecycle.vue'
+import KitNavigation from './components/kit-navigation.vue'
 import KitOverlays from './components/kit-overlays.vue'
 import KitTones from './components/kit-tones.vue'
 
@@ -25,6 +26,7 @@ import KitTones from './components/kit-tones.vue'
 const TABS = [
   { value: 'kontrol', label: 'Kontrol & input' },
   { value: 'navigasi', label: 'Navigasi & overlay' },
+  { value: 'shell', label: 'Shell & konteks' },
   { value: 'data', label: 'Tabel & visual' },
   { value: 'erp', label: 'Komponen ERP' },
   { value: 'siklus', label: 'Siklus & keputusan' },
@@ -77,6 +79,9 @@ watch(tab, async () => {
       <TabsContent value="navigasi" class="grid min-w-0 grid-cols-1 gap-4 pt-2">
         <KitOverlays />
       </TabsContent>
+      <TabsContent value="shell" class="grid min-w-0 grid-cols-1 gap-4 pt-2">
+        <KitNavigation />
+      </TabsContent>
       <TabsContent value="data" class="grid min-w-0 grid-cols-1 gap-4 pt-2">
         <KitTones />
         <KitData />
@@ -97,3 +102,10 @@ watch(tab, async () => {
     </Tabs>
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Komponen'
+  icon: 'components'
+  permission: 'system.design'
+</route>

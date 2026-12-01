@@ -8,9 +8,9 @@
 
 | Status | B1 | B2 | B3 | B4 | Total |
 |---|---:|---:|---:|---:|---:|
-| Ada | 6 | 13 | 0 | 0 | 19 |
-| Sebagian | 0 | 18 | 6 | 7 | 31 |
-| Belum | 0 | 7 | 19 | 3 | 29 |
+| Ada | 6 | 25 | 0 | 0 | 31 |
+| Sebagian | 0 | 9 | 6 | 7 | 22 |
+| Belum | 0 | 4 | 19 | 3 | 26 |
 | Milik produk | 0 | 0 | 0 | 4 | 4 |
 | **Total** | 6 | 38 | 25 | 14 | 83 |
 
@@ -27,13 +27,13 @@
 | UI-DAT-004 | Kartu metrik | AAPM Ecosystem | Sebagian | B2 | P0 | — | KPI card masih di pages/dashboard; perlu dipindah ke components/aapm dan diberi demo /ui-kit. |
 | UI-DAT-005 | Klaster / grid KPI | AAPM Ecosystem | Sebagian | B2 | P0 | — | Grid KPI dashboard ada; belum jadi pola reusable dan belum ada demo /ui-kit. |
 | UI-DAT-007 | Ringkasan record / fakta key-value | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#ringkasan` |  |
-| UI-FND-001 | Shell aplikasi adaptif terautentikasi | AAPM Ecosystem | Sebagian | B2 | P0 | — | Shell dipakai di seluruh aplikasi, tetapi belum ada demo /ui-kit dan kontraknya belum ditulis. |
-| UI-FND-004 | Pemilih konteks tenant / farm / perusahaan | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#perusahaan` | Pemilih perusahaan ada; level farm/tenant dan pemberitahuan pindah konteks ke tab lain belum. |
-| UI-FND-005 | Breadcrumb dan kembali yang aman | AAPM Ecosystem | Sebagian | B2 | P0 | — | Breadcrumb aktif di header, tetapi belum ada demo /ui-kit. |
-| UI-FND-006 | Header halaman dan aksi kontekstual | AAPM Ecosystem | Sebagian | B2 | P0 | — | Dipakai semua halaman, tetapi belum ada demo /ui-kit tersendiri. |
-| UI-FND-008 | Tab dan segmentasi rute lokal | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#navigasi` | Tab lokal ada; tab yang tersinkron ke URL (segmentasi rute) belum. |
-| UI-FND-010 | Shell autentikasi | AAPM Ecosystem | Sebagian | B2 | P0 | — | Halaman masuk dua kolom ada; masih di pages/ (belum komponen layer) dan belum ada demo /ui-kit. |
-| UI-FND-011 | Densitas dan geometri responsif | AAPM Ecosystem | Sebagian | B2 | P0 | — | Densitas otomatis untuk layar pendek ada; pilihan comfortable/compact/dense dan demo /ui-kit belum. |
+| UI-FND-001 | Shell aplikasi adaptif terautentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#shell` |  |
+| UI-FND-004 | Pemilih konteks tenant / farm / perusahaan | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#konteks` |  |
+| UI-FND-005 | Breadcrumb dan kembali yang aman | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#remah-roti` |  |
+| UI-FND-006 | Header halaman dan aksi kontekstual | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#header-halaman` |  |
+| UI-FND-008 | Tab dan segmentasi rute lokal | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#tab-rute` |  |
+| UI-FND-010 | Shell autentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#autentikasi` |  |
+| UI-FND-011 | Densitas dan geometri responsif | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#kepadatan` |  |
 | UI-FRM-001 | Field berlabel dengan error, hint, dan read-only | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#input` | Field berlabel ada; contoh hint, read-only, dan error per field di /ui-kit#input belum. |
 | UI-FRM-002 | Input angka, mata uang, dan persen | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#pemilih` | Input angka bulat ada; input mata uang (Rp) dan persen belum. |
 | UI-FRM-004 | Tanggal, rentang tanggal, waktu, tanggal-waktu | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#pemilih` | Tanggal dan rentang ada; input waktu dan tanggal-waktu belum. |
@@ -50,11 +50,11 @@
 | UI-DAT-015 | Tampilan dan pemilihan pohon / hierarki | AAPM Ecosystem | Belum | B2 | P1 | — |  |
 | UI-DAT-016 | Permukaan hasil laporan | AAPM Ecosystem | Belum | B2 | P1 | — |  |
 | UI-DAT-017 | Narasi aktivitas / audit yang imutabel | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#aktivitas` |  |
-| UI-FND-002 | Navigasi dalam berbasis izin | AAPM Ecosystem | Sebagian | B2 | P1 | — | Sidebar bertingkat ada; belum difilter izin dan belum ada demo /ui-kit. |
-| UI-FND-003 | Navigasi seksi dalam halaman | AAPM Ecosystem | Belum | B2 | P1 | — |  |
-| UI-FND-007 | Overlay profil, tema, dan notifikasi | AAPM Ecosystem | Sebagian | B2 | P1 | — | Profil dan tema ada; panel notifikasi belum; belum ada demo /ui-kit. |
-| UI-FND-013 | Navigasi bawah web yang sadar safe-area | AAPM Ecosystem | Belum | B2 | P1 | — |  |
-| UI-FND-014 | Pemilih hierarki / resource scope | AAPM Ecosystem | Belum | B2 | P1 | — |  |
+| UI-FND-002 | Navigasi dalam berbasis izin | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#navigasi-izin` |  |
+| UI-FND-003 | Navigasi seksi dalam halaman | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#bagian-halaman` |  |
+| UI-FND-007 | Overlay profil, tema, dan notifikasi | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#menu-header` |  |
+| UI-FND-013 | Navigasi bawah web yang sadar safe-area | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#navigasi-bawah` |  |
+| UI-FND-014 | Pemilih hierarki / resource scope | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#lingkup` |  |
 | UI-FRM-006 | Form panjang multi-seksi | AAPM Ecosystem | Belum | B2 | P1 | — |  |
 | UI-FRM-007 | Form keputusan yang berdampak | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#keputusan` |  |
 | UI-FRM-008 | Ketersediaan aksi baris beserta alasannya | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#aksi-beralasan` |  |
@@ -89,7 +89,7 @@
 | UI-FRM-012 | Unggah / ambil bukti di web | AAPM Ecosystem | Belum | B3 | P1 | — |  |
 | UI-FND-015 | Ekspor interoperabilitas token (DTCG) | AAPM Ecosystem | Belum | B4 | P0 | — |  |
 | PC01 | Identitas dan pemulihan akses | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#mfa` | Masuk dan MFA ada; pemulihan akun dan penegakan oleh backend belum. |
-| PC02 | Lingkup tenant / perusahaan | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#perusahaan` | Pemilih perusahaan ada; isolasi tab A/B dan penolakan lingkup hilang belum. |
+| PC02 | Lingkup tenant / perusahaan | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#konteks` | Pemilih perusahaan ada; isolasi tab A/B dan penolakan lingkup hilang belum. |
 | PC03 | Peran, aksi, dan otoritas | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#tanpa-akses` | Tampilan tanpa akses ada; aksi yang mengikuti grant efektif belum. |
 | PC04 | Administrasi akun dan akses | ERP · platform | Sebagian | B4 | P1 | — | Daftar pengguna dan undangan contoh ada; pratinjau grant dan cabut akses belum; belum ada demo /ui-kit. |
 | PC13 | Notifikasi dan inbox aksi | ERP · platform | Belum | B4 | P1 | — |  |

@@ -1,0 +1,71 @@
+/*
+ * Bootstrap + the AAPM motion runtime. While aapm-motion.js runs (html[data-aapm-motion]), Bootstrap's
+ * own fades and slides are off: the same components animate with the Vue template's keyframes instead
+ * (aapm-motion.css, keyed to data-slot / data-state, which the bridge writes). Without the runtime
+ * nothing here applies and Bootstrap animates as usual.
+ */
+:root[data-aapm-motion] .modal.fade .modal-dialog {
+  transform: none;
+  transition: none;
+}
+:root[data-aapm-motion]
+  :is(
+    .modal.fade,
+    .modal-backdrop.fade,
+    .offcanvas,
+    .tooltip.fade,
+    .popover.fade,
+    .tab-content > .tab-pane.fade,
+    .collapsing
+  ) {
+  transition: none;
+}
+/* shadcn's overlay is bg-black/80 at full opacity; Bootstrap would dim it again with its own opacity */
+:root[data-aapm-motion] :is(.modal-backdrop, .offcanvas-backdrop)[data-slot] {
+  --bs-backdrop-opacity: 1;
+}
+:root[data-aapm-motion] .tooltip {
+  --bs-tooltip-opacity: 1;
+  --bs-tooltip-bg: transparent;
+}
+/* The tooltip bubble is the shadcn TooltipContent; Bootstrap's arrow keeps the bubble colour */
+:root[data-aapm-motion] .tooltip .tooltip-arrow::before {
+  border-top-color: var(--foreground);
+}
+
+/* Bootstrap wraps each tab in an <li>: flatten it so the shadcn trigger (flex-1) sits in the list */
+:is(.nav-pills, .nav-tabs) > .nav-item {
+  display: contents;
+}
+/* Bootstrap's form-label margin doubles the shadcn field gap */
+[data-slot='field'] > .form-label {
+  margin-bottom: 0;
+}
+/* A bridged .form-check is a horizontal shadcn field: the control sits in the row, not floated into
+   Bootstrap's left padding */
+.form-check[data-slot='field'] {
+  padding-left: 0;
+  min-height: 0;
+  margin-bottom: 0;
+}
+.form-check[data-slot='field'] > .form-check-input {
+  float: none;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the accordion chevron turns with the same curve as the shadcn accordion trigger */
+  .accordion-button::after {
+    transition: transform 240ms var(--aapm-ease-emphasis);
+  }
+  /* toasts land with the same motion blur as the app's toasts; an error gives one short shake */
+  :root[data-aapm-motion] .toast.show {
+    animation: aapm-blur-settle 380ms linear backwards;
+  }
+  :root[data-aapm-motion] .toast.show:is(.text-bg-danger, [data-type='error']) {
+    animation:
+      aapm-blur-settle 380ms linear backwards,
+      aapm-shake-x 480ms 260ms ease-in-out both;
+  }
+}

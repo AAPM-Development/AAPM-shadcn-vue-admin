@@ -13,11 +13,14 @@ declare global {
   const CONTENT_LAYOUTS: typeof import('../constants/themes').CONTENT_LAYOUTS
   const DEFAULT_PAGE_SIZE: typeof import('../constants/app').DEFAULT_PAGE_SIZE
   const DEFAULT_THEME: typeof import('../constants/themes').DEFAULT_THEME
+  const DEMO_COMPANIES: typeof import('../stores/context').DEMO_COMPANIES
   const EffectScope: typeof import('vue').EffectScope
   const HOME_PATH: typeof import('../constants/app').HOME_PATH
   const LOGIN_PATH: typeof import('../constants/app').LOGIN_PATH
   const PAGE_SIZES: typeof import('../constants/app').PAGE_SIZES
   const RADIUS: typeof import('../constants/themes').RADIUS
+  const ROLE_KEYS: typeof import('../stores/access').ROLE_KEYS
+  const ROLE_LABEL: typeof import('../stores/access').ROLE_LABEL
   const THEMES: typeof import('../constants/themes').THEMES
   const THEME_PRIMARY_COLORS: typeof import('../constants/themes').THEME_PRIMARY_COLORS
   const attachSmoothCaret: typeof import('../composables/use-smooth-caret').attachSmoothCaret
@@ -61,9 +64,11 @@ declare global {
   const onWatcherCleanup: typeof import('vue').onWatcherCleanup
   const otherPages: typeof import('../constants/sidebar-data').otherPages
   const provide: typeof import('vue').provide
+  const provideAppShell: typeof import('../composables/use-app-shell').provideAppShell
   const reactive: typeof import('vue').reactive
   const readonly: typeof import('vue').readonly
   const ref: typeof import('vue').ref
+  const resolveActive: typeof import('../stores/context').resolveActive
   const resolveComponent: typeof import('vue').resolveComponent
   const resolveSystemConfigValue: typeof import('../composables/use-system-config-query').resolveSystemConfigValue
   const scrollToAnchorWhenStable: typeof import('../composables/use-anchor-scroll').scrollToAnchorWhenStable
@@ -77,15 +82,18 @@ declare global {
   const toValue: typeof import('vue').toValue
   const triggerRef: typeof import('vue').triggerRef
   const unref: typeof import('vue').unref
+  const useAccessStore: typeof import('../stores/access').useAccessStore
   const useAttrs: typeof import('vue').useAttrs
   const useAuth: typeof import('../composables/use-auth').useAuth
   const useAuthStore: typeof import('../stores/auth').useAuthStore
+  const useContextStore: typeof import('../stores/context').useContextStore
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
   const useId: typeof import('vue').useId
   const useLink: typeof import('vue-router')['useLink']
   const useModal: typeof import('../composables/use-modal').useModal
   const useModel: typeof import('vue').useModel
+  const useNotificationStore: typeof import('../stores/notifications').useNotificationStore
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
   const useSidebarConfigStore: typeof import('../stores/sidebar-config').useSidebarConfigStore
@@ -117,6 +125,9 @@ declare global {
   // @ts-ignore
   export type { Theme, Radius, ContentLayout } from '../constants/themes'
   import('../constants/themes')
+  // @ts-ignore
+  export type { DemoRole } from '../stores/access'
+  import('../stores/access')
   // @ts-ignore
   export type { NavigationMode } from '../stores/sidebar-config'
   import('../stores/sidebar-config')

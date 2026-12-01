@@ -62,7 +62,7 @@ const brandSwatches = (['core', 'digital'] as const).flatMap(group => Object.ent
 <template>
   <KitSection
     id="warna-kategori" eyebrow="Status" title="Warna kategori"
-    description="Setiap status, prioritas, label, peran, dan paket punya warna kategori yang konsisten di seluruh aplikasi — hijau selesai, merah gagal, kuning menunggu, biru berjalan — sehingga kolom bisa dipindai sekilas. Warna tidak pernah sendirian: selalu ada ikon atau titik plus teks. Teks ≥ 4,5:1 dan titik ≥ 3:1 di tema terang dan gelap."
+    description="Setiap status, prioritas, label, peran, dan paket punya warna kategori yang konsisten di seluruh aplikasi: hijau selesai, merah gagal, kuning menunggu, biru berjalan, sehingga kolom bisa dipindai sekilas. Warna tidak pernah sendirian: selalu ada ikon atau titik plus teks. Teks ≥ 4,5:1 dan titik ≥ 3:1 di tema terang dan gelap."
   >
     <div class="grid gap-3">
       <p class="eyebrow text-muted-foreground">
@@ -104,7 +104,7 @@ const brandSwatches = (['core', 'digital'] as const).flatMap(group => Object.ent
 
   <KitSection
     id="status-semantik" eyebrow="Status" title="Status semantik"
-    description="Kosakata status bersama AAPM Ecosystem: data, kesegaran, pekerjaan, dan riwayat. Status bisnis (dokumen, tugas, tagihan, pesanan) dipetakan ke status ini dulu, baru ke warna — warna chip yang sudah ada tidak berubah. Dua status bertanda ekstensi AAPM: draf dan sedang berjalan."
+    description="Kosakata status bersama AAPM Ecosystem: data, kesegaran, pekerjaan, dan riwayat. Status bisnis (dokumen, tugas, tagihan, pesanan) dipetakan ke status ini dulu, baru ke warna. Warna chip yang sudah ada tidak berubah. Dua status bertanda ekstensi AAPM: draf dan sedang berjalan."
   >
     <dl class="grid gap-x-6 gap-y-4 md:grid-cols-2">
       <div v-for="f in families" :key="f.family" class="grid gap-2">

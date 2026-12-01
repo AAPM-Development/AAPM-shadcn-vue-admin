@@ -77,7 +77,7 @@ const summary = computed(() => `${props.centerLabel}: ${props.format(total.value
       <ul class="grid w-full min-w-0 flex-1 grid-cols-[minmax(0,1fr)] gap-0.5">
         <li
           v-for="(item, i) in items" :key="item.label"
-          class="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors duration-150 ease-aapm focus-visible:ring-2 focus-visible:ring-ring"
+          class="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm aapm-focus transition-colors duration-150 ease-aapm"
           :class="active === i ? 'bg-muted' : ''"
           tabindex="0"
           @pointerenter="active = i" @pointerleave="active = null" @focus="active = i" @blur="active = null"

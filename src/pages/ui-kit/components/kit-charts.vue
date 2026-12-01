@@ -65,7 +65,7 @@ const sparkLast = computed(() => spark.value.at(-1) ?? 0)
 <template>
   <KitSection
     id="grafik" eyebrow="Visual data" title="Grafik bergerak"
-    description="Grafik masuk sekali saat terlihat: batang tumbuh dari dasar, garis tergambar, donat tersapu searah jarum jam, heatmap mengalir diagonal. Saat data berubah, nilainya berpindah dari posisi lama — tidak digambar ulang dari nol. Dengan reduced motion, data langsung tampil."
+    description="Grafik masuk sekali saat terlihat: batang tumbuh dari dasar, garis tergambar, donat tersapu searah jarum jam, heatmap mengalir diagonal. Saat data berubah, nilainya berpindah dari posisi lama, tidak digambar ulang dari nol. Dengan reduced motion, data langsung tampil."
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-sm text-muted-foreground">

@@ -11,7 +11,7 @@
  */
 :root {
   color-scheme: light;
-  --radius: 0.625rem;
+  --radius: 0.5rem; /* the store owns the radius at runtime (stores/theme.ts); this is its first-paint value */
 
   /* shadcn contract — neutral values are the template's originals */
   /* Soft Structural canvas: neutral off-white so white cards separate without hard lines */

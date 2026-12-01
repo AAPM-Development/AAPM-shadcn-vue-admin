@@ -1,0 +1,14 @@
+// Bootstrap 5.3 (or Dashly and other Bootstrap themes) compiled from Sass with AAPM values.
+// npm i bootstrap sass   then   sass main.scss app.css --load-path=node_modules
+@import '../../dist/aapm'; // in a real project: @import '@aapm/theme/scss';
+@import 'bootstrap/scss/bootstrap';
+
+// Your own components can read every AAPM colour per scheme:
+.kandang-card__status {
+  color: map-get($aapm-light, 'success');
+  [data-bs-theme='dark'] & {
+    color: map-get($aapm-dark, 'success');
+  }
+}
+// Load dist/aapm-bootstrap.css after app.css for the runtime light/dark tokens and the components
+// Bootstrap compiles from fixed values.

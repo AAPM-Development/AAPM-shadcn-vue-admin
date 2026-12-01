@@ -1,21 +1,22 @@
 <script setup lang="ts">
 import { useColorMode, useDocumentVisibility, useElementVisibility, useMediaQuery } from '@vueuse/core'
 
-import type { Pose, Track } from './brand/hatch-timeline'
-import type { LockupVariant } from './brand/logo-geometry'
+import type { LockupVariant } from './brand/brand-markup'
+import type { Mark, Scene, Values } from './brand/live-timeline'
 
 import horizontalWhite from '../../../public/brand/aapm-cloud-erp-horizontal-white.svg?raw'
 import horizontal from '../../../public/brand/aapm-cloud-erp-horizontal.svg?raw'
 import stackedWhite from '../../../public/brand/aapm-cloud-erp-stacked-white.svg?raw'
 import stacked from '../../../public/brand/aapm-cloud-erp-stacked.svg?raw'
 import { buildLockupMarkup } from './brand/brand-markup'
-import { hatchTimeline } from './brand/hatch-timeline'
+import { liveTimeline } from './brand/live-timeline'
 
 /**
- * The official AAPM Cloud ERP lockup, animated with the "Menetas" choreography
- * (brand/hatch-timeline.ts). Each track becomes one infinite Web Animation on the part it
- * names, so every part shares a single 24s clock. Reduced motion, `paused`, a hidden tab
- * or an off-screen logo stop the clock; the static render is always the master artwork.
+ * The official AAPM Cloud ERP lockup with the intro of erp.aapm.co.id: the emblem drops in from a
+ * large, centred start, the letters rise one by one, the subline follows, one light pass crosses,
+ * and the lockup closes in reverse before the 19s loop repeats. Each frame writes transform and
+ * opacity only. Reduced motion, `paused`, a hidden tab or an off-screen logo stop the clock; the
+ * static render is always the master artwork.
  */
 const props = withDefaults(defineProps<{
   variant?: LockupVariant
@@ -37,62 +38,146 @@ const markup = computed(() => {
   return buildLockupMarkup(master, props.variant, prefix)
 })
 
-const SELECTOR: Record<Track['kind'], (i?: number) => string> = {
-  'travel-x': () => '[data-logo-travel-x]',
-  'travel-y': () => '[data-logo-travel-y]',
-  'breath': () => '[data-logo-breath]',
-  'sweep': () => '[data-logo-sweep]',
-  'head': () => '[data-logo-head]',
-  'nod': () => '[data-logo-nod]',
-  'letter': i => `[data-logo-letter="${i}"]`,
-  'glyph': i => `[data-logo-glyph="${i}"]`,
-  'light': () => '[data-brand-light]',
+interface Parts {
+  icon: SVGGraphicsElement | null
+  fills: SVGElement[]
+  letters: SVGElement[]
+  subs: SVGElement[]
+  light: HTMLElement | null
+}
+let parts: Parts | null = null
+let timeline: ReturnType<typeof liveTimeline> | null = null
+let frame = 0
+let clock = 0
+let last = 0
+
+interface Styled { style: CSSStyleDeclaration }
+
+function apply(el: Styled, v: Values) {
+  const moves: string[] = []
+  if (v.x !== undefined || v.y !== undefined)
+    moves.push(`translate(${v.x ?? 0}px, ${v.y ?? 0}px)`)
+  if (v.xPercent !== undefined)
+    moves.push(`translateX(${v.xPercent}%)`)
+  if (v.rotate !== undefined)
+    moves.push(`rotate(${v.rotate}deg)`)
+  if (v.scale !== undefined)
+    moves.push(`scale(${v.scale})`)
+  el.style.transform = moves.join(' ')
+  el.style.opacity = v.opacity === undefined ? '' : String(v.opacity)
 }
 
-function keyframes(track: Track, cycle: number): Keyframe[] {
-  const keys = new Set(track.frames.flatMap(f => Object.keys(f.pose))) as Set<keyof Pose>
-  const moves = ['x', 'y', 'scale', 'rotate'].some(k => keys.has(k as keyof Pose))
-  return track.frames.map(({ at, pose, ease }) => {
-    const frame: Keyframe = { offset: at / cycle, easing: ease ?? 'linear' }
-    if (moves)
-      frame.transform = `translate(${pose.x ?? 0}${track.unit}, ${pose.y ?? 0}${track.unit}) rotate(${pose.rotate ?? 0}deg) scale(${pose.scale ?? 1})`
-    if (keys.has('opacity'))
-      frame.opacity = pose.opacity ?? 1
-    if (keys.has('dash'))
-      frame.strokeDashoffset = String(pose.dash ?? 0)
-    return frame
-  })
+function paint(t: number) {
+  if (!parts || !timeline)
+    return
+  const scene: Scene = timeline.sample(t)
+  if (parts.icon)
+    apply(parts.icon, scene.icon)
+  parts.fills.forEach((el, i) => apply(el, scene.fills[i]!))
+  parts.letters.forEach((el, i) => apply(el, scene.letters[i]!))
+  parts.subs.forEach((el, i) => apply(el, scene.subs[i]!))
+  if (parts.light)
+    apply(parts.light, scene.light)
 }
 
-let animations: Animation[] = []
-function stop() {
-  animations.forEach(a => a.cancel())
-  animations = []
+function clearStyles() {
+  if (!parts)
+    return
+  for (const el of [parts.icon, ...parts.fills, ...parts.letters, ...parts.subs, parts.light]) {
+    if (el) {
+      el.style.transform = ''
+      el.style.opacity = ''
+    }
+  }
 }
+
+/** The emblem's resting fit, measured on the master: centred and scaled up for the large start. */
+function markFrom(icon: SVGGraphicsElement | null, svg: SVGSVGElement | null): Mark {
+  const view = svg?.viewBox?.baseVal
+  if (!icon || typeof icon.getBBox !== 'function' || !view)
+    return { x: 0, y: 0, scale: 1 }
+  const f = icon.getBBox()
+  if (!f.height)
+    return { x: 0, y: 0, scale: 1 }
+  return {
+    x: view.width / 2 - f.x - f.width / 2,
+    y: view.height / 2 - f.y - f.height / 2,
+    scale: Math.min(2.5, (view.height * 0.85) / f.height),
+  }
+}
+
+function halt() {
+  if (frame)
+    cancelAnimationFrame(frame)
+  frame = 0
+}
+
+function tick(now: number) {
+  clock += Math.min(0.1, (now - last) / 1000)
+  last = now
+  paint(clock)
+  frame = requestAnimationFrame(tick)
+}
+
 function sync() {
-  const run = !props.paused && documentVisibility.value !== 'hidden' && visible.value
-  animations.forEach(a => (run ? a.play() : a.pause()))
+  const run = !props.paused && !reduced.value && documentVisibility.value !== 'hidden' && visible.value && !!timeline
+  if (!run) {
+    halt()
+    return
+  }
+  if (!frame) {
+    last = performance.now()
+    frame = requestAnimationFrame(tick)
+  }
 }
+
 async function compose() {
-  stop()
+  halt()
   await nextTick()
   const host = root.value
-  if (!host || reduced.value)
+  if (!host)
     return
-  const timeline = hatchTimeline(props.variant)
-  for (const track of timeline.tracks) {
-    const target = host.querySelector<Element>(SELECTOR[track.kind](track.index))
-    if (!target || typeof target.animate !== 'function')
-      continue
-    animations.push(target.animate(keyframes(track, timeline.cycle), { duration: timeline.cycle, iterations: Infinity, fill: 'both' }))
+  const svg = host.querySelector<SVGSVGElement>('svg')
+  const all = <T extends Element>(selector: string) => Array.from(host.querySelectorAll<T>(selector))
+  parts = {
+    icon: host.querySelector<SVGGraphicsElement>('[data-logo-part="icon"]'),
+    fills: all('[data-logo-fill]'),
+    letters: all('[data-logo-letter]'),
+    subs: all('[data-logo-part="sub"] > *'),
+    light: host.querySelector<HTMLElement>('[data-brand-light]'),
   }
+  // Scale and rotate around the same points the live site uses (percentages of each part's box).
+  if (parts.icon) {
+    parts.icon.style.transformBox = 'fill-box'
+    parts.icon.style.transformOrigin = '50% 50%'
+  }
+  parts.fills.forEach((el) => {
+    el.style.transformBox = 'fill-box'
+    el.style.transformOrigin = '50% 70%'
+  })
+  parts.letters.forEach((el) => {
+    el.style.transformBox = 'fill-box'
+    el.style.transformOrigin = '50% 100%'
+  })
+
+  if (reduced.value) {
+    clearStyles()
+    timeline = null
+    return
+  }
+  timeline = liveTimeline(markFrom(parts.icon, svg), {
+    fills: parts.fills.length,
+    letters: parts.letters.length,
+    subs: parts.subs.length,
+  })
+  paint(clock)
   sync()
 }
 
 onMounted(compose)
 watch([markup, reduced], compose, { flush: 'post' })
 watch(() => [props.paused, documentVisibility.value, visible.value], sync)
-onBeforeUnmount(stop)
+onBeforeUnmount(halt)
 </script>
 
 <template>

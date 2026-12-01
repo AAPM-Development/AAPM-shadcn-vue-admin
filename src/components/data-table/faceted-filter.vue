@@ -84,7 +84,7 @@ function handleSelect(option: FacetedFilterOption) {
       >
         <CommandInput :placeholder="title" />
         <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandEmpty>Tidak ada hasil.</CommandEmpty>
           <CommandGroup>
             <CommandItem
               v-for="option in options"
@@ -115,7 +115,7 @@ function handleSelect(option: FacetedFilterOption) {
             <CommandSeparator />
             <CommandGroup>
               <CommandItem
-                :value="{ label: 'Clear filters' }"
+                :value="{ label: 'Hapus filter' }"
                 class="justify-center text-center"
                 @select="column?.setFilterValue(undefined)"
               >

@@ -19,12 +19,12 @@ import KitSection from './kit-section.vue'
 /* ── EntityDataTable (ERP contract): search, filters, count, sort, selection, empty vs no-match ── */
 interface Receipt { id: string, supplier: string, kg: number, value: number, status: DocStatus, date: string }
 const ALL: Receipt[] = [
-  { id: 'GRN-2611-0087', supplier: 'CV Minang Pangan', kg: 7250.5, value: 38_427_650, status: 'submitted', date: '05/11/2026' },
-  { id: 'GRN-2611-0086', supplier: 'PT Sumber Jagung Sumbar', kg: 12000, value: 61_200_000, status: 'posted', date: '04/11/2026' },
-  { id: 'GRN-2611-0085', supplier: 'UD Dedak Sejahtera', kg: 3400, value: 11_560_000, status: 'verified', date: '04/11/2026' },
-  { id: 'GRN-2611-0084', supplier: 'Koperasi Peternak Lima Puluh Kota', kg: 860, value: 4_644_000, status: 'draft', date: '03/11/2026' },
-  { id: 'GRN-2611-0083', supplier: 'PT Sumber Jagung Sumbar', kg: 9800, value: 49_980_000, status: 'rejected', date: '02/11/2026' },
-  { id: 'GRN-2611-0082', supplier: 'CV Minang Pangan', kg: 5100, value: 27_030_000, status: 'posted', date: '01/11/2026' },
+  { id: 'GRN-DEMO-001', supplier: 'Mitra Demo E', kg: 7250.5, value: 38_427_650, status: 'submitted', date: '05/11/2026' },
+  { id: 'GRN-DEMO-002', supplier: 'Mitra Demo F', kg: 12000, value: 61_200_000, status: 'posted', date: '04/11/2026' },
+  { id: 'GRN-DEMO-003', supplier: 'Mitra Demo G', kg: 3400, value: 11_560_000, status: 'verified', date: '04/11/2026' },
+  { id: 'GRN-DEMO-004', supplier: 'Mitra Demo D', kg: 860, value: 4_644_000, status: 'draft', date: '03/11/2026' },
+  { id: 'GRN-DEMO-005', supplier: 'Mitra Demo F', kg: 9800, value: 49_980_000, status: 'rejected', date: '02/11/2026' },
+  { id: 'GRN-DEMO-006', supplier: 'Mitra Demo E', kg: 5100, value: 27_030_000, status: 'posted', date: '01/11/2026' },
 ]
 const rows = ref<Receipt[]>([...ALL])
 const query = shallowRef('')

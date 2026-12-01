@@ -34,11 +34,11 @@ function resetColumnVisible() {
         class="hidden h-8 ml-auto lg:flex"
       >
         <Settings2Icon class="size-4 mr-2" />
-        Columns View
+        Tampilan kolom
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end" class="w-[150px]">
-      <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+      <DropdownMenuLabel>Tampilkan kolom</DropdownMenuLabel>
       <DropdownMenuSeparator />
 
       <DropdownMenuCheckboxItem
@@ -57,7 +57,7 @@ function resetColumnVisible() {
         @click="resetColumnVisible"
       >
         <RefreshCcwIcon />
-        Reset
+        Atur ulang
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>

@@ -5,7 +5,7 @@ import Marquee from '@/components/inspira-ui/marquee/index.vue'
 
 const types = [
   { name: 'Nuxt', icon: 'simple-icons:nuxt' },
-  { name: 'Vue', icon: 'simple-icons:vitess' },
+  { name: 'Vue', icon: 'simple-icons:vuedotjs' },
   { name: 'Vite', icon: 'simple-icons:vite' },
   { name: 'vitest', icon: 'simple-icons:vitest' },
   { name: 'vscode', icon: 'simple-icons:visualstudiocode' },

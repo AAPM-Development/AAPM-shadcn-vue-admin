@@ -12,7 +12,7 @@ const COLS = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-2 lg:g
         {{ item.key }}
       </dt>
       <dd class="text-sm font-medium numeric wrap-anywhere">
-        {{ item.value ? (item.unit ? `${item.value} ${item.unit}` : item.value) : '—' }}
+        {{ item.value ? (item.unit ? `${item.value} ${item.unit}` : item.value) : '-' }}
         <span v-if="item.hint" class="block text-xs font-normal text-muted-foreground">{{ item.hint }}</span>
       </dd>
     </div>

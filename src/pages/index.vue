@@ -8,7 +8,7 @@ router.push({ name: '/dashboard/' })
 </script>
 
 <template>
-  <div class="flex items-center justify-center w-screen h-screen">
+  <div class="flex items-center justify-center w-full h-dvh">
     <Loading />
   </div>
 </template>

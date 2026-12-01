@@ -14,7 +14,7 @@ describe('radial gauge', () => {
   it('announces the actual, unit, target and scale without relying on colour', () => {
     const wrapper = mount(RadialGauge, { props: { label: 'HD', value: 92.4, target: 93 } })
     expect(wrapper.get('figure').attributes('aria-label')).toContain('92,4 %; target 93,0 %')
-    expect(wrapper.text()).toContain('Skala 0,0–100,0 %')
+    expect(wrapper.text()).toContain('Skala 0,0-100,0 %')
     expect(wrapper.find('[data-aapm-gauge-target]').exists()).toBe(true)
     wrapper.unmount()
   })

@@ -8,3 +8,10 @@ import SettingsLayout from './components/settings-layout.vue'
     <AppearanceForm />
   </SettingsLayout>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Tampilan'
+  icon: 'appearance'
+  parent: '/settings'
+</route>

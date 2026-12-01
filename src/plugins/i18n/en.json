@@ -5,7 +5,6 @@
   },
   "marketing": {
     "hero": {
-      "learnPeople": "More than 1K+ people joined",
       "getMore": "Get more",
       "title": "Do you dare to use 365 days to witness a complete transformation?",
       "subtitle": "The hourglass of time is bursting with thunder. When the quantitative change breaks through the critical point, every morning and evening you work hard will turn into a sea of stars!"
@@ -28,10 +27,6 @@
         "title": "Community support",
         "description": "You can find help in the community and share your experience"
       }
-    },
-    "evaluation": {
-      "title": "Evaluation",
-      "subtitle": "These evaluations are simulated data, not actual data"
     },
     "pricingPlans": {
       "title": "Pricing Plans",
@@ -105,14 +100,21 @@
   "forgotPassword": "Forgot password?",
   "register": "Register",
   "forgotPasswordPage": {
-    "continue": "continue"
+    "continue": "Send link",
+    "title": "Forgot password",
+    "description": "Enter your registered email and we will send you a link to reset your password.",
+    "access": "Accounts are managed by your company IT admin.",
+    "back": "Back to sign in"
   },
   "homePage": {
-    "searchKeyWords": "Search Menu"
+    "searchKeyWords": "Search Menu",
+    "commandPlaceholder": "Type a command or search...",
+    "noResultTitle": "No menu found.",
+    "noResultBody": "Try another word or check the spelling."
   },
   "auth": {
     "title": "Sign in",
-    "subtitle": "Enter the email and password of your AAPM account.",
+    "subtitle": "Enter the username and password of your AAPM account.",
     "access": "No account yet? Access is granted by your company IT admin.",
     "signingIn": "Signing in…",
     "orContinue": "Or continue with",
@@ -120,5 +122,31 @@
     "and": "and",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy"
+  },
+  "theme": {
+    "group": "Theme",
+    "toggle": "Change theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "otpPage": {
+    "title": "Two-step verification",
+    "description": "Enter the 6-digit code we sent to your email.",
+    "verify": "Verify",
+    "notReceived": "Haven't received it?",
+    "resend": "Resend code"
+  },
+  "signUpPage": {
+    "title": "Sign up",
+    "description": "Enter your details to create an account.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "create": "Create account",
+    "agree": "By creating an account, you agree to the"
   }
 }

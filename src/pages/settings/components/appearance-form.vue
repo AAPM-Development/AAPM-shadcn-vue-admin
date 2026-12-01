@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DensityControl from '@/components/aapm/shell/DensityControl.vue'
 import { Button } from '@/components/ui/button'
 import { FieldDescription, FieldError } from '@/components/ui/field'
 import { FormItem } from '@/components/ui/form'
@@ -11,7 +12,7 @@ import { Spinner } from '@/components/ui/spinner'
 import { appearanceValidator } from '../validators/appearance.validator'
 
 const KEY = 'appearance_config'
-const DESCRIPTION = 'Customize the appearance of the app. Automatically switch between day and night themes.'
+const DESCRIPTION = 'Sesuaikan tampilan aplikasi. Tema menyesuaikan siang dan malam secara otomatis.'
 const DEFAULT_APPEARANCE_CONFIG_VALUE = {
   theme: 'light',
   font: 'inter',
@@ -28,18 +29,31 @@ const { isGetting, isPending, form } = useSystemConfig({
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Appearance
+      Tampilan
     </h3>
     <p class="text-sm text-muted-foreground">
-      Customize the appearance of the app. Automatically switch between day and night themes.
+      Sesuaikan tampilan aplikasi. Tema menyesuaikan siang dan malam secara otomatis.
     </p>
   </div>
   <Separator class="my-4" />
 
+  <!-- A browser preference, not a server config: it applies at once and is saved in this browser. -->
+  <section data-slot="density-section" aria-labelledby="density-heading" class="mb-8 grid gap-3">
+    <div>
+      <h3 id="density-heading" class="text-lg font-medium">
+        Kepadatan tampilan
+      </h3>
+      <p class="text-sm text-muted-foreground">
+        Berlaku di seluruh aplikasi dan disimpan di peramban ini.
+      </p>
+    </div>
+    <DensityControl class="justify-self-start" />
+  </section>
+
   <div v-if="isGetting">
     <Button variant="secondary" disabled size="sm">
       <Spinner />
-      Please wait
+      Mohon tunggu
     </Button>
   </div>
 
@@ -58,7 +72,7 @@ const { isGetting, isPending, form } = useSystemConfig({
             }"
           >
             <SelectTrigger>
-              <SelectValue placeholder="Select a font" />
+              <SelectValue placeholder="Pilih font" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -69,13 +83,13 @@ const { isGetting, isPending, form } = useSystemConfig({
                   Manrope
                 </SelectItem>
                 <SelectItem value="system">
-                  System
+                  Sistem
                 </SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>
           <FieldDescription>
-            Set the font you want to use in the dashboard.
+            Pilih font yang ingin digunakan di dasbor.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -86,10 +100,10 @@ const { isGetting, isPending, form } = useSystemConfig({
       <template #default="{ field, state }">
         <FormItem class="space-y-1">
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Theme
+            Tema
           </Label>
           <FieldDescription>
-            Select the theme for the dashboard.
+            Pilih tema untuk dasbor.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
 
@@ -121,7 +135,7 @@ const { isGetting, isPending, form } = useSystemConfig({
                   </div>
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
-                  Light
+                  Terang
                 </span>
               </Label>
             </FormItem>
@@ -143,7 +157,7 @@ const { isGetting, isPending, form } = useSystemConfig({
                   </div>
                 </div>
                 <span class="block w-full p-2 font-normal text-center">
-                  Dark
+                  Gelap
                 </span>
               </Label>
             </FormItem>
@@ -155,7 +169,7 @@ const { isGetting, isPending, form } = useSystemConfig({
     <div class="flex justify-start">
       <Button type="submit" :disabled="isPending">
         <Spinner v-if="isPending" size="sm" />
-        Update preferences
+        Simpan preferensi
       </Button>
     </div>
   </form>

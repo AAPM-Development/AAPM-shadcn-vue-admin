@@ -51,7 +51,7 @@ const evaluated = computed(() => (props.readiness.evaluatedAt === undefined ? nu
     <BlockerList :blockers="readiness.blockers" @open="emit('open', $event)" />
 
     <Collapsible v-if="readiness.satisfied?.length">
-      <CollapsibleTrigger class="inline-flex max-w-full items-center gap-1.5 rounded-md text-left wrap-anywhere text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring">
+      <CollapsibleTrigger class="inline-flex max-w-full items-center gap-1.5 rounded-md text-left wrap-anywhere text-sm font-medium text-muted-foreground hover:text-foreground aapm-focus">
         <AapmIcon name="success" :size="14" />
         Syarat terpenuhi ({{ readiness.satisfied.length }})
       </CollapsibleTrigger>

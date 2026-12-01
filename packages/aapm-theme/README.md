@@ -1,0 +1,206 @@
+# @aapm/theme
+
+The AAPM look for every stack in the AAPM ecosystem. It is **generated from the AAPM Vue template's own
+tokens**, so a CodeIgniter Bootstrap page, a Next.js app, a React Native screen and the Vue app show the
+same green, the same neutrals, the same focus ring and the same light/dark values.
+
+## Pick your stack
+
+| Stack                                                                                 | Use                                            | Section                                                                                                                     |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Vue 3 + Tailwind 4 (this template, ERP V2 Laravel + Vue)                              | the template itself, or `@aapm/theme/tailwind` | [Tailwind 4](#tailwind-css-4-vite-nextjs-laravel-sveltekit-astro)                                                           |
+| CodeIgniter 4 / Laravel Blade / plain HTML with **Bootstrap 5.3** (aapm_prod, Dashly) | `aapm-bootstrap.css`                           | [Bootstrap](#bootstrap-53-codeigniter-laravel-blade-plain-html)                                                             |
+| Bootstrap or Dashly **compiled from Sass**                                            | `_aapm.scss` + `aapm-bootstrap.css`            | [Bootstrap Sass](#bootstrap-from-sass-dashly-custom-bootstrap-builds)                                                       |
+| React / Next.js 15–16 + Tailwind 4 (farm.aapm.co.id web, aapm-operations)             | `@aapm/theme/tailwind`                         | [Next.js](#nextjs-app-router)                                                                                               |
+| React 18 + **Tailwind 3**, Laravel Mix + Tailwind 3 (academy, getpress)               | `tailwind-preset.cjs` + `aapm-theme.css`       | [Tailwind 3](#tailwind-css-3)                                                                                               |
+| Svelte / SvelteKit, Astro, vanilla Vite                                               | `@aapm/theme/tailwind` or `aapm-theme.css`     | [Tailwind 4](#tailwind-css-4-vite-nextjs-laravel-sveltekit-astro) / [Plain CSS](#plain-css-capacitor-webviews-static-pages) |
+| React Native / Expo (farm mobile)                                                     | `@aapm/theme/js`                               | [React Native](#react-native--expo)                                                                                         |
+| Capacitor / WebView, static pages, email-free HTML                                    | `aapm-theme.css`                               | [Plain CSS](#plain-css-capacitor-webviews-static-pages)                                                                     |
+| Charts in any JS library (ECharts, Chart.js, Unovis)                                  | `@aapm/theme/js`                               | [JS tokens](#js--ts-tokens-charts-node-scripts)                                                                             |
+| Figma (Tokens Studio), Style Dictionary, Penpot                                       | `aapm-tokens.json`                             | [Design tools](#design-tools)                                                                                               |
+| Any web server's error pages                                                          | `status-pages/*.html`                          | [Status pages](#status-pages)                                                                                               |
+
+## Files
+
+| File                                      | Contains                                                                                                        |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones…), light + dark  |
+| `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                   |
+| `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                        |
+| `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                               |
+| `dist/_aapm.scss`                         | Sass variables for Bootstrap source builds, plus `$aapm-light`, `$aapm-dark`, `$aapm-palette` maps              |
+| `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…) |
+| `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                         |
+| `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                          |
+| `dist/aapm-tokens.json`                   | the same values in the W3C Design Tokens (DTCG) format                                                          |
+| `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                            |
+
+**Dark mode** follows any of `class="dark"` (Vue app, next-themes `attribute="class"`, Tailwind),
+`data-theme="dark"` (next-themes default, DaisyUI) or `data-bs-theme="dark"` (Bootstrap) on `<html>`.
+
+## Bootstrap 5.3 (CodeIgniter, Laravel Blade, plain HTML)
+
+```html
+<html lang="id" data-bs-theme="light">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/aapm/aapm-bootstrap.css" />
+</html>
+```
+
+CodeIgniter 4: copy `dist/aapm-bootstrap.css` to `public/assets/aapm/` and link it with
+`<?= base_url('assets/aapm/aapm-bootstrap.css') ?>` in the layout view, after Bootstrap and after the
+admin theme's own CSS (Dashly) so AAPM wins where both set a colour.
+
+No Sass build is needed: Bootstrap 5.3 reads its colours as CSS variables, and the adapter points them at
+AAPM tokens. The `--bs-*-rgb` triplets (used by `.text-secondary`, `.bg-primary`, `.text-bg-*`, `.link-*`)
+are computed from the same tokens at build time. Covered: buttons (all status variants and outlines),
+forms (input group, check, switch, range, validation), cards, dropdowns, modals, offcanvas, toasts,
+popovers, tooltips, navbar, nav pills/tabs/underline, breadcrumbs, pagination, list groups, accordions,
+progress, tables, alerts and badges.
+
+What the adapter adds beyond colour:
+
+- Focus is drawn at full strength (3 px `--ring`, WCAG 1.4.11) on every control, including the ones
+  Bootstrap compiles with a 25% blue shadow (nav links, page links, accordion, close button).
+- Text in brand green uses the deep green (`--aapm-primary-ink`), because `#318139` as text on the
+  off-white canvas is 4.49:1. Fills keep the Brand Core green. A build-time guard fails `pnpm theme:build`
+  if any filled-button or outline pair drops below 4.5:1 in either mode.
+- Long names, IDs and URLs wrap inside labels, nav, breadcrumbs, pagination, list groups, accordions,
+  badges and buttons instead of scrolling the page sideways; `.row > *` gets `min-width: 0`.
+- A focused `.visually-hidden-focusable` skip link sits above sticky headers.
+
+For status chips use `<span class="aapm-chip" data-tone="green"><span class="aapm-chip__dot"></span>Aktif</span>`
+(tones: neutral, green, lime, teal, blue, violet, pink, red, orange, amber).
+
+## Bootstrap from Sass (Dashly, custom Bootstrap builds)
+
+```scss
+@import '@aapm/theme/scss'; // or a relative path to dist/_aapm.scss
+@import 'bootstrap/scss/bootstrap'; // or the admin theme's entry
+```
+
+Then load `aapm-bootstrap.css` after the compiled CSS: it carries the runtime light/dark tokens and the
+components Bootstrap compiles from fixed values. Your own Sass can read every AAPM colour per scheme:
+`map-get($aapm-dark, 'muted-foreground')`. See `examples/bootstrap-sass/main.scss`.
+
+## Tailwind CSS 4 (Vite, Next.js, Laravel, SvelteKit, Astro)
+
+```css
+/* src/main.css (Next.js: app/globals.css) */
+@import 'tailwindcss';
+@import '@aapm/theme/tailwind'; /* or a relative path to dist/aapm-tailwind.css */
+```
+
+The theme is imported into Tailwind's `base` layer, so every utility still overrides it. Class names
+match the Vue template, so markup moves between projects unchanged.
+
+## Next.js (App Router)
+
+`app/globals.css` as above, with `postcss.config.mjs` = `{ plugins: { '@tailwindcss/postcss': {} } }`.
+In `app/layout.tsx` import the fonts (`@fontsource-variable/inter`, `@fontsource-variable/outfit`) and
+wrap the app in `next-themes` with `attribute="class"`. See `examples/nextjs/app/`.
+
+## Tailwind CSS 3
+
+```js
+// tailwind.config.js
+module.exports = {
+  presets: [require('@aapm/theme/tailwind-preset')],
+  content: ['./index.html', './src/**/*.{js,jsx,ts,tsx,vue,php,blade.php}'],
+}
+```
+
+```css
+/* the AAPM variables first, then Tailwind */
+@import '@aapm/theme/theme';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+The preset reads the CSS variables, so light/dark and opacity modifiers (`bg-primary/10`) both work. It
+has the same colour names as the Tailwind 4 theme (checked by the tests). Needs Tailwind 3.4.1 or later
+(the `dark` variant uses `darkMode: ['variant', …]`). See `examples/tailwind3/`.
+
+## React Native / Expo
+
+CSS variables do not exist in React Native, so use the resolved values:
+
+```ts
+import { useColorScheme } from 'react-native'
+
+import { aapm } from '@aapm/theme/js'
+
+const colors = aapm.colors[useColorScheme() === 'dark' ? 'dark' : 'light']
+// colors.primary, colors.primaryForeground, aapm.radius.control (px), aapm.tones.light.green.bg
+// Reanimated: Easing.bezier(...aapm.motion.easing.out), duration aapm.motion.duration.base
+```
+
+Colours are `#rrggbb`, or `#rrggbbaa` where the token is translucent; React Native reads both. See
+`examples/react-native/aapm-theme.ts`. farm.aapm.co.id keeps its own `@aapm/design-tokens`; this module
+is for apps that should look like the AAPM template.
+
+## Plain CSS (Capacitor, WebViews, static pages)
+
+```html
+<link rel="stylesheet" href="aapm-theme.css" />
+<div class="aapm-grid-wrap">
+  <ul class="aapm-grid aapm-grid--fit">
+    <li class="aapm-card">
+      <p class="aapm-eyebrow">Produksi telur</p>
+      <p class="aapm-metric">6.793 kg</p>
+      <div class="aapm-card__footer"><button class="aapm-focus">Detail</button></div>
+    </li>
+  </ul>
+</div>
+```
+
+Layout primitives (all prefixed `aapm-` so they never collide with a framework's own `.card` or `.btn`):
+`aapm-container`, `aapm-stack`, `aapm-cluster`, `aapm-split`, `aapm-grid` (+ `--fit`, `--balanced`),
+`aapm-card` (+ `__title`, `__body`, `__footer`), `aapm-metric`, `aapm-eyebrow`, `aapm-empty`,
+`aapm-table-wrap`, `aapm-num`, `aapm-truncate`, `aapm-clamp-2`, `aapm-break`, `aapm-visually-hidden`.
+Z-index layers `--aapm-z-raised` … `--aapm-z-toast` interlock with Bootstrap's own scale.
+
+## JS / TS tokens (charts, Node scripts)
+
+```js
+import { aapm, aapmTheme } from '@aapm/theme/js'
+
+const series = ['chart1', 'chart2', 'chart3', 'chart4', 'chart5'].map(k => aapmTheme('light')[k])
+```
+
+## Design tools
+
+`dist/aapm-tokens.json` is in the W3C Design Tokens (DTCG) format: import it into Tokens Studio for Figma
+or use it as a Style Dictionary source. Groups: `light` / `dark` (`color`, `tone`, `shadow`), `palette`,
+`radius`, `spacing`, `font`, `duration`, `easing`, `z`.
+
+## Fonts
+
+The tokens name **Inter** (UI) and **Outfit** (display headings) and fall back to the system font.
+Load them yourself: `@fontsource-variable/inter` and `@fontsource-variable/outfit` in a JS project,
+Google Fonts on a server-rendered page, `expo-font` in React Native.
+
+## Status pages
+
+Copy `dist/status-pages/` to the web root (e.g. `public/errors/`) and point the server at them:
+
+```apache
+ErrorDocument 404 /errors/404.html
+ErrorDocument 503 /errors/maintenance.html
+```
+
+Inside the Vue template the same design runs as a component (`src/components/aapm/status-page`,
+shared with ERP V2) on `/errors/<code>`, `/errors/maintenance` and any unknown route.
+
+## Updating
+
+The package is built, not edited. Change tokens in the template (`src/assets/tokens/*.css`, or
+`pnpm tokens:sync` for the brand masters) or the adapter sources in `packages/aapm-theme/src/`, then run
+`pnpm theme:build`. `pnpm theme:check` and `src/design-system/__tests__/aapm-theme.test.ts` fail when
+`dist/` is out of date; the tests also check the Bootstrap triplets, the Sass and JS values against the
+token hex values, the Tailwind 3 preset against the Tailwind 4 names, and tone contrast.
+
+Examples (open through the template dev server, e.g. `/packages/aapm-theme/examples/bootstrap.html`):
+`bootstrap.html`, `vite-tailwind/` (`pnpm exec vite build --config packages/aapm-theme/examples/vite-tailwind/vite.config.mjs`),
+`tailwind3/`, `nextjs/`, `react-native/`, `bootstrap-sass/`.

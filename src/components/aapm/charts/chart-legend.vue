@@ -25,13 +25,13 @@ function toggle(label: string) {
 </script>
 
 <template>
-  <ul class="flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-muted-foreground" :aria-label="toggleable ? 'Legenda — klik untuk menampilkan atau menyembunyikan seri' : 'Legenda'">
+  <ul class="flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-muted-foreground" :aria-label="toggleable ? 'Legenda: klik untuk menampilkan atau menyembunyikan seri' : 'Legenda'">
     <li v-for="item in items" :key="item.label">
       <component
         :is="toggleable ? 'button' : 'span'"
         :type="toggleable ? 'button' : undefined"
         :aria-pressed="toggleable ? !hidden.includes(item.label) : undefined"
-        class="flex items-center gap-2 rounded-md px-2 py-1 outline-none transition-[opacity,background-color] duration-150 ease-aapm focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+        class="flex items-center gap-2 rounded-md px-2 py-1 aapm-focus transition-[opacity,background-color] duration-150 ease-aapm pointer-coarse:min-h-11"
         :class="[
           toggleable ? 'hover:bg-muted' : '',
           hidden.includes(item.label) ? 'opacity-45' : '',

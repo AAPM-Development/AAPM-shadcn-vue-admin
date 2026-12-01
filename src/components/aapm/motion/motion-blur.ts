@@ -79,26 +79,79 @@ export async function enterWithMotionBlur(el: HTMLElement, opts: EnterOptions = 
   el.style.willChange = ''
 }
 
+/** The field a control belongs to: its label, control and message together, not the control alone. */
+const FIELD_SELECTOR = '[data-slot="field"], [data-slot="form-item"], [data-slot="field-set"]'
+export function fieldOf(control: Element): HTMLElement | null {
+  return control.closest<HTMLElement>(FIELD_SELECTOR) ?? (control.parentElement as HTMLElement | null)
+}
+
+/** Each field under `root` (or `root` itself) that holds an invalid control, once per field. */
+export function invalidFields(root: Element): HTMLElement[] {
+  const controls = [root, ...root.querySelectorAll('*')].filter(el => el.getAttribute('aria-invalid') === 'true')
+  return [...new Set(controls.map(fieldOf).filter((f): f is HTMLElement => !!f))]
+}
+
+const shaking = new WeakSet<HTMLElement>()
+
 /**
- * Blocked action: a damped horizontal shake (≈480ms, three swings) with horizontal motion
- * blur on the fast swings. Composes with Tailwind's `translate` centering on dialogs.
+ * A damped horizontal shake (≈480ms, three swings) with a horizontal blur on the fast swings. It
+ * moves the whole element it is given, so a field moves with its label and its message.
+ */
+async function swing(el: HTMLElement, amplitude: number) {
+  if (prefersReducedMotion() || shaking.has(el))
+    return
+  shaking.add(el)
+  const a = amplitude
+  el.style.willChange = 'transform'
+  const cancelBlur = blurDecay(el, 'x', 2, 480)
+  try {
+    await animate(
+      el,
+      { transform: [0, -a, a * 0.82, -a * 0.58, a * 0.36, -a * 0.16, 0].map(x => `translateX(${x}px)`) },
+      { duration: 0.48, ease: 'easeInOut' },
+    )
+  }
+  finally {
+    cancelBlur()
+    el.style.transform = ''
+    el.style.willChange = ''
+    shaking.delete(el)
+  }
+}
+
+/** One invalid field shakes on its own, as a whole. Silent: the blocked buzz belongs to `shake()`. */
+export function shakeField(field: HTMLElement | null | undefined, amplitude = 7) {
+  return field ? swing(field, amplitude) : Promise.resolve()
+}
+
+/**
+ * Blocked action: the buzz plays once, then every invalid field under `el` shakes as a whole. With
+ * no invalid field, `el` itself shakes (a dialog or card refused for another reason).
  */
 export async function shake(el: HTMLElement | null | undefined, amplitude = 7) {
   // The buzz plays even with reduced motion: the blocked state still needs a non-visual cue.
   sound.play('blocked')
-  if (!el || prefersReducedMotion())
+  if (!el)
     return
-  const a = amplitude
-  el.style.willChange = 'transform'
-  const cancelBlur = blurDecay(el, 'x', 2, 480)
-  await animate(
-    el,
-    { transform: [0, -a, a * 0.82, -a * 0.58, a * 0.36, -a * 0.16, 0].map(x => `translateX(${x}px)`) },
-    { duration: 0.48, ease: 'easeInOut' },
-  )
-  cancelBlur()
-  el.style.transform = ''
-  el.style.willChange = ''
+  const fields = invalidFields(el)
+  if (fields.length) {
+    await Promise.all(fields.map(field => swing(field, amplitude)))
+    return
+  }
+  await swing(el, amplitude)
+}
+
+/** Calls `onInvalid` each time a control under `root` turns invalid (its aria-invalid becomes "true"). */
+export function watchInvalidControls(root: Node, onInvalid: (control: HTMLElement) => void) {
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      const control = record.target as HTMLElement
+      if (control.getAttribute('aria-invalid') === 'true' && record.oldValue !== 'true')
+        onInvalid(control)
+    }
+  })
+  observer.observe(root, { attributes: true, attributeFilter: ['aria-invalid'], attributeOldValue: true, subtree: true })
+  return () => observer.disconnect()
 }
 
 /** Move focus to the first control marked invalid inside `root` (UX-07). */

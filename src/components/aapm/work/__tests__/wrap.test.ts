@@ -38,13 +38,13 @@ describe('long labels wrap instead of widening the layout', () => {
   })
 
   it('readinessReview status and the satisfied toggle wrap', () => {
-    const w = mount(ReadinessReview, { props: { readiness: { subject: 'Koreksi GRN-2611-0086', result: 'blocked', blockers: [{ code: 'PI', title: 'Faktur tertaut', reason: 'Baris sudah difakturkan.' }], satisfied: ['Periode terbuka'] } } })
+    const w = mount(ReadinessReview, { props: { readiness: { subject: 'Koreksi GRN-DEMO-002', result: 'blocked', blockers: [{ code: 'PI', title: 'Faktur tertaut', reason: 'Baris sudah difakturkan.' }], satisfied: ['Periode terbuka'] } } })
     expect(w.get('[role="status"]').classes()).toEqual(expect.arrayContaining(['flex', 'min-w-0', 'flex-wrap']))
     expect(w.get('[data-slot="collapsible-trigger"]').classes()).toEqual(expect.arrayContaining(['max-w-full', 'wrap-anywhere']))
   })
 
   it('entity360 tabs scroll inside their strip', () => {
-    const w = mount(Entity360, { props: { title: 'GRN-2611-0086', subtitle: 'Penerimaan barang' }, global: { stubs } })
+    const w = mount(Entity360, { props: { title: 'GRN-DEMO-002', subtitle: 'Penerimaan barang' }, global: { stubs } })
     expect(w.get('[data-slot="tabs-list"]').classes()).toEqual(expect.arrayContaining(['max-w-full', 'overflow-x-auto']))
   })
 

@@ -34,7 +34,7 @@ const active = shallowRef<number | null>(null)
 
 <template>
   <div ref="root" class="grid gap-3">
-    <div class="grid grid-cols-2 text-[11px] text-muted-foreground">
+    <div class="grid grid-cols-2 text-micro text-muted-foreground">
       <span class="flex items-center gap-1.5"><span class="size-2.5 rounded-[3px] bg-chart-3" aria-hidden="true" />{{ negativeLabel }}</span>
       <span class="flex items-center justify-end gap-1.5">{{ positiveLabel }}<span class="size-2.5 rounded-[3px] bg-chart-2" aria-hidden="true" /></span>
     </div>
@@ -42,7 +42,7 @@ const active = shallowRef<number | null>(null)
       <li
         v-for="(item, i) in items" :key="item.label"
         data-aapm-bar-row tabindex="0"
-        class="-mx-2 grid grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)_max-content] items-center gap-3 rounded-lg px-2 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        class="-mx-2 grid grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)_max-content] items-center gap-3 rounded-lg px-2 py-1 aapm-focus"
         :data-active="active === i || undefined"
         :aria-label="`${item.label}: ${format(item.value)}`"
         @pointerenter="active = i" @pointerleave="active = null" @focus="active = i" @blur="active = null"

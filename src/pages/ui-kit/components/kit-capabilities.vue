@@ -27,7 +27,7 @@ const counts = computed(() => STATUSES.map(s => ({ status: s, n: CAPABILITIES.fi
 <template>
   <KitSection
     id="kapabilitas" eyebrow="Fondasi" title="Matriks kapabilitas"
-    :description="`${CAPABILITIES.length} kebutuhan AAPM UI (Vue): AAPM Ecosystem, rute ERP R01–R16, dan kapabilitas platform PC01–PC22. Setiap baris punya status, sub-proyek pemilik (B1–B4), dan demo bila sudah ada.`"
+    :description="`${CAPABILITIES.length} kebutuhan AAPM UI (Vue): AAPM Ecosystem, rute ERP R01-R16, dan kapabilitas platform PC01-PC22. Setiap baris punya status, sub-proyek pemilik (B1-B4), dan demo bila sudah ada.`"
   >
     <ul class="flex flex-wrap gap-2" aria-label="Ringkasan status">
       <li v-for="c in counts" :key="c.status">
@@ -126,7 +126,7 @@ const counts = computed(() => STATUSES.map(s => ({ status: s, n: CAPABILITIES.fi
               <RouterLink v-if="c.demo" :to="c.demo" class="text-primary underline-offset-2 hover:underline">
                 #{{ c.demo.split('#')[1] }}
               </RouterLink>
-              <span v-else class="text-muted-foreground">—</span>
+              <span v-else class="text-muted-foreground">-</span>
             </td>
           </tr>
         </tbody>

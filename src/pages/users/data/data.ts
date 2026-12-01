@@ -8,19 +8,19 @@ import type { UserRole, UserStatus } from './schema'
 
 export const callTypes: FacetedFilterOption<UserStatus>[] = ([
   {
-    label: 'Active',
+    label: 'Aktif',
     value: 'active',
   },
   {
-    label: 'Inactive',
+    label: 'Nonaktif',
     value: 'inactive',
   },
   {
-    label: 'Invited',
+    label: 'Diundang',
     value: 'invited',
   },
   {
-    label: 'Suspended',
+    label: 'Ditangguhkan',
     value: 'suspended',
   },
 ] satisfies FacetedFilterOption<UserStatus>[]).map(o => ({ ...o, tone: toneOf('user', o.value) }))
@@ -37,12 +37,12 @@ export const userTypes: FacetedFilterOption<UserRole>[] = ([
     icon: HandshakeIcon,
   },
   {
-    label: 'Manager',
+    label: 'Manajer',
     value: 'manager',
     icon: AwardIcon,
   },
   {
-    label: 'Cashier',
+    label: 'Kasir',
     value: 'cashier',
     icon: ShieldIcon,
   },

@@ -14,16 +14,16 @@ function handleComplete(e: string[]) {
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-screen p-4 min-w-screen">
+  <div class="flex items-center justify-center min-h-dvh p-4">
     <main class="flex flex-col gap-4">
       <AuthTitle />
       <Card class="w-full max-w-sm">
         <CardHeader>
           <CardTitle class="text-2xl">
-            Two-Factor Authentication
+            {{ $t('otpPage.title') }}
           </CardTitle>
           <CardDescription>
-            Please enter the authentication code.We have sent the authentication code to your email.
+            {{ $t('otpPage.description') }}
           </CardDescription>
         </CardHeader>
         <CardContent class="grid gap-4">
@@ -49,13 +49,13 @@ function handleComplete(e: string[]) {
         </CardContent>
         <CardFooter class="flex flex-col gap-2">
           <Button class="w-full" :disabled="value.length < 6">
-            Verify
+            {{ $t('otpPage.verify') }}
           </Button>
 
           <CardDescription>
-            Haven't received it?
+            {{ $t('otpPage.notReceived') }}
             <Button variant="link" class="px-0 text-muted-foreground">
-              Resend a new code.
+              {{ $t('otpPage.resend') }}
             </Button>
           </CardDescription>
         </CardFooter>
@@ -63,3 +63,8 @@ function handleComplete(e: string[]) {
     </main>
   </div>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'OTP'
+</route>

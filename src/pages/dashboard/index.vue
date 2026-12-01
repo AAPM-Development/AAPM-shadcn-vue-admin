@@ -52,10 +52,18 @@ function exportReport() {
         title="Angka di halaman ini adalah data contoh dan belum terhubung ke ERP."
       >
         <AapmIcon name="info" :size="13" />
-        Data contoh — belum terhubung ke ERP
+        Data contoh: belum terhubung ke ERP
       </span>
     </div>
 
     <OverviewContent />
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Ringkasan farm'
+  shortTitle: 'Ringkasan'
+  icon: 'dashboard'
+  bottomNav: true
+</route>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { XIcon } from '@lucide/vue'
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 
+import { notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { Button } from '@/components/ui/button'
 import { FieldDescription, FieldError } from '@/components/ui/field'
 import { FormItem } from '@/components/ui/form'
@@ -24,15 +24,15 @@ import type { ProfileValidator } from '../validators/profile.validator'
 
 import { profileValidator } from '../validators/profile.validator'
 
-const verifiedEmails = ['m@example.com', 'm@google.com', 'm@support.com']
+const verifiedEmails = ['tes.pengguna@example.com', 'admin@example.org', 'dukungan@example.net']
 
 const defaultValues: ProfileValidator = {
   username: '',
   email: '',
-  bio: 'I own a computer.',
+  bio: 'Mengelola operasional kandang dan gudang.',
   urls: [
-    { value: 'https://shadcn.com' },
-    { value: 'http://twitter.com/shadcn' },
+    { value: 'https://example.com' },
+    { value: 'https://example.org/profil' },
   ],
 }
 
@@ -43,9 +43,7 @@ const form = useForm({
     onBlur: profileValidator,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
-    })
+    notifySubmitted(rowsOf(value, { username: 'Nama pengguna', email: 'Alamat email', bio: 'Bio', urls: 'Tautan' }))
   },
 })
 function isInvalid(field: any) {
@@ -56,10 +54,10 @@ function isInvalid(field: any) {
 <template>
   <div>
     <h3 class="text-lg font-medium">
-      Profile
+      Profil
     </h3>
     <p class="text-sm text-muted-foreground">
-      This is how others will see you on the site.
+      Begini tampilan profil Anda untuk pengguna lain.
     </p>
   </div>
   <Separator orientation="horizontal" class="my-4" />
@@ -68,17 +66,17 @@ function isInvalid(field: any) {
       <template #default="{ field, state }">
         <FormItem>
           <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-            Username
+            Nama pengguna
           </Label>
           <Input
             type="text"
-            placeholder="shadcn"
+            placeholder="contoh.pengguna"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
             @blur="field.handleBlur"
           />
           <FieldDescription>
-            This is your public display name. It can be your real name or a pseudonym. You can only change this once every 30 days.
+            Ini nama tampilan publik Anda. Bisa nama asli atau nama samaran. Nama pengguna hanya bisa diubah sekali setiap 30 hari.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -101,7 +99,7 @@ function isInvalid(field: any) {
             }"
           >
             <SelectTrigger :aria-invalid="isInvalid(field)">
-              <SelectValue placeholder="Select an email" />
+              <SelectValue placeholder="Pilih email" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -112,7 +110,7 @@ function isInvalid(field: any) {
             </SelectContent>
           </Select>
           <FieldDescription>
-            You can manage verified email addresses in your email settings.
+            Kelola alamat email terverifikasi di pengaturan email Anda.
           </FieldDescription>
           <FieldError :data-invalid="isInvalid(field)" :errors="state.meta.errors" />
         </FormItem>
@@ -126,13 +124,13 @@ function isInvalid(field: any) {
             Bio
           </Label>
           <Textarea
-            placeholder="Tell us a little bit about yourself"
+            placeholder="Ceritakan sedikit tentang diri Anda"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
             @blur="field.handleBlur"
           />
           <FieldDescription>
-            You can <span>@mention</span> other users and organizations to link to them.
+            Anda dapat menyebut <span>@pengguna</span> atau organisasi lain untuk menautkan ke mereka.
           </FieldDescription>
           <FieldError :errors="state.meta.errors" />
         </FormItem>
@@ -151,10 +149,10 @@ function isInvalid(field: any) {
                     :data-error="!!subState.meta.errors?.length"
                     class="data-[error=true]:text-destructive"
                   >
-                    URLs
+                    Tautan
                   </Label>
                   <p :class="cn(index !== 0 && 'sr-only')" class="text-muted-foreground text-sm">
-                    Add links to your website, blog, or social media profiles.
+                    Tambahkan tautan ke situs, blog, atau profil media sosial Anda.
                   </p>
                   <div class="relative flex items-center">
                     <Input
@@ -180,7 +178,7 @@ function isInvalid(field: any) {
             class="w-20 mt-2 text-xs"
             @click="field.pushValue({ value: '' })"
           >
-            Add URL
+            Tambah URL
           </Button>
         </template>
       </form.Field>
@@ -188,7 +186,7 @@ function isInvalid(field: any) {
 
     <div class="flex justify-start gap-2">
       <Button type="submit">
-        Update profile
+        Perbarui profil
       </Button>
 
       <Button
@@ -196,7 +194,7 @@ function isInvalid(field: any) {
         variant="outline"
         @click="form.reset()"
       >
-        Reset form
+        Atur ulang
       </Button>
     </div>
   </form>

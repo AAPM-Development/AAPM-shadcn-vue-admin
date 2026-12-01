@@ -3,43 +3,43 @@ import PlanCard from './plan-card.vue'
 
 const plans = [
   {
-    title: 'Free',
+    title: 'Gratis',
     price: 0,
     billingCycle: 'month',
-    description: 'Get started with the free plan and explore all the features.',
+    description: 'Mulai dengan paket gratis dan jelajahi semua fitur.',
     features: [
-      'Feature 1',
-      'Feature 2',
-      'Feature 3',
+      'Fitur 1',
+      'Fitur 2',
+      'Fitur 3',
     ],
-    buttonLabel: 'Current Plan',
+    buttonLabel: 'Paket saat ini',
     active: true,
   },
   {
-    title: 'Small Business',
+    title: 'Usaha kecil',
     price: 19.99,
     discount: 49.99,
     billingCycle: 'month',
-    description: 'Start growing your business with our small business plan.',
+    description: 'Kembangkan usaha Anda dengan paket usaha kecil kami.',
     features: [
-      'Every free plan feature',
-      '10 users',
-      '10G storage',
+      'Semua fitur paket gratis',
+      '10 pengguna',
+      'Penyimpanan 10 GB',
     ],
-    buttonLabel: 'Switch to this plan',
+    buttonLabel: 'Pilih paket ini',
   },
   {
     title: 'Enterprise',
     price: 199.99,
     discount: 499.99,
     billingCycle: 'month',
-    description: 'Get the best of everything with our enterprise plan.',
+    description: 'Semua kebutuhan usaha dalam satu paket enterprise.',
     features: [
-      'Every small business plan feature',
+      'Semua fitur paket usaha kecil',
       'Unlimited users',
       'Unlimited storage',
     ],
-    buttonLabel: 'Switch to this plan',
+    buttonLabel: 'Pilih paket ini',
   },
 ]
 </script>

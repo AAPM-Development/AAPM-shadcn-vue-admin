@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AAPM untuk Tailwind 3</title>
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="bg-background font-sans text-foreground">
+    <main class="aapm-container py-8">
+      <div class="aapm-split">
+        <div>
+          <p class="aapm-eyebrow">Contoh Tailwind 3</p>
+          <h1 class="font-display text-page-lg font-semibold tracking-title">Ringkasan produksi</h1>
+          <p class="mt-1 text-muted-foreground">
+            Preset Tailwind 3 dengan nama kelas yang sama seperti Tailwind 4 dan aplikasi Vue.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="mode"
+          class="aapm-focus rounded-control border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-accent"
+        >
+          Mode gelap
+        </button>
+      </div>
+      <div class="aapm-grid-wrap mt-6">
+        <ul class="aapm-grid aapm-grid--fit">
+          <li class="aapm-card">
+            <p class="aapm-eyebrow">Produksi telur</p>
+            <p class="aapm-metric">6.793 kg</p>
+            <div class="aapm-card__footer">
+              <span class="aapm-chip" data-tone="green"><span class="aapm-chip__dot"></span>Sesuai standar</span>
+            </div>
+          </li>
+          <li class="aapm-card">
+            <p class="aapm-eyebrow">Hen-day</p>
+            <p class="aapm-metric">91,9 %</p>
+            <div class="aapm-card__footer">
+              <span class="aapm-chip" data-tone="amber"><span class="aapm-chip__dot"></span>-0,6 pt</span>
+            </div>
+          </li>
+          <li class="aapm-card">
+            <p class="aapm-eyebrow">Aksi</p>
+            <p class="aapm-card__body">Catat produksi harian kandang aktif.</p>
+            <div class="aapm-card__footer">
+              <button
+                type="button"
+                class="aapm-focus rounded-control bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary/90"
+              >
+                Catat produksi
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="mt-6 rounded-card bg-warning-soft px-4 py-3 text-sm text-warning">
+        Stok pakan Kandang B3 tinggal 2 hari.
+      </p>
+    </main>
+    <script>
+      document.getElementById('mode').addEventListener('click', (e) => {
+        const dark = document.documentElement.classList.toggle('dark')
+        e.currentTarget.textContent = dark ? 'Mode terang' : 'Mode gelap'
+      })
+    </script>
+  </body>
+</html>

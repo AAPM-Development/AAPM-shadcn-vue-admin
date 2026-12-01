@@ -8,13 +8,7 @@ const errorPage = computed(() => resolveErrorPage(route.params.code))
 </script>
 
 <template>
-  <div class="flex items-center justify-center h-screen">
-    <Error
-      :code="errorPage.code"
-      :subtitle="errorPage.subtitle"
-      :error="errorPage.error"
-    />
-  </div>
+  <Error :code="errorPage.code" />
 </template>
 
 <route lang="yaml">

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 
+import { labelOf, notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { useBlockedFeedback } from '@/components/aapm/motion/use-blocked-feedback'
 import { Button } from '@/components/ui/button'
 import { FieldError } from '@/components/ui/field'
@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import type { User } from '../data/schema'
 import type { UserValidator } from '../validators/user.validator'
 
+import { callTypes, userTypes } from '../data/data'
 import { userRoles, userStatus } from '../data/schema'
 import { userValidator } from '../validators/user.validator'
 
@@ -36,6 +37,16 @@ function getInitialValues(user?: User): UserValidator {
   }
 }
 
+const USER_LABELS = {
+  firstName: 'Nama depan',
+  lastName: 'Nama belakang',
+  username: 'Nama pengguna',
+  email: 'Alamat email',
+  phoneNumber: 'Nomor telepon',
+  status: 'Status',
+  role: 'Peran',
+}
+
 const blockedRoot = useTemplateRef<HTMLElement>('blockedRoot')
 const { submitWith } = useBlockedFeedback(blockedRoot)
 
@@ -46,14 +57,10 @@ const form = useForm({
     onBlur: userValidator,
   },
   onSubmit: ({ value }) => {
-    const submitUser = props.user ? { ...value, id: props.user.id } : value
-    toast('You submitted the following values:', {
-      description: h(
-        'pre',
-        { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' },
-        h('code', { class: 'text-white' }, JSON.stringify(submitUser, null, 2)),
-      ),
-    })
+    notifySubmitted(
+      rowsOf({ ...value, status: labelOf(callTypes, value.status), role: labelOf(userTypes, value.role) }, USER_LABELS),
+      props.user?.id,
+    )
 
     emits('close')
   },
@@ -66,47 +73,53 @@ watch(() => props.user, (user) => {
 </script>
 
 <template>
-  <!-- -mx-1/px-1/py-1 leave room for the 3px focus ring inside the scroll area (#287) -->
-  <div ref="blockedRoot" class="-mx-1 max-h-[min(500px,65dvh)] overflow-y-auto px-1 py-1">
-    <!-- Creating a record for someone else: never autofill the operator's own identity -->
-    <form class="space-y-8" autocomplete="off" @submit.prevent="submit">
-      <form.Field name="firstName">
-        <template #default="{ field, state }">
-          <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              First Name
-            </Label>
-            <Input
-              type="text"
-              :model-value="field.state.value"
-              @input="field.handleChange($event.target.value)"
-              @blur="field.handleBlur"
-            />
-            <FieldError :errors="state.meta.errors" />
-          </FormItem>
-        </template>
-      </form.Field>
-      <form.Field name="lastName">
-        <template #default="{ field, state }">
-          <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              Last Name
-            </Label>
-            <Input
-              type="text"
-              :model-value="field.state.value"
-              @input="field.handleChange($event.target.value)"
-              @blur="field.handleBlur"
-            />
-            <FieldError :errors="state.meta.errors" />
-          </FormItem>
-        </template>
-      </form.Field>
+  <!-- Fields scroll in the body; the submit button stays pinned under them. px-1/py-1 leave room for the 3px focus ring (#287) -->
+  <form
+    ref="blockedRoot"
+    class="mt-4 flex flex-col gap-6"
+    autocomplete="off"
+    @submit.prevent="submit"
+  >
+    <div class="-mx-1 grid max-h-[min(460px,60dvh)] gap-5 overflow-y-auto px-1 py-1">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <form.Field name="firstName">
+          <template #default="{ field, state }">
+            <FormItem>
+              <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                Nama depan
+              </Label>
+              <Input
+                type="text"
+                :model-value="field.state.value"
+                @input="field.handleChange($event.target.value)"
+                @blur="field.handleBlur"
+              />
+              <FieldError :errors="state.meta.errors" />
+            </FormItem>
+          </template>
+        </form.Field>
+        <form.Field name="lastName">
+          <template #default="{ field, state }">
+            <FormItem>
+              <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                Nama belakang
+              </Label>
+              <Input
+                type="text"
+                :model-value="field.state.value"
+                @input="field.handleChange($event.target.value)"
+                @blur="field.handleBlur"
+              />
+              <FieldError :errors="state.meta.errors" />
+            </FormItem>
+          </template>
+        </form.Field>
+      </div>
       <form.Field name="username">
         <template #default="{ field, state }">
           <FormItem>
             <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              User Name
+              Nama pengguna
             </Label>
             <Input
               type="text"
@@ -118,12 +131,11 @@ watch(() => props.user, (user) => {
           </FormItem>
         </template>
       </form.Field>
-
       <form.Field name="email">
         <template #default="{ field, state }">
           <FormItem>
             <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              Email address
+              Alamat email
             </Label>
             <Input
               type="text"
@@ -135,12 +147,11 @@ watch(() => props.user, (user) => {
           </FormItem>
         </template>
       </form.Field>
-
       <form.Field name="phoneNumber">
         <template #default="{ field, state }">
           <FormItem>
             <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              Phone Number
+              Nomor telepon
             </Label>
             <Input
               type="text"
@@ -152,67 +163,68 @@ watch(() => props.user, (user) => {
           </FormItem>
         </template>
       </form.Field>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <form.Field name="status">
+          <template #default="{ field, state }">
+            <FormItem>
+              <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                Status
+              </Label>
+              <Select
+                :model-value="field.state.value"
+                @update:model-value="(v: any) => {
+                  field.handleChange(v)
+                  field.handleBlur()
+                }"
+              >
+                <SelectTrigger class="w-full">
+                  <SelectValue placeholder="Pilih status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem v-for="st in userStatus" :key="st" :value="st">
+                      {{ labelOf(callTypes, st) }}
+                    </SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <FieldError :errors="state.meta.errors" />
+            </FormItem>
+          </template>
+        </form.Field>
+        <form.Field name="role">
+          <template #default="{ field, state }">
+            <FormItem>
+              <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+                Peran
+              </Label>
+              <Select
+                :model-value="field.state.value"
+                @update:model-value="(v: any) => {
+                  field.handleChange(v)
+                  field.handleBlur()
+                }"
+              >
+                <SelectTrigger class="w-full">
+                  <SelectValue placeholder="Pilih peran" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem v-for="role in userRoles" :key="role" :value="role">
+                      {{ labelOf(userTypes, role) }}
+                    </SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <FieldError :errors="state.meta.errors" />
+            </FormItem>
+          </template>
+        </form.Field>
+      </div>
+    </div>
 
-      <form.Field name="status">
-        <template #default="{ field, state }">
-          <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              Status
-            </Label>
-            <Select
-              :model-value="field.state.value"
-              @update:model-value="(v:any) => {
-                field.handleChange(v)
-                field.handleBlur()
-              }"
-            >
-              <SelectTrigger class="w-full">
-                <SelectValue placeholder="Select a status" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem v-for="st in userStatus" :key="st" :value="st">
-                    {{ st }}
-                  </SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-            <FieldError :errors="state.meta.errors" />
-          </FormItem>
-        </template>
-      </form.Field>
-      <form.Field name="role">
-        <template #default="{ field, state }">
-          <FormItem>
-            <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
-              Role
-            </Label>
-            <Select
-              :model-value="field.state.value"
-              @update:model-value="(v: any) => {
-                field.handleChange(v)
-                field.handleBlur()
-              }"
-            >
-              <SelectTrigger class="w-full">
-                <SelectValue placeholder="Select a role" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem v-for="role in userRoles" :key="role" :value="role">
-                    {{ role }}
-                  </SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-            <FieldError :errors="state.meta.errors" />
-          </FormItem>
-        </template>
-      </form.Field>
-
-      <Button type="submit" class="w-full">
-        SaveChanges
-      </Button>
-    </form>
-  </div>
+    <Button type="submit" class="w-full">
+      {{ user ? 'Simpan perubahan' : 'Simpan' }}
+    </Button>
+  </form>
 </template>

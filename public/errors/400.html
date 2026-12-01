@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>400 Bad Request — AAPM Cloud ERP</title>
+    <meta
+      name="description"
+      content="Server tidak dapat memahami permintaan ini. Periksa kembali alamat atau data yang dikirim, lalu coba lagi."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22i%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2082.4%2090.67%22%3E%3Cg%3E%3Cg%3E%3Cpath%20fill%3D%22%23d4451a%22%20fill-rule%3D%22evenodd%22%20d%3D%22M44.72%2C13.14c-1.1.47-1.58%2C1.86-1.58%2C4.61s-.44%2C2.94-4.85%2C2.59c-4.9-.38-5.92-.39-6.83-.09-2.21.74-2.1%2C2.16.32%2C4.08%2C3.62%2C2.88%2C3.59%2C3.16-.35%2C3.79-5.49.87-8.85%2C2.64-10.39%2C5.49-2.48%2C4.56%2C2.12%2C9.44%2C6.68%2C7.09%2C1.93-1%2C2.5-1.4%2C5.09-3.5%2C6.5-5.29%2C17.27-7.88%2C25.62-6.16%2C10.96%2C2.26%2C14.62%2C8.21%2C8.91%2C14.52-5.9%2C6.51-7.43%2C11.42-5.05%2C16.13%2C3.01%2C5.93%2C10.88%2C6.61%2C13.63%2C1.17.79-1.57.87-4.98.16-6.37-.08-.15-.35-.72-.6-1.26s-.77-1.45-1.16-2.01c-1.86-2.72-2.38-4.49-1.77-6%2C1-2.47%2C3.82-3.58%2C7.97-3.14%2C2.09.23%2C2.09.23%2C1.59-.79-1.34-2.77-4.19-5.59-7.33-7.26-.72-.38-1.32-.71-1.35-.72-.02-.02.18-.54.47-1.15%2C2-4.42.1-10.5-4.86-15.5-3.49-3.53-5.51-3.73-8.36-.81-1.87%2C1.9-2.86%2C2.26-4.82%2C1.76-1.77-.45-2.23-.76-6.21-4.26-2.37-2.07-3.79-2.72-4.95-2.22M58.31%2C35.97c-1.19.42-1.79%2C1.29-1.79%2C2.61%2C0%2C2.27%2C2.49%2C3.49%2C4.34%2C2.15%2C2.58-1.87.46-5.84-2.55-4.76%22%2F%3E%3Cpath%20fill%3D%22%23318139%22%20fill-rule%3D%22evenodd%22%20d%3D%22M41.99.13C18.36%2C1.83.01%2C21.59%2C0%2C45.35c0%2C13.31%2C5.53%2C25.27%2C15.97%2C34.54.99.88%2C3.89%2C3.03%2C4.82%2C3.57.45.26%2C1.08.65%2C1.39.87%2C3.59%2C2.44%2C10.87%2C5%2C16.83%2C5.92%2C1.34.21%2C6.58.51%2C6.88.39.12-.04-.85-1.14-2.24-2.54-1.35-1.35-2.81-2.95-3.25-3.55-.44-.59-.91-1.22-1.03-1.38-4.55-5.54-8.18-17.74-7.45-24.96.35-3.47%2C1.29-8.08%2C1.85-9.09.08-.15.39-.88.67-1.62%2C2.04-5.26%2C6.36-10.57%2C10.61-13.04%2C1.95-1.14-1.1-.22-4.2%2C1.27-4.4%2C2.09-9.39%2C6.23-11.68%2C9.68-.46.69-.96%2C1.4-1.1%2C1.58-.74.89-2.32%2C4.1-3.25%2C6.61-2.48%2C6.67-2.93%2C14.57-1.25%2C21.7.18.76.33%2C1.43.33%2C1.47%2C0%2C.05-.22-.09-.49-.31-.27-.22-.85-.65-1.28-.97-.44-.32-.87-.66-.97-.75-.1-.09-.59-.52-1.1-.94-7.25-6.1-12.27-15.25-13.64-24.9-.55-3.84-.52-6.62.12-10.95%2C1.05-7.22%2C4.46-14.45%2C9.41-20.07.65-.74%2C1.26-1.44%2C1.35-1.55.17-.21%2C2.76-2.57%2C3.78-3.45C30.08%2C5.22%2C44.78%2C1.28%2C56.77%2C3.34c2.78.48%2C6.49%2C1.34%2C7.36%2C1.7.27.12%2C1.37.53%2C2.43.92%2C1.06.39%2C2.09.82%2C2.3.95.21.13.58.31.84.4l.46.16-.45-.4c-2.43-2.18-11.24-5.59-16.7-6.45-3.8-.61-7.28-.76-11.02-.49M54.1%2C32.47c-7.3%2C1.16-13.03%2C5.72-16.67%2C13.3-4.64%2C9.64-3.68%2C21.92%2C2.47%2C31.89%2C1.15%2C1.87%2C1.2%2C1.95%2C2.56%2C3.68%2C2.88%2C3.72%2C9.19%2C8.93%2C10.53%2C8.7%2C5.92-1.03%2C12.24-3.44%2C16.64-6.36l1.15-.76-.82-.1c-4.59-.56-7.18-1.27-10.69-2.94-3.79-1.8-7.37-4.57-9.96-7.72-.41-.49-.78-.93-.84-.98-.34-.27-2.34-3.51-3.04-4.93-6.91-13.91-1.99-29.82%2C10.37-33.53.66-.2%2C1.21-.39%2C1.21-.43%2C0-.13-1.6-.03-2.93.18%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fafaf8;
+        --ink: #222222;
+        --ink-2: #34403a;
+        --muted: #67716b;
+        --hair: rgba(34, 34, 34, 0.1);
+        --edge: 49, 129, 57;
+        --center: 255, 255, 255;
+        --warm: 49, 129, 57;
+        --g1: #173f1d;
+        --g2: #2c7433;
+        --hl-a: #318139;
+        --hl-b: #3da654;
+        --cup: #d3dacf;
+        --cup-2: #bcc7b8;
+        --tag-bg: #e3efdf;
+        --tag-ink: #4c7653;
+        --tag-strong: #1b5a26;
+        --pin: #318139;
+        --ring: #318139;
+        --btn-bg: #1f4d2a;
+        --btn-ink: #f1f2f1;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --sans: 'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif;
+        --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        color-scheme: light;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        height: 100%;
+        background: var(--bg);
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      ::selection {
+        background: rgba(155, 209, 58, 0.38);
+        color: var(--ink);
+      }
+
+      /* fixed film grain: physical paper feel */
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      main {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: max(96px, env(safe-area-inset-top)) 24px max(110px, calc(env(safe-area-inset-bottom) + 90px));
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 60% 55% at 50% 45%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+          radial-gradient(ellipse 50% 40% at 100% 100%, rgba(var(--warm), 0.035) 0%, rgba(var(--warm), 0) 100%),
+          radial-gradient(ellipse 50% 40% at 0% 0%, rgba(var(--edge), 0.035) 0%, rgba(var(--edge), 0) 100%), var(--bg);
+      }
+      /* subtle egg field: a few loose clusters toward the edges, clear behind the words */
+      #field {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        transition: opacity 1.4s var(--ease) 0.2s;
+        -webkit-mask-image: radial-gradient(
+          ellipse min(44vw, 580px) min(52vh, 430px) at 50% 50%,
+          transparent 0%,
+          transparent 52%,
+          rgba(0, 0, 0, 0.5) 76%,
+          #000 100%
+        );
+        mask-image: radial-gradient(
+          ellipse min(44vw, 580px) min(52vh, 430px) at 50% 50%,
+          transparent 0%,
+          transparent 52%,
+          rgba(0, 0, 0, 0.5) 76%,
+          #000 100%
+        );
+      }
+      .ready #field {
+        opacity: 0.85;
+      }
+
+      .stack {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        text-align: center;
+      }
+
+      /* the mark: status code where every 0 is an egg — or the AAPM logo */
+      .mark {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 800 clamp(112px, 19vw, 220px)/0.82 var(--sans);
+        letter-spacing: -0.06em;
+        color: var(--ink);
+      }
+      .mark > span {
+        display: inline-flex;
+        align-items: flex-end;
+      }
+      .mark .egg0 {
+        display: inline-block;
+        width: 0.62em;
+        height: 0.8em;
+        margin: 0 0.035em;
+        cursor: default;
+        overflow: visible;
+        filter: drop-shadow(0 0.05em 0.045em rgba(60, 40, 20, 0.2));
+      }
+      .mark .logo {
+        height: clamp(110px, 15vw, 160px);
+        width: auto;
+        display: block;
+      }
+      #logo {
+        width: min(230px, 56vw);
+        aspect-ratio: 1/1;
+        height: auto;
+        display: block;
+        cursor: pointer;
+        touch-action: manipulation;
+        border-radius: 24px;
+      }
+      #logo:focus-visible {
+        outline: 2px solid var(--g2);
+        outline-offset: 4px;
+      }
+      /* hairline crack: grows slowly across the shell, holds, fades out (engine.js toggles .cracked / .fading).
+   Dark hairline + a faint light lip offset below it, so it reads as cut into the shell. */
+      .egg0 .ck {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .egg0 .ck.s {
+        stroke: rgba(72, 36, 14, 0.72);
+        stroke-width: 0.55;
+      }
+      .egg0 .ck.h {
+        stroke: rgba(255, 238, 218, 0.5);
+        stroke-width: 0.42;
+        transform: translate(0.3px, 0.38px);
+      }
+      .egg0 .cracks {
+        transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      /* the crack snaps across fast; branches follow a beat later */
+      .egg0.cracked .ck {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.38s cubic-bezier(0.2, 0.75, 0.3, 1);
+      }
+      .egg0.cracked .ck.b3 {
+        transition-duration: 0.18s;
+        transition-delay: 0.1s;
+      }
+      .egg0.cracked .ck.b1 {
+        transition-duration: 0.24s;
+        transition-delay: 0.16s;
+      }
+      .egg0.cracked .ck.b2 {
+        transition-duration: 0.22s;
+        transition-delay: 0.22s;
+      }
+      .egg0.fading .cracks {
+        opacity: 0;
+      }
+      /* a short, small tremor at the moment it cracks (a shiver, not a wobble) */
+      .mark .egg0 {
+        transform-origin: 50% 92%;
+      }
+      .mark .egg0.cracked {
+        animation: tremor 0.42s linear;
+      }
+      @keyframes tremor {
+        0% {
+          transform: none;
+        }
+        8% {
+          transform: translate(1.1px, 0) rotate(0.7deg);
+        }
+        16% {
+          transform: translate(-1.2px, 0.3px) rotate(-0.8deg);
+        }
+        26% {
+          transform: translate(0.9px, -0.2px) rotate(0.55deg);
+        }
+        36% {
+          transform: translate(-0.8px, 0.2px) rotate(-0.5deg);
+        }
+        48% {
+          transform: translate(0.5px, 0) rotate(0.3deg);
+        }
+        62% {
+          transform: translate(-0.35px, 0) rotate(-0.2deg);
+        }
+        78% {
+          transform: translate(0.15px, 0) rotate(0.08deg);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      /* fine flakes and dust fall away from the crack */
+      .egg0 .fl {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+      }
+      .egg0.cracked .fl {
+        animation: flake 1.25s cubic-bezier(0.35, 0.05, 0.65, 0.95) both;
+      }
+      .egg0.cracked .dust {
+        animation-duration: 1.5s;
+      }
+      @keyframes flake {
+        0% {
+          opacity: 0;
+          transform: none;
+        }
+        6% {
+          opacity: 0.95;
+        }
+        28% {
+          transform: translate(calc(var(--dx) * 0.45), -1.4px) rotate(calc(var(--r) * 0.3));
+        }
+        80% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--dx), var(--fall)) rotate(var(--r));
+        }
+      }
+
+      .titles {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 14px 6px 10px;
+        border-radius: 999px;
+        font: 600 10.5px/1 var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--tag-ink);
+        background: color-mix(in srgb, var(--tag-bg) 70%, transparent);
+        box-shadow: inset 0 0 0 1px var(--hair);
+      }
+      .pulse {
+        position: relative;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--pin);
+      }
+      .pulse::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--pin);
+        animation: ping 2.2s var(--ease) infinite;
+      }
+      @keyframes ping {
+        0% {
+          transform: scale(1);
+          opacity: 0.55;
+        }
+        80%,
+        100% {
+          transform: scale(3.2);
+          opacity: 0;
+        }
+      }
+
+      /* the mask hides the h1 before its slide-up; the h1's own padding gives descenders (g, p, y)
+   room inside its box, because background-clip:text only paints inside that box */
+      .mask {
+        overflow: hidden;
+        margin: -0.06em -0.12em -0.2em;
+      }
+      .status {
+        margin: 0;
+        padding: 0.06em 0.12em 0.2em;
+        font-weight: 800;
+        font-size: clamp(38px, 5.4vw, 64px);
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        max-width: 16ch;
+        background-image:
+          radial-gradient(140px 90px at var(--mx, 80%) var(--my, 50%), var(--hl-b) 0%, transparent 70%),
+          radial-gradient(300px 170px at var(--mx, 80%) var(--my, 50%), var(--hl-a) 0%, transparent 72%),
+          linear-gradient(100deg, var(--g1) 0%, var(--g2) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: var(--g2);
+        -webkit-text-fill-color: transparent;
+      }
+      .sub {
+        margin: 0;
+        max-width: 40ch;
+        font-size: 17px;
+        line-height: 1.6;
+        font-weight: 500;
+        color: var(--muted);
+        text-wrap: balance;
+      }
+      .domain {
+        margin: 0;
+        font-size: 19px;
+        line-height: 1.4;
+        font-weight: 600;
+        color: var(--ink-2);
+        word-break: break-word;
+      }
+      .detail {
+        margin: 2px 0 0;
+        max-width: 54ch;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 14px 10px 10px;
+        border-radius: 14px;
+        text-align: left;
+        background: rgba(251, 240, 234, 0.9);
+        box-shadow: inset 0 0 0 1px #e8d5c8;
+        font: 500 13.5px/1.5 var(--sans);
+        color: #704a2f;
+        word-break: break-word;
+      }
+      .detail span {
+        flex: none;
+        margin-top: 1px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: inset 0 0 0 1px #e8d5c8;
+        font: 600 10px/1.4 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #aa6127;
+      }
+
+      .corner {
+        position: absolute;
+        z-index: 1;
+        top: max(28px, env(safe-area-inset-top));
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: 500 11px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .corner.l {
+        left: 32px;
+      }
+      .corner.r {
+        right: 32px;
+        font-variant-numeric: tabular-nums;
+      }
+      .brand {
+        display: block;
+        line-height: 0;
+        border-radius: 6px;
+      }
+      .brand-logo {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+      .sep {
+        width: 18px;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.4;
+      }
+
+      /* actions: pill buttons with a nested icon island */
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 7px 7px 7px 22px;
+        border-radius: 999px;
+        font: 600 15px/1 var(--sans);
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          transform 0.5s var(--ease),
+          background-color 0.4s var(--ease),
+          box-shadow 0.5s var(--ease);
+      }
+      .btn .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        transition: transform 0.6s var(--ease);
+      }
+      .btn svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn:hover .ic {
+        transform: translate3d(2px, -1px, 0) scale(1.07);
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-primary {
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 14px 34px -16px rgba(var(--edge), 0.75);
+      }
+      .btn-primary .ic {
+        background: rgba(255, 255, 255, 0.13);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .btn-primary:hover {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.14),
+          0 20px 44px -16px rgba(var(--edge), 0.9);
+      }
+      .btn-ghost {
+        background: color-mix(in srgb, var(--tag-bg) 55%, transparent);
+        color: var(--ink);
+        box-shadow: inset 0 0 0 1px var(--hair);
+      }
+      .btn-ghost .ic {
+        background: var(--hair);
+      }
+      .btn-ghost:hover {
+        background: color-mix(in srgb, var(--tag-bg) 90%, transparent);
+      }
+
+      .meta {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        bottom: max(40px, calc(env(safe-area-inset-bottom) + 20px));
+        transform: translateX(-50%);
+        width: calc(100% - 48px);
+        max-width: 640px;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 6px 12px;
+        font: 500 11px/1.4 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+      }
+      .meta code {
+        font: inherit;
+        text-transform: none;
+        letter-spacing: 0.02em;
+        color: var(--ink-2);
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--tag-bg) 60%, transparent);
+        word-break: break-all;
+      }
+      .meta .dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.5;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--g2);
+        outline-offset: 4px;
+        border-radius: 999px;
+      }
+
+      /* load choreography */
+      .js .status {
+        transform: translate3d(0, 112%, 0);
+        transition: transform 1.15s var(--ease) 0.5s;
+      }
+      .js .mark > * {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.96);
+        transition:
+          opacity 1s var(--ease) 0.1s,
+          transform 1.2s var(--ease) 0.1s;
+      }
+      .js .eyebrow,
+      .js .sub,
+      .js .domain,
+      .js .detail,
+      .js .corner,
+      .js .actions,
+      .js .meta {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        filter: blur(6px);
+        transition:
+          opacity 0.9s var(--ease),
+          transform 1s var(--ease),
+          filter 0.9s var(--ease);
+      }
+      .js .meta {
+        transform: translate3d(-50%, 14px, 0);
+      }
+      .js .eyebrow {
+        transition-delay: 0.35s;
+      }
+      .js .sub {
+        transition-delay: 0.72s;
+      }
+      .js .domain {
+        transition-delay: 0.82s;
+      }
+      .js .detail {
+        transition-delay: 0.86s;
+      }
+      .js .actions {
+        transition-delay: 0.9s;
+      }
+      .js .corner {
+        transition-delay: 1s;
+      }
+      .js .meta {
+        transition-delay: 1.1s;
+      }
+      .ready .status {
+        transform: none;
+      }
+      .ready .mark > * {
+        opacity: 1;
+        transform: none;
+      }
+      .ready .eyebrow,
+      .ready .sub,
+      .ready .domain,
+      .ready .detail,
+      .ready .corner,
+      .ready .actions {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .ready .meta {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0);
+        filter: none;
+      }
+
+      @media (max-width: 640px) {
+        #field {
+          -webkit-mask-image: radial-gradient(
+            ellipse 70vw 40vh at 50% 50%,
+            transparent 0%,
+            transparent 55%,
+            rgba(0, 0, 0, 0.6) 80%,
+            #000 100%
+          );
+          mask-image: radial-gradient(
+            ellipse 70vw 40vh at 50% 50%,
+            transparent 0%,
+            transparent 55%,
+            rgba(0, 0, 0, 0.6) 80%,
+            #000 100%
+          );
+        }
+        .corner.l span,
+        .corner.l .sep {
+          display: none;
+        }
+        .corner.l {
+          left: 20px;
+        }
+        .corner.r {
+          right: 20px;
+        }
+        .brand-logo {
+          height: 26px;
+        }
+      }
+      @media (max-width: 480px) {
+        .stack {
+          gap: 30px;
+        }
+        .sub {
+          font-size: 15.5px;
+        }
+        .domain {
+          font-size: 17px;
+        }
+        .meta {
+          bottom: max(22px, env(safe-area-inset-bottom));
+          font-size: 10px;
+        }
+        .btn {
+          font-size: 14px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .status,
+        .js .mark > *,
+        .js .eyebrow,
+        .js .sub,
+        .js .domain,
+        .js .detail,
+        .js .corner,
+        .js .actions {
+          transition: none;
+          transform: none;
+          opacity: 1;
+          filter: none;
+        }
+        .js .meta {
+          transition: none;
+          opacity: 1;
+          filter: none;
+          transform: translate3d(-50%, 0, 0);
+        }
+        .pulse::after {
+          animation: none;
+        }
+        .egg0 .ck,
+        .egg0 .cracks {
+          transition: none !important;
+        }
+        .mark .egg0.cracked {
+          animation: none;
+        }
+        .egg0 .fl {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="400">
+    <script>
+      document.documentElement.classList.add('js')
+    </script>
+    <main>
+      <canvas id="field" aria-hidden="true"></canvas>
+
+      <div class="corner l">
+        <a class="brand" href="/" aria-label="AAPM Cloud ERP — beranda"
+          ><svg
+            class="brand-logo"
+            aria-hidden="true"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 114.13 40.2"
+          >
+            <g>
+              <g>
+                <g>
+                  <path
+                    fill="#d4451a"
+                    fill-rule="evenodd"
+                    d="M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11"
+                  />
+                  <path
+                    fill="#318139"
+                    fill-rule="evenodd"
+                    d="M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08"
+                  />
+                </g>
+                <g>
+                  <g>
+                    <path
+                      fill="#d4451a"
+                      fill-rule="evenodd"
+                      d="M59.7,19.98s-.27-.05-.55-.09c-.6-.08-.58-.07-.73-.47-.06-.17-.21-.59-.34-.92s-.23-.63-.24-.65c-.01-.02-.12-.29-.23-.61-.42-1.19-.63-1.74-.67-1.82-.02-.05-.13-.33-.23-.62-.1-.3-.21-.58-.23-.62-.02-.05-.12-.32-.23-.6-.1-.29-.3-.83-.44-1.2-.14-.38-.35-.94-.46-1.25-.11-.31-.32-.87-.46-1.25-.14-.38-.35-.94-.46-1.25-.11-.31-.32-.87-.46-1.25-.31-.83-.58-1.58-.58-1.6,0,0-.69-.02-1.53-.02h-1.52l-.13.37c-.07.2-.24.64-.37.98-.13.35-.33.9-.45,1.23-.21.58-.43,1.16-.92,2.47-.13.34-.31.83-.4,1.08-.2.55-.21.58-.51,1.39-.13.36-.33.9-.44,1.2-.11.31-.22.6-.24.64-.02.05-.13.34-.24.64-.11.31-.31.84-.44,1.18-.13.34-.33.89-.44,1.21-.11.32-.24.64-.27.71-.03.07-.12.31-.2.53-.1.31-.16.41-.22.42-.04,0-.3.05-.56.09-.26.04-.49.07-.51.08-.02.01-.03.43-.03.93v.91h5.32v-1.86l-.47-.09c-.26-.05-.5-.09-.54-.09-.1,0-.11.03.3-1.19l.37-1.11h5.8l.37,1.1c.4,1.2.4,1.2.3,1.2-.04,0-.28.04-.54.09l-.47.09v1.86h5.31v-.91c0-.5-.01-.92-.03-.93ZM51.88,15.14c-1.16,0-2.12-.02-2.12-.03,0-.03,1.07-3.13,1.38-4.04.08-.22.27-.77.42-1.22.21-.62.29-.8.32-.75.02.04.23.64.47,1.34.24.7.45,1.31.47,1.36.02.05.13.36.25.69.11.33.36,1.06.56,1.63l.36,1.03h-2.11Z"
+                    />
+                    <path
+                      fill="#d4451a"
+                      fill-rule="evenodd"
+                      d="M76.52,19.96c-.09-.02-.33-.06-.55-.09-.47-.06-.47-.06-.57-.34-.04-.12-.09-.27-.12-.34-.03-.07-.14-.37-.25-.66-.1-.3-.21-.58-.23-.62-.02-.04-.12-.32-.23-.6-.18-.51-.45-1.25-.91-2.49-.13-.35-.32-.87-.42-1.14-.1-.27-.31-.83-.46-1.25-.15-.41-.35-.94-.43-1.18-.09-.24-.21-.57-.27-.73-.06-.16-.18-.48-.26-.71-.08-.23-.17-.47-.2-.54-.03-.07-.14-.35-.23-.62-.1-.27-.2-.55-.23-.62-.03-.07-.16-.41-.29-.77-.13-.35-.3-.83-.38-1.07l-.15-.43h-3.05l-.13.37c-.07.2-.25.69-.4,1.09-.15.4-.36.96-.46,1.25-.1.29-.21.58-.24.64-.03.07-.13.34-.23.6-.09.26-.29.8-.44,1.2-.15.4-.36.96-.46,1.25-.1.29-.2.56-.23.6-.02.04-.14.35-.25.67-.12.32-.31.85-.44,1.18-.12.33-.32.86-.43,1.18-.11.32-.23.62-.25.66-.02.05-.13.35-.25.67-.12.32-.31.85-.44,1.18-.12.33-.29.79-.37,1.02-.19.52-.16.5-.76.57-.28.04-.53.08-.55.09-.02.02-.04.39-.04.94v.91h5.31v-1.86l-.47-.09c-.26-.05-.5-.09-.54-.09-.09,0-.08-.05.33-1.28l.34-1.02h5.8l.37,1.12c.2.61.37,1.13.37,1.14,0,.01-.23.07-.52.12-.29.05-.54.11-.56.12-.02.01-.04.43-.04.93v.91h5.36v-1.82l-.15-.04ZM68.78,15.14h-2.12l.16-.49c.09-.27.18-.53.2-.57.02-.05.13-.35.23-.67.1-.32.21-.62.23-.67.02-.04.24-.66.48-1.37.24-.71.52-1.52.62-1.81.1-.29.18-.53.18-.54,0-.11.2.44,1,2.76,1.11,3.25,1.12,3.26,1.12,3.31,0,.02-.95.03-2.12.03Z"
+                    />
+                    <path
+                      fill="#d4451a"
+                      fill-rule="evenodd"
+                      d="M87.65,5.98c-.83-.22-.94-.22-5.44-.23h-4.16v1.85l.51.09c.28.05.66.12.85.16l.34.06v11.72l-.76.14c-.42.07-.8.15-.85.17-.09.04-.09.04-.09.95v.91h6.48v-1.86l-.57-.11c-.32-.06-.7-.13-.85-.16l-.28-.05v-3.76l1.88-.02c1.16-.01,2-.04,2.19-.07,2.94-.47,4.59-2.27,4.59-4.98,0-2.48-1.34-4.18-3.83-4.84ZM86.82,13.33c-.47.17-.74.19-2.41.19h-1.59s0-5.45,0-5.45l1.69.02c1.28.01,1.75.03,1.94.08,2.48.6,2.75,4.31.37,5.16Z"
+                    />
+                    <path
+                      fill="#d4451a"
+                      fill-rule="evenodd"
+                      d="M92.83,6.68v.92l.49.09c.27.05.66.13.86.17l.37.07.02,11.71-.78.14c-.43.08-.82.16-.87.18-.09.04-.09.04-.09.95v.91h6.48v-1.86l-.36-.07c-.2-.04-.62-.11-.93-.16l-.57-.09v-1.81c0-.99-.04-3.3-.08-5.12-.1-3.86-.11-3.62.11-3.06.26.67,1.01,2.5,1.07,2.64.03.07.24.57.46,1.12.22.55.43,1.05.46,1.12.03.07.24.57.46,1.12.22.55.44,1.07.48,1.16.04.09.14.34.22.55.08.21.18.45.21.52.03.07.14.33.23.57.1.24.21.51.25.6.04.09.14.34.22.55.08.21.18.45.21.52.03.07.13.32.22.55s.21.51.26.63l.1.22h1.13c.72,0,1.13-.02,1.13-.04,0-.04.76-1.98.83-2.14.04-.08.3-.74.67-1.7.11-.3.23-.6.27-.67.03-.07.14-.34.24-.6.1-.26.3-.77.44-1.12.14-.36.33-.84.42-1.08.09-.24.19-.49.23-.56.03-.07.14-.35.25-.62s.22-.55.25-.62c.03-.07.15-.35.25-.62.11-.27.3-.76.42-1.08s.31-.78.4-1.03l.17-.45v.99c.02.54.01,2.9,0,5.23l-.03,4.24-.79.13c-.44.07-.84.15-.89.17-.09.04-.09.04-.09.95v.91h3.25s3.25-.02,3.25-.02v-.9s.02-.9.02-.9l-.11-.04c-.06-.02-.46-.1-.87-.18l-.76-.14V7.93l.36-.07c.2-.04.59-.11.86-.16l.5-.1v-.92s.02-.93.02-.93h-3.1s-3.11,0-3.11,0l-.11.3c-.06.17-.21.56-.34.88-.33.85-.71,1.84-.94,2.43-.11.29-.32.82-.46,1.18-.43,1.12-.65,1.68-.87,2.26-.12.31-.23.6-.25.64-.02.05-.13.33-.24.62-.41,1.09-.63,1.66-.67,1.74-.02.05-.13.33-.25.64-.26.69-.28.72-.32.61-.08-.23-.78-1.98-.85-2.13-.04-.1-.08-.19-.08-.2,0-.03-.7-1.8-.82-2.05-.05-.12-.1-.23-.1-.24,0-.01-.46-1.17-1.02-2.57-.56-1.4-1.02-2.56-1.02-2.57,0-.01-.04-.12-.1-.24s-.16-.38-.23-.57-.17-.44-.22-.55l-.08-.2h-6.13v.93h0Z"
+                    />
+                  </g>
+                  <g>
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M46.88,34.45c-.95,0-1.67-.29-2.16-.87s-.74-1.38-.74-2.41c0-.38.04-.81.11-1.28.07-.47.19-.94.36-1.42.17-.47.4-.91.69-1.31.29-.4.65-.72,1.08-.96.43-.24.94-.36,1.53-.36.45,0,.89.09,1.32.26s.77.44,1.02.82l-.45.38c-.13-.31-.37-.57-.72-.77-.35-.2-.75-.3-1.18-.3-.48,0-.89.11-1.25.34-.36.23-.65.53-.9.9s-.44.78-.59,1.22c-.15.44-.25.89-.32,1.33-.06.44-.1.84-.1,1.2,0,.91.2,1.61.59,2.1.39.49.97.74,1.72.74.34,0,.67-.07.99-.2.32-.14.56-.32.75-.56l.41.38c-.29.26-.63.45-1.02.57-.38.13-.77.19-1.15.19Z"
+                    />
+                    <path fill="#318139" fill-rule="evenodd" d="M50.03,34.33l1.4-8.37h.54l-1.4,8.37h-.54Z" />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M54.37,34.45c-.38,0-.73-.08-1.06-.23-.33-.15-.6-.4-.79-.76-.2-.35-.3-.83-.3-1.44,0-.35.04-.73.13-1.14s.23-.79.43-1.15c.2-.36.47-.66.82-.89s.79-.35,1.32-.35c.38,0,.74.08,1.06.23s.59.4.79.75c.2.35.3.83.3,1.45,0,.35-.04.73-.13,1.14-.09.41-.23.79-.43,1.15s-.47.66-.82.89c-.35.23-.79.35-1.31.35ZM54.38,34.11c.42,0,.77-.11,1.05-.33s.49-.5.65-.84c.15-.34.26-.69.33-1.05.06-.36.1-.69.1-.97,0-.66-.14-1.18-.41-1.54-.27-.37-.67-.55-1.18-.55-.42,0-.77.11-1.05.33-.27.22-.49.5-.64.84-.16.34-.27.69-.33,1.05-.06.36-.1.69-.1.97,0,.66.14,1.18.41,1.54.27.37.67.55,1.18.55Z"
+                    />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M59.54,34.45c-.58,0-1.01-.19-1.29-.57s-.37-.89-.26-1.55l.62-3.72h.54l-.62,3.72c-.1.56-.05.99.14,1.3.19.31.51.46.94.46.3,0,.59-.07.85-.22.26-.15.49-.36.67-.62.18-.27.3-.57.36-.91l.62-3.72h.54l-.72,4.28c-.03.22-.06.4-.08.54-.02.15-.03.29-.04.42,0,.13,0,.29,0,.47h-.45c0-.21,0-.38,0-.52,0-.14.02-.3.05-.48-.44.75-1.06,1.12-1.86,1.12Z"
+                    />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M65.43,34.45c-.69,0-1.22-.21-1.59-.64-.37-.43-.55-1.01-.55-1.74,0-.43.05-.86.16-1.28.11-.42.27-.81.49-1.15.22-.35.49-.62.82-.83s.72-.31,1.18-.31c.99,0,1.61.42,1.88,1.24l.63-3.78h.54l-1.17,6.93c-.03.22-.06.4-.08.54-.02.15-.03.29-.04.42,0,.13,0,.29,0,.47h-.45c0-.21,0-.38,0-.53,0-.14.03-.31.06-.5-.43.77-1.06,1.15-1.88,1.15ZM65.46,34.11c.49,0,.92-.17,1.27-.52.35-.35.58-.84.69-1.48l.17-1c.07-.42.06-.81-.04-1.15s-.28-.62-.54-.82-.59-.31-1-.31c-.33,0-.61.08-.86.23-.24.16-.45.36-.61.6s-.3.52-.4.81c-.1.29-.17.59-.21.88-.04.29-.07.55-.07.77,0,.63.14,1.12.41,1.46.28.35.67.52,1.19.52Z"
+                    />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M71.42,34.33l1.42-8.49h5.06l-.15.82h-3.41l-.49,2.87h3.15l-.13.75h-3.15l-.53,3.21h3.55l-.13.82h-5.19Z"
+                    />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M77.25,34.33l1.42-8.49h2.11c1.17,0,2.06.19,2.66.58.6.39.9.96.9,1.72,0,.64-.2,1.17-.59,1.58-.39.42-.94.69-1.64.82l1.69,3.78h-1.71l-1.52-3.7h-1.07l-.62,3.7h-1.64ZM80.84,26.65h-.67l-.53,3.18h1.21c.53,0,.97-.16,1.3-.47.33-.32.5-.73.5-1.26,0-.96-.6-1.44-1.81-1.44Z"
+                    />
+                    <path
+                      fill="#318139"
+                      fill-rule="evenodd"
+                      d="M84.36,34.33l1.42-8.49h2.19c1.13,0,2,.2,2.6.61s.9,1.01.9,1.8c0,.55-.14,1.03-.43,1.45s-.69.74-1.21.97c-.52.23-1.13.35-1.83.35h-1.47l-.55,3.31h-1.64ZM88.01,26.65h-.73l-.61,3.56h1.05c.61,0,1.11-.18,1.47-.55.37-.36.55-.84.55-1.43,0-.52-.15-.91-.44-1.18-.29-.27-.73-.41-1.3-.41Z"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g></svg
+        ></a>
+      </div>
+      <div class="corner r" aria-label="Waktu Jakarta"><span id="clock">--:--:--</span>&nbsp;WIB</div>
+
+      <div class="stack">
+        <div class="mark" id="mark" role="img" aria-label="Error 400 Bad Request">
+          <span
+            >4<svg class="egg0" viewBox="-18 -24 36 48" aria-hidden="true">
+              <defs>
+                <radialGradient id="z1" cx=".38" cy=".3" r=".78">
+                  <stop offset="0" stop-color="#EBBC90" />
+                  <stop offset=".55" stop-color="#C98B5B" />
+                  <stop offset="1" stop-color="#8E5129" />
+                </radialGradient>
+                <clipPath id="zc1">
+                  <path d="M0,-23C11,-23 17,-6 17,6C17,17 9,23 0,23C-9,23 -17,17 -17,6C-17,-6 -11,-23 0,-23Z" />
+                </clipPath>
+              </defs>
+              <path
+                d="M0,-23C11,-23 17,-6 17,6C17,17 9,23 0,23C-9,23 -17,17 -17,6C-17,-6 -11,-23 0,-23Z"
+                fill="url(#z1)"
+              />
+              <ellipse cx="-6" cy="-9" rx="4.2" ry="7.5" fill="rgba(255,255,255,.34)" transform="rotate(-18 -6 -9)" />
+              <g class="cracks" clip-path="url(#zc1)">
+                <path
+                  class="ck h m"
+                  d="M10.5,-9.5L8.6,-8.2L7.9,-6.4L6.1,-5.9L4.8,-4.1L3,-4.4L1.7,-2.6L.2,-2.9L-1.4,-1.3L-3.1,-1.8L-4.6,-.2L-6.4,-.6L-7.8,1.1L-9.9,.8L-11.6,2.4L-13.8,2.2"
+                  pathLength="1"
+                />
+                <path
+                  class="ck s m"
+                  d="M10.5,-9.5L8.6,-8.2L7.9,-6.4L6.1,-5.9L4.8,-4.1L3,-4.4L1.7,-2.6L.2,-2.9L-1.4,-1.3L-3.1,-1.8L-4.6,-.2L-6.4,-.6L-7.8,1.1L-9.9,.8L-11.6,2.4L-13.8,2.2"
+                  pathLength="1"
+                />
+                <path class="ck h b1" d="M4.8,-4.1L5.6,-2.4L5.1,-.9L6,.9L5.7,2.4" pathLength="1" />
+                <path class="ck s b1" d="M4.8,-4.1L5.6,-2.4L5.1,-.9L6,.9L5.7,2.4" pathLength="1" />
+                <path class="ck h b2" d="M-4.6,-.2L-5.2,-2L-4.6,-3.6L-5.5,-5" pathLength="1" />
+                <path class="ck s b2" d="M-4.6,-.2L-5.2,-2L-4.6,-3.6L-5.5,-5" pathLength="1" />
+                <path class="ck h b3" d="M8.6,-8.2L9.9,-6.8L11.2,-6.9" pathLength="1" />
+                <path class="ck s b3" d="M8.6,-8.2L9.9,-6.8L11.2,-6.9" pathLength="1" />
+              </g>
+              <g class="flakes">
+                <polygon
+                  class="fl"
+                  points="5,-5.46 6.319999999999999,-6.67 7.199999999999999,-5.3500000000000005"
+                  fill="#E9C9A3"
+                  style="--dx: 2.6px; --fall: 27px; --r: 160deg; animation-delay: 0.06s"
+                />
+                <polygon
+                  class="fl"
+                  points="0.7999999999999999,-2.24 1.88,-3.23 2.6,-2.15"
+                  fill="#F4E8D6"
+                  style="--dx: -1.4px; --fall: 29px; --r: -120deg; animation-delay: 0.1s"
+                />
+                <polygon
+                  class="fl"
+                  points="-4.3,-1.32 -2.8600000000000003,-2.64 -1.9000000000000001,-1.2000000000000002"
+                  fill="#D29A6A"
+                  style="--dx: -2.2px; --fall: 28px; --r: 200deg; animation-delay: 0.14s"
+                />
+                <polygon
+                  class="fl"
+                  points="-8.6,1.4200000000000002 -7.64,0.5400000000000001 -7,1.5"
+                  fill="#F4E8D6"
+                  style="--dx: -3.2px; --fall: 25px; --r: -180deg; animation-delay: 0.18s"
+                />
+                <polygon
+                  class="fl"
+                  points="-12.6,2.8 -11.4,1.7 -10.6,2.9"
+                  fill="#E2B48A"
+                  style="--dx: -2.6px; --fall: 24px; --r: 140deg; animation-delay: 0.22s"
+                />
+                <polygon
+                  class="fl"
+                  points="4.1,-3.82 4.9399999999999995,-4.59 5.5,-3.7499999999999996"
+                  fill="#F4E8D6"
+                  style="--dx: 1.6px; --fall: 30px; --r: -90deg; animation-delay: 0.12s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="3"
+                  cy="-4"
+                  r="0.32"
+                  fill="#EAD6BC"
+                  style="--dx: -0.8px; --fall: 30px; --r: 0deg; animation-delay: 0.08s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="-1.4"
+                  cy="-1.3"
+                  r="0.28"
+                  fill="#EAD6BC"
+                  style="--dx: 0.6px; --fall: 31px; --r: 0deg; animation-delay: 0.13s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="-6.4"
+                  cy="-0.6"
+                  r="0.3"
+                  fill="#EAD6BC"
+                  style="--dx: -1.2px; --fall: 29px; --r: 0deg; animation-delay: 0.2s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="8.6"
+                  cy="-8.2"
+                  r="0.26"
+                  fill="#EAD6BC"
+                  style="--dx: 1.4px; --fall: 33px; --r: 0deg; animation-delay: 0.05s"
+                />
+              </g></svg
+            ><svg class="egg0" viewBox="-18 -24 36 48" aria-hidden="true">
+              <defs>
+                <radialGradient id="z2" cx=".38" cy=".3" r=".78">
+                  <stop offset="0" stop-color="#EBBC90" />
+                  <stop offset=".55" stop-color="#C98B5B" />
+                  <stop offset="1" stop-color="#8E5129" />
+                </radialGradient>
+                <clipPath id="zc2">
+                  <path d="M0,-23C11,-23 17,-6 17,6C17,17 9,23 0,23C-9,23 -17,17 -17,6C-17,-6 -11,-23 0,-23Z" />
+                </clipPath>
+              </defs>
+              <path
+                d="M0,-23C11,-23 17,-6 17,6C17,17 9,23 0,23C-9,23 -17,17 -17,6C-17,-6 -11,-23 0,-23Z"
+                fill="url(#z2)"
+              />
+              <ellipse cx="-6" cy="-9" rx="4.2" ry="7.5" fill="rgba(255,255,255,.34)" transform="rotate(-18 -6 -9)" />
+              <g class="cracks" clip-path="url(#zc2)">
+                <path
+                  class="ck h m"
+                  d="M10.5,-9.5L8.6,-8.2L7.9,-6.4L6.1,-5.9L4.8,-4.1L3,-4.4L1.7,-2.6L.2,-2.9L-1.4,-1.3L-3.1,-1.8L-4.6,-.2L-6.4,-.6L-7.8,1.1L-9.9,.8L-11.6,2.4L-13.8,2.2"
+                  pathLength="1"
+                />
+                <path
+                  class="ck s m"
+                  d="M10.5,-9.5L8.6,-8.2L7.9,-6.4L6.1,-5.9L4.8,-4.1L3,-4.4L1.7,-2.6L.2,-2.9L-1.4,-1.3L-3.1,-1.8L-4.6,-.2L-6.4,-.6L-7.8,1.1L-9.9,.8L-11.6,2.4L-13.8,2.2"
+                  pathLength="1"
+                />
+                <path class="ck h b1" d="M4.8,-4.1L5.6,-2.4L5.1,-.9L6,.9L5.7,2.4" pathLength="1" />
+                <path class="ck s b1" d="M4.8,-4.1L5.6,-2.4L5.1,-.9L6,.9L5.7,2.4" pathLength="1" />
+                <path class="ck h b2" d="M-4.6,-.2L-5.2,-2L-4.6,-3.6L-5.5,-5" pathLength="1" />
+                <path class="ck s b2" d="M-4.6,-.2L-5.2,-2L-4.6,-3.6L-5.5,-5" pathLength="1" />
+                <path class="ck h b3" d="M8.6,-8.2L9.9,-6.8L11.2,-6.9" pathLength="1" />
+                <path class="ck s b3" d="M8.6,-8.2L9.9,-6.8L11.2,-6.9" pathLength="1" />
+              </g>
+              <g class="flakes">
+                <polygon
+                  class="fl"
+                  points="5,-5.46 6.319999999999999,-6.67 7.199999999999999,-5.3500000000000005"
+                  fill="#E9C9A3"
+                  style="--dx: 2.6px; --fall: 27px; --r: 160deg; animation-delay: 0.06s"
+                />
+                <polygon
+                  class="fl"
+                  points="0.7999999999999999,-2.24 1.88,-3.23 2.6,-2.15"
+                  fill="#F4E8D6"
+                  style="--dx: -1.4px; --fall: 29px; --r: -120deg; animation-delay: 0.1s"
+                />
+                <polygon
+                  class="fl"
+                  points="-4.3,-1.32 -2.8600000000000003,-2.64 -1.9000000000000001,-1.2000000000000002"
+                  fill="#D29A6A"
+                  style="--dx: -2.2px; --fall: 28px; --r: 200deg; animation-delay: 0.14s"
+                />
+                <polygon
+                  class="fl"
+                  points="-8.6,1.4200000000000002 -7.64,0.5400000000000001 -7,1.5"
+                  fill="#F4E8D6"
+                  style="--dx: -3.2px; --fall: 25px; --r: -180deg; animation-delay: 0.18s"
+                />
+                <polygon
+                  class="fl"
+                  points="-12.6,2.8 -11.4,1.7 -10.6,2.9"
+                  fill="#E2B48A"
+                  style="--dx: -2.6px; --fall: 24px; --r: 140deg; animation-delay: 0.22s"
+                />
+                <polygon
+                  class="fl"
+                  points="4.1,-3.82 4.9399999999999995,-4.59 5.5,-3.7499999999999996"
+                  fill="#F4E8D6"
+                  style="--dx: 1.6px; --fall: 30px; --r: -90deg; animation-delay: 0.12s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="3"
+                  cy="-4"
+                  r="0.32"
+                  fill="#EAD6BC"
+                  style="--dx: -0.8px; --fall: 30px; --r: 0deg; animation-delay: 0.08s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="-1.4"
+                  cy="-1.3"
+                  r="0.28"
+                  fill="#EAD6BC"
+                  style="--dx: 0.6px; --fall: 31px; --r: 0deg; animation-delay: 0.13s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="-6.4"
+                  cy="-0.6"
+                  r="0.3"
+                  fill="#EAD6BC"
+                  style="--dx: -1.2px; --fall: 29px; --r: 0deg; animation-delay: 0.2s"
+                />
+                <circle
+                  class="fl dust"
+                  cx="8.6"
+                  cy="-8.2"
+                  r="0.26"
+                  fill="#EAD6BC"
+                  style="--dx: 1.4px; --fall: 33px; --r: 0deg; animation-delay: 0.05s"
+                />
+              </g></svg
+          ></span>
+        </div>
+        <div class="titles">
+          <span class="eyebrow"><i class="pulse" aria-hidden="true"></i>Error 400 · Bad Request</span>
+          <div class="mask"><h1 class="status" id="status">Permintaan tidak valid</h1></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="/"
+              >Kembali ke beranda<span class="ic"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 10.5 12 4l8 6.5" />
+                  <path d="M6 9v10h12V9" />
+                  <path d="M10 19v-5h4v5" /></svg></span
+            ></a>
+            <a class="btn btn-ghost" href="/" data-action="back"
+              >Halaman sebelumnya<span class="ic"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="m11 6-6 6 6 6" /></svg></span
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="meta"><code data-fill="path">/</code></p>
+    </main>
+
+    <script>
+      ;(() => {
+        'use strict'
+        /* logo + favicon are the official SVGs from "AAPM SVG Logo/", inlined by build.mjs */
+
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        const root = document.documentElement
+        const cssv = (n) => getComputedStyle(root).getPropertyValue(n).trim()
+        const cl = (t, a = 0, b = 1) => (t < a ? a : t > b ? b : t)
+        const expoOut = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t))
+        const hash = (a, b) => {
+          const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453
+          return v - Math.floor(v)
+        }
+
+        /* ---------- domain, fills, actions, clock ---------- */
+        const host = location.hostname.replace(/^www\./, '')
+        const domainEl = document.getElementById('domain')
+        if (domainEl && host && !/(^|\.)hostingersite\.com$/i.test(host) && !/^localhost$|^[\d.]+$|^\[/.test(host)) {
+          domainEl.textContent = host
+          domainEl.hidden = false
+        }
+        document.querySelectorAll('[data-fill]').forEach((el) => {
+          const f = el.dataset.fill
+          el.textContent =
+            f === 'path'
+              ? decodeURI(location.pathname) || '/'
+              : f === 'year'
+                ? String(new Date().getFullYear())
+                : f === 'host'
+                  ? location.host || 'localhost'
+                  : el.textContent
+        })
+        document.querySelectorAll('[data-action]').forEach((el) =>
+          el.addEventListener('click', (e) => {
+            const a = el.dataset.action
+            if (a === 'reload') {
+              e.preventDefault()
+              location.reload()
+            } else if (a === 'back') {
+              e.preventDefault()
+              if (history.length > 1 && document.referrer) history.back()
+              else location.href = '/'
+            }
+          }),
+        )
+        const clockEl = document.getElementById('clock')
+        const fmtT = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false,
+        })
+        const tick = () => {
+          clockEl.textContent = fmtT.format(new Date()).replace(/\./g, ':')
+        }
+        tick()
+        setInterval(tick, 1000)
+
+        /* ---------- background: a subtle egg field (loose clusters toward the edges) ---------- */
+        const cv = document.getElementById('field'),
+          ctx = cv.getContext('2d')
+        const EGG = new Path2D('M0,-23C11,-23 17,-6 17,6C17,17 9,23 0,23C-9,23 -17,17 -17,6C-17,-6 -11,-23 0,-23Z')
+        const TONES = [
+          ['#F3D3B2', '#E2B48A', '#B9844F'],
+          ['#E6B184', '#C98B5B', '#94572C'],
+          ['#CF925F', '#A9693E', '#6E3D1C'],
+        ]
+        let W = 0,
+          H = 0,
+          DPR = 1,
+          c = 44,
+          cw = 44,
+          ch = 38,
+          ew = 25,
+          eh = 33
+        let sprites = [],
+          shadow = null,
+          hollows = null,
+          field = [],
+          waves = [],
+          ripples = []
+        const ptr = { x: -9999, y: -9999 }
+        const RING = '49,129,57'
+
+        const sprite = (tone) => {
+          const s = document.createElement('canvas')
+          s.width = Math.ceil(ew * DPR)
+          s.height = Math.ceil(eh * DPR)
+          const x = s.getContext('2d')
+          x.setTransform((DPR * ew) / 36, 0, 0, (DPR * eh) / 48, (ew * DPR) / 2, (eh * DPR) / 2)
+          const t = TONES[tone],
+            g = x.createRadialGradient(-5, -9, 1, -2, -4, 27)
+          g.addColorStop(0, t[0])
+          g.addColorStop(0.55, t[1])
+          g.addColorStop(1, t[2])
+          x.fillStyle = g
+          x.fill(EGG)
+          x.save()
+          x.translate(-6, -9)
+          x.rotate(-0.32)
+          x.beginPath()
+          x.ellipse(0, 0, 4.2, 7.5, 0, 0, Math.PI * 2)
+          x.fillStyle = 'rgba(255,255,255,.32)'
+          x.fill()
+          x.restore()
+          return s
+        }
+        const makeShadow = () => {
+          const w = ew * 1.05,
+            h = ew * 0.4,
+            s = document.createElement('canvas')
+          s.width = Math.ceil(w * DPR)
+          s.height = Math.ceil(h * DPR)
+          const x = s.getContext('2d')
+          x.scale(DPR, DPR)
+          const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2)
+          g.addColorStop(0, 'rgba(38,52,40,.26)')
+          g.addColorStop(1, 'rgba(38,52,40,0)')
+          x.translate(w / 2, h / 2)
+          x.scale(1, h / w)
+          x.translate(-w / 2, -w / 2)
+          x.fillStyle = g
+          x.fillRect(0, 0, w, w)
+          return s
+        }
+
+        const layout = () => {
+          W = cv.clientWidth
+          H = cv.clientHeight
+          if (!W || !H) return false
+          DPR = Math.min(window.devicePixelRatio || 1, 2)
+          cv.width = Math.round(W * DPR)
+          cv.height = Math.round(H * DPR)
+          c = cl(Math.min(W / 26, H / 15), 34, 54)
+          cw = c
+          ch = c * 0.86
+          ew = c * 0.56
+          eh = c * 0.74
+          sprites = [0, 1, 2].map(sprite)
+          shadow = makeShadow()
+          const cells = [],
+            nx = Math.ceil(W / 2 / cw) + 1,
+            ny = Math.ceil(H / 2 / ch) + 1
+          for (let j = -ny; j < ny; j++)
+            for (let i = -nx; i < nx; i++) {
+              const x = W / 2 + (i + 0.5) * cw,
+                y = H / 2 + (j + 0.5) * ch
+              if (x < -cw || x > W + cw || y < -ch || y > H + ch) continue
+              cells.push({ i, j, x, y, d: Math.hypot((x - W / 2) / W, (y - H / 2) / H) })
+            }
+          /* sparse: eggs sit in a few loose clusters, denser toward the corners */
+          const filled = new Set()
+          field = []
+          for (const q of cells) {
+            const edge = cl((q.d - 0.3) / 0.32),
+              blob = hash(Math.floor((q.i + 200) / 4), Math.floor((q.j + 200) / 3))
+            if (!(blob < 0.26 && hash(q.i + 7, q.j + 3) < edge * 0.6)) continue
+            filled.add(q.i + ',' + q.j)
+            const h = 0.6 * hash(Math.floor(q.i / 3), Math.floor(q.j / 3)) + 0.4 * hash(q.i + 51, q.j + 17)
+            field.push({ x: q.x, y: q.y, tone: h < 0.28 ? 0 : h < 0.74 ? 1 : 2, r: 0, vr: 0 })
+          }
+          /* faint hollows where the eggs sit, fading one cup around them */
+          hollows = document.createElement('canvas')
+          hollows.width = cv.width
+          hollows.height = cv.height
+          const b = hollows.getContext('2d')
+          b.scale(DPR, DPR)
+          const cup = cssv('--cup') || '#D3DACF',
+            cup2 = cssv('--cup-2') || '#BCC7B8'
+          for (const q of cells) {
+            let n = 9
+            for (let dj = -1; dj <= 1; dj++)
+              for (let di = -1; di <= 1; di++)
+                if (filled.has(q.i + di + ',' + (q.j + dj))) n = Math.min(n, Math.max(Math.abs(di), Math.abs(dj)))
+            if (n > 1) continue
+            const g = b.createRadialGradient(q.x, q.y - c * 0.05, c * 0.04, q.x, q.y + c * 0.02, c * 0.44)
+            g.addColorStop(0, cup2)
+            g.addColorStop(1, cup)
+            b.globalAlpha = n === 0 ? 0.26 : 0.1
+            b.fillStyle = g
+            b.beginPath()
+            b.ellipse(q.x, q.y + c * 0.05, c * 0.38, c * 0.28, 0, 0, Math.PI * 2)
+            b.fill()
+          }
+          return true
+        }
+
+        const addWave = (x, y, amp, speed) => waves.push({ x, y, t: performance.now(), amp, speed })
+        const drawField = (now) => {
+          ctx.setTransform(1, 0, 0, 1, 0, 0)
+          ctx.clearRect(0, 0, cv.width, cv.height)
+          if (!hollows) return
+          ctx.drawImage(hollows, 0, 0)
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0)
+          waves = waves.filter((w) => now - w.t < 6000)
+          const R = c * 1.6
+          for (const e of field) {
+            /* wobble away from the pointer, spring back */
+            const dx = e.x - ptr.x,
+              dy = e.y - ptr.y
+            let tr = 0
+            if (dx < R && dx > -R && dy < R && dy > -R) {
+              const d = Math.hypot(dx, dy)
+              if (d < R) tr = cl(dx / (c * 0.7), -1, 1) * (1 - d / R) * 0.28
+            }
+            e.vr += (tr - e.r) * 0.12
+            e.vr *= 0.8
+            e.r += e.vr
+            let hop = 0
+            for (const w of waves) {
+              const tt = now - w.t - (Math.hypot(e.x - w.x, e.y - w.y) / w.speed) * 1000
+              if (tt > 0 && tt < 460) hop += Math.sin((Math.PI * tt) / 460) * w.amp
+            }
+            ctx.globalAlpha = 1 - cl(hop / (c * 0.9)) * 0.5
+            ctx.drawImage(
+              shadow,
+              e.x - shadow.width / DPR / 2 + c * 0.04,
+              e.y + c * 0.12,
+              shadow.width / DPR,
+              shadow.height / DPR,
+            )
+            ctx.globalAlpha = 1
+            ctx.save()
+            ctx.translate(e.x, e.y - hop + c * 0.2)
+            ctx.rotate(e.r)
+            ctx.drawImage(sprites[e.tone], -ew / 2, -eh, ew, eh)
+            ctx.restore()
+          }
+          for (let k = ripples.length - 1; k >= 0; k--) {
+            const q = ripples[k],
+              age = (now - q.t) / 1100
+            if (age >= 1) {
+              ripples.splice(k, 1)
+              continue
+            }
+            const r = 6 + expoOut(age) * c * 3.2
+            ctx.strokeStyle = 'rgba(' + RING + ',' + ((1 - age) * 0.45).toFixed(3) + ')'
+            ctx.lineWidth = 1.2
+            ctx.beginPath()
+            ctx.ellipse(q.x, q.y, r, r * 0.78, 0, 0, Math.PI * 2)
+            ctx.stroke()
+          }
+        }
+
+        /* ---------- egg numerals: each 0 cracks fast with a shiver and fine flakes, holds, fades, rests ---------- */
+        const eggs = [...document.querySelectorAll('.mark .egg0')]
+        const timers = new Map()
+        const later = (g, fn, ms) => {
+          clearTimeout(timers.get(g))
+          timers.set(g, setTimeout(fn, ms))
+        }
+        const crack = (g) => {
+          g.classList.remove('fading')
+          g.classList.add('cracked')
+          /* the crack sends a soft wave through the eggs in the background */
+          const r = g.getBoundingClientRect(),
+            m = cv.getBoundingClientRect()
+          addWave(r.left + r.width / 2 - m.left, r.top + r.height / 2 - m.top, c * 0.16, 700)
+          later(
+            g,
+            () => {
+              /* snaps in ~0.5s, then held */
+              g.classList.add('fading')
+              later(
+                g,
+                () => {
+                  g.classList.remove('cracked', 'fading')
+                  later(g, () => crack(g), 4200 + Math.random() * 1800)
+                },
+                1700,
+              )
+            },
+            4800,
+          )
+        }
+        if (!still) eggs.forEach((g, k) => later(g, () => crack(g), 2400 + k * 900))
+        else eggs.forEach((g) => g.classList.add('cracked'))
+
+        /* ---------- coming soon: the AAPM icon built from particles (official icon paths, injected by build.mjs) ---------- */
+        const logoCv = document.getElementById('logo')
+        const logo = logoCv
+          ? (() => {
+              const P_O = new Path2D(
+                  'M44.72,13.14c-1.1.47-1.58,1.86-1.58,4.61s-.44,2.94-4.85,2.59c-4.9-.38-5.92-.39-6.83-.09-2.21.74-2.1,2.16.32,4.08,3.62,2.88,3.59,3.16-.35,3.79-5.49.87-8.85,2.64-10.39,5.49-2.48,4.56,2.12,9.44,6.68,7.09,1.93-1,2.5-1.4,5.09-3.5,6.5-5.29,17.27-7.88,25.62-6.16,10.96,2.26,14.62,8.21,8.91,14.52-5.9,6.51-7.43,11.42-5.05,16.13,3.01,5.93,10.88,6.61,13.63,1.17.79-1.57.87-4.98.16-6.37-.08-.15-.35-.72-.6-1.26s-.77-1.45-1.16-2.01c-1.86-2.72-2.38-4.49-1.77-6,1-2.47,3.82-3.58,7.97-3.14,2.09.23,2.09.23,1.59-.79-1.34-2.77-4.19-5.59-7.33-7.26-.72-.38-1.32-.71-1.35-.72-.02-.02.18-.54.47-1.15,2-4.42.1-10.5-4.86-15.5-3.49-3.53-5.51-3.73-8.36-.81-1.87,1.9-2.86,2.26-4.82,1.76-1.77-.45-2.23-.76-6.21-4.26-2.37-2.07-3.79-2.72-4.95-2.22M58.31,35.97c-1.19.42-1.79,1.29-1.79,2.61,0,2.27,2.49,3.49,4.34,2.15,2.58-1.87.46-5.84-2.55-4.76',
+                ),
+                P_G = new Path2D(
+                  'M41.99.13C18.36,1.83.01,21.59,0,45.35c0,13.31,5.53,25.27,15.97,34.54.99.88,3.89,3.03,4.82,3.57.45.26,1.08.65,1.39.87,3.59,2.44,10.87,5,16.83,5.92,1.34.21,6.58.51,6.88.39.12-.04-.85-1.14-2.24-2.54-1.35-1.35-2.81-2.95-3.25-3.55-.44-.59-.91-1.22-1.03-1.38-4.55-5.54-8.18-17.74-7.45-24.96.35-3.47,1.29-8.08,1.85-9.09.08-.15.39-.88.67-1.62,2.04-5.26,6.36-10.57,10.61-13.04,1.95-1.14-1.1-.22-4.2,1.27-4.4,2.09-9.39,6.23-11.68,9.68-.46.69-.96,1.4-1.1,1.58-.74.89-2.32,4.1-3.25,6.61-2.48,6.67-2.93,14.57-1.25,21.7.18.76.33,1.43.33,1.47,0,.05-.22-.09-.49-.31-.27-.22-.85-.65-1.28-.97-.44-.32-.87-.66-.97-.75-.1-.09-.59-.52-1.1-.94-7.25-6.1-12.27-15.25-13.64-24.9-.55-3.84-.52-6.62.12-10.95,1.05-7.22,4.46-14.45,9.41-20.07.65-.74,1.26-1.44,1.35-1.55.17-.21,2.76-2.57,3.78-3.45C30.08,5.22,44.78,1.28,56.77,3.34c2.78.48,6.49,1.34,7.36,1.7.27.12,1.37.53,2.43.92,1.06.39,2.09.82,2.3.95.21.13.58.31.84.4l.46.16-.45-.4c-2.43-2.18-11.24-5.59-16.7-6.45-3.8-.61-7.28-.76-11.02-.49M54.1,32.47c-7.3,1.16-13.03,5.72-16.67,13.3-4.64,9.64-3.68,21.92,2.47,31.89,1.15,1.87,1.2,1.95,2.56,3.68,2.88,3.72,9.19,8.93,10.53,8.7,5.92-1.03,12.24-3.44,16.64-6.36l1.15-.76-.82-.1c-4.59-.56-7.18-1.27-10.69-2.94-3.79-1.8-7.37-4.57-9.96-7.72-.41-.49-.78-.93-.84-.98-.34-.27-2.34-3.51-3.04-4.93-6.91-13.91-1.99-29.82,10.37-33.53.66-.2,1.21-.39,1.21-.43,0-.13-1.6-.03-2.93.18',
+                ),
+                BOX = { w: 82.4, h: 90.67 }
+              const S = 260,
+                GAP = 6,
+                R0 = 2.15,
+                G0 = (S - GAP * Math.floor(S / GAP)) / 2 + GAP / 2
+              const lc = logoCv.getContext('2d')
+              const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
+              const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+              const css = (q) => 'rgb(' + (q[0] | 0) + ',' + (q[1] | 0) + ',' + (q[2] | 0) + ')'
+              const expoInOut = (t) =>
+                t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2
+              const K = { g: rgb('#318139'), o: rgb('#D4451A'), a: rgb('#9BD13A'), b: rgb('#D4451A') }
+              let LD = 1
+              const pts = []
+              const size = () => {
+                LD = Math.min(window.devicePixelRatio || 1, 2)
+                logoCv.width = S * LD
+                logoCv.height = S * LD
+              }
+              /* sample the icon into a dot grid; each dot spirals in from outside during the intro */
+              const sample = () => {
+                const c0 = document.createElement('canvas')
+                c0.width = c0.height = S
+                const x = c0.getContext('2d', { willReadFrequently: true })
+                const sc = (S * 0.84) / BOX.h
+                x.setTransform(sc, 0, 0, sc, (S - BOX.w * sc) / 2, (S - BOX.h * sc) / 2)
+                x.fillStyle = '#00ff00'
+                x.fill(P_G, 'evenodd')
+                x.fillStyle = '#ff0000'
+                x.fill(P_O, 'evenodd')
+                const d = x.getImageData(0, 0, S, S).data
+                const at = (px, py) => {
+                  px = Math.max(0, Math.min(S - 1, Math.round(px)))
+                  py = Math.max(0, Math.min(S - 1, Math.round(py)))
+                  const q = (py * S + px) * 4
+                  return [d[q], d[q + 1], d[q + 3]]
+                }
+                const OFF = [
+                  [0, 0],
+                  [-1.3, 0],
+                  [1.3, 0],
+                  [0, -1.3],
+                  [0, 1.3],
+                ]
+                for (let y = G0; y < S; y += GAP)
+                  for (let xx = G0; xx < S; xx += GAP) {
+                    let a = 0,
+                      r = 0,
+                      g = 0
+                    for (const [dx, dy] of OFF) {
+                      const q = at(xx + dx, y + dy)
+                      if (q[2] > a) a = q[2]
+                      r += q[0]
+                      g += q[1]
+                    }
+                    if (a <= 118) continue
+                    const hr = Math.hypot(xx - S / 2, y - S / 2),
+                      ha = Math.atan2(y - S / 2, xx - S / 2)
+                    pts.push({
+                      hx: xx,
+                      hy: y,
+                      x: xx,
+                      y,
+                      vx: 0,
+                      vy: 0,
+                      o: r > g ? 1 : 0,
+                      hr,
+                      ha,
+                      sr: hr + S * (0.32 + Math.random() * 0.28),
+                      sa: ha - 2.1 - Math.random() * 0.5,
+                      dl: (hr / (S / 2)) * 420 + Math.random() * 260,
+                    })
+                  }
+              }
+              const INTRO = 1500
+              let t0 = performance.now() + 150,
+                shimmer0 = performance.now() + 2600
+              const introEnd = () => t0 + 420 + 260 + INTRO
+              const lm = { x: -9999, y: -9999 }
+              const draw = (now) => {
+                lc.setTransform(LD, 0, 0, LD, 0, 0)
+                lc.clearRect(0, 0, S, S)
+                const intro = !still && now < introEnd(),
+                  cr = 84
+                let sp = -1e9
+                if (!still && now > shimmer0) {
+                  const cyc = (now - shimmer0) % 7400
+                  if (cyc < 1800) sp = -80 + expoInOut(cyc / 1800) * (2 * S + 160)
+                }
+                const pG = new Path2D(),
+                  pO = new Path2D(),
+                  special = []
+                for (const p of pts) {
+                  let x = p.x,
+                    y = p.y,
+                    r = R0,
+                    al = 1
+                  if (intro) {
+                    const tt = cl((now - t0 - p.dl) / INTRO)
+                    if (tt <= 0) continue
+                    const e = expoOut(tt),
+                      rr = p.sr + (p.hr - p.sr) * e,
+                      aa = p.sa + (p.ha - p.sa) * e
+                    x = S / 2 + Math.cos(aa) * rr
+                    y = S / 2 + Math.sin(aa) * rr
+                    r = R0 * (0.35 + 0.65 * e)
+                    al = cl(tt * 2.6)
+                  }
+                  const dm = Math.hypot(x - lm.x, y - lm.y),
+                    ds = Math.abs(x + y - sp)
+                  if (dm < cr || ds < 40 || al < 1) {
+                    const base = p.o ? K.o : K.g
+                    let col = base
+                    if (dm < cr) {
+                      const t = dm / cr
+                      col = t < 0.42 ? lerp(K.b, K.a, t / 0.42) : lerp(K.a, base, (t - 0.42) / 0.58)
+                      r *= 1 + (1 - t) * 0.22
+                    }
+                    if (ds < 40) {
+                      const f = 1 - ds / 40,
+                        f2 = f * f * (3 - 2 * f)
+                      col = lerp(col, K.a, f2 * 0.9)
+                      r *= 1 + 0.38 * f2
+                    }
+                    special.push(x, y, r, css(col), al)
+                  } else {
+                    const P = p.o ? pO : pG
+                    P.moveTo(x + r, y)
+                    P.arc(x, y, r, 0, Math.PI * 2)
+                  }
+                }
+                lc.fillStyle = css(K.g)
+                lc.fill(pG)
+                lc.fillStyle = css(K.o)
+                lc.fill(pO)
+                for (let i = 0; i < special.length; i += 5) {
+                  lc.globalAlpha = special[i + 4]
+                  lc.fillStyle = special[i + 3]
+                  lc.beginPath()
+                  lc.arc(special[i], special[i + 1], special[i + 2], 0, Math.PI * 2)
+                  lc.fill()
+                }
+                lc.globalAlpha = 1
+              }
+              const physics = (n) => {
+                const reach = 62
+                for (let s = 0; s < n; s++)
+                  for (const p of pts) {
+                    const dx = p.x - lm.x,
+                      dy = p.y - lm.y
+                    if (dx < reach && dx > -reach && dy < reach && dy > -reach) {
+                      const d = Math.hypot(dx, dy)
+                      if (d < reach && d > 0.01) {
+                        const f = (1 - d / reach) * 1.25
+                        p.vx += (dx / d) * f
+                        p.vy += (dy / d) * f
+                      }
+                    }
+                    p.vx += (p.hx - p.x) * 0.048
+                    p.vy += (p.hy - p.y) * 0.048
+                    p.vx *= 0.83
+                    p.vy *= 0.83
+                    p.x += p.vx
+                    p.y += p.vy
+                  }
+              }
+              const burst = (qx, qy) => {
+                for (const p of pts) {
+                  const dx = p.x - qx,
+                    dy = p.y - qy,
+                    d = Math.hypot(dx, dy) || 1,
+                    f = Math.max(0, 1 - d / (S * 0.9)) * 20
+                  p.vx += (dx / d) * f
+                  p.vy += (dy / d) * f
+                }
+              }
+              const toLocal = (e) => {
+                const r = logoCv.getBoundingClientRect()
+                return [((e.clientX - r.left) * S) / r.width, ((e.clientY - r.top) * S) / r.height]
+              }
+              addEventListener(
+                'pointermove',
+                (e) => {
+                  const q = toLocal(e)
+                  lm.x = q[0]
+                  lm.y = q[1]
+                },
+                { passive: true },
+              )
+              root.addEventListener('pointerleave', () => {
+                lm.x = lm.y = -9999
+              })
+              logoCv.addEventListener('pointerdown', (e) => {
+                if (still || performance.now() < introEnd()) return
+                const q = toLocal(e)
+                burst(q[0], q[1])
+              })
+              logoCv.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !still) {
+                  e.preventDefault()
+                  burst(S / 2, S / 2)
+                }
+              })
+              size()
+              sample()
+              return {
+                start() {
+                  t0 = performance.now() + 120
+                  shimmer0 = t0 + 2500
+                },
+                frame(now, n) {
+                  if (!still && now >= introEnd()) physics(n)
+                  draw(now)
+                },
+                resize() {
+                  size()
+                  if (still) draw(performance.now() + 1e5)
+                },
+                still() {
+                  draw(performance.now() + 1e5)
+                },
+              }
+            })()
+          : null
+
+        /* ---------- heading spotlight ---------- */
+        const head = document.getElementById('status')
+        const mainEl = document.querySelector('main')
+        let hW = 0,
+          hH = 0,
+          hx = 0,
+          hy = 0,
+          tx = 0,
+          ty = 0,
+          lastMove = -1e9
+        let mRect = cv.getBoundingClientRect(),
+          hRect = mainEl.getBoundingClientRect()
+        const measure = () => {
+          mRect = cv.getBoundingClientRect()
+          hRect = mainEl.getBoundingClientRect()
+          hW = head.offsetWidth
+          hH = head.offsetHeight
+        }
+
+        /* ---------- input ---------- */
+        addEventListener(
+          'pointermove',
+          (e) => {
+            ptr.x = e.clientX - mRect.left
+            ptr.y = e.clientY - mRect.top
+            tx = cl((e.clientX - hRect.left) / hRect.width) * hW
+            ty = hH * (0.5 + (cl((e.clientY - hRect.top) / hRect.height) - 0.5) * 0.7)
+            lastMove = performance.now()
+          },
+          { passive: true },
+        )
+        root.addEventListener('pointerleave', () => {
+          ptr.x = ptr.y = -9999
+        })
+        addEventListener('pointerdown', (e) => {
+          if (still || e.button > 0 || e.target.closest('a,button')) return
+          measure()
+          const x = e.clientX - mRect.left,
+            y = e.clientY - mRect.top
+          addWave(x, y, c * 0.24, 900)
+          ripples.push({ x, y, t: performance.now() })
+        })
+
+        /* ---------- loop ---------- */
+        let running = false,
+          last = 0
+        const frame = (now) => {
+          if (document.hidden) {
+            running = false
+            return
+          }
+          const n = last ? Math.max(1, Math.min(6, Math.round((now - last) / 16.7))) : 1
+          last = now
+          drawField(now)
+          if (logo) logo.frame(now, n)
+          /* spotlight: follows the pointer; drifts by itself when idle (touch, keyboard) */
+          if (now - lastMove > 3200) {
+            tx = hW * (0.5 + 0.44 * Math.sin(now / 1700))
+            ty = hH * (0.5 + 0.18 * Math.sin(now / 1100))
+          }
+          hx += (tx - hx) * Math.min(1, 0.09 * n)
+          hy += (ty - hy) * Math.min(1, 0.09 * n)
+          head.style.setProperty('--mx', hx.toFixed(1) + 'px')
+          head.style.setProperty('--my', hy.toFixed(1) + 'px')
+          requestAnimationFrame(frame)
+        }
+        const wake = () => {
+          if (!running && !document.hidden) {
+            running = true
+            last = 0
+            requestAnimationFrame(frame)
+          }
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) wake()
+        })
+
+        const refresh = () => {
+          measure()
+          hx = tx = hW * 0.82
+          hy = ty = hH / 2
+          layout()
+          if (logo) logo.resize()
+          if (still) {
+            drawField(performance.now())
+            if (logo) logo.still()
+          }
+        }
+        let rt = 0
+        addEventListener(
+          'resize',
+          () => {
+            clearTimeout(rt)
+            rt = setTimeout(refresh, 140)
+          },
+          { passive: true },
+        )
+        addEventListener('scroll', measure, { passive: true })
+
+        const start = () => {
+          refresh()
+          /* force a style flush so the hidden start state is committed, then reveal.
+       (not rAF: rAF never fires in a background tab, which would leave the text hidden) */
+          void document.body.offsetWidth
+          document.body.classList.add('ready')
+          if (logo) logo.start()
+          if (!still) wake()
+        }
+        if (document.fonts && document.fonts.ready)
+          Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]).then(start)
+        else start()
+      })()
+    </script>
+  </body>
+</html>

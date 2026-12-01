@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { SendIcon } from '@lucide/vue'
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 
+import { labelOf, notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { useBlockedFeedback } from '@/components/aapm/motion/use-blocked-feedback'
 import Button from '@/components/ui/button/Button.vue'
 import { FieldError } from '@/components/ui/field'
@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 
 import type { UserInviteValidator } from '../validators/user-invite.validator'
 
+import { userTypes } from '../data/data'
 import { userRoles } from '../data/schema'
 import { userInviteValidator } from '../validators/user-invite.validator'
 
@@ -26,6 +27,12 @@ const defaultValues: UserInviteValidator = {
 const blockedRoot = useTemplateRef<HTMLElement>('blockedRoot')
 const { submitWith } = useBlockedFeedback(blockedRoot)
 
+const INVITE_LABELS = {
+  email: 'Alamat email',
+  role: 'Peran',
+  description: 'Catatan',
+}
+
 const form = useForm({
   defaultValues,
   validators: {
@@ -33,13 +40,7 @@ const form = useForm({
     onBlur: userInviteValidator,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h(
-        'pre',
-        { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' },
-        h('code', { class: 'text-white' }, JSON.stringify(value, null, 2)),
-      ),
-    })
+    notifySubmitted(rowsOf({ ...value, role: labelOf(userTypes, value.role) }, INVITE_LABELS))
   },
 })
 const submit = submitWith(form)
@@ -79,12 +80,12 @@ const submit = submitWith(form)
             }"
           >
             <SelectTrigger class="w-full">
-              <SelectValue placeholder="Select a role" />
+              <SelectValue placeholder="Pilih peran" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem v-for="role in userRoles" :key="role" :value="role">
-                  {{ role }}
+                  {{ labelOf(userTypes, role) }}
                 </SelectItem>
               </SelectGroup>
             </SelectContent>

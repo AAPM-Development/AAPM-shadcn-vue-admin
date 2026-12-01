@@ -34,7 +34,7 @@ describe('useDataTable', () => {
       props: { columns, data },
     })
 
-    expect(wrapper.text()).toContain('Page 1 of 1')
+    expect(wrapper.text()).toContain('Halaman 1 dari 1')
     expect(wrapper.text()).not.toContain('NaN')
 
     wrapper.unmount()

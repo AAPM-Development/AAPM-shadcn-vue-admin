@@ -1,0 +1,6 @@
+/* The AAPM variables first (in a real project: @import '@aapm/theme/theme';), then Tailwind */
+@import '../../dist/aapm-theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

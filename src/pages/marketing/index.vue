@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Evaluation from '@/components/marketing/evaluation.vue'
 import Features from '@/components/marketing/features.vue'
 import Hero from '@/components/marketing/hero.vue'
 import Logos from '@/components/marketing/logos.vue'
@@ -21,9 +20,6 @@ import Setup from '@/components/marketing/setup.vue'
       <Features />
     </main>
 
-    <main class="mt-18">
-      <Evaluation />
-    </main>
     <main class="mt-18">
       <PricingPlans />
     </main>

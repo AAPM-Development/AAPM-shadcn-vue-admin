@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DownloadIcon } from '@lucide/vue'
-import { toast } from 'vue-sonner'
 
+import { notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { Modal, ModalContent, ModalDescription, ModalFooter, ModalHeader, ModalTitle, ModalTrigger } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 import { Input as FileInput } from '@/components/ui/input'
@@ -22,13 +22,11 @@ function onSubmit() {
   error.value = null
 
   if (!file.value) {
-    error.value = 'File is required'
+    error.value = 'File wajib diisi'
     return
   }
 
-  toast('You submitted the following values:', {
-    description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(file.value, null, 2))),
-  })
+  notifySubmitted(rowsOf({ file: file.value?.name }, { file: 'Nama file' }))
   isOpen.value = false
 }
 </script>

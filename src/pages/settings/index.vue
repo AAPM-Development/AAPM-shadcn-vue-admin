@@ -8,3 +8,10 @@ import SettingsLayout from './components/settings-layout.vue'
     <ProfileForm />
   </SettingsLayout>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Pengaturan'
+  icon: 'settings'
+  bottomNav: true
+</route>

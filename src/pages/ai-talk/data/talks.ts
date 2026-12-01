@@ -3,14 +3,14 @@ import type { IMessage } from '../types'
 export const exampleTalks: IMessage[] = [
   {
     role: 'system',
-    content: `Hello, I'm your smart assistant, how can I help you?`,
+    content: `Halo, saya asisten demo. Ada yang bisa saya bantu?`,
   },
   {
     role: 'user',
-    content: 'Hi, who are you?',
+    content: 'Halo, kamu siapa?',
   },
   {
     role: 'system',
-    content: `I can answer your questions, provide information, and help you solve your problems. You can ask me anything and I'll do my best to answer it.`,
+    content: `Ini demo tampilan chat. Asisten AI belum terhubung ke layanan model, jadi jawaban di sini hanya contoh.`,
   },
 ]

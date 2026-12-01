@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { BasicPage, TwoColAside, TwoColLayout } from '@/components/global-layout'
-import { settingsNavItems } from '@/constants/sidebar-data'
+
+import { settingsNavItems } from '../data/settings-nav'
 </script>
 
 <template>
   <BasicPage
-    title="Settings"
-    description="Manage your store settings."
+    title="Pengaturan"
+    description="Kelola pengaturan akun dan aplikasi Anda."
   >
     <TwoColLayout>
       <template #aside>

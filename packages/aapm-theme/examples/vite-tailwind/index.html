@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AAPM untuk Vite + Tailwind</title>
+    <link rel="stylesheet" href="./main.css" />
+  </head>
+  <body class="bg-background text-foreground font-sans">
+    <main class="aapm-container py-8">
+      <div class="aapm-split">
+        <div>
+          <p class="eyebrow text-muted-foreground">Contoh Vite + Tailwind 4</p>
+          <h1 class="font-display text-page-lg font-semibold tracking-title">Ringkasan produksi</h1>
+          <p class="mt-1 text-muted-foreground">
+            Tanpa Vue: kelas Tailwind memakai nama token AAPM (React, Svelte, Laravel, Next.js).
+          </p>
+        </div>
+        <button
+          type="button"
+          id="mode"
+          class="aapm-focus rounded-control border bg-card px-4 py-2 text-sm font-medium hover:bg-accent"
+        >
+          Mode gelap
+        </button>
+      </div>
+      <div class="aapm-grid-wrap mt-6">
+        <ul class="aapm-grid aapm-grid--fit">
+          <li class="rounded-card border bg-card p-5 shadow-card flex flex-col gap-2 min-w-0">
+            <p class="eyebrow text-muted-foreground">Produksi telur</p>
+            <p class="font-display text-3xl font-semibold numeric">6.793 kg</p>
+            <span
+              class="mt-auto inline-flex w-fit rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success"
+              >Sesuai standar</span
+            >
+          </li>
+          <li class="rounded-card border bg-card p-5 shadow-card flex flex-col gap-2 min-w-0">
+            <p class="eyebrow text-muted-foreground">Aksi</p>
+            <p class="text-sm text-muted-foreground">Catat produksi harian kandang aktif.</p>
+            <button
+              type="button"
+              class="mt-auto w-fit rounded-control bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 aapm-focus"
+            >
+              Catat produksi
+            </button>
+          </li>
+        </ul>
+      </div>
+    </main>
+    <script>
+      document.getElementById('mode').addEventListener('click', (e) => {
+        const dark = document.documentElement.classList.toggle('dark')
+        e.currentTarget.textContent = dark ? 'Mode terang' : 'Mode gelap'
+      })
+    </script>
+  </body>
+</html>

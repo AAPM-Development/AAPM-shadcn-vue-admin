@@ -155,8 +155,8 @@ export interface GradeSlice {
 
 /** Today's grading output, kg. Colors follow categorical slot order. */
 export const gradeMix: GradeSlice[] = [
-  { label: 'Grade A — besar (≥ 60 g)', value: 3_968, color: 'var(--chart-1)' },
-  { label: 'Grade B — sedang (55–59 g)', value: 1_847, color: 'var(--chart-2)' },
+  { label: 'Grade A: besar (≥ 60 g)', value: 3_968, color: 'var(--chart-1)' },
+  { label: 'Grade B: sedang (55-59 g)', value: 1_847, color: 'var(--chart-2)' },
   { label: 'Kecil (< 55 g)', value: 616, color: 'var(--chart-4)' },
   { label: 'Retak', value: 274, color: 'var(--chart-3)' },
   { label: 'Kotor', value: 137, color: 'var(--chart-5)' },
@@ -189,11 +189,11 @@ export interface FarmException {
 }
 
 export const exceptions: FarmException[] = [
-  { id: 'ex-1', tone: 'danger', icon: 'mortality', title: 'Mortalitas Kandang B3 naik', detail: '0,21% minggu ini, tiga kali rata-rata farm. Periksa ventilasi dan catatan nekropsi.', owner: 'Andi Saputra · Kepala kandang B', time: '07.15', action: 'Buka kandang' },
-  { id: 'ex-2', tone: 'warning', icon: 'feed', title: 'Jagung giling tersisa 3 hari', detail: '6,2 ton dari kebutuhan minimum 14 ton. PO pemasok belum terkonfirmasi.', owner: 'Yulia Fitri · Gudang pakan', time: '06.40', action: 'Buat PO' },
-  { id: 'ex-3', tone: 'warning', icon: 'temperature', title: 'Suhu Kandang B1 33,8 °C', detail: 'Tercatat pukul 13.40 kemarin, di atas batas 32 °C selama 2 jam.', owner: 'Andi Saputra · Kepala kandang B', time: 'Kemarin', action: 'Lihat sensor' },
+  { id: 'ex-1', tone: 'danger', icon: 'mortality', title: 'Mortalitas Kandang B3 naik', detail: '0,21% minggu ini, tiga kali rata-rata farm. Periksa ventilasi dan catatan nekropsi.', owner: 'Pengguna A · Kepala kandang B', time: '07.15', action: 'Buka kandang' },
+  { id: 'ex-2', tone: 'warning', icon: 'feed', title: 'Jagung giling tersisa 3 hari', detail: '6,2 ton dari kebutuhan minimum 14 ton. PO pemasok belum terkonfirmasi.', owner: 'Pengguna B · Gudang pakan', time: '06.40', action: 'Buat PO' },
+  { id: 'ex-3', tone: 'warning', icon: 'temperature', title: 'Suhu Kandang B1 33,8 °C', detail: 'Tercatat pukul 13.40 kemarin, di atas batas 32 °C selama 2 jam.', owner: 'Pengguna A · Kepala kandang B', time: 'Kemarin', action: 'Lihat sensor' },
   { id: 'ex-4', tone: 'info', icon: 'vaccine', title: 'Vaksinasi ND-IB Kandang A2', detail: 'Jadwal ulang besok pagi, 14.820 ekor. Pastikan stok vaksin dan tim tersedia.', owner: 'drh. Rina Marlina · Kesehatan hewan', time: 'Besok', action: 'Lihat jadwal' },
-  { id: 'ex-5', tone: 'warning', icon: 'production', title: 'HDP Kandang A4 di bawah standar', detail: '89,7% selama 2 hari, 3,1 pt di bawah standar umur 46 minggu.', owner: 'Doni Pratama · Kepala kandang A', time: '2 hari', action: 'Analisis' },
+  { id: 'ex-5', tone: 'warning', icon: 'production', title: 'HDP Kandang A4 di bawah standar', detail: '89,7% selama 2 hari, 3,1 pt di bawah standar umur 46 minggu.', owner: 'Pengguna C · Kepala kandang A', time: '2 hari', action: 'Analisis' },
 ]
 
 export interface FeedStock {
@@ -242,10 +242,10 @@ export interface RecentOrder {
 }
 
 export const recentOrders: RecentOrder[] = [
-  { id: 'SO-2611-0142', customer: 'Indogrosir Pekanbaru', city: 'Pekanbaru', qtyKg: 2_400, amount: 64_800_000, status: 'shipped', date: '04/11/2026' },
-  { id: 'SO-2611-0141', customer: 'CV Minang Pangan', city: 'Padang', qtyKg: 1_350, amount: 36_045_000, status: 'paid', date: '04/11/2026' },
-  { id: 'SO-2611-0139', customer: 'Agen Telur Rahmah', city: 'Solok', qtyKg: 780, amount: 21_138_000, status: 'due', date: '03/11/2026' },
-  { id: 'SO-2611-0137', customer: 'Toko Sinar Harapan', city: 'Bukittinggi', qtyKg: 420, amount: 11_466_000, status: 'paid', date: '03/11/2026' },
-  { id: 'SO-2611-0136', customer: 'Koperasi Peternak Lima Puluh Kota', city: 'Payakumbuh', qtyKg: 1_120, amount: 29_904_000, status: 'shipped', date: '02/11/2026' },
-  { id: 'SO-2611-0134', customer: 'UD Makmur Jaya', city: 'Batusangkar', qtyKg: 560, amount: 15_008_000, status: 'draft', date: '02/11/2026' },
+  { id: 'SO-DEMO-001', customer: 'Pelanggan Demo A', city: 'Pekanbaru', qtyKg: 2_400, amount: 64_800_000, status: 'shipped', date: '04/11/2026' },
+  { id: 'SO-DEMO-002', customer: 'Mitra Demo E', city: 'Padang', qtyKg: 1_350, amount: 36_045_000, status: 'paid', date: '04/11/2026' },
+  { id: 'SO-DEMO-003', customer: 'Pelanggan Demo B', city: 'Solok', qtyKg: 780, amount: 21_138_000, status: 'due', date: '03/11/2026' },
+  { id: 'SO-DEMO-004', customer: 'Pelanggan Demo C', city: 'Bukittinggi', qtyKg: 420, amount: 11_466_000, status: 'paid', date: '03/11/2026' },
+  { id: 'SO-DEMO-005', customer: 'Mitra Demo D', city: 'Payakumbuh', qtyKg: 1_120, amount: 29_904_000, status: 'shipped', date: '02/11/2026' },
+  { id: 'SO-DEMO-006', customer: 'UD Makmur Jaya', city: 'Batusangkar', qtyKg: 560, amount: 15_008_000, status: 'draft', date: '02/11/2026' },
 ]

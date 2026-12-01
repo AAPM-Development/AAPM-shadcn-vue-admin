@@ -51,3 +51,37 @@ html {
 [data-slot='sidebar-wrapper'] {
   --sidebar-width: var(--layout-sidebar-width, 16rem) !important;
 }
+
+/* Chosen density (UI-FND-011). DensityControl sets data-density on <html>; it wins over the
+ * automatic short-screen compaction above ("Otomatis" removes the attribute). Dense keeps every
+ * control at least 28px tall, above the 24px target floor. */
+:root[data-density='comfortable'] {
+  --spacing: 0.25rem;
+  --layout-sidebar-width: 16rem;
+  --chart-trend-height: 20rem;
+  --kpi-value-hero: 2.75rem;
+  --kpi-value-tile: 1.75rem;
+  --kpi-hero-min: 18rem;
+}
+
+:root[data-density='compact'] {
+  --spacing: 0.21875rem;
+  --layout-sidebar-width: 14rem;
+  --chart-trend-height: clamp(12rem, 38dvh, 16rem);
+  --kpi-value-hero: 2.25rem;
+  --kpi-value-tile: 1.625rem;
+  --kpi-hero-min: 16rem;
+}
+
+:root[data-density='dense'] {
+  --spacing: 0.1875rem;
+  --layout-sidebar-width: 13rem;
+  --chart-trend-height: clamp(11rem, 34dvh, 14rem);
+  --kpi-value-hero: 2rem;
+  --kpi-value-tile: 1.5rem;
+  --kpi-hero-min: 14rem;
+}
+
+:root[data-density='dense'] :is([data-slot='input'], [data-slot='button'], [data-slot='select-trigger']) {
+  min-height: 1.75rem;
+}

@@ -5,42 +5,42 @@ import { toneOf } from '@/components/aapm/tone/tones'
 export const labels = [
   {
     value: 'bug',
-    label: 'Bug',
+    label: 'Galat',
   },
   {
     value: 'feature',
-    label: 'Feature',
+    label: 'Fitur',
   },
   {
     value: 'documentation',
-    label: 'Documentation',
+    label: 'Dokumentasi',
   },
 ]
 
 export const statuses = [
   {
     value: 'backlog',
-    label: 'Backlog',
+    label: 'Antrean',
     icon: CircleHelpIcon,
   },
   {
     value: 'todo',
-    label: 'Todo',
+    label: 'Akan dikerjakan',
     icon: CircleIcon,
   },
   {
     value: 'in progress',
-    label: 'In Progress',
+    label: 'Sedang dikerjakan',
     icon: TimerOffIcon,
   },
   {
     value: 'done',
-    label: 'Done',
+    label: 'Selesai',
     icon: CircleCheckIcon,
   },
   {
     value: 'canceled',
-    label: 'Canceled',
+    label: 'Dibatalkan',
     icon: CirclePlusIcon,
   },
 ].map(s => ({ ...s, tone: toneOf('task', s.value) }))
@@ -48,17 +48,17 @@ export const statuses = [
 export const priorities = [
   {
     value: 'low',
-    label: 'Low',
+    label: 'Rendah',
     icon: ArrowDownIcon,
   },
   {
     value: 'medium',
-    label: 'Medium',
+    label: 'Sedang',
     icon: ArrowRightIcon,
   },
   {
     value: 'high',
-    label: 'High',
+    label: 'Tinggi',
     icon: ArrowUpIcon,
   },
 ].map(p => ({ ...p, tone: toneOf('priority', p.value) }))

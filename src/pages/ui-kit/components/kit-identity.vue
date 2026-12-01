@@ -15,7 +15,7 @@ import KitSection from './kit-section.vue'
 /** ERP identity & session UI extension: company chooser, MFA, session center, no-access. */
 const companies = [
   { id: 'aapm', name: 'PT Agung Abadi Putra Mandiri', role: 'Supervisor produksi', sites: 'Farm Payakumbuh · Gudang Pakan' },
-  { id: 'pakan', name: 'PT AAPM — Unit Pakan', role: 'Hanya-baca', sites: 'Mixing & gudang pakan' },
+  { id: 'pakan', name: 'PT AAPM, Unit Pakan', role: 'Hanya-baca', sites: 'Mixing & gudang pakan' },
 ]
 const company = shallowRef('aapm')
 

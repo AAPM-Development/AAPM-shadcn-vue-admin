@@ -25,13 +25,13 @@ const minutesAgo = (m: number) => now - m * 60_000
 
 // ── Kesiapan: four results + PC05 onboarding ─────────────────────────────────
 const readinessSamples: Readiness[] = [
-  { subject: 'Posting GRN-2611-0087', result: 'ready', blockers: [], satisfied: ['Periode November terbuka', 'Semua baris punya lot', 'Pemasok aktif'], evaluatedAt: minutesAgo(2), next: { label: 'Posting sekarang' } },
-  { subject: 'Koreksi GRN-2611-0086', result: 'blocked', evaluatedAt: minutesAgo(5), blockers: [
-    { code: 'PI', title: 'Faktur PI-2611-031 sudah memakai baris 2', reason: 'Baris yang sudah difakturkan tidak bisa dikoreksi langsung.', resolution: 'Batalkan tautan faktur, lalu evaluasi ulang.', source: { label: 'Buka faktur' } },
-    { code: 'LOT', title: 'Lot KL-2611-11 sudah keluar 200 kg ke mixing', reason: 'Koreksi akan membuat saldo lot negatif.', resolution: 'Catat pengembalian dari mixing terlebih dulu.' },
+  { subject: 'Posting GRN-DEMO-001', result: 'ready', blockers: [], satisfied: ['Periode November terbuka', 'Semua baris punya lot', 'Pemasok aktif'], evaluatedAt: minutesAgo(2), next: { label: 'Posting sekarang' } },
+  { subject: 'Koreksi GRN-DEMO-002', result: 'blocked', evaluatedAt: minutesAgo(5), blockers: [
+    { code: 'PI', title: 'Faktur PI-DEMO-001 sudah memakai baris 2', reason: 'Baris yang sudah difakturkan tidak bisa dikoreksi langsung.', resolution: 'Batalkan tautan faktur, lalu evaluasi ulang.', source: { label: 'Buka faktur' } },
+    { code: 'LOT', title: 'Lot KL-DEMO-001 sudah keluar 200 kg ke mixing', reason: 'Koreksi akan membuat saldo lot negatif.', resolution: 'Catat pengembalian dari mixing terlebih dulu.' },
   ], satisfied: ['Pengguna berwenang'], next: { label: 'Buka koreksi' } },
   { subject: 'Tutup siklus Flok A1-2026', result: 'incomplete', blockers: [{ code: 'REC', title: 'Rekap mortalitas minggu 52 belum diisi', reason: 'Penutupan butuh rekap lengkap sampai minggu afkir.' }], next: { label: 'Tutup siklus' } },
-  { subject: 'Pembayaran pemasok CV Minang Pangan', result: 'unknown', blockers: [], next: { label: 'Bayar' } },
+  { subject: 'Pembayaran pemasok Mitra Demo E', result: 'unknown', blockers: [], next: { label: 'Bayar' } },
 ]
 const onboarding: Readiness = {
   subject: 'Perusahaan siap posting · PT AAPM Unit Pakan',
@@ -49,19 +49,19 @@ const onboarding: Readiness = {
 // ── Aksi beralasan ───────────────────────────────────────────────────────────
 const actionStates: { label: string, availability: ActionAvailability }[] = [
   { label: 'Ajukan', availability: { state: 'available' } },
-  { label: 'Posting', availability: { state: 'disabled', reason: 'Periode Oktober sudah ditutup — pakai tanggal November.' } },
+  { label: 'Posting', availability: { state: 'disabled', reason: 'Periode Oktober sudah ditutup. Pakai tanggal November.' } },
   { label: 'Menyimpan…', availability: { state: 'loading' } },
   { label: 'Diajukan', availability: { state: 'done', note: 'menunggu review' } },
 ]
 const rows = [
-  { id: 'GRN-2611-0087', status: 'Diajukan', edit: { state: 'disabled', reason: 'Dokumen sedang direview; edit dikunci.' } as ActionAvailability },
-  { id: 'GRN-2611-0086', status: 'Terposting', edit: { state: 'disabled', reason: 'Dokumen terposting hanya bisa dikoreksi lewat alur koreksi.' } as ActionAvailability },
-  { id: 'GRN-2611-0084', status: 'Draft', edit: { state: 'available' } as ActionAvailability },
+  { id: 'GRN-DEMO-001', status: 'Diajukan', edit: { state: 'disabled', reason: 'Dokumen sedang direview; edit dikunci.' } as ActionAvailability },
+  { id: 'GRN-DEMO-002', status: 'Terposting', edit: { state: 'disabled', reason: 'Dokumen terposting hanya bisa dikoreksi lewat alur koreksi.' } as ActionAvailability },
+  { id: 'GRN-DEMO-004', status: 'Draft', edit: { state: 'available' } as ActionAvailability },
 ]
 
 // ── Keputusan & koreksi ──────────────────────────────────────────────────────
 const decision: DecisionContext = {
-  document: 'Koreksi GRN-2611-0086',
+  document: 'Koreksi GRN-DEMO-002',
   company: 'PT Agung Abadi Putra Mandiri',
   options: [
     { value: 'approve', label: 'Setujui', tone: 'approve', reasonRequired: false, effect: 'Kuantitas baris 2 menjadi 1.250,5 kg; jurnal stok disesuaikan.' },
@@ -79,11 +79,11 @@ async function submitDecision() {
     failNext = false
     throw new Error('timeout')
   }
-  notify.success('Keputusan tersimpan', { description: 'Koreksi GRN-2611-0086 disetujui.' })
+  notify.success('Keputusan tersimpan', { description: 'Koreksi GRN-DEMO-002 disetujui.' })
 }
 const correctionFields: CorrectionField[] = [
   { key: 'qty', label: 'Kuantitas baris 2', unit: 'kg', original: '1.200', kind: 'number' },
-  { key: 'lot', label: 'Lot baris 2', original: 'KL-2611-10', kind: 'text' },
+  { key: 'lot', label: 'Lot baris 2', original: 'KL-DEMO-002', kind: 'text' },
 ]
 function onCorrectionSubmit(payload: { revisions: Revision[] }) {
   notify.success('Koreksi diajukan', { description: `${payload.revisions.length} perubahan menunggu persetujuan.` })
@@ -91,25 +91,25 @@ function onCorrectionSubmit(payload: { revisions: Revision[] }) {
 
 // ── Progres, revisi, aktivitas ───────────────────────────────────────────────
 const progress = ref<ActivityEntry[]>([
-  { id: 'p1', kind: 'progress', actor: 'Andi Saputra', at: minutesAgo(180), reason: 'Vaksin ND kandang A1: 4.200 ekor' },
-  { id: 'p2', kind: 'progress', actor: 'Andi Saputra', at: minutesAgo(150), reason: 'Vaksin ND kandang A1: 4.250 ekor (hitung ulang)', corrects: 'p1' },
+  { id: 'p1', kind: 'progress', actor: 'Pengguna A', at: minutesAgo(180), reason: 'Vaksin ND kandang A1: 4.200 ekor' },
+  { id: 'p2', kind: 'progress', actor: 'Pengguna A', at: minutesAgo(150), reason: 'Vaksin ND kandang A1: 4.250 ekor (hitung ulang)', corrects: 'p1' },
 ])
 function appendProgress(entry: { note: string, corrects?: string }) {
   progress.value = [...progress.value, { id: `p${progress.value.length + 1}`, kind: 'progress', actor: 'Anda', at: Date.now(), reason: entry.note, corrects: entry.corrects }]
 }
 const revisions: Revision[] = [
-  { field: 'Kuantitas baris 2', before: '1.200 kg', after: '1.250,5 kg', reason: 'Timbang ulang di gudang pakan', actor: 'Yulia Fitri', at: minutesAgo(40), evidence: [{ label: 'Foto timbangan', href: '#revisi' }], stateBefore: 'work.completed', stateAfter: 'history.corrected' },
-  { field: 'Lot baris 2', before: 'KL-2611-10', after: 'KL-2611-11', reason: 'Label karung salah baca', actor: 'Yulia Fitri', at: minutesAgo(40) },
+  { field: 'Kuantitas baris 2', before: '1.200 kg', after: '1.250,5 kg', reason: 'Timbang ulang di gudang pakan', actor: 'Pengguna B', at: minutesAgo(40), evidence: [{ label: 'Foto timbangan', href: '#revisi' }], stateBefore: 'work.completed', stateAfter: 'history.corrected' },
+  { field: 'Lot baris 2', before: 'KL-DEMO-002', after: 'KL-DEMO-001', reason: 'Label karung salah baca', actor: 'Pengguna B', at: minutesAgo(40) },
 ]
 const activity: ActivityEntry[] = [
-  { id: 'a1', kind: 'submitted', actor: 'Yulia Fitri', role: 'Gudang pakan', at: minutesAgo(45), reason: 'Koreksi kuantitas setelah timbang ulang' },
-  { id: 'a2', kind: 'approved', actor: 'Doni Pratama', role: 'Kepala gudang', at: minutesAgo(41) },
-  { id: 'a3', kind: 'corrected', actor: 'Sistem', role: 'Posting otomatis', at: minutesAgo(40), revisions, source: { label: 'Dokumen', ref: 'GRN-2611-0086' }, correlationId: 'req_01JC9X7Q4N2V8T' },
+  { id: 'a1', kind: 'submitted', actor: 'Pengguna B', role: 'Gudang pakan', at: minutesAgo(45), reason: 'Koreksi kuantitas setelah timbang ulang' },
+  { id: 'a2', kind: 'approved', actor: 'Pengguna C', role: 'Kepala gudang', at: minutesAgo(41) },
+  { id: 'a3', kind: 'corrected', actor: 'Sistem', role: 'Posting otomatis', at: minutesAgo(40), revisions, source: { label: 'Dokumen', ref: 'GRN-DEMO-002' }, correlationId: 'req_01JC9X7Q4N2V8T' },
 ]
 
 // ── Ringkasan, terkait, entitas 360 ──────────────────────────────────────────
 const summary = [
-  { key: 'Pemasok', value: 'CV Minang Pangan' },
+  { key: 'Pemasok', value: 'Mitra Demo E' },
   { key: 'Tanggal bisnis', value: '04/11/2026' },
   { key: 'Gudang', value: 'Gudang pakan · Payakumbuh' },
   { key: 'Total berat', value: '12.000', unit: 'kg' },
@@ -117,18 +117,18 @@ const summary = [
   { key: 'Catatan', value: '' },
 ]
 const related = [
-  { label: 'Faktur pembelian', ref: 'PI-2611-031', state: 'work.completed' as const, to: '/ui-kit#terkait', meta: 'Rp 61.200.000' },
-  { label: 'Jurnal stok', ref: 'JS-2611-0412', state: 'work.completed' as const, to: '/ui-kit#terkait' },
-  { label: 'Retur ke pemasok', ref: 'RT-2611-002', state: 'work.draft' as const },
+  { label: 'Faktur pembelian', ref: 'PI-DEMO-001', state: 'work.completed' as const, to: '/ui-kit#terkait', meta: 'Rp 61.200.000' },
+  { label: 'Jurnal stok', ref: 'JS-DEMO-001', state: 'work.completed' as const, to: '/ui-kit#terkait' },
+  { label: 'Retur ke pemasok', ref: 'RT-DEMO-001', state: 'work.draft' as const },
 ]
 
 // ── Delegasi & fitur ─────────────────────────────────────────────────────────
 const approvers: Approver[] = [
-  { name: 'Rina Sari', role: 'Manajer gudang', onBehalfOf: 'Doni Pratama' },
-  { name: 'Hendra Wijaya', role: 'Kontroler keuangan' },
+  { name: 'Pengguna D', role: 'Manajer gudang', onBehalfOf: 'Pengguna C' },
+  { name: 'Pengguna E', role: 'Kontroler keuangan' },
 ]
 const delegations: Delegation[] = [
-  { delegator: 'Doni Pratama', delegate: 'Rina Sari', from: new Date('2026-11-04T00:00:00+07:00'), to: new Date('2026-11-08T00:00:00+07:00'), scope: 'Persetujuan penerimaan barang' },
+  { delegator: 'Pengguna C', delegate: 'Pengguna D', from: new Date('2026-11-04T00:00:00+07:00'), to: new Date('2026-11-08T00:00:00+07:00'), scope: 'Persetujuan penerimaan barang' },
 ]
 const features: FeatureAvailability[] = [
   { feature: 'Posting otomatis', enabled: false, reason: 'Akun persediaan belum dipetakan untuk perusahaan ini.', setting: { key: 'inventory.account', scope: 'company', to: '/settings' } },
@@ -149,7 +149,7 @@ const features: FeatureAvailability[] = [
       </div>
     </KitSection>
 
-    <KitSection id="aksi-beralasan" eyebrow="UI-FRM-008" title="Aksi beserta alasan" description="Tersedia, nonaktif dengan alasan, memuat, selesai. Tombol nonaktif tetap bisa difokus — alasannya muncul saat hover atau fokus dan dibacakan pembaca layar.">
+    <KitSection id="aksi-beralasan" eyebrow="UI-FRM-008" title="Aksi beserta alasan" description="Tersedia, nonaktif dengan alasan, memuat, selesai. Tombol nonaktif tetap bisa difokus, alasannya muncul saat hover atau fokus dan dibacakan pembaca layar.">
       <div class="flex flex-wrap gap-3">
         <ReasonedAction v-for="a in actionStates" :key="a.label" :availability="a.availability" variant="outline" @activate="notify.success(a.label)">
           {{ a.label }}
@@ -194,7 +194,7 @@ const features: FeatureAvailability[] = [
         <DecisionForm :context="decision" :submit="submitDecision" @check-status="notify.info('Status: menunggu konfirmasi server')" />
       </KitSection>
       <KitSection id="koreksi" eyebrow="UI-FRM-011" title="Form koreksi" description="Nilai semula tetap terlihat, hanya field yang berubah menjadi revisi, alasan wajib. Angka mengikuti format Indonesia; format ambigu ditolak.">
-        <CorrectionForm :fields="correctionFields" actor="Yulia Fitri" @submit="onCorrectionSubmit" />
+        <CorrectionForm :fields="correctionFields" actor="Pengguna B" @submit="onCorrectionSubmit" />
       </KitSection>
     </div>
 
@@ -212,7 +212,7 @@ const features: FeatureAvailability[] = [
     </KitSection>
 
     <div class="grid gap-4 xl:grid-cols-2">
-      <KitSection id="ringkasan" eyebrow="UI-DAT-007" title="Ringkasan record" description="Fakta key-value dengan satuan; nilai kosong ditulis —.">
+      <KitSection id="ringkasan" eyebrow="UI-DAT-007" title="Ringkasan record" description="Fakta key-value dengan satuan; nilai kosong ditulis sebagai strip (-).">
         <KeyValueList :items="summary" />
       </KitSection>
       <KitSection id="terkait" eyebrow="UI-DAT-011" title="Dokumen terkait" description="Relasi milik konsumen; komponen mendaftar, memberi status, dan menautkan.">
@@ -221,7 +221,7 @@ const features: FeatureAvailability[] = [
     </div>
 
     <KitSection id="entitas-360" eyebrow="UI-DAT-012" title="Entity 360" description="Ringkasan pemasok, lalu aktivitas, dokumen terkait, dan dokumen.">
-      <Entity360 title="CV Minang Pangan" subtitle="Pemasok jagung & dedak · Payakumbuh" state="work.completed">
+      <Entity360 title="Mitra Demo E" subtitle="Pemasok jagung & dedak · Payakumbuh" state="work.completed">
         <template #summary>
           <KeyValueList :columns="3" :items="[{ key: 'Pemasok sejak', value: '2019' }, { key: 'Penerimaan 30 hari', value: '7', unit: 'dokumen' }, { key: 'Total berat 30 hari', value: '38.250', unit: 'kg' }]" />
         </template>
@@ -235,7 +235,7 @@ const features: FeatureAvailability[] = [
     </KitSection>
 
     <div class="grid gap-4 xl:grid-cols-2">
-      <KitSection id="delegasi" eyebrow="PC09" title="Persetujuan & delegasi" description="Approver efektif dan delegasi aktif dari server. Tanpa approver berwenang, tampil pemblokir — bukan override diam-diam.">
+      <KitSection id="delegasi" eyebrow="PC09" title="Persetujuan & delegasi" description="Approver efektif dan delegasi aktif dari server. Tanpa approver berwenang, tampil pemblokir, bukan override diam-diam.">
         <ApprovalDelegation :approvers="approvers" :delegations="delegations" />
         <ApprovalDelegation :approvers="[]" />
       </KitSection>

@@ -58,7 +58,7 @@ function handleSearchInput(event: Event) {
         class="h-8 px-2 lg:px-3"
         @click="table.resetColumnFilters()"
       >
-        Reset
+        Atur ulang
         <XIcon class="size-4" />
       </Button>
     </div>
