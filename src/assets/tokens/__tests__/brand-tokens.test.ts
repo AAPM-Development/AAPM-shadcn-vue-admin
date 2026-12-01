@@ -43,7 +43,8 @@ describe('brand tokens (Ecosystem source → generated CSS)', () => {
   })
 
   it('the generated file is current', () => {
-    expect(readFileSync(GENERATED, 'utf8')).toBe(css)
+    // Line endings follow the checkout (CRLF on Windows with autocrlf); the content is what counts.
+    expect(readFileSync(GENERATED, 'utf8').replaceAll('\r\n', '\n')).toBe(css)
   })
 
   it('emits every $value of the vendored JSON under its variable', () => {

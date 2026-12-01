@@ -7,9 +7,9 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 /** ERP AuditDrawer: read-only before/after diff, actor, time, request ID (permission-gated server-side). */
 const at = new Date('2026-11-05T10:42:00+07:00')
 const changes = [
-  { field: 'Jumlah baris 2', before: '1.200 kg', after: '1.250,5 kg', actor: 'Yulia Fitri', at },
-  { field: 'Lot baris 2', before: '—', after: 'KL-2611-11', actor: 'Yulia Fitri', at },
-  { field: 'Status', before: 'Draft', after: 'Diajukan', actor: 'Yulia Fitri', at },
+  { field: 'Jumlah baris 2', before: '1.200 kg', after: '1.250,5 kg', actor: 'Pengguna B', at },
+  { field: 'Lot baris 2', before: '-', after: 'KL-DEMO-001', actor: 'Pengguna B', at },
+  { field: 'Status', before: 'Draft', after: 'Diajukan', actor: 'Pengguna B', at },
 ]
 </script>
 
@@ -23,7 +23,7 @@ const changes = [
     </SheetTrigger>
     <SheetContent side="right" class="w-full sm:max-w-md">
       <SheetHeader>
-        <SheetTitle>Riwayat audit · GRN-2611-0087</SheetTitle>
+        <SheetTitle>Riwayat audit · GRN-DEMO-001</SheetTitle>
         <SheetDescription>Hanya-baca. Perubahan dicatat server, bukan diedit di sini.</SheetDescription>
       </SheetHeader>
       <div class="grid gap-4 px-4 pb-6">
@@ -32,7 +32,7 @@ const changes = [
             <dt class="text-xs text-muted-foreground">
               Pelaku
             </dt><dd class="font-medium">
-              Yulia Fitri · Gudang pakan
+              Pengguna B · Gudang pakan
             </dd>
           </div>
           <div>

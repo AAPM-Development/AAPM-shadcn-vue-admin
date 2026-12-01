@@ -22,7 +22,7 @@ interface Line {
 
 let seq = 3
 const lines = ref<Line[]>([
-  { id: 1, item: 'Jagung giling', lot: 'JG-2611-04', qty: '6.000', unit: 'kg' },
+  { id: 1, item: 'Jagung giling', lot: 'JG-DEMO-001', qty: '6.000', unit: 'kg' },
   { id: 2, item: 'Konsentrat layer', lot: '', qty: '1.250,5', unit: 'kg' },
 ])
 const dirty = shallowRef(false)
@@ -59,7 +59,7 @@ function validate() {
     else if (!l.lot.trim())
       next[l.id] = 'Lot wajib diisi untuk bahan pakan.'
     else if (!Number.isFinite(parseQty(l.qty)) || parseQty(l.qty) <= 0)
-      next[l.id] = 'Jumlah tidak valid — gunakan format 1.250,5.'
+      next[l.id] = 'Jumlah tidak valid. Gunakan format 1.250,5.'
   }
   errors.value = next
   return Object.keys(next).length === 0
@@ -71,7 +71,7 @@ async function submit(kind: 'draft' | 'submit') {
     await shake(root.value)
     return
   }
-  saved.value = kind === 'draft' ? 'Draft tersimpan di server · 10.47' : 'Diajukan · GRN-2611-0087 menunggu verifikasi'
+  saved.value = kind === 'draft' ? 'Draft tersimpan di server · 10.47' : 'Diajukan · GRN-DEMO-001 menunggu verifikasi'
   dirty.value = false
 }
 </script>

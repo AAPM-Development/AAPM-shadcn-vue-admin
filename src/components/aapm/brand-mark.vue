@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   variant: 'icon',
   onDark: false,
-  alt: 'AAPM — PT Agung Abadi Putra Mandiri',
+  alt: 'AAPM: PT Agung Abadi Putra Mandiri',
 })
 
 const src = computed(() => ({

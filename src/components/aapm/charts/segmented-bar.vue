@@ -83,7 +83,7 @@ function hide() {
     <ul v-if="legend" class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
       <li
         v-for="(part, i) in parts" :key="part.label" tabindex="0"
-        class="-mx-1 flex min-h-6 min-w-0 max-w-full flex-wrap items-center gap-1.5 rounded-md px-1 outline-none wrap-anywhere focus-visible:ring-2 focus-visible:ring-ring"
+        class="-mx-1 flex min-h-6 min-w-0 max-w-full flex-wrap items-center gap-1.5 rounded-md px-1 aapm-focus wrap-anywhere"
         :class="active === i ? 'text-foreground' : ''"
         @pointerenter="active = i" @pointerleave="active = null" @focus="active = i" @blur="active = null"
       >

@@ -11,7 +11,7 @@ const props = defineProps<{ lines: JournalLine[] }>()
 const debit = computed(() => props.lines.reduce((s, l) => s + l.debit, 0))
 const credit = computed(() => props.lines.reduce((s, l) => s + l.credit, 0))
 const balanced = computed(() => debit.value === credit.value)
-const rp = (n: number) => (n ? formatNumber(n) : '—')
+const rp = (n: number) => (n ? formatNumber(n) : '-')
 </script>
 
 <template>
@@ -60,7 +60,7 @@ const rp = (n: number) => (n ? formatNumber(n) : '—')
     </div>
     <p class="inline-flex items-center gap-1.5 text-xs font-semibold" :class="balanced ? 'text-success' : 'text-danger'" role="status">
       <AapmIcon :name="balanced ? 'success' : 'danger'" :size="14" />
-      {{ balanced ? 'Seimbang — siap diposting' : `Tidak seimbang: selisih Rp ${formatNumber(Math.abs(debit - credit))}` }}
+      {{ balanced ? 'Seimbang: siap diposting' : `Tidak seimbang: selisih Rp ${formatNumber(Math.abs(debit - credit))}` }}
     </p>
   </div>
 </template>

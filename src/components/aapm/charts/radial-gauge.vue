@@ -55,7 +55,7 @@ const summary = computed(() => `${props.label}: ${valueLabel.value}${targetPoint
         />
       </svg>
       <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-8 pb-3 text-center" aria-hidden="true">
-        <span class="text-3xl font-semibold tracking-title numeric">{{ hasData ? format(value!) : '—' }}</span>
+        <span class="text-3xl font-semibold tracking-title numeric">{{ hasData ? format(value!) : '-' }}</span>
         <span class="text-sm text-muted-foreground">{{ hasData ? unit : 'Belum ada data' }}</span>
       </div>
     </div>
@@ -65,7 +65,7 @@ const summary = computed(() => `${props.label}: ${valueLabel.value}${targetPoint
         <span class="h-3 w-0.5 bg-chart-target" aria-hidden="true" />
         Target {{ format(target!) }} {{ unit }}
       </span>
-      <span v-if="validRange" class="text-xs text-muted-foreground numeric">Skala {{ format(min) }}–{{ format(max) }} {{ unit }}</span>
+      <span v-if="validRange" class="text-xs text-muted-foreground numeric">Skala {{ format(min) }}-{{ format(max) }} {{ unit }}</span>
       <span v-else class="text-xs text-muted-foreground">Rentang skala belum valid.</span>
     </figcaption>
   </figure>

@@ -17,7 +17,7 @@ const props = withDefaults(defineProps<{
   /** Headline. Use " / " to split it into phrases (each phrase is one line, like the landing page). */
   words: string
   eyebrow?: string
-  size?: 'panel' | 'banner'
+  size?: 'panel' | 'banner' | 'toast'
   /** Auth identity: replace the headline with a centred official product lockup. */
   identity?: boolean
 }>(), {
@@ -285,6 +285,34 @@ onMounted(() => {
   left: 82%;
   top: 55%;
   width: max(44cqw, 22rem);
+}
+/* Toast size: a compact strip on a toast card. Same egg and words, scaled to the strip. */
+[data-aapm-bumper][data-size='toast'] {
+  container-type: inline-size;
+  min-height: 3rem;
+  border-radius: 0;
+}
+[data-aapm-bumper][data-size='toast'] .aapm-bumper-copy {
+  grid-template-rows: 1fr;
+  padding: 0.5rem 0.875rem;
+}
+[data-aapm-bumper][data-size='toast'] .aapm-bumper-center {
+  align-content: center;
+  gap: 0.25rem;
+  max-width: 64cqw;
+}
+[data-aapm-bumper][data-size='toast'] .aapm-bumper-words {
+  font-size: 1rem;
+  line-height: 1.15;
+}
+[data-aapm-bumper][data-size='toast'] .aapm-phrase {
+  justify-content: flex-start;
+}
+[data-aapm-bumper][data-size='toast'] .aapm-orb {
+  --x: 0cqw;
+  left: 86%;
+  top: 56%;
+  width: max(32cqw, 5rem);
 }
 @media (max-width: 40rem) {
   [data-aapm-bumper][data-size='banner'] .aapm-bumper-center {

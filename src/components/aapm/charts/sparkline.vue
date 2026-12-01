@@ -182,14 +182,14 @@ function onMove(event: PointerEvent) {
       />
     </svg>
     <ChartTooltip v-if="hoverPoint" :x="hoverPoint.x" :y="hoverPoint.y" :visible="hover !== null">
-      <div class="text-[11px] text-muted-foreground">
+      <div class="text-micro text-muted-foreground">
         {{ labels[hover!] ?? '' }}
       </div>
       <div class="flex items-baseline gap-1">
         <span class="text-sm font-semibold numeric">{{ format(values[hover!]) }}</span>
         <span v-if="unit" class="text-muted-foreground">{{ unit }}</span>
       </div>
-      <div v-if="change" class="text-[11px] text-muted-foreground numeric">
+      <div v-if="change" class="text-micro text-muted-foreground numeric">
         {{ change }} vs {{ compareLabel }}
       </div>
     </ChartTooltip>

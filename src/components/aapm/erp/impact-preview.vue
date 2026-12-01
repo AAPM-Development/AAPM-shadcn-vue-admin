@@ -13,7 +13,7 @@ defineProps<{ impacts: Impact[] }>()
   <div class="grid gap-2">
     <p class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
       <AapmIcon name="info" :size="13" />
-      Pratinjau — dihitung ulang server saat diposting.
+      Pratinjau: dihitung ulang server saat diposting.
     </p>
     <ul class="grid gap-2">
       <li v-for="i in impacts" :key="i.label" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_repeat(3,auto)]">

@@ -71,7 +71,7 @@ function navigate(event: KeyboardEvent) {
   <figure data-aapm-small-multiples class="grid min-w-0 gap-4" :aria-label="label">
     <figcaption class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
       <span class="wrap-anywhere">{{ label }} · {{ period(active) }}</span>
-      <span class="numeric">Skala bersama {{ format(domain[0]) }}–{{ format(domain[1]) }} {{ unit }}</span>
+      <span class="numeric">Skala bersama {{ format(domain[0]) }}-{{ format(domain[1]) }} {{ unit }}</span>
       <span v-if="targetY !== null" class="flex items-center gap-1.5"><span class="w-4 border-t border-dashed border-chart-target" aria-hidden="true" />Target {{ format(target!) }} {{ unit }}</span>
     </figcaption>
     <p v-if="!items.length" class="rounded-lg bg-muted p-5 text-sm text-muted-foreground">
@@ -81,7 +81,7 @@ function navigate(event: KeyboardEvent) {
     <div v-else class="aapm-multiples-grid" data-audit-ignore="grid-empty-tracks">
       <button
         v-for="item in items" :key="item.id" type="button"
-        class="aapm-multiple group grid min-w-0 content-start gap-2 rounded-lg bg-background/70 p-3 text-left ring-1 ring-border transition-colors duration-150 ease-aapm hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        class="aapm-multiple group grid min-w-0 content-start gap-2 rounded-lg bg-background/70 p-3 text-left outline outline-1 -outline-offset-1 outline-border transition-colors duration-150 ease-aapm hover:bg-muted aapm-focus"
         :aria-label="`${item.label}, ${period(active)}: ${readout(item)}. Gunakan panah kiri atau kanan untuk membaca periode.`"
         @pointermove="move" @pointerdown="move" @pointerleave="selected = null" @blur="selected = null" @keydown="navigate"
       >
@@ -107,10 +107,10 @@ function navigate(event: KeyboardEvent) {
       Arahkan pointer atau fokuskan kartu, lalu gunakan ← → untuk membaca hari yang sama di semua kandang.
     </p>
     <details v-if="items.length" class="min-w-0 text-sm">
-      <summary class="w-fit cursor-pointer rounded-md py-2 font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+      <summary class="w-fit cursor-pointer rounded-md py-2 font-medium underline underline-offset-4 aapm-focus">
         Lihat tabel data
       </summary>
-      <div role="region" :aria-label="`Tabel ${label}`" tabindex="0" class="mt-2 max-w-full overflow-x-auto rounded-lg border focus-visible:outline-2 focus-visible:outline-ring">
+      <div role="region" :aria-label="`Tabel ${label}`" tabindex="0" class="mt-2 max-w-full overflow-x-auto rounded-lg border aapm-focus">
         <table class="w-full text-xs numeric">
           <caption class="sr-only">
             {{ label }} ({{ unit }})
@@ -129,7 +129,7 @@ function navigate(event: KeyboardEvent) {
               <th scope="row" class="p-3 text-left font-normal">
                 {{ period(index) }}
               </th><td v-for="item in items" :key="item.id" class="p-3 text-right">
-                {{ item.values[index] !== null && Number.isFinite(item.values[index]) ? format(item.values[index]!) : '—' }}
+                {{ item.values[index] !== null && Number.isFinite(item.values[index]) ? format(item.values[index]!) : '-' }}
               </td>
             </tr>
           </tbody>
