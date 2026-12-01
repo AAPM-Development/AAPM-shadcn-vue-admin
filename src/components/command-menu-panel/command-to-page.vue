@@ -1,51 +1,30 @@
 <script setup lang="ts">
+import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import { useShell } from '@/components/aapm/shell/shell-state'
 import { CommandGroup, CommandItem } from '@/components/ui/command'
-import { navData, otherPages } from '@/constants/sidebar-data'
+import { flattenNav } from '@/lib/navigation'
 
-import type { NavGroup, NavItem } from '../app-sidebar/types'
+/**
+ * Pages in the command menu (⌘K). Same permission-filtered links as the sidebar, so the palette
+ * never offers a page the user cannot open; external links stay in the sidebar.
+ */
+const emit = defineEmits<{ click: [] }>()
 
-import CommandItemHasIcon from './command-item-has-icon.vue'
+const shell = useShell()
+const pages = computed(() => flattenNav(shell.nav.value).filter(l => !l.external))
 
-const emit = defineEmits<{
-  click: []
-}>()
-
-function getFlatNavItems(navData: NavGroup[]): NavItem[] {
-  const flatItems: NavItem[] = []
-  navData.forEach((group) => {
-    group.items.forEach((item) => {
-      if (item.items) {
-        flatItems.push(...getFlatNavItems([item as unknown as NavGroup]))
-      }
-      else {
-        flatItems.push(item)
-      }
-    })
-  })
-  return flatItems
-}
-
-const commands = getFlatNavItems([...navData, ...otherPages])
-
-const router = useRouter()
-const route = useRoute()
-function commandItemClick(url: string) {
+function go(to: string) {
   emit('click')
-  if (route.fullPath !== url) {
-    router.push(url)
-  }
+  if (shell.path.value !== to)
+    shell.navigate(to)
 }
 </script>
 
 <template>
-  <CommandGroup heading="Pages">
-    <CommandItem
-      v-for="command in commands"
-      :key="command.title"
-      :value="command.title"
-      @click="commandItemClick(command.url!)"
-    >
-      <CommandItemHasIcon :name="command.title" :icon="command.icon" />
+  <CommandGroup heading="Halaman">
+    <CommandItem v-for="page in pages" :key="page.to" :value="page.label" @click="go(page.to)">
+      <AapmIcon :name="page.icon ?? 'view'" :size="16" />
+      {{ page.label }}
     </CommandItem>
   </CommandGroup>
 </template>

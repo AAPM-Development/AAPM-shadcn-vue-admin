@@ -13,7 +13,7 @@ describe('record patterns', () => {
     const w = mount(KeyValueList, { props: { items: [{ key: 'Berat', value: '1.250,5', unit: 'kg' }, { key: 'Lot', value: '' }] } })
     expect(w.find('dl').exists()).toBe(true)
     const dd = w.findAll('dd').map(d => d.text())
-    expect(dd).toEqual(['1.250,5 kg', '—'])
+    expect(dd).toEqual(['1.250,5 kg', '-'])
     expect(w.findAll('dt').map(d => d.text())).toEqual(['Berat', 'Lot'])
   })
 
@@ -22,10 +22,10 @@ describe('record patterns', () => {
   })
 
   it('related objects link and show state', () => {
-    const w = mount(RelatedObjects, { props: { items: [{ label: 'Faktur pembelian', ref: 'PI-2611-031', state: 'history.withdrawn', to: '/ui-kit#terkait' }] }, global: { stubs } })
+    const w = mount(RelatedObjects, { props: { items: [{ label: 'Faktur pembelian', ref: 'PI-DEMO-001', state: 'history.withdrawn', to: '/ui-kit#terkait' }] }, global: { stubs } })
     expect(w.get('a').attributes('href')).toBe('/ui-kit#terkait')
     expect(w.find('[data-semantic-state="history.withdrawn"]').exists()).toBe(true)
-    expect(w.text()).toContain('PI-2611-031')
+    expect(w.text()).toContain('PI-DEMO-001')
   })
 
   it('empty related objects renders its empty state', () => {
@@ -33,8 +33,8 @@ describe('record patterns', () => {
   })
 
   it('entity 360 renders summary and tabs with per-slot empty states', () => {
-    const w = mount(Entity360, { props: { title: 'CV Minang Pangan', subtitle: 'Pemasok jagung', state: 'work.completed' }, slots: { summary: '<p>Ringkasan pemasok</p>' }, attachTo: document.body })
-    expect(w.text()).toContain('CV Minang Pangan')
+    const w = mount(Entity360, { props: { title: 'Mitra Demo E', subtitle: 'Pemasok jagung', state: 'work.completed' }, slots: { summary: '<p>Ringkasan pemasok</p>' }, attachTo: document.body })
+    expect(w.text()).toContain('Mitra Demo E')
     expect(w.text()).toContain('Ringkasan pemasok')
     expect(w.findAll('[data-slot="tabs-trigger"]').map(t => t.text())).toEqual(['Aktivitas', 'Terkait', 'Dokumen'])
     expect(w.text()).toContain('Belum ada aktivitas')

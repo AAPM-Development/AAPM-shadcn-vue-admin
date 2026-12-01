@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button'
 const sessions = ref([
   { id: 's1', client: 'Chrome · Windows', place: 'Payakumbuh', company: 'PT Agung Abadi Putra Mandiri', last: 'Aktif sekarang', expires: 'Berakhir 05/11/2026 18.00', current: true },
   { id: 's2', client: 'Aplikasi Farm · Android', place: 'Kandang B', company: 'PT Agung Abadi Putra Mandiri', last: '12 menit lalu', expires: 'Berakhir 06/11/2026 06.00', current: false },
-  { id: 's3', client: 'Edge · Windows', place: 'Bukittinggi', company: 'PT AAPM — Unit Pakan', last: 'Kemarin 16.20', expires: 'Berakhir 05/11/2026 16.20', current: false },
+  { id: 's3', client: 'Edge · Windows', place: 'Bukittinggi', company: 'PT AAPM, Unit Pakan', last: 'Kemarin 16.20', expires: 'Berakhir 05/11/2026 16.20', current: false },
 ])
 
 function revoke(id: string) {

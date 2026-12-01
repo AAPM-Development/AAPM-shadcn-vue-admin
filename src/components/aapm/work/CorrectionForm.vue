@@ -27,7 +27,7 @@ const reasonId = useId()
 const withUnit = (value: string, unit?: string) => (unit ? `${value} ${unit}` : value)
 const errors = computed(() => Object.fromEntries(props.fields
   .filter(f => f.kind === 'number' && parseNumberId(values[f.key] ?? '') === null)
-  .map(f => [f.key, 'Format angka tidak jelas — tulis seperti 1.250,5'])))
+  .map(f => [f.key, 'Format angka tidak jelas. Tulis seperti 1.250,5'])))
 
 const revisions = computed<Revision[]>(() => props.fields.flatMap((f) => {
   const current = values[f.key] ?? ''

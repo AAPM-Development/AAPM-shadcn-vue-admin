@@ -27,7 +27,7 @@ const day = (d: Date | number) => new Date(d).toLocaleDateString('id-ID', { day:
         <AapmIcon name="userCheck" :size="16" class="mt-0.5 shrink-0 text-(--tone-fg)" />
         <p class="min-w-0 wrap-anywhere">
           <span class="font-semibold">{{ d.delegator }}</span> mendelegasikan ke <span class="font-semibold">{{ d.delegate }}</span>
-          · {{ d.scope }} · {{ day(d.from) }} – {{ day(d.to) }}
+          · {{ d.scope }} · {{ day(d.from) }} - {{ day(d.to) }}
         </p>
       </li>
     </ul>

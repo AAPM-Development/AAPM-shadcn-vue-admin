@@ -8,10 +8,10 @@ import BlockerList from '../BlockerList.vue'
 import ReadinessReview from '../ReadinessReview.vue'
 
 const blockers = [
-  { code: 'PI', title: 'Faktur PI-2611-031 sudah memakai baris 2', reason: 'Baris yang sudah difakturkan tidak bisa dikoreksi.', resolution: 'Batalkan tautan faktur', source: { label: 'Buka faktur', intent: 'open-pi' } },
+  { code: 'PI', title: 'Faktur PI-DEMO-001 sudah memakai baris 2', reason: 'Baris yang sudah difakturkan tidak bisa dikoreksi.', resolution: 'Batalkan tautan faktur', source: { label: 'Buka faktur', intent: 'open-pi' } },
   { code: 'PER', title: 'Periode Oktober sudah ditutup', reason: 'Tanggal bisnis berada di periode tertutup.' },
 ]
-const base: Readiness = { subject: 'Koreksi GRN-2611-0086', result: 'blocked', blockers, satisfied: ['Stok lot cukup', 'Pengguna berwenang'], next: { label: 'Buka koreksi', intent: 'open' } }
+const base: Readiness = { subject: 'Koreksi GRN-DEMO-002', result: 'blocked', blockers, satisfied: ['Stok lot cukup', 'Pengguna berwenang'], next: { label: 'Buka koreksi', intent: 'open' } }
 
 describe('blockerList / ReadinessReview', () => {
   afterEach(() => {
@@ -44,7 +44,7 @@ describe('blockerList / ReadinessReview', () => {
     const w = mount(ReadinessReview, { props: { readiness: base }, attachTo: document.body })
     expect(w.text()).toContain('Terblokir (2)')
     expect(w.find('[data-semantic-state="work.blocked"]').exists()).toBe(true)
-    expect(w.text()).toContain('Koreksi GRN-2611-0086')
+    expect(w.text()).toContain('Koreksi GRN-DEMO-002')
   })
 
   it('next is available only when ready', async () => {

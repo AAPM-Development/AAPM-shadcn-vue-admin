@@ -8,7 +8,7 @@ import type { DecisionContext } from '@/design-system/contracts'
 import DecisionForm from '../DecisionForm.vue'
 
 const context: DecisionContext = {
-  document: 'Koreksi GRN-2611-0086',
+  document: 'Koreksi GRN-DEMO-002',
   company: 'PT Agung Abadi Putra Mandiri',
   options: [
     { value: 'approve', label: 'Setujui', tone: 'approve', reasonRequired: false, effect: 'Kuantitas baris 2 menjadi 1.250,5 kg dan jurnal stok disesuaikan.' },
@@ -46,7 +46,7 @@ describe('decisionForm', () => {
     button('Lanjutkan').click()
     await flushPromises()
     const dialog = body().querySelector('[role="alertdialog"]')!
-    expect(dialog.textContent).toContain('Koreksi GRN-2611-0086')
+    expect(dialog.textContent).toContain('Koreksi GRN-DEMO-002')
     expect(dialog.textContent).toContain('PT Agung Abadi Putra Mandiri')
     expect(dialog.textContent).toContain('1.250,5 kg')
   })

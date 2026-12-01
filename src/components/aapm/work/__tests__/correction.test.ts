@@ -8,9 +8,9 @@ import CorrectionForm from '../CorrectionForm.vue'
 
 const fields: CorrectionField[] = [
   { key: 'qty', label: 'Kuantitas baris 2', unit: 'kg', original: '1.200', kind: 'number' },
-  { key: 'lot', label: 'Lot baris 2', original: 'KL-2611-10', kind: 'text' },
+  { key: 'lot', label: 'Lot baris 2', original: 'KL-DEMO-002', kind: 'text' },
 ]
-const mountForm = () => mount(CorrectionForm, { props: { fields, actor: 'Yulia Fitri' }, attachTo: document.body })
+const mountForm = () => mount(CorrectionForm, { props: { fields, actor: 'Pengguna B' }, attachTo: document.body })
 const submitAction = () => document.body.querySelector('[data-availability]') as HTMLButtonElement
 const reasonOf = () => document.getElementById(submitAction().getAttribute('aria-describedby') ?? '')?.textContent
 
@@ -81,7 +81,7 @@ describe('correctionForm submit path', () => {
     document.body.innerHTML = ''
   })
   it('one click submits exactly once', async () => {
-    const w = mount(CorrectionForm, { props: { fields, actor: 'Yulia Fitri' }, attachTo: document.body })
+    const w = mount(CorrectionForm, { props: { fields, actor: 'Pengguna B' }, attachTo: document.body })
     await w.get('input[name="qty"]').setValue('1.250,5')
     await w.get('textarea').setValue('Timbang ulang')
     ;(document.body.querySelector('[data-availability]') as HTMLButtonElement).click()

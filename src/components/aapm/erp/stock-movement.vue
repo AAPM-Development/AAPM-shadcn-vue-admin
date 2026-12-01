@@ -63,7 +63,7 @@ const negative = computed(() => rows.value.some(r => r.balance < 0))
       </Table>
     </div>
     <p v-if="negative" role="alert" class="text-xs font-semibold text-danger">
-      Saldo negatif terdeteksi — posting diblokir sampai mutasi dikoreksi.
+      Saldo negatif terdeteksi. Posting diblokir sampai mutasi dikoreksi.
     </p>
   </div>
 </template>

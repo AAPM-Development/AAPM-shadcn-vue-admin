@@ -53,7 +53,7 @@ const nextAvailability = computed<ActionAvailability>(() => {
   if (pending.value)
     return { state: 'loading' }
   if (outcome.value === 'unknown')
-    return { state: 'disabled', reason: 'Cek status dulu — hasil sebelumnya belum pasti' }
+    return { state: 'disabled', reason: 'Cek status dulu. Hasil sebelumnya belum pasti' }
   if (outcome.value === 'saved')
     return { state: 'done' }
   return option.value ? { state: 'available' } : { state: 'disabled', reason: 'Pilih keputusan dulu' }
@@ -142,7 +142,7 @@ function retry() {
         Hasil belum pasti
       </p>
       <p class="text-muted-foreground">
-        Server tidak memberi jawaban. Keputusan mungkin sudah tersimpan — cek statusnya sebelum mencoba lagi.
+        Server tidak memberi jawaban. Keputusan mungkin sudah tersimpan. Cek statusnya sebelum mencoba lagi.
       </p>
       <div class="flex flex-wrap gap-2">
         <Button size="sm" variant="outline" :class="wrapButtonClass('sm')" @click="emit('checkStatus')">
@@ -157,7 +157,7 @@ function retry() {
     <AlertDialog :open="confirming" @update:open="(open) => { if (!open && !pending) confirming = false }">
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{{ option?.label }} — {{ context.document }}</AlertDialogTitle>
+          <AlertDialogTitle>{{ option?.label }}: {{ context.document }}</AlertDialogTitle>
           <AlertDialogDescription>
             {{ context.company }}. {{ option?.effect }}
           </AlertDialogDescription>
