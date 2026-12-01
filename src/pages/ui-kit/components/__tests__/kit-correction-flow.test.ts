@@ -25,7 +25,7 @@ describe('alur koreksi penerimaan barang', () => {
 
     const open = () => button('Buka koreksi')
     expect(open().getAttribute('aria-disabled')).toBe('true')
-    expect(document.getElementById(open().getAttribute('aria-describedby')!)?.textContent).toContain('Faktur pembelian PI-2611-031 sudah memakai baris 2')
+    expect(document.getElementById(open().getAttribute('aria-describedby')!)?.textContent).toContain('Faktur pembelian PI-DEMO-001 sudah memakai baris 2')
 
     button('Batalkan tautan faktur').click()
     await nextTick()

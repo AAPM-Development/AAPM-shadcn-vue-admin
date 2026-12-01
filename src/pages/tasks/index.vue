@@ -6,7 +6,7 @@ import type { DataTableToolbarFilter } from '@/components/data-table'
 import { DataTable, DataTableBulkActions, DataTableToolbar } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
 import { Button } from '@/components/ui/button'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import { columns } from './components/columns'
 import TaskCreate from './components/task-create.vue'
@@ -19,7 +19,7 @@ const taskDeleteBatchOpen = shallowRef(false)
 
 const filters = [
   { column: 'status', title: 'Status', options: statuses },
-  { column: 'priority', title: 'Priority', options: priorities },
+  { column: 'priority', title: 'Prioritas', options: priorities },
 ] satisfies DataTableToolbarFilter[]
 </script>
 
@@ -39,30 +39,32 @@ const filters = [
           :table="table"
           :filters="filters"
           search-column="title"
-          search-placeholder="Filter tasks..."
+          search-placeholder="Filter tugas..."
         />
       </template>
 
       <template #bulk-actions="{ table }">
-        <DataTableBulkActions entity-name="task" :table="table">
-          <Tooltip>
-            <TooltipTrigger as-child>
-              <Button
-                variant="destructive"
-                size="icon"
-                class="size-8"
-                aria-label="Delete selected tasks"
-                title="Delete selected tasks"
-                @click="taskDeleteBatchOpen = true"
-              >
-                <Trash2Icon />
-                <span class="sr-only">Delete selected tasks</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>Delete selected tasks</p>
-            </TooltipContent>
-          </Tooltip>
+        <DataTableBulkActions entity-name="tugas" :table="table">
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger as-child>
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  class="size-8"
+                  aria-label="Hapus tugas terpilih"
+                  title="Hapus tugas terpilih"
+                  @click="taskDeleteBatchOpen = true"
+                >
+                  <Trash2Icon />
+                  <span class="sr-only">Hapus tugas terpilih</span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Hapus tugas terpilih</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
 
           <TaskDeleteBatch
             v-model:open="taskDeleteBatchOpen"
@@ -73,3 +75,11 @@ const filters = [
     </DataTable>
   </BasicPage>
 </template>
+
+<route lang="yaml">
+meta:
+  title: 'Tugas'
+  icon: 'tasks'
+  permission: 'tasks.view'
+  bottomNav: true
+</route>

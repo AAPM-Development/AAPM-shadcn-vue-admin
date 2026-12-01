@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { toast } from 'vue-sonner'
-
+import { notify } from '@/components/aapm/feedback/notify'
 import { ModalClose, ModalDescription, ModalFooter, ModalHeader, ModalTitle } from '@/components/prop-ui/modal'
 import { Button } from '@/components/ui/button'
 
@@ -11,9 +10,7 @@ const props = defineProps<{
 }>()
 
 function handleRemove() {
-  toast(`The following task has been deleted:`, {
-    description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(props.task, null, 2))),
-  })
+  notify.success('Tugas dihapus', { description: props.task.title })
 }
 </script>
 

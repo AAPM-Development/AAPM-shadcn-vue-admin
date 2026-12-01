@@ -15,14 +15,14 @@ export const columns: DataTableColumnDef<Task>[] = [
   createSelectColumn<Task>(),
   {
     accessorKey: 'id',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Task' }),
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Tugas' }),
     cell: ({ row }) => h('div', { class: 'w-20' }, row.getValue('id')),
     enableSorting: false,
     enableHiding: false,
   },
   {
     accessorKey: 'title',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Title' }),
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Judul' }),
 
     cell: ({ row }) => {
       const label = labels.find(label => label.value === row.original.label)
@@ -51,7 +51,7 @@ export const columns: DataTableColumnDef<Task>[] = [
   },
   {
     accessorKey: 'priority',
-    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Priority' }),
+    header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Prioritas' }),
     cell: ({ row }) => {
       const priority = priorities.find(
         priority => priority.value === row.getValue('priority'),

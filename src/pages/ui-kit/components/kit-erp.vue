@@ -34,13 +34,13 @@ const state = shallowRef<RegionState>('loading')
   <KitSection id="dokumen" eyebrow="DocumentHeader + TransactionForm" title="Penerimaan barang (pilot ERP)" description="Identitas dokumen, konteks perusahaan, status, sumber, lalu editor baris: tambah/hapus baris mengalir, error per baris, total dan dampak stok terlihat, draft terpisah dari ajukan. Ajukan dengan isian kosong untuk melihat getar.">
     <DocumentHeader
       doc-type="Penerimaan barang"
-      doc-no="GRN-2611-0087"
+      doc-no="GRN-DEMO-001"
       status="draft"
       company="PT Agung Abadi Putra Mandiri"
       site="Gudang Pakan · Payakumbuh"
       business-date="05/11/2026"
-      created-by="Yulia Fitri"
-      :source="{ label: 'Dari PO', ref: 'PO-2610-0311' }"
+      created-by="Pengguna B"
+      :source="{ label: 'Dari PO', ref: 'PO-DEMO-001' }"
     />
     <ReceiptLineEditor />
     <div class="flex justify-end">
@@ -52,11 +52,11 @@ const state = shallowRef<RegionState>('loading')
     <ApprovalTimeline
       terminal="Terposting · dokumen terkunci, koreksi hanya lewat pembalikan"
       :events="[
-        { id: 'e1', action: 'created', actor: 'Yulia Fitri', role: 'Gudang pakan', at: '05/11/2026 10.31 WIB' },
-        { id: 'e2', action: 'submitted', actor: 'Yulia Fitri', role: 'Gudang pakan', at: '05/11/2026 10.42 WIB', attachments: 2 },
-        { id: 'e3', action: 'returned', actor: 'Doni Pratama', role: 'Kepala gudang', at: '05/11/2026 11.05 WIB', reason: 'Lot baris 2 belum sesuai label karung.' },
-        { id: 'e4', action: 'submitted', actor: 'Yulia Fitri', role: 'Gudang pakan', at: '05/11/2026 11.20 WIB' },
-        { id: 'e5', action: 'approved', actor: 'Doni Pratama', role: 'Kepala gudang', at: '05/11/2026 11.34 WIB' },
+        { id: 'e1', action: 'created', actor: 'Pengguna B', role: 'Gudang pakan', at: '05/11/2026 10.31 WIB' },
+        { id: 'e2', action: 'submitted', actor: 'Pengguna B', role: 'Gudang pakan', at: '05/11/2026 10.42 WIB', attachments: 2 },
+        { id: 'e3', action: 'returned', actor: 'Pengguna C', role: 'Kepala gudang', at: '05/11/2026 11.05 WIB', reason: 'Lot baris 2 belum sesuai label karung.' },
+        { id: 'e4', action: 'submitted', actor: 'Pengguna B', role: 'Gudang pakan', at: '05/11/2026 11.20 WIB' },
+        { id: 'e5', action: 'approved', actor: 'Pengguna C', role: 'Kepala gudang', at: '05/11/2026 11.34 WIB' },
         { id: 'e6', action: 'posted', actor: 'Sistem', role: 'Posting otomatis', at: '05/11/2026 11.34 WIB' },
       ]"
     />
@@ -70,9 +70,9 @@ const state = shallowRef<RegionState>('loading')
       <StockMovement
         item="Jagung giling" warehouse="Gudang Pakan" unit="kg" :opening="2400"
         :movements="[
-          { id: 'm1', date: '03/11', doc: 'GRN-2611-0083', type: 'Penerimaan', lot: 'JG-2611-01', qty: 9800 },
-          { id: 'm2', date: '04/11', doc: 'MIX-2611-0042', type: 'Pemakaian mixing', lot: 'JG-2611-01', qty: -3600 },
-          { id: 'm3', date: '05/11', doc: 'MIX-2611-0043', type: 'Pemakaian mixing', lot: 'JG-2611-01', qty: -2400 },
+          { id: 'm1', date: '03/11', doc: 'GRN-DEMO-005', type: 'Penerimaan', lot: 'JG-DEMO-002', qty: 9800 },
+          { id: 'm2', date: '04/11', doc: 'MIX-DEMO-001', type: 'Pemakaian mixing', lot: 'JG-DEMO-002', qty: -3600 },
+          { id: 'm3', date: '05/11', doc: 'MIX-DEMO-002', type: 'Pemakaian mixing', lot: 'JG-DEMO-002', qty: -2400 },
         ]"
       />
     </KitSection>
@@ -81,7 +81,7 @@ const state = shallowRef<RegionState>('loading')
         :lines="[
           { account: '1-1410', name: 'Persediaan bahan pakan', debit: 38427650, credit: 0 },
           { account: '1-1150', name: 'PPN masukan', debit: 4227041, credit: 0 },
-          { account: '2-1100', name: 'Utang usaha · CV Minang Pangan', debit: 0, credit: 42654691 },
+          { account: '2-1100', name: 'Utang usaha · Mitra Demo E', debit: 0, credit: 42654691 },
         ]"
       />
     </KitSection>

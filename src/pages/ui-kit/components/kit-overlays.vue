@@ -77,13 +77,13 @@ const loading = shallowRef(true)
         </TabsList>
       </div>
       <TabsContent value="ringkasan" class="pt-3 text-sm text-muted-foreground">
-        GRN-2611-0087 · 2 baris · 7.250,5 kg bahan pakan dari CV Minang Pangan.
+        GRN-DEMO-001 · 2 baris · 7.250,5 kg bahan pakan dari Mitra Demo E.
       </TabsContent>
       <TabsContent value="baris" class="pt-3 text-sm text-muted-foreground">
-        Jagung giling 6.000 kg (JG-2611-04) dan konsentrat layer 1.250,5 kg (KL-2611-11).
+        Jagung giling 6.000 kg (JG-DEMO-001) dan konsentrat layer 1.250,5 kg (KL-DEMO-001).
       </TabsContent>
       <TabsContent value="riwayat" class="pt-3 text-sm text-muted-foreground">
-        Dibuat Yulia Fitri 10.31 · Diajukan 10.42 · Menunggu verifikasi gudang.
+        Dibuat Pengguna B 10.31 · Diajukan 10.42 · Menunggu verifikasi gudang.
       </TabsContent>
     </Tabs>
 
@@ -118,7 +118,7 @@ const loading = shallowRef(true)
             </div>
             <div class="grid gap-1.5">
               <Label for="f-lot">Lot</Label>
-              <Input id="f-lot" placeholder="Contoh: JG-2611" class="font-mono" />
+              <Input id="f-lot" placeholder="Contoh: LOT-DEMO-001" class="font-mono" />
             </div>
           </div>
         </CollapsibleContent>
@@ -167,14 +167,14 @@ const loading = shallowRef(true)
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Posting GRN-2611-0087?</AlertDialogTitle>
+            <AlertDialogTitle>Posting GRN-DEMO-001?</AlertDialogTitle>
             <AlertDialogDescription>
-              PT Agung Abadi Putra Mandiri · Gudang Pakan. Stok bahan pakan bertambah 7.250,5 kg dan dokumen tidak bisa diubah lagi — hanya bisa dibalik.
+              PT Agung Abadi Putra Mandiri · Gudang Pakan. Stok bahan pakan bertambah 7.250,5 kg dan dokumen tidak bisa diubah lagi, hanya bisa dibalik.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Batal</AlertDialogCancel>
-            <AlertDialogAction @click="notify.success('Diposting', { description: 'GRN-2611-0087 · stok diperbarui.' })">
+            <AlertDialogAction @click="notify.success('Diposting', { description: 'GRN-DEMO-001 · stok diperbarui.' })">
               Posting
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -211,7 +211,7 @@ const loading = shallowRef(true)
             Hen-day (HD)
           </p>
           <p class="mt-1 text-muted-foreground">
-            Telur hari ini ÷ populasi hidup hari ini × 100. Tidak dijumlahkan antar kandang — diagregasi dari pembilang dan penyebut.
+            Telur hari ini ÷ populasi hidup hari ini × 100. Tidak dijumlahkan antar kandang, diagregasi dari pembilang dan penyebut.
           </p>
         </PopoverContent>
       </Popover>
@@ -321,10 +321,10 @@ const loading = shallowRef(true)
 
         <ContextMenu>
           <ContextMenuTrigger class="grid min-h-36 place-items-center rounded-lg border border-dashed px-4 text-center text-sm text-muted-foreground">
-            Klik kanan (atau tekan lama) di area ini untuk menu baris GRN-2611-0087
+            Klik kanan (atau tekan lama) di area ini untuk menu baris GRN-DEMO-001
           </ContextMenuTrigger>
           <ContextMenuContent class="w-60">
-            <ContextMenuLabel>GRN-2611-0087</ContextMenuLabel>
+            <ContextMenuLabel>GRN-DEMO-001</ContextMenuLabel>
             <ContextMenuItem>
               <AapmIcon name="view" :size="16" />
               Buka detail
@@ -412,7 +412,7 @@ const loading = shallowRef(true)
 
   <KitSection id="umpan-balik" eyebrow="Umpan balik" title="Toast, aksi terblokir, progres, loading" description="Toast meluncur dengan motion blur; toast error bergetar sekali. Aksi yang diblokir menggetarkan permukaannya dan menjelaskan alasannya.">
     <div class="flex flex-wrap gap-2">
-      <Button variant="outline" @click="notify.success('Tersimpan', { description: 'Draft GRN-2611-0087 tersimpan di server.' })">
+      <Button variant="outline" @click="notify.success('Tersimpan', { description: 'Draft GRN-DEMO-001 tersimpan di server.' })">
         <AapmIcon name="success" :size="16" />
         Sukses
       </Button>

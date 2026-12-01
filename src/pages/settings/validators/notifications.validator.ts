@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const notificationsValidator = z.object({
   type: z
     .enum(['all', 'mentions', 'none'], {
-      error: 'You need to select a notification type.',
+      error: 'Pilih jenis notifikasi.',
     }),
   mobile: z
     .boolean()

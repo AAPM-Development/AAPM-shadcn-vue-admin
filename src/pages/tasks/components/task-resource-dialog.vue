@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 const task = computed(() => props.task)
 const title = computed(() => task.value?.id ? `Edit Task` : 'New Task')
-const description = computed(() => task.value?.id ? `Edit task ${task.value.id}` : 'Create new task')
+const description = computed(() => task.value?.id ? `Edit tugas ${task.value.id}` : 'Buat tugas baru')
 </script>
 
 <template>

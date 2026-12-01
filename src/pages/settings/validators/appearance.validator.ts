@@ -3,11 +3,11 @@ import { z } from 'zod'
 export const appearanceValidator = z.object({
   theme: z
     .enum(['light', 'dark'], {
-      error: 'Please select a theme.',
+      error: 'Pilih tema.',
     }),
   font: z
     .enum(['inter', 'manrope', 'system'], {
-      error: 'Please select a font.',
+      error: 'Pilih font.',
     }),
 })
 

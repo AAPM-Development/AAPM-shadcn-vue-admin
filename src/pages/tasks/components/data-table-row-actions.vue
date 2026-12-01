@@ -57,12 +57,12 @@ async function handleSelect(command: TCommand) {
           class="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
         >
           <EllipsisIcon class="size-4" />
-          <span class="sr-only">Open menu</span>
+          <span class="sr-only">Buka menu</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" class="w-[160px]">
         <DropdownMenuItem @select.stop="handleSelect('edit')">
-          <span>Edit</span>
+          <span>Ubah</span>
           <DropdownMenuShortcut> <FilePenLineIcon class="size-4" /> </DropdownMenuShortcut>
         </DropdownMenuItem>
 
@@ -76,7 +76,7 @@ async function handleSelect(command: TCommand) {
         <DropdownMenuSeparator />
 
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger>Label</DropdownMenuSubTrigger>
           <DropdownMenuSubContent>
             <DropdownMenuRadioGroup v-model="taskLabel">
               <DropdownMenuRadioItem v-for="label in labels" :key="label.value" :value="label.value">
@@ -89,7 +89,7 @@ async function handleSelect(command: TCommand) {
         <DropdownMenuSeparator />
 
         <DropdownMenuItem @select.stop="handleSelect('delete')">
-          <span>Delete</span>
+          <span>Hapus</span>
           <DropdownMenuShortcut> <Trash2Icon class="size-4" /> </DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>

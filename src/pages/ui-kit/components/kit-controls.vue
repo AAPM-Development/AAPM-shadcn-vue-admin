@@ -26,7 +26,7 @@ import { TagsInput, TagsInputInput, TagsInputItem, TagsInputItemDelete, TagsInpu
 import { Textarea } from '@/components/ui/textarea'
 import { Toggle } from '@/components/ui/toggle'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { formatNumber } from '@/lib/format-id'
 
 import KitSection from './kit-section.vue'
@@ -57,9 +57,9 @@ const periodLabel = computed(() => {
   if (!start)
     return 'Pilih tanggal awal.'
   if (!end)
-    return `${dateLabel.format(start.toDate(timeZone))} — pilih tanggal akhir.`
+    return `${dateLabel.format(start.toDate(timeZone))}: pilih tanggal akhir.`
   const days = end.compare(start) + 1
-  return `${dateLabel.format(start.toDate(timeZone))} – ${dateLabel.format(end.toDate(timeZone))} · ${days} hari`
+  return `${dateLabel.format(start.toDate(timeZone))} - ${dateLabel.format(end.toDate(timeZone))} · ${days} hari`
 })
 const HOUSES = [
   { value: 'A1', label: 'Kandang A1 · 12.400 ekor' },
@@ -70,7 +70,7 @@ const HOUSES = [
 ]
 const comboHouse = ref<(typeof HOUSES)[number]>()
 const comboHouses = ref<(typeof HOUSES)[number][] | undefined>([HOUSES[2]!])
-const lots = ref(['JG-2611-04', 'KL-2611-11'])
+const lots = ref(['JG-DEMO-001', 'KL-DEMO-001'])
 const eggCount = ref(120)
 
 /* ── Ikon beranimasi ──────────────────────────────────────────────────── */
@@ -278,14 +278,16 @@ onMounted(() => sliderWrap.value?.querySelectorAll('[role="slider"]').forEach(t 
         <AapmIcon v-else name="submit" :size="16" />
         {{ saving ? 'Menyimpan…' : 'Ajukan' }}
       </Button>
-      <Tooltip>
-        <TooltipTrigger as-child>
-          <Button variant="outline" size="icon" aria-label="Muat ulang data">
-            <AapmIcon name="refresh" :size="16" />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>Muat ulang data</TooltipContent>
-      </Tooltip>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger as-child>
+            <Button variant="outline" size="icon" aria-label="Muat ulang data">
+              <AapmIcon name="refresh" :size="16" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Muat ulang data</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <Toggle v-model="pinned" variant="outline" aria-label="Sematkan laporan">
         <AapmIcon name="target" :size="16" />
         {{ pinned ? 'Tersemat' : 'Sematkan' }}
@@ -342,7 +344,7 @@ onMounted(() => sliderWrap.value?.querySelectorAll('[role="slider"]').forEach(t 
           Grade telur
         </legend>
         <RadioGroup v-model="grade" class="grid gap-2.5">
-          <div v-for="g in [{ v: 'A', l: 'Grade A — besar (≥ 60 g)' }, { v: 'B', l: 'Grade B — sedang' }, { v: 'C', l: 'Kecil (< 55 g)' }]" :key="g.v" class="flex items-center gap-2.5">
+          <div v-for="g in [{ v: 'A', l: 'Grade A: besar (≥ 60 g)' }, { v: 'B', l: 'Grade B: sedang' }, { v: 'C', l: 'Kecil (< 55 g)' }]" :key="g.v" class="flex items-center gap-2.5">
             <RadioGroupItem :id="`grade-${g.v}`" :value="g.v" />
             <Label :for="`grade-${g.v}`" class="font-normal">{{ g.l }}</Label>
           </div>

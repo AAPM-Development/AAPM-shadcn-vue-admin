@@ -16,7 +16,7 @@ export const columns: DataTableColumnDef<User>[] = [
   createSelectColumn<User>(),
   {
     accessorKey: 'username',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'username' }),
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Nama pengguna' }),
     cell: ({ row }) => h('div', { }, row.getValue('username')),
     enableSorting: false,
     enableHiding: false,
@@ -36,7 +36,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'phoneNumber',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'PhoneNumber' }),
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Nomor telepon' }),
     cell: ({ row }) => h('div', { }, row.getValue('phoneNumber')),
     enableSorting: false,
     enableResizing: true,
@@ -60,7 +60,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'role',
-    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Role' }),
+    header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Peran' }),
     cell: ({ row }) => {
       const priority = userTypes.find(
         priority => priority.value === row.getValue('role'),

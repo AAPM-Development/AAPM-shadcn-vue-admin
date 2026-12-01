@@ -4,23 +4,23 @@ export const profileValidator = z.object({
   username: z
     .string()
     .min(2, {
-      error: 'Username must be at least 2 characters.',
+      error: 'Nama pengguna minimal 2 karakter.',
     })
     .max(30, {
-      error: 'Username must not be longer than 30 characters.',
+      error: 'Nama pengguna maksimal 30 karakter.',
     }),
   email: z
     .email({
-      error: 'Please select an email to display.',
+      error: 'Pilih email yang akan ditampilkan.',
     }),
   bio: z
     .string()
-    .max(160, { error: 'Bio must not be longer than 160 characters.' })
-    .min(4, { error: 'Bio must be at least 2 characters.' }),
+    .max(160, { error: 'Bio maksimal 160 karakter.' })
+    .min(4, { error: 'Bio minimal 4 karakter.' }),
   urls: z
     .array(
       z.object({
-        value: z.url({ error: 'Please enter a valid URL.' }),
+        value: z.url({ error: 'Masukkan URL yang valid.' }),
       }),
     )
     .optional(),

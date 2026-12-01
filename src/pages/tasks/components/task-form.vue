@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useForm } from '@tanstack/vue-form'
-import { toast } from 'vue-sonner'
 
+import { labelOf, notifySubmitted, rowsOf } from '@/components/aapm/feedback/submit-preview'
 import { useBlockedFeedback } from '@/components/aapm/motion/use-blocked-feedback'
 import { Button } from '@/components/ui/button'
 import { FieldError } from '@/components/ui/field'
@@ -36,6 +36,13 @@ function getInitialValues(task: Task | null): TaskValidator {
 const blockedRoot = useTemplateRef<HTMLElement>('blockedRoot')
 const { submitWith } = useBlockedFeedback(blockedRoot)
 
+const TASK_LABELS = {
+  title: 'Judul',
+  status: 'Status',
+  label: 'Label',
+  priority: 'Prioritas',
+}
+
 const form = useForm({
   defaultValues: getInitialValues(props.task),
   validators: {
@@ -43,9 +50,7 @@ const form = useForm({
     onBlur: taskValidator,
   },
   onSubmit: ({ value }) => {
-    toast('You submitted the following values:', {
-      description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(value, null, 2))),
-    })
+    notifySubmitted(rowsOf({ ...value, status: labelOf(statuses, value.status), label: labelOf(labels, value.label), priority: labelOf(priorities, value.priority) }, TASK_LABELS))
     emits('close')
   },
 })
@@ -62,10 +67,10 @@ watch(() => props.task, (task) => {
       <form.Field name="title">
         <template #default="{ field, state }">
           <FormItem>
-            <Label>Title</Label>
+            <Label>Judul</Label>
             <Input
               type="text"
-              placeholder="shadcn"
+              placeholder="Judul tugas"
               :model-value="field.state.value"
               @input="field.handleChange($event.target.value)"
               @blur="field.handleBlur"
@@ -84,7 +89,7 @@ watch(() => props.task, (task) => {
               @update:model-value="(v) => field.handleChange(v as string)"
             >
               <SelectTrigger class="w-[180px]">
-                <SelectValue placeholder="Select a status" />
+                <SelectValue placeholder="Pilih status" />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>

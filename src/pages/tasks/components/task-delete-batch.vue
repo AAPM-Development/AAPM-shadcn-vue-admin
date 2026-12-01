@@ -18,7 +18,7 @@ const openModel = defineModel<boolean>('open', {
   default: false,
 })
 
-const CONFIRM_WORD = 'DELETE'
+const CONFIRM_WORD = 'HAPUS'
 
 const confirmValue = shallowRef('')
 
@@ -65,12 +65,12 @@ function handleConfirm() {
         <span>Confirm by typing {{ CONFIRM_WORD }}:</span>
         <Input
           v-model="confirmValue"
-          :placeholder="`Type &quot;${CONFIRM_WORD}&quot; to confirm.`"
+          :placeholder="`Ketik &quot;${CONFIRM_WORD}&quot; untuk konfirmasi.`"
         />
       </Label>
 
       <Alert variant="destructive">
-        <AlertTitle>Warning!</AlertTitle>
+        <AlertTitle>Peringatan!</AlertTitle>
         <AlertDescription>
           Please be careful, this operation can not be rolled back.
         </AlertDescription>
