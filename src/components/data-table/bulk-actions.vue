@@ -6,7 +6,7 @@ import { XIcon } from '@lucide/vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
 import type { DataTableInstance } from './table'
@@ -42,24 +42,26 @@ function handleClearSelection() {
         'flex items-center gap-x-2',
       )"
     >
-      <Tooltip>
-        <TooltipTrigger as-child>
-          <Button
-            variant="outline"
-            size="icon"
-            class="size-6 rounded-full"
-            aria-label="Clear selection"
-            title="Clear selection (Escape)"
-            @click="handleClearSelection"
-          >
-            <XIcon />
-            <span class="sr-only">Clear selection</span>
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Clear selection (Escape)</p>
-        </TooltipContent>
-      </Tooltip>
+      <TooltipProvider>
+        <Tooltip>
+          <TooltipTrigger as-child>
+            <Button
+              variant="outline"
+              size="icon"
+              class="size-6 rounded-full"
+              aria-label="Hapus pilihan"
+              title="Hapus pilihan (Esc)"
+              @click="handleClearSelection"
+            >
+              <XIcon />
+              <span class="sr-only">Hapus pilihan</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Hapus pilihan (Esc)</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
 
       <Separator
         class="h-5"
@@ -70,11 +72,11 @@ function handleClearSelection() {
       <section id="bulk-actions-description" class="flex items-center gap-x-1 text-sm">
         <Badge
           class="min-w-8 rounded-lg"
-          :aria-label="`${selectedCount} selected`"
+          :aria-label="`${selectedCount} dipilih`"
         >
           {{ selectedCount }}
         </Badge>
-        {{ entityName }} selected
+        {{ entityName }} dipilih
       </section>
 
       <Separator

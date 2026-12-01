@@ -28,8 +28,9 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
 
 <template>
   <div>
-    <div
-      class="text-sm h-8 items-center justify-between text-muted-foreground border px-2 py-2 rounded-md md:min-w-45 cursor-pointer hidden md:flex"
+    <button
+      type="button"
+      class="text-sm h-8 items-center justify-between gap-3 text-muted-foreground border px-2 py-2 rounded-md md:min-w-45 cursor-pointer hidden md:flex aapm-focus"
       @click="handleOpenChange"
     >
       <div class="flex items-center gap-1">
@@ -38,16 +39,16 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
       </div>
       <KbdGroup>
         <Kbd>{{ firstKey }}</Kbd>
-        <Kbd>k</Kbd>
+        <Kbd>K</Kbd>
       </KbdGroup>
-    </div>
+    </button>
 
     <Button variant="outline" size="icon" class="md:hidden" aria-label="Cari menu" title="Cari menu" @click="handleOpenChange">
       <SearchIcon />
     </Button>
 
     <CommandDialog v-model:open="open">
-      <CommandInput placeholder="Type a command or search..." />
+      <CommandInput :placeholder="$t('homePage.commandPlaceholder')" />
       <CommandList>
         <CommandEmpty>
           <Empty>
@@ -55,9 +56,9 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
               <EmptyMedia variant="icon">
                 <MenuIcon />
               </EmptyMedia>
-              <EmptyTitle>No menu found.</EmptyTitle>
+              <EmptyTitle>{{ $t('homePage.noResultTitle') }}</EmptyTitle>
               <EmptyDescription>
-                Try searching for a command or check the spelling.
+                {{ $t('homePage.noResultBody') }}
               </EmptyDescription>
             </EmptyHeader>
           </Empty>

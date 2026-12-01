@@ -67,16 +67,18 @@ describe('capability registry (83 rows: Ecosystem + ERP)', () => {
   })
 
   it('the generated matrix doc is current', () => {
-    expect(readFileSync(join(ROOT, 'docs/design-system/CAPABILITY_MATRIX.md'), 'utf8')).toBe(renderCapabilityMatrix(CAPABILITIES))
+    // Line endings follow the checkout (CRLF on Windows with autocrlf); the content is what counts.
+    expect(readFileSync(join(ROOT, 'docs/design-system/CAPABILITY_MATRIX.md'), 'utf8').replaceAll('\r\n', '\n')).toBe(renderCapabilityMatrix(CAPABILITIES))
   })
 
   it('marks partly met rows honestly (final review)', () => {
-    for (const id of ['UI-FRM-001', 'UI-FRM-002', 'UI-FND-008', 'UI-FND-002'])
+    for (const id of ['UI-FRM-001', 'UI-FRM-002'])
       expect(CAPABILITIES.find(c => c.id === id), id).toMatchObject({ status: 'sebagian', subproject: 'B2' })
     // B1's six plus the thirteen rows B2b delivers in full (PC11 stays sebagian).
     const B1_ADA = ['UI-DAT-001', 'UI-DAT-006', 'UI-DAT-008', 'UI-FND-012', 'UI-FRM-003', 'UI-FRM-005']
     const B2B_ADA = ['UI-WRK-READINESS', 'UI-FRM-008', 'UI-FRM-007', 'UI-FRM-011', 'UI-FRM-010', 'UI-DAT-010', 'UI-DAT-017', 'UI-DAT-007', 'UI-DAT-011', 'UI-DAT-012', 'PC05', 'PC09', 'PC17']
-    expect(CAPABILITIES.filter(c => c.status === 'ada').map(c => c.id).sort()).toEqual([...B1_ADA, ...B2B_ADA].sort())
+    const B2A_ADA = ['UI-FND-001', 'UI-FND-002', 'UI-FND-003', 'UI-FND-004', 'UI-FND-005', 'UI-FND-006', 'UI-FND-007', 'UI-FND-008', 'UI-FND-010', 'UI-FND-011', 'UI-FND-013', 'UI-FND-014']
+    expect(CAPABILITIES.filter(c => c.status === 'ada').map(c => c.id).sort()).toEqual([...B1_ADA, ...B2B_ADA, ...B2A_ADA].sort())
   })
 
   it('every demo link opens the tab that holds its anchor', () => {
@@ -110,5 +112,17 @@ describe('capability registry (83 rows: Ecosystem + ERP)', () => {
     }
     expect(CAPABILITIES.find(c => c.id === 'PC11')).toMatchObject({ status: 'sebagian' })
     expect(CAPABILITIES.find(c => c.id === 'PC11')!.note).toMatch(/backend/i)
+  })
+
+  it('b2a rows are delivered', () => {
+    for (const id of ['UI-FND-001', 'UI-FND-002', 'UI-FND-003', 'UI-FND-004', 'UI-FND-005', 'UI-FND-006', 'UI-FND-007', 'UI-FND-008', 'UI-FND-010', 'UI-FND-011', 'UI-FND-013', 'UI-FND-014']) {
+      const c = CAPABILITIES.find(c => c.id === id)!
+      expect(c.status, id).toBe('ada')
+      expect(c.components.some(f => f.startsWith('src/components/aapm/shell/')), id).toBe(true)
+      expect(KIT_ANCHOR_TAB[c.demo!.split('#')[1]!], id).toBe('shell')
+    }
+    // Nothing in the registry points at the removed pre-B2a shell.
+    for (const c of CAPABILITIES)
+      expect(c.components.join(' '), c.id).not.toMatch(/app-sidebar|app-breadcrumbs|lib\/breadcrumbs/)
   })
 })

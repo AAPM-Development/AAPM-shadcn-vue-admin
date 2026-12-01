@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import { z } from 'zod'
 
 import App from './App.vue'
 import { setupPlugins } from './plugins'
@@ -16,6 +17,9 @@ import '@/assets/adaptive-density.css'
 import 'vue-sonner/style.css' // vue sonner style
 
 import '@/utils/env'
+
+// Indonesian text for every zod error that has no message of its own
+z.config(z.locales.id())
 
 function bootstrap() {
   const app = createApp(App)

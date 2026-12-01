@@ -80,5 +80,8 @@ const appList = computed(() => {
 
 <route lang="yaml">
 meta:
+  title: 'Aplikasi'
+  icon: 'apps'
+  permission: 'apps.view'
   auth: true
 </route>

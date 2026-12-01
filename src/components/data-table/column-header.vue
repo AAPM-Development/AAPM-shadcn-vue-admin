@@ -62,7 +62,7 @@ export default {
           </DropdownMenuItem>
           <DropdownMenuItem @click="props.column.clearSorting()">
             <ChevronsUpDownIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Clear Sorting
+            Hapus pengurutan
           </DropdownMenuItem>
           <DropdownMenuSeparator />
         </template>
