@@ -17052,15 +17052,14 @@ html {
   }
 }
 
-/* Controls on a bumper (a picker, a filter, a role pill) sit on their own dark glass pane, so they read wherever the egg
- * lands; fields are solid white like the button, with ink in the field colour. Markup: <form class="aapm-bumper__controls"> */
+/* Controls on a bumper (a picker, a filter, a role pill) sit on their own solid pane in the field colour (no glass), so
+ * they read wherever the egg lands; fields are solid white like the button, with ink in the field colour.
+ * Markup: <form class="aapm-bumper__controls"> */
 .aapm-bumper__controls {
   padding: 0.75rem;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: var(--radius-card, calc(var(--radius) + 4px));
-  background: rgb(6 30 13 / 0.64);
-  -webkit-backdrop-filter: blur(14px) saturate(0.7);
-  backdrop-filter: blur(14px) saturate(0.7);
+  background: var(--aapm-bumper-field);
   color: var(--aapm-bumper-ink);
 }
 .aapm-bumper__controls :is(select, input, .btn, button) {
