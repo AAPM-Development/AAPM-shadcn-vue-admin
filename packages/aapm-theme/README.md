@@ -22,21 +22,29 @@ same green, the same neutrals, the same focus ring and the same light/dark value
 
 ## Files
 
-| File                                      | Contains                                                                                                        |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones…), light + dark  |
-| `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                   |
-| `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                        |
-| `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                               |
-| `dist/_aapm.scss`                         | Sass variables for Bootstrap source builds, plus `$aapm-light`, `$aapm-dark`, `$aapm-palette` maps              |
-| `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…) |
-| `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                         |
-| `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                          |
-| `dist/aapm-tokens.json`                   | the same values in the W3C Design Tokens (DTCG) format                                                          |
-| `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                            |
+| File                                      | Contains                                                                                                                                                          |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                          |
+| `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                     |
+| `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                                                                          |
+| `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                                                                                 |
+| `dist/aapm-recipes.css`                   | ERP recipes: bumper, solid KPI, egg identity and heat tables, sticky tables, corner wait, tabs, active nav. Also inside `aapm-theme.css` and `aapm-bootstrap.css` |
+| `dist/_aapm.scss`                         | Sass variables for Bootstrap source builds, plus `$aapm-light`, `$aapm-dark`, `$aapm-palette` maps                                                                |
+| `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…)                                                   |
+| `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                                                                           |
+| `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                                                                            |
+| `dist/aapm-tokens.json`                   | the same values in the W3C Design Tokens (DTCG) format                                                                                                            |
+| `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                                                                              |
 
 **Dark mode** follows any of `class="dark"` (Vue app, next-themes `attribute="class"`, Tailwind),
 `data-theme="dark"` (next-themes default, DaisyUI) or `data-bs-theme="dark"` (Bootstrap) on `<html>`.
+
+## Rules for everyone working on an AAPM screen
+
+`AGENTS.md` (next to this file) is the shared rulebook: where values come from, metric and egg-type identity colours, the
+recipes, wait states (corner wait for every navigation, splash only for a page still building its UI, region overlay for a region) and the
+layout guards. `skills/aapm-theme/SKILL.md` is the same as a checklist skill: copy that folder into a consumer repo's
+`.agents/skills/` or `.claude/skills/` so coding agents load it.
 
 ## Bootstrap 5.3 (CodeIgniter, Laravel Blade, plain HTML)
 

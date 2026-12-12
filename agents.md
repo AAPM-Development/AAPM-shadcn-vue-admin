@@ -31,5 +31,6 @@ If the project has tests configured (e.g. a `test` script), run them as well.
 
 ## Further Reading
 
+- `packages/aapm-theme/AGENTS.md`: the AAPM theme rules every AAPM app follows (tokens, identity colours, recipes, wait states)
 - `.agents/skills/shadcn-vue-admin/references/SYSTEM_KNOWLEDGE_MAP.md`
 - `.agents/skills/shadcn-vue-admin/references/testing-strategy.md`

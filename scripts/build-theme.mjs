@@ -25,7 +25,7 @@ import { blocks, camel, contrast, declarations, parseColor, toHex, TokenSet, toT
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PKG = join(ROOT, 'packages/aapm-theme')
 const DIST = join(PKG, 'dist')
-const TOKEN_FILES = ['brand.generated.css', 'primitives.css', 'semantic.css', 'components.css', 'tones.css']
+const TOKEN_FILES = ['brand.generated.css', 'primitives.css', 'semantic.css', 'components.css', 'tones.css', 'domain.css']
 const VERSION = JSON.parse(readFileSync(join(PKG, 'package.json'), 'utf8')).version
 
 /** Every stack's dark switch: the Vue app's class, next-themes / DaisyUI's attribute, Bootstrap's attribute. */
@@ -421,6 +421,7 @@ export async function buildTheme() {
   const layout = read('packages/aapm-theme/src/layout.css')
   const bootstrap = read('packages/aapm-theme/src/bootstrap.css')
   const bootstrapMotion = read('packages/aapm-theme/src/bootstrap-motion.css')
+  const recipes = read('packages/aapm-theme/src/recipes.css')
   const ui = await buildUi({ root: ROOT, read, banner })
   const core = `${ui.fonts.css}\n${t}\n${base}\n${layout}`
   const files = {
@@ -430,8 +431,9 @@ export async function buildTheme() {
     'aapm-core.css': `${banner('fonts + tokens + base + layout')}${core}`,
     'aapm-components.css': `${banner('the shadcn-vue components as [data-slot] rules (+ Bootstrap twins), compiled from src/components/ui')}${ui.components.css}`,
     'aapm-motion.css': `${banner('the app\'s global, utility and motion layer, compiled from src/assets')}${ui.motion}`,
-    'aapm-theme.css': `${banner('everything for any HTML page: fonts, tokens, base, layout, components, motion')}${core}\n${ui.components.css}\n${ui.motion}`,
-    'aapm-bootstrap.css': `${banner('everything + the Bootstrap 5.3 adapter; load after bootstrap.css (and aapm-motion.js for state and motion)')}${core}\n${bootstrapTriplets(set)}\n${bootstrap}\n${ui.components.css}\n${bootstrapSelectors(ui.motion)}\n${bootstrapMotion}`,
+    'aapm-recipes.css': `${banner('ERP recipes: bumper, solid KPI, egg identity, sticky tables, corner wait, tabs and active nav (needs aapm-tokens.css)')}${recipes}`,
+    'aapm-theme.css': `${banner('everything for any HTML page: fonts, tokens, base, layout, components, motion')}${core}\n${ui.components.css}\n${ui.motion}\n${recipes}`,
+    'aapm-bootstrap.css': `${banner('everything + the Bootstrap 5.3 adapter; load after bootstrap.css (and aapm-motion.js for state and motion)')}${core}\n${bootstrapTriplets(set)}\n${bootstrap}\n${ui.components.css}\n${bootstrapSelectors(ui.motion)}\n${bootstrapMotion}\n${recipes}`,
     'aapm-tailwind.css': tailwind4(),
     'tailwind-preset.cjs': tailwind3(),
     'aapm-tokens.mjs': jsModule(m, 'esm'),

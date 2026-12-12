@@ -1,6 +1,6 @@
 {
   "name": "@aapm/theme",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "AAPM design tokens and themes for every AAPM stack: plain CSS, Bootstrap 5.3 (CSS and Sass), Tailwind CSS 4 and 3, Vue, React / Next.js, Svelte, Laravel, CodeIgniter, React Native / Expo, Capacitor and design tools. Built from the AAPM Vue template.",
   "license": "UNLICENSED",
@@ -13,6 +13,7 @@
     "./core": "./dist/aapm-core.css",
     "./components": "./dist/aapm-components.css",
     "./motion": "./dist/aapm-motion.css",
+    "./recipes": "./dist/aapm-recipes.css",
     "./fonts": "./dist/aapm-fonts.css",
     "./theme": "./dist/aapm-theme.css",
     "./layout": "./dist/aapm-layout.css",
@@ -34,7 +35,9 @@
     }
   },
   "files": [
+    "AGENTS.md",
     "README.md",
-    "dist"
+    "dist",
+    "skills"
   ]
 }
