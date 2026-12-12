@@ -127,6 +127,28 @@
   }
 }
 
+/* Controls on a bumper (a picker, a filter, a role pill) sit on their own dark glass pane, so they read wherever the egg
+ * lands; fields are solid white like the button, with ink in the field colour. Markup: <form class="aapm-bumper__controls"> */
+.aapm-bumper__controls {
+  padding: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--radius-card, calc(var(--radius) + 4px));
+  background: rgb(6 30 13 / 0.64);
+  -webkit-backdrop-filter: blur(14px) saturate(0.7);
+  backdrop-filter: blur(14px) saturate(0.7);
+  color: var(--aapm-bumper-ink);
+}
+.aapm-bumper__controls :is(select, input, .btn, button) {
+  border-color: var(--aapm-bumper-ink);
+  background-color: var(--aapm-bumper-ink);
+  color: var(--aapm-bumper-field);
+  font-weight: 500;
+}
+.aapm-bumper__controls :focus-visible {
+  outline: 2px solid var(--aapm-bumper-ink);
+  outline-offset: 2px;
+}
+
 /* ── 2. Solid KPI card ──────────────────────────────────────────────────────────────────────────────────────────
  * <article class="aapm-kpi-solid" data-hue="2">…</article>, or set --kpi-hue yourself (an egg type, a tone).
  * The colour follows the metric everywhere it appears (same rule as kpi-card.vue's HUE: --chart-N switches steps
