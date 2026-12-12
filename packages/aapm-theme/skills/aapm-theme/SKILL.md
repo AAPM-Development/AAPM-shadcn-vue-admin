@@ -30,7 +30,7 @@ Read `packages/aapm-theme/AGENTS.md` once; this is its checklist.
 ## Wait states
 
 - [ ] Any navigation that is not instant (modal page, page after "Add", form, filter, paging, menu) → corner wait at the bottom right.
-- [ ] Splash only for a page still building its UI after 700ms (content area only).
+- [ ] Splash only for a page still building its UI after 1s (content area only).
 - [ ] One region refreshing → overlay loader in that region.
 - [ ] Never cover the sidebar or header; never a module-specific fullscreen loader.
 

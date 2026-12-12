@@ -16543,7 +16543,7 @@ th[style*='--egg'] .aapm-egg-swatch,
  * For every navigation that is not instant (a modal's page, the page after "Add", a form, a filter, paging, a menu
  * item): a small card at the bottom right with the AAPM orbit loader (28px, "Memuat..."), carried to the next page until
  * it is ready. It never covers content, the sidebar or the header. The splash is only for a page still building its
- * UI after 700ms; a region's own refresh uses the region overlay loader. */
+ * UI after 1s; a region's own refresh uses the region overlay loader. */
 .aapm-corner-wait {
   position: fixed;
   inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
