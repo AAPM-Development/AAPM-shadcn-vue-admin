@@ -15,7 +15,7 @@ const images = [
 </script>
 
 <template>
-  <main class="flex gap-8 justify-between flex-col lg:flex-row">
+  <section class="flex gap-8 justify-between flex-col lg:flex-row">
     <aside class="w-full lg:w-1/3">
       <p class="text-4xl font-black relative">
         {{ $t('marketing.hero.title') }}
@@ -62,5 +62,5 @@ const images = [
         <CarouselNext class="hidden lg:flex" />
       </Carousel>
     </aside>
-  </main>
+  </section>
 </template>
