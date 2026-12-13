@@ -102,9 +102,33 @@ export type DataTableColumnDef<T extends RowData, TValue = any> = ColumnDef<type
 export type DataTableInstance<T extends RowData> = Table<typeof dataTableFeatures, T>
 export type DataTableRow<T extends RowData> = Row<typeof dataTableFeatures, T>
 
+/** Where a column goes when rows are shown as cards. `select` and `actions` columns place themselves. */
+export type DataTableCardSlot = 'title' | 'badge' | 'field' | 'hidden'
+
+/**
+ * How a table adapts to its space. The table measures its own width (not the viewport), so it
+ * behaves the same next to an open sidebar, in a dialog or on a phone.
+ */
+export interface DataTableLayout {
+  /** Accessible name of the scroll region, e.g. "Tabel pengguna" */
+  label?: string
+  /** Column ids hidden while the table is narrower than 56rem (secondary data such as phone numbers) */
+  secondary?: readonly string[]
+  /** Column id -> place in the card view. Default: the first data column is the title, the rest are fields */
+  card?: Readonly<Record<string, DataTableCardSlot>>
+  /** Column id -> label shown next to a field in the card view (defaults to the column id) */
+  labels?: Readonly<Record<string, string>>
+  /** 'auto' shows cards below 40rem; 'table' and 'cards' force one view */
+  view?: 'auto' | 'table' | 'cards'
+}
+
 export interface DataTableProps<T extends RowData> {
   columns: DataTableColumnDef<T>[]
   data: readonly T[]
   loading?: boolean
   serverPagination?: DataTableServerPagination
+  layout?: DataTableLayout
 }
+
+/** Below this table width the rows become cards (view: 'auto'). */
+export const DATA_TABLE_CARD_BREAKPOINT = 640

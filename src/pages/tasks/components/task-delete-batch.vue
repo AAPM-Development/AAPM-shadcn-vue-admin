@@ -34,12 +34,12 @@ function handleConfirm() {
   openModel.value = false
 
   toast.promise(new Promise(resolve => setTimeout(resolve, 2000)), {
-    loading: 'Deleting tasks...',
+    loading: 'Menghapus tugas…',
     success: () => {
       table.resetRowSelection()
-      return `Successfully deleted ${deletedCount} tasks.`
+      return `${deletedCount} tugas dihapus.`
     },
-    error: 'Failed to delete tasks.',
+    error: 'Tugas gagal dihapus.',
   })
 }
 </script>
@@ -53,16 +53,16 @@ function handleConfirm() {
     @confirm="handleConfirm"
   >
     <template #title>
-      Delete {{ selectedCount }} tasks?
+      Hapus {{ selectedCount }} tugas?
     </template>
     <template #description>
-      Are you sure you want to delete the selected tasks? <br>
-      This action cannot be undone.
+      Tugas yang dipilih akan dihapus. <br>
+      Tindakan ini tidak bisa dibatalkan.
     </template>
 
     <template #default>
       <Label class="my-4 flex flex-col items-start gap-1.5">
-        <span>Confirm by typing {{ CONFIRM_WORD }}:</span>
+        <span>Ketik {{ CONFIRM_WORD }} untuk konfirmasi:</span>
         <Input
           v-model="confirmValue"
           :placeholder="`Ketik &quot;${CONFIRM_WORD}&quot; untuk konfirmasi.`"
@@ -72,7 +72,7 @@ function handleConfirm() {
       <Alert variant="destructive">
         <AlertTitle>Peringatan!</AlertTitle>
         <AlertDescription>
-          Please be careful, this operation can not be rolled back.
+          Periksa lagi sebelum menghapus. Data yang dihapus tidak bisa dikembalikan.
         </AlertDescription>
       </Alert>
     </template>

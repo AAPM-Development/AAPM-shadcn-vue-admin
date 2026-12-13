@@ -1,0 +1,224 @@
+/* This sheet styles only the standalone catalog, not the reusable components. */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-padding-top: 1rem;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.16;
+  text-wrap: balance;
+}
+p {
+  margin-block: 0.5rem;
+}
+.kit-width {
+  inline-size: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+.kit-note {
+  color: var(--muted-foreground);
+}
+.kit-kicker {
+  color: var(--muted-foreground);
+  font:
+    650 0.75rem/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+}
+.kit-top {
+  min-block-size: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-block-end: 1px solid var(--border);
+}
+.kit-top strong {
+  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+}
+.kit-intro {
+  margin-block: 1.5rem;
+  padding: clamp(1.25rem, 5vw, 3.75rem);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--ring);
+  border-radius: var(--aapm-radius-card);
+  background: var(--card);
+}
+.kit-intro h1 {
+  margin: 0.75rem 0;
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+.kit-intro p {
+  max-inline-size: 58ch;
+  margin-block-end: 1.25rem;
+  color: var(--muted-foreground);
+}
+.kit-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1.25rem 1.5rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--border);
+}
+.kit-setup h2,
+#komponen {
+  margin-block: 0.4rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.04em;
+}
+.kit-search {
+  margin-block: 1.25rem;
+  max-inline-size: 30rem;
+}
+.kit-groups {
+  margin-block-start: 0.75rem;
+}
+.kit-no-results {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+}
+.kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  align-items: start;
+}
+.kit-group-title {
+  margin-block: 1.75rem 0.625rem;
+  font-size: 1.25rem;
+}
+.kit-card {
+  display: grid;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  padding: clamp(0.8rem, 3vw, 1.125rem);
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-card);
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.kit-card:target {
+  border-color: var(--ring);
+}
+.kit-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.kit-card-title h3,
+.kit-card > p {
+  margin: 0;
+}
+.kit-card-title h3 {
+  font-size: 1.0625rem;
+}
+.kit-meta {
+  color: var(--muted-foreground);
+  font:
+    0.6875rem ui-monospace,
+    monospace;
+}
+.kit-card > p,
+.kit-source {
+  font-size: 0.875rem;
+}
+.kit-demo {
+  min-inline-size: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+  background: var(--background);
+}
+.kit-source > summary {
+  min-block-size: 2.75rem;
+  padding-block: 0.6rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.kit-source p {
+  color: var(--muted-foreground);
+}
+.kit-link {
+  color: var(--foreground);
+  text-underline-offset: 0.15em;
+}
+.kit-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-start: 2rem;
+  padding-block: 1.25rem 2rem;
+  border-block-start: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+pre {
+  min-inline-size: 0;
+  padding: 0.875rem;
+  margin-block: 0.25rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+  background: var(--muted);
+  color: var(--foreground);
+  font:
+    0.8125rem/1.55 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kit-source pre {
+  max-block-size: 20rem;
+  margin-block-start: 0.75rem;
+}
+.kit-sr-only,
+.kit-skip:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kit-skip:focus {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto auto 0;
+  padding: 0.5rem;
+  background: var(--card);
+  color: var(--foreground);
+}
+:where(.kit-link, .kit-source > summary, pre):focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (min-width: 46rem) {
+  .kit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kit-setup {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}

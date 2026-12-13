@@ -15,7 +15,7 @@ function handleComplete(e: string[]) {
 
 <template>
   <div class="flex items-center justify-center min-h-dvh p-4">
-    <main class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4">
       <AuthTitle />
       <Card class="w-full max-w-sm">
         <CardHeader>
@@ -60,7 +60,7 @@ function handleComplete(e: string[]) {
           </CardDescription>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   </div>
 </template>
 

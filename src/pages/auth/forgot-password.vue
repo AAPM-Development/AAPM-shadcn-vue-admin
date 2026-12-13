@@ -9,7 +9,7 @@ import AuthTitle from './components/auth-title.vue'
 
 <template>
   <div class="flex items-center justify-center min-h-dvh p-4">
-    <main class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4">
       <AuthTitle />
       <Card>
         <CardHeader>
@@ -41,7 +41,7 @@ import AuthTitle from './components/auth-title.vue'
           </p>
         </CardFooter>
       </Card>
-    </main>
+    </div>
   </div>
 </template>
 

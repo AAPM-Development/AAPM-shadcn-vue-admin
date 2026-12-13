@@ -67,10 +67,10 @@ async function handleSelect(command: TCommand) {
         </DropdownMenuItem>
 
         <DropdownMenuItem disabled>
-          Make a copy
+          Duplikat
         </DropdownMenuItem>
         <DropdownMenuItem disabled>
-          Favorite
+          Favorit
         </DropdownMenuItem>
 
         <DropdownMenuSeparator />

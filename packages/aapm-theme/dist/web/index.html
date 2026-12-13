@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AAPM UI Kit — Web</title>
+    <link rel="stylesheet" href="../aapm-tokens.css" />
+    <link rel="stylesheet" href="../aapm-web.css" />
+    <link rel="stylesheet" href="./catalog.css" />
+    <script src="../aapm-web.js" defer></script>
+    <script src="./catalog.js" defer></script>
+  </head>
+  <body>
+    <a class="kit-skip" href="#komponen">Langsung ke komponen</a>
+    <header class="kit-top kit-width">
+      <div><strong>AAPM</strong> <span class="kit-note">/ Design System</span></div>
+      <button
+        class="aapm-web-button"
+        type="button"
+        data-variant="outline"
+        data-theme-switch
+        aria-pressed="false"
+        hidden
+      >
+        Mode gelap
+      </button>
+    </header>
+    <main class="kit-width">
+      <section class="kit-intro" aria-labelledby="lintas-stack">
+        <span class="kit-kicker"
+          >WEB KIT ·
+          20
+          KOMPONEN</span
+        >
+        <h1 id="lintas-stack">Mulai dengan HTML.<br />Bawa ke stack Anda.</h1>
+        <p>
+          Pratinjau dan salin kode yang sama untuk halaman statis, template server, atau aplikasi frontend. Tidak perlu
+          akun, CDN, Vue, atau Tailwind.
+        </p>
+        <a class="aapm-web-button" href="#komponen">Jelajahi komponen</a>
+      </section>
+      <section class="kit-setup" aria-labelledby="pasang">
+        <div>
+          <span class="kit-kicker">01 / PASANG</span>
+          <h2 id="pasang">Dua CSS, satu JS opsional</h2>
+          <p class="kit-note">
+            Salin aset ke folder publik dan sesuaikan jalur. Hanya Tabs dan Dialog yang membutuhkan script.
+          </p>
+        </div>
+        <pre
+          tabindex="0"
+          aria-label="Kode pemasangan"
+          translate="no"
+        ><code>&lt;link rel="stylesheet" href="/aapm/aapm-tokens.css"&gt;
+&lt;link rel="stylesheet" href="/aapm/aapm-web.css"&gt;
+&lt;script src="/aapm/aapm-web.js" defer&gt;&lt;/script&gt;</code></pre>
+      </section>
+      <section aria-labelledby="komponen">
+        <span class="kit-kicker">02 / PILIH DAN SALIN</span>
+        <h2 id="komponen" tabindex="-1">Komponen web</h2>
+        <nav class="aapm-web-actions kit-groups" aria-label="Kategori komponen">
+          <a class="aapm-web-button" data-variant="outline" href="#group-forms" data-group-link>Aksi dan formulir</a>
+        <a class="aapm-web-button" data-variant="outline" href="#group-data" data-group-link>Konten dan data</a>
+        <a class="aapm-web-button" data-variant="outline" href="#group-navigation" data-group-link>Navigasi</a>
+        <a class="aapm-web-button" data-variant="outline" href="#group-feedback" data-group-link>Status dan overlay</a>
+        </nav>
+        <div class="aapm-web-field kit-search" data-search hidden>
+          <label class="aapm-web-label" for="cari">Cari komponen</label>
+          <input
+            class="aapm-web-input"
+            id="cari"
+            type="search"
+            placeholder="Contoh: Dialog, formulir, atau status…"
+            autocomplete="off"
+          />
+          <p class="kit-note" role="status" data-search-result>
+            20
+            komponen
+          </p>
+        </div>
+        <p class="kit-note kit-no-results" data-no-results hidden>
+          Tidak ada hasil. Coba kata lain atau hapus pencarian.
+        </p>
+        <section data-recipe-group aria-labelledby="group-forms">
+    <h3 class="kit-group-title" id="group-forms">Aksi dan formulir</h3>
+    <div class="kit-grid"><article id="web-button" class="kit-card" data-recipe="button Button Tiga pilihan untuk aksi utama, sekunder, dan destruktif; contoh juga menunjukkan keadaan nonaktif. Aksi dan formulir" aria-labelledby="title-button">
+  <div class="kit-card-title">
+    <h3 id="title-button" translate="no">Button</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Tiga pilihan untuk aksi utama, sekunder, dan destruktif; contoh juga menunjukkan keadaan nonaktif.</p>
+  <div class="kit-demo">
+<div class="aapm-web-actions">
+  <button class="aapm-web-button" type="button">Simpan</button>
+  <button class="aapm-web-button" data-variant="outline" type="button">Batal</button>
+  <button class="aapm-web-button" data-variant="destructive" type="button">Hapus</button>
+  <button class="aapm-web-button" type="button" disabled>Tidak tersedia</button>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan type=&quot;button&quot; untuk aksi biasa, type=&quot;submit&quot; untuk mengirim formulir, dan elemen a untuk pindah halaman. Kaitkan aksi pada kode aplikasi; contoh ini tidak mengubah data.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Button">Salin HTML</button>
+      <a href="button.html" download class="kit-link" aria-label="Unduh HTML Button">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Button" translate="no"><code>&lt;div class=&quot;aapm-web-actions&quot;&gt;
+  &lt;button class=&quot;aapm-web-button&quot; type=&quot;button&quot;&gt;Simpan&lt;/button&gt;
+  &lt;button class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; type=&quot;button&quot;&gt;Batal&lt;/button&gt;
+  &lt;button class=&quot;aapm-web-button&quot; data-variant=&quot;destructive&quot; type=&quot;button&quot;&gt;Hapus&lt;/button&gt;
+  &lt;button class=&quot;aapm-web-button&quot; type=&quot;button&quot; disabled&gt;Tidak tersedia&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-text-field" class="kit-card" data-recipe="text-field Text field Field berlabel dengan petunjuk dan pesan kesalahan yang tertaut ke input. Aksi dan formulir" aria-labelledby="title-text-field">
+  <div class="kit-card-title">
+    <h3 id="title-text-field" translate="no">Text field</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Field berlabel dengan petunjuk dan pesan kesalahan yang tertaut ke input.</p>
+  <div class="kit-demo">
+<div class="aapm-web-field">
+  <label class="aapm-web-label" for="aapm-example-email">Email kerja</label>
+  <input
+    class="aapm-web-input"
+    id="aapm-example-email"
+    name="email"
+    type="email"
+    autocomplete="email"
+    value="tim@"
+    required
+    aria-invalid="true"
+    aria-describedby="aapm-example-email-hint aapm-example-email-error"
+  />
+  <p class="aapm-web-hint" id="aapm-example-email-hint">Gunakan alamat email perusahaan.</p>
+  <p class="aapm-web-error" id="aapm-example-email-error">Alamat belum lengkap. Tambahkan domain email.</p>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan ID yang unik per field. Tambahkan aria-invalid dan ID kesalahan ke aria-describedby hanya ketika ada kesalahan. Hilangkan keduanya setelah kesalahan diperbaiki, dan pertahankan ID petunjuk.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Text field">Salin HTML</button>
+      <a href="text-field.html" download class="kit-link" aria-label="Unduh HTML Text field">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Text field" translate="no"><code>&lt;div class=&quot;aapm-web-field&quot;&gt;
+  &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-email&quot;&gt;Email kerja&lt;/label&gt;
+  &lt;input
+    class=&quot;aapm-web-input&quot;
+    id=&quot;aapm-example-email&quot;
+    name=&quot;email&quot;
+    type=&quot;email&quot;
+    autocomplete=&quot;email&quot;
+    value=&quot;tim@&quot;
+    required
+    aria-invalid=&quot;true&quot;
+    aria-describedby=&quot;aapm-example-email-hint aapm-example-email-error&quot;
+  /&gt;
+  &lt;p class=&quot;aapm-web-hint&quot; id=&quot;aapm-example-email-hint&quot;&gt;Gunakan alamat email perusahaan.&lt;/p&gt;
+  &lt;p class=&quot;aapm-web-error&quot; id=&quot;aapm-example-email-error&quot;&gt;Alamat belum lengkap. Tambahkan domain email.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-textarea" class="kit-card" data-recipe="textarea Textarea Masukan multibaris yang dapat diperbesar secara vertikal. Aksi dan formulir" aria-labelledby="title-textarea">
+  <div class="kit-card-title">
+    <h3 id="title-textarea" translate="no">Textarea</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Masukan multibaris yang dapat diperbesar secara vertikal.</p>
+  <div class="kit-demo">
+<div class="aapm-web-field">
+  <label class="aapm-web-label" for="aapm-example-note">Catatan pemeriksaan</label>
+  <textarea
+    class="aapm-web-input"
+    id="aapm-example-note"
+    name="note"
+    rows="3"
+    maxlength="240"
+    aria-describedby="aapm-example-note-hint"
+  ></textarea>
+  <p class="aapm-web-hint" id="aapm-example-note-hint">Maksimal 240 karakter.</p>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Tampilkan label dan batas isi sebelum pengguna mengetik. Gunakan input satu baris untuk nilai pendek seperti kode atau nama.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Textarea">Salin HTML</button>
+      <a href="textarea.html" download class="kit-link" aria-label="Unduh HTML Textarea">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Textarea" translate="no"><code>&lt;div class=&quot;aapm-web-field&quot;&gt;
+  &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-note&quot;&gt;Catatan pemeriksaan&lt;/label&gt;
+  &lt;textarea
+    class=&quot;aapm-web-input&quot;
+    id=&quot;aapm-example-note&quot;
+    name=&quot;note&quot;
+    rows=&quot;3&quot;
+    maxlength=&quot;240&quot;
+    aria-describedby=&quot;aapm-example-note-hint&quot;
+  &gt;&lt;/textarea&gt;
+  &lt;p class=&quot;aapm-web-hint&quot; id=&quot;aapm-example-note-hint&quot;&gt;Maksimal 240 karakter.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-select" class="kit-card" data-recipe="select Native select Daftar opsi dengan perilaku keyboard dan pemilih yang mengikuti perangkat. Aksi dan formulir" aria-labelledby="title-select">
+  <div class="kit-card-title">
+    <h3 id="title-select" translate="no">Native select</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Daftar opsi dengan perilaku keyboard dan pemilih yang mengikuti perangkat.</p>
+  <div class="kit-demo">
+<div class="aapm-web-field">
+  <label class="aapm-web-label" for="aapm-example-site">Lokasi gudang</label>
+  <select class="aapm-web-input" id="aapm-example-site" name="site" required>
+    <option value="" selected disabled>Pilih lokasi…</option>
+    <option value="utama">Gudang utama</option>
+    <option value="cadangan">Gudang cadangan</option>
+  </select>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Pakai select untuk opsi yang pendek dan tetap. Kaitkan label, beri name untuk formulir, dan gunakan option disabled untuk petunjuk awal apabila pilihan wajib.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Native select">Salin HTML</button>
+      <a href="select.html" download class="kit-link" aria-label="Unduh HTML Native select">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Native select" translate="no"><code>&lt;div class=&quot;aapm-web-field&quot;&gt;
+  &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-site&quot;&gt;Lokasi gudang&lt;/label&gt;
+  &lt;select class=&quot;aapm-web-input&quot; id=&quot;aapm-example-site&quot; name=&quot;site&quot; required&gt;
+    &lt;option value=&quot;&quot; selected disabled&gt;Pilih lokasi…&lt;/option&gt;
+    &lt;option value=&quot;utama&quot;&gt;Gudang utama&lt;/option&gt;
+    &lt;option value=&quot;cadangan&quot;&gt;Gudang cadangan&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-checkbox" class="kit-card" data-recipe="checkbox Checkbox Pilihan independen: terpilih, kosong, atau tidak tersedia. Aksi dan formulir" aria-labelledby="title-checkbox">
+  <div class="kit-card-title">
+    <h3 id="title-checkbox" translate="no">Checkbox</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Pilihan independen: terpilih, kosong, atau tidak tersedia.</p>
+  <div class="kit-demo">
+<div class="aapm-web-choice-list">
+  <label class="aapm-web-choice">
+    <input type="checkbox" name="notify" value="yes" checked />
+    <span>Kirim pemberitahuan saat laporan siap</span>
+  </label>
+  <label class="aapm-web-choice">
+    <input type="checkbox" name="sms" value="yes" disabled />
+    <span>SMS belum tersedia</span>
+  </label>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Buat teks label dapat diklik. Jika beberapa opsi membentuk satu pertanyaan, kelompokkan dengan fieldset dan legend. Kontrol nonaktif tidak dikirim oleh browser.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Checkbox">Salin HTML</button>
+      <a href="checkbox.html" download class="kit-link" aria-label="Unduh HTML Checkbox">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Checkbox" translate="no"><code>&lt;div class=&quot;aapm-web-choice-list&quot;&gt;
+  &lt;label class=&quot;aapm-web-choice&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; name=&quot;notify&quot; value=&quot;yes&quot; checked /&gt;
+    &lt;span&gt;Kirim pemberitahuan saat laporan siap&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;aapm-web-choice&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; name=&quot;sms&quot; value=&quot;yes&quot; disabled /&gt;
+    &lt;span&gt;SMS belum tersedia&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-radio-group" class="kit-card" data-recipe="radio-group Radio group Memilih tepat satu dari sekumpulan opsi yang terlihat. Aksi dan formulir" aria-labelledby="title-radio-group">
+  <div class="kit-card-title">
+    <h3 id="title-radio-group" translate="no">Radio group</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Memilih tepat satu dari sekumpulan opsi yang terlihat.</p>
+  <div class="kit-demo">
+<fieldset class="aapm-web-choice-list">
+  <legend class="aapm-web-label">Format laporan</legend>
+  <label class="aapm-web-choice">
+    <input type="radio" name="aapm-example-format" value="pdf" checked />
+    <span>PDF</span>
+  </label>
+  <label class="aapm-web-choice">
+    <input type="radio" name="aapm-example-format" value="csv" />
+    <span>CSV</span>
+  </label>
+</fieldset>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Semua radio dalam kelompok berbagi name. Gunakan legend untuk menyebut pertanyaan; tombol panah mengikuti perilaku native.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Radio group">Salin HTML</button>
+      <a href="radio-group.html" download class="kit-link" aria-label="Unduh HTML Radio group">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Radio group" translate="no"><code>&lt;fieldset class=&quot;aapm-web-choice-list&quot;&gt;
+  &lt;legend class=&quot;aapm-web-label&quot;&gt;Format laporan&lt;/legend&gt;
+  &lt;label class=&quot;aapm-web-choice&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;aapm-example-format&quot; value=&quot;pdf&quot; checked /&gt;
+    &lt;span&gt;PDF&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;aapm-web-choice&quot;&gt;
+    &lt;input type=&quot;radio&quot; name=&quot;aapm-example-format&quot; value=&quot;csv&quot; /&gt;
+    &lt;span&gt;CSV&lt;/span&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+  </details>
+</article>
+<article id="web-switch" class="kit-card" data-recipe="switch Switch Pengaturan on/off yang memakai checkbox native. Aksi dan formulir" aria-labelledby="title-switch">
+  <div class="kit-card-title">
+    <h3 id="title-switch" translate="no">Switch</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Pengaturan on/off yang memakai checkbox native.</p>
+  <div class="kit-demo">
+<label class="aapm-web-choice">
+  <input class="aapm-web-switch" type="checkbox" role="switch" name="daily-summary" value="yes" checked />
+  <span>Aktifkan ringkasan harian</span>
+</label>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Pertahankan label yang sama saat berubah. Gunakan switch untuk pengaturan, bukan untuk persetujuan. Pada formulir klasik, nilai off tidak dikirim otomatis.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Switch">Salin HTML</button>
+      <a href="switch.html" download class="kit-link" aria-label="Unduh HTML Switch">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Switch" translate="no"><code>&lt;label class=&quot;aapm-web-choice&quot;&gt;
+  &lt;input class=&quot;aapm-web-switch&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; name=&quot;daily-summary&quot; value=&quot;yes&quot; checked /&gt;
+  &lt;span&gt;Aktifkan ringkasan harian&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+  </details>
+</article></div>
+  </section>
+<section data-recipe-group aria-labelledby="group-data">
+    <h3 class="kit-group-title" id="group-data">Konten dan data</h3>
+    <div class="kit-grid"><article id="web-card" class="kit-card" data-recipe="card Card Permukaan konten dengan judul, isi, dan footer opsional yang menyesuaikan panjang teks. Konten dan data" aria-labelledby="title-card">
+  <div class="kit-card-title">
+    <h3 id="title-card" translate="no">Card</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Permukaan konten dengan judul, isi, dan footer opsional yang menyesuaikan panjang teks.</p>
+  <div class="kit-demo">
+<article class="aapm-web-card" aria-labelledby="aapm-example-card-title">
+  <h3 class="aapm-web-card-title" id="aapm-example-card-title">Ringkasan stok gudang</h3>
+  <p class="aapm-web-card-body">Laporan mutasi tersedia setelah pemeriksaan harian selesai.</p>
+  <footer class="aapm-web-card-footer">Status: Menunggu pemeriksaan</footer>
+</article>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan tingkat heading sesuai halaman. Jika kartu berisi aksi, gunakan tombol atau tautan; jangan menjadikan seluruh kartu sebagai kontrol.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Card">Salin HTML</button>
+      <a href="card.html" download class="kit-link" aria-label="Unduh HTML Card">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Card" translate="no"><code>&lt;article class=&quot;aapm-web-card&quot; aria-labelledby=&quot;aapm-example-card-title&quot;&gt;
+  &lt;h3 class=&quot;aapm-web-card-title&quot; id=&quot;aapm-example-card-title&quot;&gt;Ringkasan stok gudang&lt;/h3&gt;
+  &lt;p class=&quot;aapm-web-card-body&quot;&gt;Laporan mutasi tersedia setelah pemeriksaan harian selesai.&lt;/p&gt;
+  &lt;footer class=&quot;aapm-web-card-footer&quot;&gt;Status: Menunggu pemeriksaan&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+  </details>
+</article>
+<article id="web-avatar" class="kit-card" data-recipe="avatar Avatar Identitas berukuran konsisten dengan fallback inisial. Konten dan data" aria-labelledby="title-avatar">
+  <div class="kit-card-title">
+    <h3 id="title-avatar" translate="no">Avatar</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Identitas berukuran konsisten dengan fallback inisial.</p>
+  <div class="kit-demo">
+<div class="aapm-web-actions">
+  <span class="aapm-web-avatar" aria-hidden="true">RN</span>
+  <div>
+    <strong>Rina Nugraha</strong>
+    <p class="aapm-web-hint">Tim persediaan</p>
+  </div>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Tampilkan nama lengkap di samping inisial. Sembunyikan avatar dari pembaca layar jika nama yang sama sudah tersedia.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Avatar">Salin HTML</button>
+      <a href="avatar.html" download class="kit-link" aria-label="Unduh HTML Avatar">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Avatar" translate="no"><code>&lt;div class=&quot;aapm-web-actions&quot;&gt;
+  &lt;span class=&quot;aapm-web-avatar&quot; aria-hidden=&quot;true&quot;&gt;RN&lt;/span&gt;
+  &lt;div&gt;
+    &lt;strong&gt;Rina Nugraha&lt;/strong&gt;
+    &lt;p class=&quot;aapm-web-hint&quot;&gt;Tim persediaan&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-separator" class="kit-card" data-recipe="separator Separator Pemisah tematik antarbagian yang berkaitan. Konten dan data" aria-labelledby="title-separator">
+  <div class="kit-card-title">
+    <h3 id="title-separator" translate="no">Separator</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Pemisah tematik antarbagian yang berkaitan.</p>
+  <div class="kit-demo">
+<div class="aapm-web-flow">
+  <p><strong>Informasi umum</strong> · Gudang utama</p>
+  <hr class="aapm-web-separator" />
+  <p><strong>Informasi akses</strong> · Tim persediaan</p>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan hr untuk pergantian tema. Jika hanya dekorasi, gunakan border di pembungkus.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Separator">Salin HTML</button>
+      <a href="separator.html" download class="kit-link" aria-label="Unduh HTML Separator">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Separator" translate="no"><code>&lt;div class=&quot;aapm-web-flow&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;Informasi umum&lt;/strong&gt; · Gudang utama&lt;/p&gt;
+  &lt;hr class=&quot;aapm-web-separator&quot; /&gt;
+  &lt;p&gt;&lt;strong&gt;Informasi akses&lt;/strong&gt; · Tim persediaan&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-table" class="kit-card" data-recipe="table Data table Header semantik, angka rata akhir, dan area gulir lokal. Konten dan data" aria-labelledby="title-table">
+  <div class="kit-card-title">
+    <h3 id="title-table" translate="no">Data table</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Header semantik, angka rata akhir, dan area gulir lokal.</p>
+  <div class="kit-demo">
+<div class="aapm-web-table-scroll" role="region" aria-label="Laporan persediaan, tabel dapat digulir" tabindex="0">
+  <table class="aapm-web-table">
+    <caption>
+      Ringkasan persediaan
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Gudang</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="aapm-web-number">Unit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Gudang utama</th>
+        <td><span class="aapm-web-badge" data-tone="success">Tersedia</span></td>
+        <td class="aapm-web-number">1.240</td>
+      </tr>
+      <tr>
+        <th scope="row">Gudang cadangan</th>
+        <td><span class="aapm-web-badge" data-tone="warning">Stok rendah</span></td>
+        <td class="aapm-web-number">65</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Beri caption dan scope pada header. Biarkan tabel bergulir di wadahnya pada layar sempit; sortir, paginasi, dan state data ditangani aplikasi.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Data table">Salin HTML</button>
+      <a href="table.html" download class="kit-link" aria-label="Unduh HTML Data table">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Data table" translate="no"><code>&lt;div class=&quot;aapm-web-table-scroll&quot; role=&quot;region&quot; aria-label=&quot;Laporan persediaan, tabel dapat digulir&quot; tabindex=&quot;0&quot;&gt;
+  &lt;table class=&quot;aapm-web-table&quot;&gt;
+    &lt;caption&gt;
+      Ringkasan persediaan
+    &lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Gudang&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot; class=&quot;aapm-web-number&quot;&gt;Unit&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Gudang utama&lt;/th&gt;
+        &lt;td&gt;&lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;success&quot;&gt;Tersedia&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;aapm-web-number&quot;&gt;1.240&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;row&quot;&gt;Gudang cadangan&lt;/th&gt;
+        &lt;td&gt;&lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;warning&quot;&gt;Stok rendah&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;aapm-web-number&quot;&gt;65&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article></div>
+  </section>
+<section data-recipe-group aria-labelledby="group-navigation">
+    <h3 class="kit-group-title" id="group-navigation">Navigasi</h3>
+    <div class="kit-grid"><article id="web-disclosure" class="kit-card" data-recipe="disclosure Disclosure Bagian yang bisa diperluas dengan details dan summary; tidak perlu JavaScript atau ARIA tambahan. Navigasi" aria-labelledby="title-disclosure">
+  <div class="kit-card-title">
+    <h3 id="title-disclosure" translate="no">Disclosure</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Bagian yang bisa diperluas dengan details dan summary; tidak perlu JavaScript atau ARIA tambahan.</p>
+  <div class="kit-demo">
+<details class="aapm-web-disclosure">
+  <summary class="aapm-web-summary">Kapan laporan diperbarui?</summary>
+  <p class="aapm-web-disclosure-body">Laporan tersedia setelah pemeriksaan stok harian selesai.</p>
+</details>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Tab ke judul dan gunakan Enter atau Spasi untuk membuka atau menutup. Biarkan ikon bawaan browser dan hindari kontrol interaktif lain di dalam summary.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Disclosure">Salin HTML</button>
+      <a href="disclosure.html" download class="kit-link" aria-label="Unduh HTML Disclosure">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Disclosure" translate="no"><code>&lt;details class=&quot;aapm-web-disclosure&quot;&gt;
+  &lt;summary class=&quot;aapm-web-summary&quot;&gt;Kapan laporan diperbarui?&lt;/summary&gt;
+  &lt;p class=&quot;aapm-web-disclosure-body&quot;&gt;Laporan tersedia setelah pemeriksaan stok harian selesai.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+  </details>
+</article>
+<article id="web-tabs" class="kit-card" data-recipe="tabs Tabs Panel setara dengan navigasi panah, Home/End, dan status terpilih. Navigasi" aria-labelledby="title-tabs">
+  <div class="kit-card-title">
+    <h3 id="title-tabs" translate="no">Tabs</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Panel setara dengan navigasi panah, Home/End, dan status terpilih.</p>
+  <div class="kit-demo">
+<div class="aapm-web-tabs" data-aapm-tabs data-aapm-value="summary">
+  <div class="aapm-web-tab-list" data-aapm-tab-list aria-label="Rincian persediaan" hidden>
+    <button type="button" data-aapm-tab="summary">Ringkasan</button>
+    <button type="button" data-aapm-tab="history">Riwayat</button>
+    <button type="button" data-aapm-tab="audit" disabled>Audit</button>
+  </div>
+  <section class="aapm-web-tab-panel" data-aapm-panel="summary" aria-label="Ringkasan">
+    <p><strong>Ringkasan:</strong> 1.240 unit siap digunakan.</p>
+  </section>
+  <section class="aapm-web-tab-panel" data-aapm-panel="history" aria-label="Riwayat">
+    <p><strong>Riwayat:</strong> Stok terakhir diperiksa pagi ini.</p>
+  </section>
+  <section class="aapm-web-tab-panel" data-aapm-panel="audit" aria-label="Audit">
+    <p><strong>Audit:</strong> Jadwal belum ditetapkan.</p>
+  </section>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Kunci data-aapm-tab harus berpasangan dengan data-aapm-panel. Tanpa JS, semua panel tetap terbaca. Dengarkan aapm-change jika aplikasi perlu bereaksi.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Tabs">Salin HTML</button>
+      <a href="tabs.html" download class="kit-link" aria-label="Unduh HTML Tabs">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Tabs" translate="no"><code>&lt;div class=&quot;aapm-web-tabs&quot; data-aapm-tabs data-aapm-value=&quot;summary&quot;&gt;
+  &lt;div class=&quot;aapm-web-tab-list&quot; data-aapm-tab-list aria-label=&quot;Rincian persediaan&quot; hidden&gt;
+    &lt;button type=&quot;button&quot; data-aapm-tab=&quot;summary&quot;&gt;Ringkasan&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-aapm-tab=&quot;history&quot;&gt;Riwayat&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-aapm-tab=&quot;audit&quot; disabled&gt;Audit&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;aapm-web-tab-panel&quot; data-aapm-panel=&quot;summary&quot; aria-label=&quot;Ringkasan&quot;&gt;
+    &lt;p&gt;&lt;strong&gt;Ringkasan:&lt;/strong&gt; 1.240 unit siap digunakan.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;aapm-web-tab-panel&quot; data-aapm-panel=&quot;history&quot; aria-label=&quot;Riwayat&quot;&gt;
+    &lt;p&gt;&lt;strong&gt;Riwayat:&lt;/strong&gt; Stok terakhir diperiksa pagi ini.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section class=&quot;aapm-web-tab-panel&quot; data-aapm-panel=&quot;audit&quot; aria-label=&quot;Audit&quot;&gt;
+    &lt;p&gt;&lt;strong&gt;Audit:&lt;/strong&gt; Jadwal belum ditetapkan.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-breadcrumb" class="kit-card" data-recipe="breadcrumb Breadcrumb Jejak posisi pengguna dalam hierarki halaman. Navigasi" aria-labelledby="title-breadcrumb">
+  <div class="kit-card-title">
+    <h3 id="title-breadcrumb" translate="no">Breadcrumb</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Jejak posisi pengguna dalam hierarki halaman.</p>
+  <div class="kit-demo">
+<nav class="aapm-web-breadcrumb" aria-label="Jejak navigasi laporan">
+  <ol>
+    <li><a href="#lintas-stack">UI Kit</a></li>
+    <li><a href="#web-table">Persediaan</a></li>
+    <li><span aria-current="page">Laporan bulanan</span></li>
+  </ol>
+</nav>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan nav dengan label deskriptif. Tandai hanya halaman saat ini dengan aria-current dan ganti href contoh dengan rute aplikasi.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Breadcrumb">Salin HTML</button>
+      <a href="breadcrumb.html" download class="kit-link" aria-label="Unduh HTML Breadcrumb">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Breadcrumb" translate="no"><code>&lt;nav class=&quot;aapm-web-breadcrumb&quot; aria-label=&quot;Jejak navigasi laporan&quot;&gt;
+  &lt;ol&gt;
+    &lt;li&gt;&lt;a href=&quot;#lintas-stack&quot;&gt;UI Kit&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#web-table&quot;&gt;Persediaan&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span aria-current=&quot;page&quot;&gt;Laporan bulanan&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+  </details>
+</article>
+<article id="web-pagination" class="kit-card" data-recipe="pagination Pagination Navigasi hasil dengan halaman aktif dan keadaan sebelumnya tidak tersedia. Navigasi" aria-labelledby="title-pagination">
+  <div class="kit-card-title">
+    <h3 id="title-pagination" translate="no">Pagination</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Navigasi hasil dengan halaman aktif dan keadaan sebelumnya tidak tersedia.</p>
+  <div class="kit-demo">
+<nav class="aapm-web-pagination" aria-label="Halaman hasil persediaan">
+  <span class="aapm-web-button" data-variant="outline" aria-disabled="true">Sebelumnya</span>
+  <span class="aapm-web-button" data-variant="outline" aria-current="page" aria-label="Halaman 1">1</span>
+  <a class="aapm-web-button" data-variant="outline" href="#web-table" aria-label="Halaman 2">2</a>
+  <a class="aapm-web-button" data-variant="outline" href="#web-table">Berikutnya</a>
+</nav>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan tautan nyata agar halaman bisa dibuka di tab baru. Jangan beri href pada navigasi nonaktif; gunakan parameter halaman dari aplikasi.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Pagination">Salin HTML</button>
+      <a href="pagination.html" download class="kit-link" aria-label="Unduh HTML Pagination">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Pagination" translate="no"><code>&lt;nav class=&quot;aapm-web-pagination&quot; aria-label=&quot;Halaman hasil persediaan&quot;&gt;
+  &lt;span class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; aria-disabled=&quot;true&quot;&gt;Sebelumnya&lt;/span&gt;
+  &lt;span class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; aria-current=&quot;page&quot; aria-label=&quot;Halaman 1&quot;&gt;1&lt;/span&gt;
+  &lt;a class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; href=&quot;#web-table&quot; aria-label=&quot;Halaman 2&quot;&gt;2&lt;/a&gt;
+  &lt;a class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; href=&quot;#web-table&quot;&gt;Berikutnya&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+  </details>
+</article></div>
+  </section>
+<section data-recipe-group aria-labelledby="group-feedback">
+    <h3 class="kit-group-title" id="group-feedback">Status dan overlay</h3>
+    <div class="kit-grid"><article id="web-badge" class="kit-card" data-recipe="badge Badge Label ringkas: netral, success, warning, danger, dan info. Status dan overlay" aria-labelledby="title-badge">
+  <div class="kit-card-title">
+    <h3 id="title-badge" translate="no">Badge</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Label ringkas: netral, success, warning, danger, dan info.</p>
+  <div class="kit-demo">
+<div class="aapm-web-actions">
+  <span class="aapm-web-badge">Draf</span>
+  <span class="aapm-web-badge" data-tone="success">Tersedia</span>
+  <span class="aapm-web-badge" data-tone="warning">Perlu ditinjau</span>
+  <span class="aapm-web-badge" data-tone="danger">Ditolak</span>
+  <span class="aapm-web-badge" data-tone="info">Dalam antrean</span>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Gunakan teks yang menjelaskan status, bukan hanya warna. Jika pengguna harus bertindak, gunakan tautan atau tombol terpisah.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Badge">Salin HTML</button>
+      <a href="badge.html" download class="kit-link" aria-label="Unduh HTML Badge">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Badge" translate="no"><code>&lt;div class=&quot;aapm-web-actions&quot;&gt;
+  &lt;span class=&quot;aapm-web-badge&quot;&gt;Draf&lt;/span&gt;
+  &lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;success&quot;&gt;Tersedia&lt;/span&gt;
+  &lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;warning&quot;&gt;Perlu ditinjau&lt;/span&gt;
+  &lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;danger&quot;&gt;Ditolak&lt;/span&gt;
+  &lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;info&quot;&gt;Dalam antrean&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-alert" class="kit-card" data-recipe="alert Alert Pesan informasi atau kesalahan yang muncul di dekat konteks terkait. Status dan overlay" aria-labelledby="title-alert">
+  <div class="kit-card-title">
+    <h3 id="title-alert" translate="no">Alert</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Pesan informasi atau kesalahan yang muncul di dekat konteks terkait.</p>
+  <div class="kit-demo">
+<div class="aapm-web-flow">
+  <div class="aapm-web-alert" data-tone="info">
+    <p><strong>Informasi: Jadwal pemeriksaan berubah</strong></p>
+    <p>Tim gudang memulai pemeriksaan setelah pukul 15.00.</p>
+  </div>
+  <div class="aapm-web-alert" data-tone="danger">
+    <p><strong>Kesalahan: Laporan gagal tersimpan</strong></p>
+    <p>Periksa isian lalu coba simpan kembali.</p>
+  </div>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Jelaskan apa yang terjadi dan tindakan selanjutnya. Gunakan role=&quot;alert&quot; hanya untuk pesan mendesak yang muncul dinamis.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Alert">Salin HTML</button>
+      <a href="alert.html" download class="kit-link" aria-label="Unduh HTML Alert">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Alert" translate="no"><code>&lt;div class=&quot;aapm-web-flow&quot;&gt;
+  &lt;div class=&quot;aapm-web-alert&quot; data-tone=&quot;info&quot;&gt;
+    &lt;p&gt;&lt;strong&gt;Informasi: Jadwal pemeriksaan berubah&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;Tim gudang memulai pemeriksaan setelah pukul 15.00.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;aapm-web-alert&quot; data-tone=&quot;danger&quot;&gt;
+    &lt;p&gt;&lt;strong&gt;Kesalahan: Laporan gagal tersimpan&lt;/strong&gt;&lt;/p&gt;
+    &lt;p&gt;Periksa isian lalu coba simpan kembali.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-progress" class="kit-card" data-recipe="progress Progress Progres dengan label dan nilai yang dikenali pembaca layar. Status dan overlay" aria-labelledby="title-progress">
+  <div class="kit-card-title">
+    <h3 id="title-progress" translate="no">Progress</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Progres dengan label dan nilai yang dikenali pembaca layar.</p>
+  <div class="kit-demo">
+<div class="aapm-web-field">
+  <label class="aapm-web-label" for="aapm-example-progress">Proses impor stok</label>
+  <progress class="aapm-web-progress" id="aapm-example-progress" value="65" max="100">65%</progress>
+  <p class="aapm-web-hint" aria-hidden="true">65% selesai</p>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Hilangkan value jika durasi tidak diketahui. Perbarui teks persentase bersama nilai komponen.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Progress">Salin HTML</button>
+      <a href="progress.html" download class="kit-link" aria-label="Unduh HTML Progress">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Progress" translate="no"><code>&lt;div class=&quot;aapm-web-field&quot;&gt;
+  &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-progress&quot;&gt;Proses impor stok&lt;/label&gt;
+  &lt;progress class=&quot;aapm-web-progress&quot; id=&quot;aapm-example-progress&quot; value=&quot;65&quot; max=&quot;100&quot;&gt;65%&lt;/progress&gt;
+  &lt;p class=&quot;aapm-web-hint&quot; aria-hidden=&quot;true&quot;&gt;65% selesai&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-empty-state" class="kit-card" data-recipe="empty-state Empty state Penjelasan saat data kosong, dengan satu tindakan berikutnya. Status dan overlay" aria-labelledby="title-empty-state">
+  <div class="kit-card-title">
+    <h3 id="title-empty-state" translate="no">Empty state</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Penjelasan saat data kosong, dengan satu tindakan berikutnya.</p>
+  <div class="kit-demo">
+<div class="aapm-web-empty">
+  <p class="aapm-web-card-title"><strong>Belum ada laporan</strong></p>
+  <p class="aapm-web-hint">Isi informasi gudang untuk memulai laporan pertama.</p>
+  <div class="aapm-web-actions">
+    <a class="aapm-web-button" href="#web-text-field">Lihat contoh formulir</a>
+  </div>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Bedakan data belum ada, pencarian tanpa hasil, dan gagal memuat; sesuaikan tindakan dengan penyebabnya.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Empty state">Salin HTML</button>
+      <a href="empty-state.html" download class="kit-link" aria-label="Unduh HTML Empty state">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Empty state" translate="no"><code>&lt;div class=&quot;aapm-web-empty&quot;&gt;
+  &lt;p class=&quot;aapm-web-card-title&quot;&gt;&lt;strong&gt;Belum ada laporan&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class=&quot;aapm-web-hint&quot;&gt;Isi informasi gudang untuk memulai laporan pertama.&lt;/p&gt;
+  &lt;div class=&quot;aapm-web-actions&quot;&gt;
+    &lt;a class=&quot;aapm-web-button&quot; href=&quot;#web-text-field&quot;&gt;Lihat contoh formulir&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-dialog" class="kit-card" data-recipe="dialog Dialog Modal native dengan fokus, Escape, dan hasil konfirmasi. Status dan overlay" aria-labelledby="title-dialog">
+  <div class="kit-card-title">
+    <h3 id="title-dialog" translate="no">Dialog</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Modal native dengan fokus, Escape, dan hasil konfirmasi.</p>
+  <div class="kit-demo">
+<div class="aapm-web-flow">
+  <button class="aapm-web-button" type="button" data-aapm-show-dialog="aapm-example-dialog">Buka konfirmasi</button>
+  <noscript><p>Demo dialog memerlukan JavaScript.</p></noscript>
+  <dialog
+    class="aapm-web-dialog"
+    id="aapm-example-dialog"
+    data-aapm-dialog
+    aria-labelledby="aapm-example-dialog-title"
+    aria-describedby="aapm-example-dialog-description"
+  >
+    <div class="aapm-web-flow">
+      <h2 class="aapm-web-card-title" id="aapm-example-dialog-title">Tinjau laporan stok</h2>
+      <p id="aapm-example-dialog-description">Pastikan semua jumlah sesuai sebelum mengirim laporan.</p>
+      <form class="aapm-web-actions" method="dialog">
+        <button class="aapm-web-button" data-variant="outline" type="submit" value="cancel" autofocus>Batal</button>
+        <button class="aapm-web-button" type="submit" value="confirm">Selesai</button>
+      </form>
+    </div>
+  </dialog>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init, gunakan ID unik, dan tautkan judul modal. Tangani event close serta dialog.returnValue sebelum melakukan aksi bisnis. Untuk aksi wajib tanpa JS, sediakan halaman terpisah.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Dialog">Salin HTML</button>
+      <a href="dialog.html" download class="kit-link" aria-label="Unduh HTML Dialog">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Dialog" translate="no"><code>&lt;div class=&quot;aapm-web-flow&quot;&gt;
+  &lt;button class=&quot;aapm-web-button&quot; type=&quot;button&quot; data-aapm-show-dialog=&quot;aapm-example-dialog&quot;&gt;Buka konfirmasi&lt;/button&gt;
+  &lt;noscript&gt;&lt;p&gt;Demo dialog memerlukan JavaScript.&lt;/p&gt;&lt;/noscript&gt;
+  &lt;dialog
+    class=&quot;aapm-web-dialog&quot;
+    id=&quot;aapm-example-dialog&quot;
+    data-aapm-dialog
+    aria-labelledby=&quot;aapm-example-dialog-title&quot;
+    aria-describedby=&quot;aapm-example-dialog-description&quot;
+  &gt;
+    &lt;div class=&quot;aapm-web-flow&quot;&gt;
+      &lt;h2 class=&quot;aapm-web-card-title&quot; id=&quot;aapm-example-dialog-title&quot;&gt;Tinjau laporan stok&lt;/h2&gt;
+      &lt;p id=&quot;aapm-example-dialog-description&quot;&gt;Pastikan semua jumlah sesuai sebelum mengirim laporan.&lt;/p&gt;
+      &lt;form class=&quot;aapm-web-actions&quot; method=&quot;dialog&quot;&gt;
+        &lt;button class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; type=&quot;submit&quot; value=&quot;cancel&quot; autofocus&gt;Batal&lt;/button&gt;
+        &lt;button class=&quot;aapm-web-button&quot; type=&quot;submit&quot; value=&quot;confirm&quot;&gt;Selesai&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/dialog&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article></div>
+  </section>
+      </section>
+      <footer class="kit-footer">
+        <strong>AAPM UI Kit</strong><span class="kit-note">HTML/CSS portabel · Berjalan offline</span>
+      </footer>
+      <p class="kit-sr-only" role="status" data-copy-status></p>
+    </main>
+  </body>
+</html>

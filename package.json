@@ -42,9 +42,12 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:packages": "pnpm theme:check && pnpm ui:build && node scripts/smoke-packages.mjs",
+    "test:stacks": "pnpm theme:check && pnpm ui:build && node scripts/smoke-packages.mjs --stacks",
     "tokens:sync": "node scripts/sync-brand-tokens.mjs",
     "theme:build": "node scripts/build-theme.mjs",
     "theme:check": "node scripts/build-theme.mjs --check",
+    "ui:build": "vite build --config packages/aapm-ui-vue/vite.config.mts && vue-tsc -p packages/aapm-ui-vue/tsconfig.json && node scripts/prepare-ui-declarations.mjs",
     "capabilities:doc": "node --experimental-strip-types --no-warnings scripts/capabilities-doc.ts",
     "release": "npx bumpp"
   },
@@ -77,7 +80,7 @@
     "vaul-vue": "^0.4.1",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.44",
-    "vue-i18n": "^11.4.16",
+    "vue-i18n": "^11.4.29",
     "vue-input-otp": "^0.4.0",
     "vue-router": "^5.4.0",
     "vue-sonner": "^2.0.9",
@@ -96,7 +99,7 @@
     "@vue/test-utils": "^2.5.1",
     "eslint": "^10.13.0",
     "eslint-plugin-format": "^2.0.1",
-    "happy-dom": "^20.14.6",
+    "happy-dom": "^21.0.4",
     "nano-staged": "^1.0.2",
     "rollup-plugin-visualizer": "^7.1.1",
     "simple-git-hooks": "^2.14.0",
@@ -113,8 +116,5 @@
   "simple-git-hooks": {
     "pre-commit": "./node_modules/.bin/nano-staged",
     "pre-push": "pnpm build"
-  },
-  "nano-staged": {
-    "*": "eslint --fix"
   }
 }

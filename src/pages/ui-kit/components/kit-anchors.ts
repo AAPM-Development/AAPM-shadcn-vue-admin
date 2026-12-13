@@ -6,6 +6,12 @@
 export const KIT_TABS = ['kontrol', 'navigasi', 'shell', 'data', 'erp', 'siklus', 'identitas', 'kapabilitas'] as const
 export type KitTab = (typeof KIT_TABS)[number]
 
+/** Deep links for the cross-stack documentation, outside the ERP gallery tabs. */
+export const KIT_WEB_ANCHOR_FILES: Readonly<Record<string, string>> = {
+  'lintas-stack': 'kit-web-docs.vue',
+  'ekspor-token': 'kit-web-docs.vue',
+}
+
 /** The kit components each tab renders (ui-kit/index.vue). */
 export const KIT_TAB_FILES: Record<KitTab, string[]> = {
   kontrol: ['kit-controls.vue'],

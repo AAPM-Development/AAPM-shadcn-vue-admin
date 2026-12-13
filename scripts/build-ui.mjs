@@ -177,7 +177,7 @@ async function bundleRuntime(root, banner) {
       },
     })
     const outputs = (Array.isArray(res) ? res : [res]).flatMap(r => r.output)
-    return outputs.find(o => o.type === 'chunk').code
+    return outputs.find(o => o.type === 'chunk').code.replace(/^(\/\/ )(?!node_modules\/).+?\/node_modules\//gm, '$1node_modules/')
   }
   return {
     'aapm-motion.js': await one('auto.ts', 'iife', 'aapm-motion.js'),
@@ -200,7 +200,7 @@ function fonts(root) {
     }))
     const license = readdirSync(dir).find(f => /^licen[cs]e/i.test(f))
     if (license)
-      files[`fonts/${pkg.split('/')[1]}-LICENSE.txt`] = readFileSync(join(dir, license))
+      files[`fonts/${pkg.split('/')[1]}-LICENSE.txt`] = readFileSync(join(dir, license), 'utf8').replaceAll(String.fromCharCode(13, 10), '\n')
   }
   void root
   return { css: faces.join('\n'), files }

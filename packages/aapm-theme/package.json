@@ -1,40 +1,68 @@
 {
   "name": "@aapm/theme",
-  "version": "0.3.0",
-  "private": true,
-  "description": "AAPM design tokens and themes for every AAPM stack: plain CSS, Bootstrap 5.3 (CSS and Sass), Tailwind CSS 4 and 3, Vue, React / Next.js, Svelte, Laravel, CodeIgniter, React Native / Expo, Capacitor and design tools. Built from the AAPM Vue template.",
+  "type": "commonjs",
+  "version": "0.4.0",
+  "description": "AAPM framework-free web components, design tokens, offline catalog, stack adapters, and asset installer.",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AAPM-Development/AAPM-shadcn-vue-admin.git",
+    "directory": "packages/aapm-theme"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "restricted"
+  },
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "./dist/aapm-web.js"
   ],
   "exports": {
-    ".": "./dist/aapm-theme.css",
-    "./tokens": "./dist/aapm-tokens.css",
-    "./core": "./dist/aapm-core.css",
-    "./components": "./dist/aapm-components.css",
-    "./motion": "./dist/aapm-motion.css",
-    "./fonts": "./dist/aapm-fonts.css",
-    "./theme": "./dist/aapm-theme.css",
-    "./layout": "./dist/aapm-layout.css",
-    "./bootstrap": "./dist/aapm-bootstrap.css",
+    ".": { "types": "./dist/style.d.ts", "default": "./dist/aapm-theme.css" },
+    "./tokens": { "types": "./dist/style.d.ts", "default": "./dist/aapm-tokens.css" },
+    "./web": { "types": "./dist/style.d.ts", "default": "./dist/aapm-web.css" },
+    "./web-init": { "types": "./dist/style.d.ts", "default": "./dist/aapm-web.js" },
+    "./web-recipes": "./dist/web/recipes.json",
+    "./web-examples/*": "./dist/web/*",
+    "./core": { "types": "./dist/style.d.ts", "default": "./dist/aapm-core.css" },
+    "./components": { "types": "./dist/style.d.ts", "default": "./dist/aapm-components.css" },
+    "./motion": { "types": "./dist/style.d.ts", "default": "./dist/aapm-motion.css" },
+    "./fonts": { "types": "./dist/style.d.ts", "default": "./dist/aapm-fonts.css" },
+    "./theme": { "types": "./dist/style.d.ts", "default": "./dist/aapm-theme.css" },
+    "./layout": { "types": "./dist/style.d.ts", "default": "./dist/aapm-layout.css" },
+    "./bootstrap": { "types": "./dist/style.d.ts", "default": "./dist/aapm-bootstrap.css" },
     "./scss": "./dist/_aapm.scss",
-    "./tailwind": "./dist/aapm-tailwind.css",
+    "./tailwind": { "types": "./dist/style.d.ts", "default": "./dist/aapm-tailwind.css" },
     "./tailwind-preset": "./dist/tailwind-preset.cjs",
     "./js": {
-      "types": "./dist/aapm-tokens.d.ts",
-      "import": "./dist/aapm-tokens.mjs",
-      "require": "./dist/aapm-tokens.cjs"
+      "import": {
+        "types": "./dist/aapm-tokens.d.mts",
+        "default": "./dist/aapm-tokens.mjs"
+      },
+      "require": {
+        "types": "./dist/aapm-tokens.d.ts",
+        "default": "./dist/aapm-tokens.cjs"
+      }
     },
     "./json": "./dist/aapm-tokens.json",
+    "./native-tokens": "./dist/aapm-native-tokens.json",
+    "./design-tokens": "./dist/aapm-design-tokens.json",
     "./status-pages/*": "./dist/status-pages/*",
     "./motion-js": {
-      "types": "./dist/aapm-motion.d.ts",
-      "import": "./dist/aapm-motion.mjs",
+      "import": {
+        "types": "./dist/aapm-motion.d.mts",
+        "default": "./dist/aapm-motion.mjs"
+      },
       "default": "./dist/aapm-motion.js"
     }
   },
+  "bin": {
+    "aapm-kit": "./bin/aapm-kit.mjs"
+  },
   "files": [
     "README.md",
-    "dist"
+    "bin",
+    "dist",
+    "examples"
   ]
 }

@@ -12,6 +12,8 @@
  * Everything else below is a tonal derivation for actions, status and data visualization.
  */
 :root {
+  --aapm-space-unit: 0.25rem;
+
   /* Brand Core */
   --aapm-core-green: var(--aapm-brand-core-green);
   --aapm-core-orange: var(--aapm-brand-core-orange);

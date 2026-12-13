@@ -4,6 +4,10 @@ trustPolicy: no-downgrade
 autoInstallPeers: false
 shellEmulator: true
 
+# oxfmt pins a tinypool with critical advisories (GHSA); drop once oxfmt ships a fixed one.
+overrides:
+  tinypool@<2.1.2: ^2.1.2
+
 allowBuilds:
   maplibre-gl: true
   simple-git-hooks: true

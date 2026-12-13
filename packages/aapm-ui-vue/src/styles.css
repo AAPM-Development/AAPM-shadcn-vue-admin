@@ -1,0 +1,3 @@
+@import '../../../src/assets/index.css';
+
+@source '../../../src/components/ui/{accordion,alert,avatar,badge,button,card,checkbox,dialog,input,label,separator,switch,tabs,textarea,tooltip}';

@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-import { KIT_ANCHOR_TAB, KIT_TAB_FILES } from '@/pages/ui-kit/components/kit-anchors'
+import { KIT_ANCHOR_TAB, KIT_TAB_FILES, KIT_WEB_ANCHOR_FILES } from '@/pages/ui-kit/components/kit-anchors'
 
 import { CAPABILITIES } from '../capabilities'
 import { renderCapabilityMatrix } from '../capability-doc'
@@ -43,6 +43,13 @@ describe('capability registry (83 rows: Ecosystem + ERP)', () => {
       expect(c.components, c.id).toEqual([])
   })
 
+  it('lists the implemented DTCG export and its live downloads', () => {
+    expect(CAPABILITIES.find(c => c.id === 'UI-FND-015')).toMatchObject({
+      status: 'ada',
+      demo: '/ui-kit#ekspor-token',
+    })
+  })
+
   it('sebagian and milik-produk rows explain themselves', () => {
     for (const c of CAPABILITIES.filter(c => c.status === 'sebagian' || c.status === 'milik-produk'))
       expect(c.note?.trim(), c.id).toBeTruthy()
@@ -78,12 +85,18 @@ describe('capability registry (83 rows: Ecosystem + ERP)', () => {
     const B1_ADA = ['UI-DAT-001', 'UI-DAT-006', 'UI-DAT-008', 'UI-FND-012', 'UI-FRM-003', 'UI-FRM-005']
     const B2B_ADA = ['UI-WRK-READINESS', 'UI-FRM-008', 'UI-FRM-007', 'UI-FRM-011', 'UI-FRM-010', 'UI-DAT-010', 'UI-DAT-017', 'UI-DAT-007', 'UI-DAT-011', 'UI-DAT-012', 'PC05', 'PC09', 'PC17']
     const B2A_ADA = ['UI-FND-001', 'UI-FND-002', 'UI-FND-003', 'UI-FND-004', 'UI-FND-005', 'UI-FND-006', 'UI-FND-007', 'UI-FND-008', 'UI-FND-010', 'UI-FND-011', 'UI-FND-013', 'UI-FND-014']
-    expect(CAPABILITIES.filter(c => c.status === 'ada').map(c => c.id).sort()).toEqual([...B1_ADA, ...B2B_ADA, ...B2A_ADA].sort())
+    const B4_ADA = ['UI-FND-015']
+    expect(CAPABILITIES.filter(c => c.status === 'ada').map(c => c.id).sort()).toEqual([...B1_ADA, ...B2B_ADA, ...B2A_ADA, ...B4_ADA].sort())
   })
 
-  it('every demo link opens the tab that holds its anchor', () => {
+  it('every demo link opens the section that holds its anchor', () => {
     for (const c of CAPABILITIES.filter(c => c.demo)) {
       const anchor = c.demo!.split('#')[1]!
+      const webFile = KIT_WEB_ANCHOR_FILES[anchor]
+      if (webFile) {
+        expect(readFileSync(join(KIT_DIR, webFile), 'utf8'), c.id).toContain(`id="${anchor}"`)
+        continue
+      }
       const tab = KIT_ANCHOR_TAB[anchor]
       expect(tab, `${c.id}: #${anchor} has no tab`).toBeTruthy()
       const files = KIT_TAB_FILES[tab!].map(f => readFileSync(join(KIT_DIR, f), 'utf8')).join('\n')

@@ -31,17 +31,18 @@ function handleSearchInput(event: Event) {
 </script>
 
 <template>
-  <div class="flex items-center justify-between">
-    <div class="flex flex-1 flex-col items-start gap-2 md:flex-row md:items-center">
+  <!-- Wraps instead of overflowing: search, filters and the trailing actions each keep their own size -->
+  <div class="flex min-w-0 flex-wrap items-start justify-between gap-2">
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
       <Input
         v-if="searchColumn"
         :model-value="(searchColumn.getFilterValue() as string) ?? ''"
         :placeholder="searchPlaceholder"
-        class="h-8 w-[150px] lg:w-[250px]"
+        class="h-8 w-full min-w-0 sm:w-[200px] lg:w-[250px]"
         @input="handleSearchInput"
       />
 
-      <div v-if="filters.length" class="flex gap-2">
+      <div v-if="filters.length" class="flex flex-wrap gap-2">
         <template v-for="filter in filters" :key="filter.column">
           <DataTableFacetedFilter
             v-if="table.getColumn(filter.column)"
@@ -63,6 +64,9 @@ function handleSearchInput(event: Event) {
       </Button>
     </div>
 
-    <DataTableViewOptions :table="table" />
+    <div class="flex shrink-0 items-center gap-2">
+      <slot name="actions" />
+      <DataTableViewOptions :table="table" />
+    </div>
   </div>
 </template>
