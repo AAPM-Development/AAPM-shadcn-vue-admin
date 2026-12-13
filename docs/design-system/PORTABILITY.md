@@ -1,0 +1,86 @@
+# Distribusi dan batas reuse AAPM
+
+## Mulai dalam satu langkah
+
+**Tanpa npm:** ekstrak ZIP Web Kit lalu buka `web/index.html`. Katalog sudah menyertakan pratinjau interaktif, pencarian, mode gelap, dan unduhan kode HTML. Salin `aapm-tokens.css`, `aapm-web.css`, serta `aapm-web.js` jika perlu, ke folder aset aplikasi.
+
+**Dengan npm:** dari proyek konsumen yang memegang tarball:
+
+```sh
+npm install ./aapm-theme-0.4.0.tgz
+npm exec -- aapm-kit web ./public/aapm
+```
+
+Buka `public/aapm/web/index.html`. Installer tidak menimpa folder yang sudah ada atau mengubah file aplikasi. Jika proyek memakai bundler, cukup instal paket dan gunakan import CSS di bawah; langkah salin aset tidak wajib. Gunakan [contoh React, Svelte, Angular, dan PHP](../../packages/aapm-theme/examples/universal/README.md) untuk memulai.
+
+## Arsitektur
+
+```text
+AAPM Ecosystem (brand) → snapshot token di repo → primitive → semantic → component
+                                                     │
+               ┌─────────────────────────────────────┴──────────────────────────┐
+               ▼                                                                ▼
+ @aapm/theme                                                         @aapm/ui-vue
+ CSS tokens · HTML/CSS · Bootstrap · Tailwind · JS · JSON             Vue 3.5+ · Reka UI · CSS siap pakai
+               │                                                                │
+               └───────────────── /ui-kit: preview + kode yang sama ────────────┘
+                                                │
+                                    Galeri shell dan pola ERP
+                           Komposisi contoh, bukan bagian dari paket
+```
+
+`src/assets/tokens/` adalah sumber token runtime. Jangan sunting `packages/aapm-theme/dist/` dengan tangan. Untuk web portabel, `packages/aapm-theme/src/web.css` berisi gaya kelas `aapm-web-*`, dan `src/web/` di paket tersebut berisi fragmen HTML serta metadata. Build menggunakan fragmen yang sama dengan pratinjau dan tombol salin di katalog. Perilaku standar datang dari elemen HTML seperti `select` dan `details`; validasi, akses, data, dan aksi bisnis tetap berada di aplikasi konsumen.
+
+Paket Vue mengekspor keluarga yang tercantum di [katalog Vue](../../packages/aapm-ui-vue/README.md), bukan semua file di `src/components/`. Paket tidak bergantung pada router, store, alias aplikasi, atau Tailwind di konsumen. CSS Vue adalah stylesheet global; untuk halaman yang perlu menjaga reset milik aplikasi, gunakan adapter HTML/CSS portabel. Jangan memuat semua adapter sekaligus.
+
+## Pilih jalur integrasi
+
+| Konsumen                                              | Artefak                                                                   | Yang dipakai ulang                                                                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Vue 3.5+ / Nuxt                                       | `@aapm/ui-vue` + `@aapm/ui-vue/styles.css`                                | Komponen interaktif, tipe TypeScript, gaya AAPM                                                                      |
+| HTML / Blade / CodeIgniter / React / Svelte / Angular | `@aapm/theme/tokens` + `@aapm/theme/web`; opsional `@aapm/theme/web-init` | 20 komponen standar HTML untuk formulir, navigasi, data, status, dan overlay. Gunakan sintaks template stack tujuan. |
+| Bootstrap 5.3                                         | `@aapm/theme/bootstrap` (setelah Bootstrap); opsi Sass `@aapm/theme/scss` | Styling; Bootstrap tetap memiliki perilaku komponen                                                                  |
+| Tailwind 4 / 3                                        | `@aapm/theme/tailwind` / `@aapm/theme/tailwind-preset` + CSS tema         | Nama utility dan token; bukan paket React atau Svelte                                                                |
+| React Native / Expo                                   | `@aapm/theme/js`                                                          | Nilai token light/dark; gunakan kontrol native                                                                       |
+| Flutter, SwiftUI, Kotlin/Compose, atau native lain    | `@aapm/theme/native-tokens`                                               | JSON berisi warna sRGB, skala jarak, radius, nama font, dan motion. Pakai kontrol native.                            |
+| Alat desain dan build token                           | `@aapm/theme/design-tokens`                                               | DTCG 2025.10; `@aapm/theme/json` tetap ada untuk integrasi lama.                                                     |
+| ERP, autentikasi, atau chart                          | Galeri dan kontrak `src/design-system/contracts/`                         | Referensi desain dan komposisi; aturan domain, izin, dan API tetap milik produk                                      |
+
+### Salin komponen web
+
+Di konsumen dengan bundler:
+
+```js
+import '@aapm/theme/tokens'
+import '@aapm/theme/web'
+// Hanya untuk Tabs dan Dialog. Jalankan setelah mount bila memakai hidrasi.
+void import('@aapm/theme/web-init')
+```
+
+Tanpa bundler, muat `aapm-tokens.css` dulu, lalu `aapm-web.css`, dan muat `aapm-web.js` dengan `defer` jika perlu. Pilih contoh di `/ui-kit#lintas-stack` atau `dist/web/index.html`. Mode gelap mengikuti atribut `data-theme="dark"`, kelas `dark`, atau (untuk Bootstrap) `data-bs-theme="dark"` pada `<html>`. Pilih satu mekanisme dan biarkan aplikasi menyimpan pilihan tema. CSS web tidak mengubah reset, font global, atau layout halaman aplikasi; token mewariskan nilai desain via custom properties.
+
+**Tabs:** Bagian `data-aapm-tab-list` dan panel `data-aapm-panel` adalah anak langsung `data-aapm-tabs`. ID/value key di `data-aapm-tab` dan `data-aapm-panel` harus berpasangan. Gunakan `data-aapm-value` untuk memilih panel; event `aapm-change` dalam bentuk `detail.value` dikirim hanya oleh interaksi pengguna. Dengan JavaScript mati semua panel masih terbaca.
+
+**Dialog:** Trigger `<button type="button" data-aapm-show-dialog="id-unik">` menunjuk ke `<dialog id="id-unik" data-aapm-dialog>`. Gunakan `aria-labelledby`/`aria-describedby` untuk konteks. `<form method="dialog">`, `Escape`, dan `dialog.returnValue` mengikuti native HTML; tangani event `close` untuk aksi aplikasi. Jika aksi wajib berfungsi tanpa JS, sediakan halaman alternatif.
+
+Untuk integrasi berbasis alat, gunakan `@aapm/theme/web-recipes` untuk data katalog atau `@aapm/theme/web-examples/<id>.html` untuk fragmen. Berikan ID yang unik saat satu pola dirender lebih dari sekali. Ubah token semantik atau kelas kustom, bukan file build.
+
+### Gunakan token di luar browser
+
+```sh
+npm exec -- aapm-kit tokens ./design/aapm
+```
+
+Gunakan `aapm-native-tokens.json` dengan parser JSON platform Anda; warna `#RRGGBBAA` menaruh alfa terakhir, bukan `AARRGGBB`. Skala jarak dan radius tidak berunit di JSON native; map ke dp/pt untuk platform tujuan, bukan ukuran fisik layar. Untuk pipeline desain gunakan `aapm-design-tokens.json`, misalnya pada Style Dictionary dengan `usesDtcg: true`. File dan unduhan lokal tersedia di `/ui-kit#ekspor-token`.
+
+## Kontrak rilis
+
+- Publik: `exports` di `package.json`, prop/event/slot yang terdokumentasi, token semantik yang dikonsumsi adapter, dan kelas/atribut pada contoh HTML. Jangan mengimpor path internal atau mengandalkan struktur DOM privat Vue.
+- Untuk perubahan kompatibel, perluas kontrak secara aditif. Deprekasi sebelum mengganti nama token, kelas, atau prop. Perubahan perilaku yang tidak kompatibel perlu versi dan catatan migrasi.
+- Promosikan komponen ke permukaan paket setelah contohnya berjalan di konsumen tanpa adapter app, termasuk kondisi fokus, variasi tema, konten panjang, dan state yang relevan. Komponen di galeri saja belum dianggap API publik.
+- Sebelum rilis, jalankan `pnpm lint`, `pnpm test:run`, `pnpm build`, dan `pnpm test:stacks`. Jika token atau fragmen berubah, jalankan `pnpm theme:build` dan sertakan `dist` yang dihasilkan. `pnpm test:packages` menguji kontrak tarball dan build seluruh contoh Vue; `pnpm test:stacks` juga menjalankan konsumen React, Svelte, Angular, PHP (jika CLI tersedia), katalog offline, serta ekspor Style Dictionary. Gunakan Node.js 22.22.3+ pada cabang 22, 24.15.0+ pada cabang 24, atau 26+ untuk matriks Angular.
+- Set `AAPM_ARTIFACT_DIR` ke direktori baru untuk menghasilkan tarball, `web-kit/`, dan `tokens/` setelah tes lulus. Workflow **Check** yang dipicu manual mengunggah folder tersebut sebagai artefak; tidak ada publikasi otomatis ke npm. Kedua paket memakai `publishConfig.access: restricted`.
+
+## Belum termasuk
+
+Lapisan web menggunakan standar DOM/CSS modern, bukan custom element atau shell framework. Setup dan SSR perlu mengikuti aturan stack tujuan. Aplikasi native memakai token saja, bukan komponen HTML, dan katalog tidak menggantikan validasi perangkat, pembaca layar, atau browser yang ditargetkan tiap produk. Pola ERP, data grid interaktif lanjutan, dan aturan bisnis tetap di tingkat aplikasi.

@@ -66,10 +66,11 @@ const form = useForm({
     <form.Field name="name">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="account-name" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Nama
           </Label>
           <Input
+            id="account-name"
             type="text"
             placeholder="Nama lengkap Anda"
             :model-value="field.state.value"
@@ -87,12 +88,13 @@ const form = useForm({
     <form.Field name="dob">
       <template #default="{ field, state }">
         <FormItem class="flex flex-col">
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="account-dob" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Tanggal lahir
           </Label>
           <Popover>
             <PopoverTrigger as-child>
               <Button
+                id="account-dob"
                 variant="outline" :class="cn(
                   'w-[240px] justify-start text-left font-normal',
                   !field.state.value && 'text-muted-foreground',
@@ -135,13 +137,14 @@ const form = useForm({
     <form.Field name="language">
       <template #default="{ field, state }">
         <FormItem class="flex flex-col">
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="account-language" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Bahasa
           </Label>
 
           <Popover v-model:open="open">
             <PopoverTrigger as-child>
               <Button
+                id="account-language"
                 variant="outline" role="combobox" :aria-expanded="open" :class="cn(
                   'w-[200px] justify-between',
                   !field.state.value && 'text-muted-foreground',

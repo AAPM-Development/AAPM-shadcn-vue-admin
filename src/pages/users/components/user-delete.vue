@@ -11,7 +11,7 @@ const { user } = defineProps<{
 }>()
 
 const emits = defineEmits<{
-  remove: []
+  close: []
 }>()
 
 function handleRemove() {
@@ -19,7 +19,7 @@ function handleRemove() {
     description: h('pre', { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' }, h('code', { class: 'text-white' }, JSON.stringify(user, null, 2))),
   })
 
-  emits('remove')
+  emits('close')
 }
 </script>
 
@@ -27,24 +27,24 @@ function handleRemove() {
   <div>
     <ModalHeader>
       <ModalTitle>
-        Delete this user: {{ user.username }} ?
+        Hapus pengguna {{ user.username }}?
       </ModalTitle>
 
       <ModalDescription>
-        You are about to delete a user with the ID {{ user.id }}. This action cannot be undone.
+        Pengguna {{ user.username }} akan dihapus. Tindakan ini tidak bisa dibatalkan.
       </ModalDescription>
     </ModalHeader>
 
     <ModalFooter>
       <ModalClose as-child>
         <Button variant="outline">
-          Cancel
+          Batal
         </Button>
       </ModalClose>
 
       <ModalClose as-child>
         <Button variant="destructive" @click="handleRemove">
-          Delete
+          Hapus
         </Button>
       </ModalClose>
     </ModalFooter>

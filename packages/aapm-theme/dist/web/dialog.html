@@ -1,0 +1,20 @@
+<div class="aapm-web-flow">
+  <button class="aapm-web-button" type="button" data-aapm-show-dialog="aapm-example-dialog">Buka konfirmasi</button>
+  <noscript><p>Demo dialog memerlukan JavaScript.</p></noscript>
+  <dialog
+    class="aapm-web-dialog"
+    id="aapm-example-dialog"
+    data-aapm-dialog
+    aria-labelledby="aapm-example-dialog-title"
+    aria-describedby="aapm-example-dialog-description"
+  >
+    <div class="aapm-web-flow">
+      <h2 class="aapm-web-card-title" id="aapm-example-dialog-title">Tinjau laporan stok</h2>
+      <p id="aapm-example-dialog-description">Pastikan semua jumlah sesuai sebelum mengirim laporan.</p>
+      <form class="aapm-web-actions" method="dialog">
+        <button class="aapm-web-button" data-variant="outline" type="submit" value="cancel" autofocus>Batal</button>
+        <button class="aapm-web-button" type="submit" value="confirm">Selesai</button>
+      </form>
+    </div>
+  </dialog>
+</div>

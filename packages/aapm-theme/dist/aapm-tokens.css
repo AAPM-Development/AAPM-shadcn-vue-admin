@@ -39,6 +39,8 @@
  * Everything else below is a tonal derivation for actions, status and data visualization.
  */
 :root {
+  --aapm-space-unit: 0.25rem;
+
   /* Brand Core */
   --aapm-core-green: var(--aapm-brand-core-green);
   --aapm-core-orange: var(--aapm-brand-core-orange);
@@ -318,10 +320,14 @@
  * so AAPM components and components/ui primitives always share one geometry.
  */
 :root {
-  --radius-control: calc(var(--radius) - 2px); /* = rounded-md, shadcn buttons/inputs */
-  --radius-panel: var(--radius); /* = rounded-lg */
-  --radius-card: calc(var(--radius) + 4px); /* = rounded-xl, shadcn Card */
-  --radius-shell: calc(var(--radius) + 8px);
+  --aapm-radius-control: calc(var(--radius) - 2px); /* = rounded-md, shadcn buttons/inputs */
+  --aapm-radius-panel: var(--radius); /* = rounded-lg */
+  --aapm-radius-card: calc(var(--radius) + 4px); /* = rounded-xl, shadcn Card */
+  --aapm-radius-shell: calc(var(--radius) + 8px);
+  --radius-control: var(--aapm-radius-control);
+  --radius-panel: var(--aapm-radius-panel);
+  --radius-card: var(--aapm-radius-card);
+  --radius-shell: var(--aapm-radius-shell);
 
   --card-shadow: var(--elevation-card);
   --card-shadow-hover: var(--elevation-card-hover);

@@ -1,8 +1,8 @@
 # AAPM UI (Vue) — design system guide
 
-This repository is the **AAPM Vue template**. A new internal AAPM app starts from a fork of it. The design-system layer is kept package-ready, so it can be extracted as `@aapm/ui-vue` once a second real consumer exists.
+This repository contains the **AAPM Vue template** and two installable design-system packages. Existing Vue apps can add `@aapm/ui-vue` and import its compiled CSS. The template remains a starting point for full admin apps and hosts the `/ui-kit` catalog. See the [Vue package guide](../../packages/aapm-ui-vue/README.md).
 
-The **tokens** are already shared beyond Vue: `packages/aapm-theme` (`@aapm/theme`, private, built by `pnpm theme:build`) serves the same values to every AAPM stack: plain CSS (Capacitor, static pages), Bootstrap 5.3 as compiled CSS or Sass (CodeIgniter, Laravel Blade, Dashly), Tailwind 4 (Vite, Next.js, Laravel, SvelteKit), Tailwind 3 (preset), JS / React Native (resolved values) and design tools (DTCG JSON), plus an overflow-safe layout layer and the AAPM status pages. Only the Vue components stay in this template until `@aapm/ui-vue` is extracted. See `packages/aapm-theme/README.md`.
+`@aapm/theme` packages the shared tokens as plain CSS, Bootstrap 5.3 CSS and Sass, Tailwind 4 CSS and a Tailwind 3 preset, resolved JS values for React Native, and token JSON for design tools. It also includes portable HTML/CSS components, fonts, layout utilities, and status pages. See the [integration and release guide](PORTABILITY.md) and the [theme package README](../../packages/aapm-theme/README.md).
 
 The brand layer follows **AAPM Ecosystem** (`AAPM_Ecosystem/docs/design-system`), which is the canonical source of the Brand Core, the Digital Extension, the status semantics and the icon semantics.
 

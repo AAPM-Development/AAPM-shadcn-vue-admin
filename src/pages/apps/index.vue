@@ -56,7 +56,7 @@ const appList = computed(() => {
         />
 
         <Select v-model:model-value="appType">
-          <SelectTrigger class-name="w-36">
+          <SelectTrigger class="w-36">
             <SelectValue>{{ appType }}</SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -69,12 +69,12 @@ const appList = computed(() => {
 
       <SortSelect v-model:sort="sort" />
     </div>
-    <main class="grid grid-cols-1 gap-4 mt-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 mt-2 lg:grid-cols-3">
       <AppCard
         v-for="app in appList" :key="app.name"
         :app="app"
       />
-    </main>
+    </div>
   </BasicPage>
 </template>
 

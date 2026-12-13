@@ -7,7 +7,7 @@
  *   Tailwind CSS 4    aapm-tailwind.css (Vite, Next.js, Laravel, SvelteKit, Astro)
  *   Tailwind CSS 3    tailwind-preset.cjs (presets: [require('@aapm/theme/tailwind-preset')])
  *   JS / TS / Native  aapm-tokens.mjs · aapm-tokens.cjs · aapm-tokens.d.ts (React Native / Expo, charts)
- *   Design tools      aapm-tokens.json (W3C Design Tokens format: Figma Tokens Studio, Style Dictionary)
+ *   Design tools      aapm-tokens.json (legacy $type/$value token data)
  *
  *   node scripts/build-theme.mjs          write dist
  *   node scripts/build-theme.mjs --check  exit 1 if dist is out of date (CI / tests)
@@ -19,7 +19,9 @@ import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+import { buildPortableTokens } from './build-portable-tokens.mjs'
 import { bootstrapSelectors, buildUi } from './build-ui.mjs'
+import { buildWebKit } from './build-web-kit.mjs'
 import { blocks, camel, contrast, declarations, parseColor, toHex, TokenSet, toTriplet } from './theme-values.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -317,7 +319,7 @@ function dts(m) {
     + `export declare const aapm: AapmTokens\nexport declare function aapmTheme(scheme?: AapmScheme): AapmColors\nexport default aapm\n`
 }
 
-/** W3C Design Tokens Community Group format (Figma Tokens Studio, Style Dictionary, Penpot). */
+/** Preserve the published legacy JSON shape (hex and CSS strings rather than DTCG 2025.10 values). */
 function dtcg(m) {
   const color = obj => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, { $type: 'color', $value: v }]))
   return `${JSON.stringify({
@@ -424,8 +426,13 @@ export async function buildTheme() {
   const recipes = read('packages/aapm-theme/src/recipes.css')
   const ui = await buildUi({ root: ROOT, read, banner })
   const core = `${ui.fonts.css}\n${t}\n${base}\n${layout}`
+  const tokenTypes = dts(m)
+  const motionTypes = read('packages/aapm-theme/src/runtime/aapm-motion.d.ts')
   const files = {
     'aapm-tokens.css': `${banner('tokens only (CSS custom properties, light + dark)')}${t}`,
+    'aapm-web.css': `${banner('framework-free web components (load after aapm-tokens.css)')}${read('packages/aapm-theme/src/web.css')}`,
+    'aapm-web.js': `${banner('optional native tabs and dialog initializer')}${read('packages/aapm-theme/src/web-runtime.js')}`,
+    ...buildWebKit(read),
     'aapm-fonts.css': `${banner('the self-hosted Inter Variable and Outfit Variable faces the app loads')}${ui.fonts.css}`,
     'aapm-layout.css': `${banner('layout guards and primitives only (needs aapm-tokens.css)')}${layout}`,
     'aapm-core.css': `${banner('fonts + tokens + base + layout')}${core}`,
@@ -438,11 +445,15 @@ export async function buildTheme() {
     'tailwind-preset.cjs': tailwind3(),
     'aapm-tokens.mjs': jsModule(m, 'esm'),
     'aapm-tokens.cjs': jsModule(m, 'cjs'),
-    'aapm-tokens.d.ts': dts(m),
+    'aapm-tokens.d.ts': tokenTypes,
+    'aapm-tokens.d.mts': tokenTypes,
     'aapm-tokens.json': dtcg(m),
+    ...buildPortableTokens(m, VERSION),
     '_aapm.scss': scss(m),
     ...ui.runtime,
-    'aapm-motion.d.ts': read('packages/aapm-theme/src/runtime/aapm-motion.d.ts'),
+    'aapm-motion.d.ts': motionTypes,
+    'aapm-motion.d.mts': motionTypes,
+    'style.d.ts': 'export {}\n',
     ...ui.fonts.files,
   }
   return { files, report: { slots: ui.components.slots, dropped: ui.components.dropped } }
@@ -471,6 +482,7 @@ async function main() {
   }
   mkdirSync(join(DIST, 'status-pages'), { recursive: true })
   mkdirSync(join(DIST, 'fonts'), { recursive: true })
+  mkdirSync(join(DIST, 'web'), { recursive: true })
   for (const [name, body] of Object.entries(files))
     writeFileSync(join(DIST, name), body)
   for (const f of readdirSync(STATUS_SRC).filter(f => f.endsWith('.html')))

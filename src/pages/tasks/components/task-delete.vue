@@ -18,23 +18,23 @@ function handleRemove() {
   <div>
     <ModalHeader>
       <ModalTitle>
-        Delete this task: {{ task.id }} ?
+        Hapus tugas {{ task.id }}?
       </ModalTitle>
       <ModalDescription>
-        You are about to delete a task with the ID {{ task.id }}. This action cannot be undone.
+        Tugas {{ task.id }} akan dihapus. Tindakan ini tidak bisa dibatalkan.
       </ModalDescription>
     </ModalHeader>
 
     <ModalFooter>
       <ModalClose as-child>
         <Button variant="outline">
-          Cancel
+          Batal
         </Button>
       </ModalClose>
 
       <ModalClose as-child>
         <Button variant="destructive" @click="handleRemove">
-          Delete
+          Hapus
         </Button>
       </ModalClose>
     </ModalFooter>

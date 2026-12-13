@@ -48,16 +48,38 @@ describe('@aapm/theme package', () => {
     expect(() => execFileSync('node', ['scripts/build-theme.mjs', '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow()
   })
 
+  it('generates font licenses as text so Git checkout line endings do not cause drift', () => {
+    const result = execFileSync(process.execPath, ['--input-type=module', '-e', `
+      import { buildTheme } from './scripts/build-theme.mjs'
+      const { files } = await buildTheme()
+      const licenses = Object.entries(files).filter(([name]) => name.startsWith('fonts/') && name.endsWith('-LICENSE.txt'))
+      const binaries = Object.entries(files).filter(([name]) => name.endsWith('.woff2'))
+      console.log(JSON.stringify({
+        licenses: Object.fromEntries(licenses.map(([name, body]) => [name, typeof body === 'string' && !body.includes(String.fromCharCode(13))])),
+        binariesIntact: binaries.length > 0 && binaries.every(([, body]) => Buffer.isBuffer(body)),
+      }))
+    `], { cwd: ROOT, encoding: 'utf8' })
+    expect(JSON.parse(result)).toEqual({
+      licenses: {
+        'fonts/inter-LICENSE.txt': true,
+        'fonts/outfit-LICENSE.txt': true,
+      },
+      binariesIntact: true,
+    })
+  })
+
   it('dark tokens answer the app class, next-themes / DaisyUI data-theme and Bootstrap data-bs-theme', () => {
     const tokens = read(`${DIST}/aapm-tokens.css`)
     expect(tokens.match(/\.dark,\n\[data-theme='dark'\],\n\[data-bs-theme='dark'\] \{/g)?.length).toBeGreaterThanOrEqual(2)
   })
 
   it('every entry in package.json exports exists', () => {
-    const pkg = JSON.parse(read(`${PKG}/package.json`)) as { exports: Record<string, string | Record<string, string>> }
+    type Export = string | { [condition: string]: Export }
+    const files = (target: Export): string[] => typeof target === 'string' ? [target] : Object.values(target).flatMap(files)
+    const pkg = JSON.parse(read(`${PKG}/package.json`)) as { exports: Record<string, Export> }
     const targets = Object.entries(pkg.exports)
       .filter(([key]) => !key.includes('*'))
-      .flatMap(([, t]) => typeof t === 'string' ? [t] : Object.values(t))
+      .flatMap(([, target]) => files(target))
     for (const target of targets)
       expect(existsSync(join(ROOT, PKG, target)), target).toBe(true)
   })
@@ -74,6 +96,17 @@ describe('@aapm/theme package', () => {
     expect(pages).toEqual(expect.arrayContaining(['404.html', '500.html', '503.html', 'maintenance.html', 'offline.html']))
     for (const p of pages)
       expect(existsSync(join(ROOT, DIST, 'status-pages', p)), p).toBe(true)
+  })
+
+  it('the status pages stay verbatim copies (a formatter once rewrote public/errors on commit)', () => {
+    const pages = readdirSync(join(ROOT, 'public/errors')).filter(f => f.endsWith('.html'))
+    for (const p of pages) {
+      const app = read(`public/errors/${p}`).replace(/\r\n/g, '\n')
+      const pkg = read(`${DIST}/status-pages/${p}`).replace(/\r\n/g, '\n')
+      expect(app === pkg, p).toBe(true)
+    }
+    const eslintConfig = read('eslint.config.mjs')
+    expect(eslintConfig).toContain('\'public/errors/**\'')
   })
 })
 
@@ -106,12 +139,29 @@ describe('@aapm/theme Tailwind', () => {
   })
 
   it('the Tailwind 3 preset offers every Tailwind 4 colour name', () => {
-    const preset = require(join(ROOT, DIST, 'tailwind-preset.cjs')) as { theme: { extend: { colors: Record<string, string>, borderRadius: Record<string, string> } }, darkMode: unknown }
+    const preset = require(join(ROOT, DIST, 'tailwind-preset.cjs')) as { theme: { extend: { colors: Record<string, string> } }, darkMode: unknown }
     const tw4 = [...read(`${DIST}/aapm-tailwind.css`).matchAll(/^\s*--color-([\w-]+):/gm)].map(m => m[1])
     expect(Object.keys(preset.theme.extend.colors).sort()).toEqual([...new Set(tw4)].sort())
     expect(preset.theme.extend.colors.primary).toBe('color-mix(in oklab, var(--primary) calc(<alpha-value> * 100%), transparent)')
-    expect(preset.theme.extend.borderRadius.card).toBe('var(--radius-card)')
     expect(JSON.stringify(preset.darkMode)).toContain('[data-bs-theme=\\"dark\\"]')
+  })
+
+  it('uses concrete brand radii for Tailwind 3 and 4 without CSS variable cycles', () => {
+    const tokens = read(`${DIST}/aapm-tokens.css`)
+    const tw4 = read(`${DIST}/aapm-tailwind.css`)
+    const preset = require(join(ROOT, DIST, 'tailwind-preset.cjs')) as { theme: { extend: { borderRadius: Record<string, string> } } }
+    for (const [name, value] of [
+      ['control', 'calc(var(--radius) - 2px)'],
+      ['panel', 'var(--radius)'],
+      ['card', 'calc(var(--radius) + 4px)'],
+      ['shell', 'calc(var(--radius) + 8px)'],
+    ] as const) {
+      const reference = `var(--aapm-radius-${name})`
+      expect(tokens).toContain(`--aapm-radius-${name}: ${value};`)
+      expect(tokens).toContain(`--radius-${name}: ${reference};`)
+      expect(tw4).toContain(`--radius-${name}: ${reference};`)
+      expect(preset.theme.extend.borderRadius[name]).toBe(reference)
+    }
   })
 })
 

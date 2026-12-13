@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { LoaderIcon } from '@lucide/vue'
 
-import type { DataTableToolbarFilter } from '@/components/data-table'
+import type { DataTableLayout, DataTableToolbarFilter } from '@/components/data-table'
 
 import { DataTable, DataTableToolbar } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
@@ -20,6 +20,17 @@ const filters = [
   { column: 'role', title: 'Peran', options: userTypes },
 ] satisfies DataTableToolbarFilter[]
 
+// Phone steps aside first; on a narrow table each user becomes a card: username, status and role, then email and phone.
+const layout: DataTableLayout = {
+  label: 'Tabel pengguna',
+  secondary: ['phoneNumber'],
+  card: { username: 'title', status: 'badge', role: 'badge' },
+  labels: { email: 'Email', phoneNumber: 'Telepon' },
+}
+
+/** The loading demo is a developer tool: it shows the skeleton, so it stays out of production builds. */
+const isDev = import.meta.env.DEV
+
 function mockLoading() {
   loading.value = true
   setTimeout(() => {
@@ -37,18 +48,21 @@ function mockLoading() {
     <template #actions>
       <UserInvite />
       <UserCreate />
-      <Button variant="outline" :disabled="loading" :aria-busy="loading" @click="mockLoading">
-        <LoaderIcon :data-loading="loading || undefined" />{{ loading ? 'Memuat…' : 'Simulasi memuat' }}
-      </Button>
     </template>
-    <DataTable :loading :data="users" :columns="columns">
+    <DataTable :loading :data="users" :columns="columns" :layout="layout">
       <template #toolbar="{ table }">
         <DataTableToolbar
           :table="table"
           :filters="filters"
           search-column="username"
-          search-placeholder="Filter pengguna berdasarkan username..."
-        />
+          search-placeholder="Cari username"
+        >
+          <template v-if="isDev" #actions>
+            <Button variant="ghost" size="sm" :disabled="loading" :aria-busy="loading" @click="mockLoading">
+              <LoaderIcon :data-loading="loading || undefined" />{{ loading ? 'Memuat…' : 'Uji memuat' }}
+            </Button>
+          </template>
+        </DataTableToolbar>
       </template>
     </DataTable>
   </BasicPage>

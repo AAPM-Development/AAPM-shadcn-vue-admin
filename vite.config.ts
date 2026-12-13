@@ -59,6 +59,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@aapm/ui-vue': fileURLToPath(new URL('./packages/aapm-ui-vue/src/index.ts', import.meta.url)),
     },
   },
 

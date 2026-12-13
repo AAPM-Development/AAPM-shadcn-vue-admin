@@ -85,10 +85,7 @@
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
     --aspect-video: 16 / 9;
     --default-transition-duration: .15s;
-    --radius-control: var(--radius-control);
-    --radius-panel: var(--radius-panel);
-    --radius-card: var(--radius-card);
-    --radius-shell: var(--radius-shell);
+    --radius-card: var(--aapm-radius-card);
     --text-micro: .6875rem;
     --text-micro--line-height: 1rem;
     --text-page: 1.5rem;

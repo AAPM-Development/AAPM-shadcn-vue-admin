@@ -62,20 +62,20 @@ const form = useForm({
             @update:model-value="(v: any) => field.handleChange(v)"
           >
             <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="all" />
-              <Label class="font-normal">
+              <RadioGroupItem id="notify-type-all" value="all" />
+              <Label for="notify-type-all" class="font-normal">
                 Semua pesan baru
               </Label>
             </FormItem>
             <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="mentions" />
-              <Label class="font-normal">
+              <RadioGroupItem id="notify-type-mentions" value="mentions" />
+              <Label for="notify-type-mentions" class="font-normal">
                 Pesan langsung dan sebutan
               </Label>
             </FormItem>
             <FormItem class="flex items-center  space-y-0">
-              <RadioGroupItem value="none" />
-              <Label class="font-normal">
+              <RadioGroupItem id="notify-type-none" value="none" />
+              <Label for="notify-type-none" class="font-normal">
                 Tidak ada
               </Label>
             </FormItem>
@@ -94,7 +94,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-communication-emails" class="text-base">
                   Email komunikasi
                 </Label>
                 <p class="text-muted-foreground text-sm">
@@ -102,6 +102,7 @@ const form = useForm({
                 </p>
               </div>
               <Switch
+                id="notify-communication-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -113,7 +114,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-marketing-emails" class="text-base">
                   Email pemasaran
                 </Label>
                 <FieldDescription>
@@ -121,6 +122,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-marketing-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -132,7 +134,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-social-emails" class="text-base">
                   Email sosial
                 </Label>
                 <FieldDescription>
@@ -140,6 +142,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-social-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -151,7 +154,7 @@ const form = useForm({
           <template #default="{ field }">
             <FormItem class="flex flex-row items-center justify-between p-4 border rounded-lg">
               <div class="space-y-0.5">
-                <Label class="text-base">
+                <Label for="notify-security-emails" class="text-base">
                   Email keamanan
                 </Label>
                 <FieldDescription>
@@ -159,6 +162,7 @@ const form = useForm({
                 </FieldDescription>
               </div>
               <Switch
+                id="notify-security-emails"
                 :model-value="field.state.value"
                 @update:model-value="field.handleChange"
               />
@@ -172,11 +176,12 @@ const form = useForm({
       <template #default="{ field }">
         <FormItem class="flex flex-row items-start space-x-3 space-y-0">
           <Checkbox
+            id="notify-mobile"
             :model-value="field.state.value"
             @update:model-value="(v: any) => field.handleChange(v)"
           />
           <div class="space-y-1 leading-none">
-            <Label>
+            <Label for="notify-mobile">
               Gunakan pengaturan berbeda untuk perangkat seluler saya
             </Label>
             <FieldDescription>

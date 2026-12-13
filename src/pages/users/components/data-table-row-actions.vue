@@ -56,11 +56,11 @@ async function handleSelect(command: TCommand) {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" class="w-[160px]">
         <DropdownMenuItem @click.stop="handleSelect('edit')">
-          Edit
+          Ubah
         </DropdownMenuItem>
 
         <DropdownMenuItem @click.stop="handleSelect('delete')">
-          Delete
+          Hapus
           <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
         </DropdownMenuItem>
       </DropdownMenuContent>

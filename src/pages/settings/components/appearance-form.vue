@@ -61,7 +61,7 @@ const { isGetting, isPending, form } = useSystemConfig({
     <form.Field name="font">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="appearance-font" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Font
           </Label>
           <Select
@@ -71,7 +71,7 @@ const { isGetting, isPending, form } = useSystemConfig({
               field.handleBlur()
             }"
           >
-            <SelectTrigger>
+            <SelectTrigger id="appearance-font">
               <SelectValue placeholder="Pilih font" />
             </SelectTrigger>
             <SelectContent>

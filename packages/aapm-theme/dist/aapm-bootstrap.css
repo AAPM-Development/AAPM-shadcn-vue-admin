@@ -127,6 +127,8 @@
  * Everything else below is a tonal derivation for actions, status and data visualization.
  */
 :root {
+  --aapm-space-unit: 0.25rem;
+
   /* Brand Core */
   --aapm-core-green: var(--aapm-brand-core-green);
   --aapm-core-orange: var(--aapm-brand-core-orange);
@@ -406,10 +408,14 @@
  * so AAPM components and components/ui primitives always share one geometry.
  */
 :root {
-  --radius-control: calc(var(--radius) - 2px); /* = rounded-md, shadcn buttons/inputs */
-  --radius-panel: var(--radius); /* = rounded-lg */
-  --radius-card: calc(var(--radius) + 4px); /* = rounded-xl, shadcn Card */
-  --radius-shell: calc(var(--radius) + 8px);
+  --aapm-radius-control: calc(var(--radius) - 2px); /* = rounded-md, shadcn buttons/inputs */
+  --aapm-radius-panel: var(--radius); /* = rounded-lg */
+  --aapm-radius-card: calc(var(--radius) + 4px); /* = rounded-xl, shadcn Card */
+  --aapm-radius-shell: calc(var(--radius) + 8px);
+  --radius-control: var(--aapm-radius-control);
+  --radius-panel: var(--aapm-radius-panel);
+  --radius-card: var(--aapm-radius-card);
+  --radius-shell: var(--aapm-radius-shell);
 
   --card-shadow: var(--elevation-card);
   --card-shadow-hover: var(--elevation-card-hover);
@@ -680,7 +686,7 @@
  */
 :where(:root) {
   /* Tailwind defines --spacing; plain CSS and Bootstrap pages get the same 4px step */
-  --spacing: 0.25rem;
+  --spacing: var(--aapm-space-unit);
   --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Outfit Variable', Outfit, 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
@@ -1743,10 +1749,7 @@ body {
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
     --aspect-video: 16 / 9;
     --default-transition-duration: .15s;
-    --radius-control: var(--radius-control);
-    --radius-panel: var(--radius-panel);
-    --radius-card: var(--radius-card);
-    --radius-shell: var(--radius-shell);
+    --radius-card: var(--aapm-radius-card);
     --text-micro: .6875rem;
     --text-micro--line-height: 1rem;
     --text-page: 1.5rem;
@@ -12303,10 +12306,7 @@ body {
 @layer theme {
   :root, :host {
     --font-display: "Outfit Variable", Outfit, "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
-    --radius-control: var(--radius-control);
-    --radius-panel: var(--radius-panel);
-    --radius-card: var(--radius-card);
-    --radius-shell: var(--radius-shell);
+    --radius-card: var(--aapm-radius-card);
     --tracking-overline: .14em;
     --text-micro: .6875rem;
     --text-micro--line-height: 1rem;
@@ -12400,6 +12400,10 @@ body[style*="overflow: hidden"] {
 
 [data-slot="input-group"]:has([data-slot="input-group-control"]:focus-visible) {
   --tw-ring-color: var(--ring);
+}
+
+[data-aapm-table-region] > :is([data-slot="table-container"], .table-responsive) {
+  overflow: visible;
 }
 
 @media (prefers-reduced-motion: reduce) {

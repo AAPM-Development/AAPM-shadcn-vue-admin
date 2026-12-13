@@ -14,7 +14,7 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
 
 <template>
   <div class="flex items-center justify-center min-h-dvh p-4">
-    <main class="flex flex-col gap-4">
+    <div class="flex flex-col gap-4">
       <AuthTitle />
       <Card class="max-w-sm mx-auto">
         <CardHeader>
@@ -92,7 +92,7 @@ import TermsOfServiceButton from './components/terms-of-service-button.vue'
           </div>
         </CardContent>
       </Card>
-    </main>
+    </div>
   </div>
 </template>
 

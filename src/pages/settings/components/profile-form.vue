@@ -65,10 +65,11 @@ function isInvalid(field: any) {
     <form.Field name="username">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="profile-username" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Nama pengguna
           </Label>
           <Input
+            id="profile-username"
             type="text"
             placeholder="contoh.pengguna"
             :model-value="field.state.value"
@@ -86,7 +87,7 @@ function isInvalid(field: any) {
     <form.Field name="email">
       <template #default="{ field, state }">
         <FormItem :data-invalid="isInvalid(field)">
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="profile-email" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Email
           </Label>
 
@@ -98,7 +99,7 @@ function isInvalid(field: any) {
               field.handleBlur()
             }"
           >
-            <SelectTrigger :aria-invalid="isInvalid(field)">
+            <SelectTrigger id="profile-email" :aria-invalid="isInvalid(field)">
               <SelectValue placeholder="Pilih email" />
             </SelectTrigger>
             <SelectContent>
@@ -120,10 +121,11 @@ function isInvalid(field: any) {
     <form.Field name="bio">
       <template #default="{ field, state }">
         <FormItem>
-          <Label :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
+          <Label for="profile-bio" :data-error="!!state.meta.errors?.length" class="data-[error=true]:text-destructive">
             Bio
           </Label>
           <Textarea
+            id="profile-bio"
             placeholder="Ceritakan sedikit tentang diri Anda"
             :model-value="field.state.value"
             @input="field.handleChange($event.target.value)"
@@ -145,6 +147,7 @@ function isInvalid(field: any) {
               <template #default="{ field: subField, state: subState }">
                 <FormItem>
                   <Label
+                    :for="`profile-url-${index}`"
                     :class="cn(index !== 0 && 'sr-only')"
                     :data-error="!!subState.meta.errors?.length"
                     class="data-[error=true]:text-destructive"
@@ -156,6 +159,7 @@ function isInvalid(field: any) {
                   </p>
                   <div class="relative flex items-center">
                     <Input
+                      :id="`profile-url-${index}`"
                       type="url"
                       :model-value="subField.state.value"
                       @input="subField.handleChange($event.target.value)"

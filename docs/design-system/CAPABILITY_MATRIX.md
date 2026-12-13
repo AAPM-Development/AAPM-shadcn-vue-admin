@@ -8,9 +8,9 @@
 
 | Status | B1 | B2 | B3 | B4 | Total |
 |---|---:|---:|---:|---:|---:|
-| Ada | 6 | 25 | 0 | 0 | 31 |
+| Ada | 6 | 25 | 0 | 1 | 32 |
 | Sebagian | 0 | 9 | 6 | 7 | 22 |
-| Belum | 0 | 4 | 19 | 3 | 26 |
+| Belum | 0 | 4 | 19 | 2 | 25 |
 | Milik produk | 0 | 0 | 0 | 4 | 4 |
 | **Total** | 6 | 38 | 25 | 14 | 83 |
 
@@ -87,7 +87,7 @@
 | PC16 | Pencarian dan lookup | ERP · platform | Sebagian | B3 | P1 | `/ui-kit#pemilih` | Combobox ada; lookup berlingkup dengan paging dan referensi nonaktif historis belum. |
 | UI-DAT-003 | Tabel ledger / mutasi | AAPM Ecosystem | Sebagian | B3 | P1 | `/ui-kit#stok` | Kartu stok ada; tabel ledger umum dengan filter, paging, dan saldo berjalan belum. |
 | UI-FRM-012 | Unggah / ambil bukti di web | AAPM Ecosystem | Belum | B3 | P1 | — |  |
-| UI-FND-015 | Ekspor interoperabilitas token (DTCG) | AAPM Ecosystem | Belum | B4 | P0 | — |  |
+| UI-FND-015 | Ekspor interoperabilitas token (DTCG) | AAPM Ecosystem | Ada | B4 | P0 | `/ui-kit#ekspor-token` |  |
 | PC01 | Identitas dan pemulihan akses | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#mfa` | Masuk dan MFA ada; pemulihan akun dan penegakan oleh backend belum. |
 | PC02 | Lingkup tenant / perusahaan | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#konteks` | Pemilih perusahaan ada; isolasi tab A/B dan penolakan lingkup hilang belum. |
 | PC03 | Peran, aksi, dan otoritas | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#tanpa-akses` | Tampilan tanpa akses ada; aksi yang mengikuti grant efektif belum. |
