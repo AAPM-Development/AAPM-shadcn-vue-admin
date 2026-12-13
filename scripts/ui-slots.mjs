@@ -152,7 +152,7 @@ function readArg(arg, tables) {
 }
 
 /**
- * @returns {Map<string, { files: string[], base: string, table?: string, fixed?: object, dynamic?: string[], when: { attr: string, value?: string, classes: string }[] }>}
+ * @returns {Map<string, { files: string[], base: string, table?: string, fixed?: object, dynamic?: string[], when: { attr: string, value?: string, classes: string }[] }>} Slot name to extracted styles.
  */
 export function extractSlots(uiDir) {
   const tables = cvaTables(uiDir)

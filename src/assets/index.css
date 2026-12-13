@@ -89,10 +89,10 @@ body[style*='overflow: hidden'] {
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: var(--radius-card);
-  --radius-control: var(--radius-control);
-  --radius-panel: var(--radius-panel);
-  --radius-card: var(--radius-card);
-  --radius-shell: var(--radius-shell);
+  --radius-control: var(--aapm-radius-control);
+  --radius-panel: var(--aapm-radius-panel);
+  --radius-card: var(--aapm-radius-card);
+  --radius-shell: var(--aapm-radius-shell);
 
   --shadow-card: var(--card-shadow);
   --shadow-card-hover: var(--card-shadow-hover);
@@ -247,6 +247,12 @@ body[style*='overflow: hidden'] {
 /* the input group draws its ring on the wrapper while the control inside has focus */
 [data-slot='input-group']:has([data-slot='input-group-control']:focus-visible) {
   --tw-ring-color: var(--ring);
+}
+
+/* Data tables scroll in the AAPM region (labelled, focusable when it overflows: WCAG 2.1.1), not in the
+   shadcn table container, which would be an unnamed scroller a keyboard cannot reach. */
+[data-aapm-table-region] > [data-slot='table-container'] {
+  overflow: visible;
 }
 
 /* One press for every shell control: a 2% squeeze, never on a control that is disabled or blocked. */

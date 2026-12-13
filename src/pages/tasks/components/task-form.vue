@@ -155,7 +155,7 @@ watch(() => props.task, (task) => {
       </form.Field>
 
       <Button type="submit">
-        Submit
+        Simpan
       </Button>
     </form>
   </div>

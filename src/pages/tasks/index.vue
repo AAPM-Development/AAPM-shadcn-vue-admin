@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Trash2Icon } from '@lucide/vue'
 
-import type { DataTableToolbarFilter } from '@/components/data-table'
+import type { DataTableLayout, DataTableToolbarFilter } from '@/components/data-table'
 
 import { DataTable, DataTableBulkActions, DataTableToolbar } from '@/components/data-table'
 import { BasicPage } from '@/components/global-layout'
@@ -21,25 +21,32 @@ const filters = [
   { column: 'status', title: 'Status', options: statuses },
   { column: 'priority', title: 'Prioritas', options: priorities },
 ] satisfies DataTableToolbarFilter[]
+
+// On a narrow table each task becomes a card: title (with its label), status and priority, then the code.
+const layout: DataTableLayout = {
+  label: 'Tabel tugas',
+  card: { title: 'title', status: 'badge', priority: 'badge', id: 'field' },
+  labels: { id: 'Kode' },
+}
 </script>
 
 <template>
   <BasicPage
-    title="Tasks"
-    description="Tasks description"
+    title="Tugas"
+    description="Pantau dan kelola tugas tim."
     sticky
   >
     <template #actions>
       <TaskImport />
       <TaskCreate />
     </template>
-    <DataTable :data="tasks" :columns="columns">
+    <DataTable :data="tasks" :columns="columns" :layout="layout">
       <template #toolbar="{ table }">
         <DataTableToolbar
           :table="table"
           :filters="filters"
           search-column="title"
-          search-placeholder="Filter tugas..."
+          search-placeholder="Cari judul tugas"
         />
       </template>
 

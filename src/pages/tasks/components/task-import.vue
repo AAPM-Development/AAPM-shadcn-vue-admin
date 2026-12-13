@@ -35,7 +35,7 @@ function onSubmit() {
   <Modal v-model:open="isOpen">
     <ModalTrigger as-child>
       <Button variant="outline">
-        Import
+        Impor
         <DownloadIcon />
       </Button>
     </ModalTrigger>
@@ -43,10 +43,10 @@ function onSubmit() {
     <ModalContent>
       <ModalHeader>
         <ModalTitle>
-          Import Tasks
+          Impor tugas
         </ModalTitle>
         <ModalDescription>
-          Import tasks quickly from a CSV file.
+          Impor tugas sekaligus dari file CSV.
         </ModalDescription>
       </ModalHeader>
 
@@ -58,10 +58,10 @@ function onSubmit() {
 
       <ModalFooter>
         <Button variant="secondary" @click="isOpen = false">
-          Cancel
+          Batal
         </Button>
         <Button @click="onSubmit">
-          Import
+          Impor
         </Button>
       </ModalFooter>
     </ModalContent>

@@ -43,7 +43,7 @@ export function declarations(body) {
 }
 
 /** Splits `a, b(c, d), e` on top-level commas. */
-function splitTop(str, sep = ',') {
+export function splitTop(str, sep = ',') {
   const parts = []
   let depth = 0
   let cur = ''

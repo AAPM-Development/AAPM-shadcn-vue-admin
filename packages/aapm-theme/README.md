@@ -4,6 +4,34 @@ The AAPM look for every stack in the AAPM ecosystem. It is **generated from the 
 tokens**, so a CodeIgniter Bootstrap page, a Next.js app, a React Native screen and the Vue app show the
 same green, the same neutrals, the same focus ring and the same light/dark values.
 
+Install a local tarball with `pnpm add /path/to/aapm-theme-<version>.tgz`. If the version is already published, install from npm with an account or CI credential that has read access to the private `@aapm` scope:
+
+```sh
+pnpm add @aapm/theme
+```
+
+## Quick start: web kit
+
+Install the versioned file delivered with the kit, then choose **one** of these paths:
+
+```sh
+npm install ./aapm-theme-0.4.0.tgz
+npm exec -- aapm-kit web ./public/aapm
+```
+
+Open `public/aapm/web/index.html` to browse, try, and download the HTML for 20 components. On a machine without Node.js, extract the Web Kit ZIP and open `web/index.html` directly. Copy `aapm-tokens.css`, `aapm-web.css`, and optionally `aapm-web.js` to any static assets folder. No access to a CDN, Vue, or Tailwind is needed. Only Tabs and Dialog need the optional script.
+
+Alternatively, use your bundler:
+
+```js
+import '@aapm/theme/tokens'
+import '@aapm/theme/web'
+// Optional, for Tabs and Dialog; run after mounting if your app hydrates.
+void import('@aapm/theme/web-init')
+```
+
+See [`examples/universal/`](examples/universal/README.md) for React, Svelte, Angular, and PHP. Use `@aapm/ui-vue` when you want the native Vue API. `aapm-kit` copies assets without patching your app or overwriting an existing directory.
+
 ## Pick your stack
 
 | Stack                                                                                 | Use                                            | Section                                                                                                                     |
@@ -17,7 +45,7 @@ same green, the same neutrals, the same focus ring and the same light/dark value
 | React Native / Expo (farm mobile)                                                     | `@aapm/theme/js`                               | [React Native](#react-native--expo)                                                                                         |
 | Capacitor / WebView, static pages, email-free HTML                                    | `aapm-theme.css`                               | [Plain CSS](#plain-css-capacitor-webviews-static-pages)                                                                     |
 | Charts in any JS library (ECharts, Chart.js, Unovis)                                  | `@aapm/theme/js`                               | [JS tokens](#js--ts-tokens-charts-node-scripts)                                                                             |
-| Figma (Tokens Studio), Style Dictionary, Penpot                                       | `aapm-tokens.json`                             | [Design tools](#design-tools)                                                                                               |
+| Design tools with DTCG 2025.10 support                                                | `@aapm/theme/design-tokens`                    | [Design tools](#design-tools)                                                                                               |
 | Any web server's error pages                                                          | `status-pages/*.html`                          | [Status pages](#status-pages)                                                                                               |
 
 ## Files
@@ -25,6 +53,9 @@ same green, the same neutrals, the same focus ring and the same light/dark value
 | File                                      | Contains                                                                                                        |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones…), light + dark  |
+| `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                 |
+| `dist/aapm-web.js`                        | Optional initializer for Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                               |
+| `dist/web/`                               | 20 copyable HTML fragments and their searchable offline catalog.                                                |
 | `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                   |
 | `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                        |
 | `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                               |
@@ -32,7 +63,9 @@ same green, the same neutrals, the same focus ring and the same light/dark value
 | `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…) |
 | `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                         |
 | `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                          |
-| `dist/aapm-tokens.json`                   | the same values in the W3C Design Tokens (DTCG) format                                                          |
+| `dist/aapm-tokens.json`                   | resolved values in the legacy `$type` / `$value` token format                                                   |
+| `dist/aapm-native-tokens.json`            | Resolved light/dark values for non-web UIs, independent of language and framework.                              |
+| `dist/aapm-design-tokens.json`            | Structured DTCG 2025.10 tokens, including alpha colors, dimensions, durations and layered shadow.               |
 | `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                            |
 
 **Dark mode** follows any of `class="dark"` (Vue app, next-themes `attribute="class"`, Tailwind),
@@ -50,6 +83,22 @@ same green, the same neutrals, the same focus ring and the same light/dark value
 CodeIgniter 4: copy `dist/aapm-bootstrap.css` to `public/assets/aapm/` and link it with
 `<?= base_url('assets/aapm/aapm-bootstrap.css') ?>` in the layout view, after Bootstrap and after the
 admin theme's own CSS (Dashly) so AAPM wins where both set a colour.
+
+In a Bootstrap project with a module bundler, load the CSS and start the optional motion bridge from the package exports.
+
+```js
+import 'bootstrap/dist/css/bootstrap.min.css'
+
+import '@aapm/theme/bootstrap'
+import * as bootstrap from 'bootstrap'
+
+import { startAapmMotion } from '@aapm/theme/motion-js'
+
+window.bootstrap = bootstrap
+startAapmMotion({ bootstrap: true })
+```
+
+Use `data-bs-theme="light"` or `data-bs-theme="dark"` on `<html>`. Providing `window.bootstrap` lets the bridge resolve Bootstrap instances when closing an animated dropdown or modal.
 
 No Sass build is needed: Bootstrap 5.3 reads its colours as CSS variables, and the adapter points them at
 AAPM tokens. The `--bs-*-rgb` triplets (used by `.text-secondary`, `.bg-primary`, `.text-bg-*`, `.link-*`)
@@ -93,6 +142,10 @@ components Bootstrap compiles from fixed values. Your own Sass can read every AA
 
 The theme is imported into Tailwind's `base` layer, so every utility still overrides it. Class names
 match the Vue template, so markup moves between projects unchanged.
+
+### React with Vite
+
+Use the Tailwind Vite plugin and import the CSS entry above from the React application's entry module. Set the `dark` class on `document.documentElement` for dark mode. Standard React markup can use utilities such as `bg-primary`, `rounded-control`, and `rounded-card`. For a value used in a chart or inline style, import `aapmTheme` from `@aapm/theme/js` and use the same color scheme as the document.
 
 ## Next.js (App Router)
 
@@ -142,6 +195,17 @@ is for apps that should look like the AAPM template.
 
 ## Plain CSS (Capacitor, WebViews, static pages)
 
+Use only the token and web component sheets if you need to preserve the host application's styles:
+
+```js
+import '@aapm/theme/tokens'
+import '@aapm/theme/web'
+```
+
+Without a bundler, copy `dist/aapm-tokens.css` and `dist/aapm-web.css` to your assets and link them in that order. Add `dist/aapm-web.js` with `<script defer>` only if you use Tabs or Dialog. For all 20 components, open the offline catalog at `dist/web/index.html`. The `web` stylesheet does not reset the document or require a framework. Business rules (e.g. submitting a form) belong to the host.
+
+Use `@aapm/theme/web-recipes` for the catalog metadata and `@aapm/theme/web-examples/<id>.html` for individual files. Apply `.dark` or `data-theme="dark"` to `<html>`. If you need the larger theme bundle with fonts, global defaults, and layout utilities instead, use:
+
 ```html
 <link rel="stylesheet" href="aapm-theme.css" />
 <div class="aapm-grid-wrap">
@@ -171,9 +235,9 @@ const series = ['chart1', 'chart2', 'chart3', 'chart4', 'chart5'].map(k => aapmT
 
 ## Design tools
 
-`dist/aapm-tokens.json` is in the W3C Design Tokens (DTCG) format: import it into Tokens Studio for Figma
-or use it as a Style Dictionary source. Groups: `light` / `dark` (`color`, `tone`, `shadow`), `palette`,
-`radius`, `spacing`, `font`, `duration`, `easing`, `z`.
+Use `@aapm/theme/design-tokens` (`dist/aapm-design-tokens.json`) for tooling that supports the [DTCG Format Module 2025.10](https://www.designtokens.org/tr/2025.10/format/). In Style Dictionary, select `usesDtcg: true`. The original `@aapm/theme/json` entry still returns the legacy shape with hex colors and CSS strings.
+
+Run `npm exec -- aapm-kit tokens ./design/aapm` to vendor the files without a browser dependency. `@aapm/theme/native-tokens` is data, not widgets: use its `colors.light` / `colors.dark`, `radius`, `spacingUnit`, `fontFamily`, and `motion` to configure native controls. Colors are sRGB `#RRGGBB` and `#RRGGBBAA` (alpha last). This package does not include a Figma component library or native controls for iOS, Android, or Flutter.
 
 ## Fonts
 

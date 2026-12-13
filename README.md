@@ -6,24 +6,28 @@
   <p><a href="https://shadcn-vue-admin.netlify.app/">Live demo</a> · <a href="https://github.com/Whbbit1999/shadcn-vue-admin">Upstream source</a> · <a href="#full-upstream-guide">Complete guide</a></p>
 </div>
 
-| Layer | Current declared version |
-|---|---|
-| Frontend | **Vue ^3.5.44** · Vue Router **^5.4.0** · TypeScript **~6.0.3** |
-| Toolchain | **Vite ^8.3.5** · **pnpm 11.28.8** · Node.js **>=22.15** |
-| UI styling | **Tailwind CSS ^4.3.3** · shadcn-vue / Reka UI **^2.11.0** |
-| Tables and forms | TanStack Vue Table **^9.3.1**, Vue Form **^1.33.5**, Zod **^4.6.7** |
-| State and data | Pinia **^4.1.0** · TanStack Vue Query **^5.105.0** |
-| Quality | Vitest, ESLint, vue-tsc · commands: `pnpm dev`, `pnpm build`, `pnpm test:run` |
-| Scope | UI starter / demo screens; authentication and sample data are illustrative |
+| Layer            | Current declared version                                                      |
+| ---------------- | ----------------------------------------------------------------------------- |
+| Frontend         | **Vue ^3.5.44** · Vue Router **^5.4.0** · TypeScript **~6.0.3**               |
+| Toolchain        | **Vite ^8.3.5** · **pnpm 11.28.8** · Node.js **>=22.15**                      |
+| UI styling       | **Tailwind CSS ^4.3.3** · shadcn-vue / Reka UI **^2.11.0**                    |
+| Tables and forms | TanStack Vue Table **^9.3.1**, Vue Form **^1.33.5**, Zod **^4.6.7**           |
+| State and data   | Pinia **^4.1.0** · TanStack Vue Query **^5.105.0**                            |
+| Quality          | Vitest, ESLint, vue-tsc · commands: `pnpm dev`, `pnpm build`, `pnpm test:run` |
+| Scope            | UI starter / demo screens; authentication and sample data are illustrative    |
 
 <p align="center"><img src=".github/assets/shadcn-vue-admin.png" width="820" alt="Shadcn Vue Admin UI preview"/></p>
+
+## AAPM design system
+
+Open `/ui-kit` for Vue components, `/ui-kit#lintas-stack` for 20 framework-free web components, `/ui-kit#ekspor-token` for native and DTCG token files, and `/ui-kit#galeri` for ERP patterns. Install the local `@aapm/theme` tarball and run `npm exec -- aapm-kit web ./public/aapm`, or extract the standalone Web Kit ZIP. The [integration and release guide](docs/design-system/PORTABILITY.md) covers React, Svelte, Angular, PHP, Vue, and native tokens.
 
 <details>
 <summary><strong>Full upstream guide — components, setup, features, and licenses</strong></summary>
 
 <a id="full-upstream-guide"></a>
 
-# Shadcn Vue Admin
+## Shadcn Vue Admin
 
 [![code style](https://antfu.me/badge-code-style.svg)](https://github.com/antfu/eslint-config)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Whbbit1999/shadcn-vue-admin/blob/main/LICENSE)
@@ -181,6 +185,5 @@ This project is licensed under the **MIT License** - see the [LICENSE](https://g
 
 - **Developer**: [Whbbit1999](https://github.com/Whbbit1999)
 - **Original Design**: [shadcn-admin](https://github.com/satnaing/shadcn-admin)
-
 
 </details>

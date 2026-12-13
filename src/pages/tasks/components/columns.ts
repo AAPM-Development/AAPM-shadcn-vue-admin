@@ -27,8 +27,9 @@ export const columns: DataTableColumnDef<Task>[] = [
     cell: ({ row }) => {
       const label = labels.find(label => label.value === row.original.label)
 
-      return h('div', { class: 'flex space-x-2' }, [
-        label ? h(ToneChip, { tone: toneOf('label', label.value), variant: 'outline', dot: true }, () => label.label) : null,
+      // The chip keeps its width and wraps above the title when space runs out (card view on phones)
+      return h('div', { class: 'flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1' }, [
+        label ? h(ToneChip, { tone: toneOf('label', label.value), variant: 'outline', dot: true, class: 'shrink-0 whitespace-nowrap [overflow-wrap:normal]' }, () => label.label) : null,
         h('span', { class: 'max-w-[500px] truncate font-medium' }, row.getValue('title')),
       ])
     },

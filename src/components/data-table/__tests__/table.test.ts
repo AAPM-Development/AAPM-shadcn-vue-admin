@@ -92,3 +92,55 @@ describe('useDataTable', () => {
     scope.stop()
   })
 })
+
+describe('data table layout', () => {
+  const layout = {
+    label: 'Tabel orang',
+    secondary: ['status'],
+    card: { name: 'title', status: 'badge' },
+    labels: { status: 'Status' },
+  } as const
+
+  it('wraps the table in a labelled region, so a keyboard user can reach columns that scroll', () => {
+    const wrapper = mount(DataTable<Person>, { props: { columns, data, layout } })
+    const region = wrapper.find('[data-aapm-table-region]')
+    expect(region.attributes('role')).toBe('region')
+    expect(region.attributes('aria-label')).toBe('Tabel orang')
+    wrapper.unmount()
+  })
+
+  it('hides secondary columns when the table region is narrow, with a container query', () => {
+    const wrapper = mount(DataTable<Person>, { props: { columns, data, layout } })
+    const statusCells = wrapper.findAll('th, td').filter(c => c.classes().includes('@max-4xl:hidden'))
+    // the header cell and one cell per row
+    expect(statusCells).toHaveLength(1 + data.length)
+    wrapper.unmount()
+  })
+
+  it('renders rows as cards in the card view: title, badges, then labelled fields', () => {
+    const wrapper = mount(DataTable<Person>, {
+      props: { columns: [...columns, { accessorKey: 'id' }], data, layout: { ...layout, view: 'cards', labels: { id: 'Nomor' } } },
+    })
+    expect(wrapper.find('table').exists()).toBe(false)
+    const cards = wrapper.findAll('[data-slot="data-card"]')
+    expect(cards).toHaveLength(data.length)
+    expect(cards[0].find('[data-slot="data-card-title"]').text()).toBe('Ada')
+    expect(cards[0].find('[data-slot="data-card-badges"]').text()).toBe('active')
+    expect(cards[0].find('dt').text()).toBe('Nomor')
+    expect(cards[0].find('dd').text()).toBe('1')
+    wrapper.unmount()
+  })
+
+  it('stays a table before it has been measured (no flash of cards)', () => {
+    const wrapper = mount(DataTable<Person>, { props: { columns, data, layout } })
+    expect(wrapper.find('table').exists()).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('says there are no results in Indonesian', () => {
+    const wrapper = mount(DataTable<Person>, { props: { columns, data: [] } })
+    expect(wrapper.text()).toContain('Tidak ada hasil')
+    expect(wrapper.text()).not.toContain('No result')
+    wrapper.unmount()
+  })
+})

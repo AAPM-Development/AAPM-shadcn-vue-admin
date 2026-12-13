@@ -1,0 +1,52 @@
+[
+  {
+    "id": "button",
+    "title": "Button",
+    "category": "forms",
+    "description": "Tiga pilihan untuk aksi utama, sekunder, dan destruktif; contoh juga menunjukkan keadaan nonaktif.",
+    "guidance": "Gunakan type=\"button\" untuk aksi biasa, type=\"submit\" untuk mengirim formulir, dan elemen a untuk pindah halaman. Kaitkan aksi pada kode aplikasi; contoh ini tidak mengubah data."
+  },
+  {
+    "id": "text-field",
+    "title": "Text field",
+    "category": "forms",
+    "description": "Field berlabel dengan petunjuk dan pesan kesalahan yang tertaut ke input.",
+    "guidance": "Gunakan ID yang unik per field. Tambahkan aria-invalid dan ID kesalahan ke aria-describedby hanya ketika ada kesalahan. Hilangkan keduanya setelah kesalahan diperbaiki, dan pertahankan ID petunjuk."
+  },
+  { "id": "textarea", "title": "Textarea", "category": "forms", "description": "Masukan multibaris yang dapat diperbesar secara vertikal.", "guidance": "Tampilkan label dan batas isi sebelum pengguna mengetik. Gunakan input satu baris untuk nilai pendek seperti kode atau nama." },
+  {
+    "id": "select",
+    "title": "Native select",
+    "category": "forms",
+    "description": "Daftar opsi dengan perilaku keyboard dan pemilih yang mengikuti perangkat.",
+    "guidance": "Pakai select untuk opsi yang pendek dan tetap. Kaitkan label, beri name untuk formulir, dan gunakan option disabled untuk petunjuk awal apabila pilihan wajib."
+  },
+  { "id": "checkbox", "title": "Checkbox", "category": "forms", "description": "Pilihan independen: terpilih, kosong, atau tidak tersedia.", "guidance": "Buat teks label dapat diklik. Jika beberapa opsi membentuk satu pertanyaan, kelompokkan dengan fieldset dan legend. Kontrol nonaktif tidak dikirim oleh browser." },
+  { "id": "radio-group", "title": "Radio group", "category": "forms", "description": "Memilih tepat satu dari sekumpulan opsi yang terlihat.", "guidance": "Semua radio dalam kelompok berbagi name. Gunakan legend untuk menyebut pertanyaan; tombol panah mengikuti perilaku native." },
+  { "id": "switch", "title": "Switch", "category": "forms", "description": "Pengaturan on/off yang memakai checkbox native.", "guidance": "Pertahankan label yang sama saat berubah. Gunakan switch untuk pengaturan, bukan untuk persetujuan. Pada formulir klasik, nilai off tidak dikirim otomatis." },
+  {
+    "id": "card",
+    "title": "Card",
+    "category": "data",
+    "description": "Permukaan konten dengan judul, isi, dan footer opsional yang menyesuaikan panjang teks.",
+    "guidance": "Gunakan tingkat heading sesuai halaman. Jika kartu berisi aksi, gunakan tombol atau tautan; jangan menjadikan seluruh kartu sebagai kontrol."
+  },
+  { "id": "avatar", "title": "Avatar", "category": "data", "description": "Identitas berukuran konsisten dengan fallback inisial.", "guidance": "Tampilkan nama lengkap di samping inisial. Sembunyikan avatar dari pembaca layar jika nama yang sama sudah tersedia." },
+  { "id": "separator", "title": "Separator", "category": "data", "description": "Pemisah tematik antarbagian yang berkaitan.", "guidance": "Gunakan hr untuk pergantian tema. Jika hanya dekorasi, gunakan border di pembungkus." },
+  { "id": "table", "title": "Data table", "category": "data", "description": "Header semantik, angka rata akhir, dan area gulir lokal.", "guidance": "Beri caption dan scope pada header. Biarkan tabel bergulir di wadahnya pada layar sempit; sortir, paginasi, dan state data ditangani aplikasi." },
+  {
+    "id": "disclosure",
+    "title": "Disclosure",
+    "category": "navigation",
+    "description": "Bagian yang bisa diperluas dengan details dan summary; tidak perlu JavaScript atau ARIA tambahan.",
+    "guidance": "Tab ke judul dan gunakan Enter atau Spasi untuk membuka atau menutup. Biarkan ikon bawaan browser dan hindari kontrol interaktif lain di dalam summary."
+  },
+  { "id": "tabs", "title": "Tabs", "category": "navigation", "runtime": true, "description": "Panel setara dengan navigasi panah, Home/End, dan status terpilih.", "guidance": "Muat web-init. Kunci data-aapm-tab harus berpasangan dengan data-aapm-panel. Tanpa JS, semua panel tetap terbaca. Dengarkan aapm-change jika aplikasi perlu bereaksi." },
+  { "id": "breadcrumb", "title": "Breadcrumb", "category": "navigation", "description": "Jejak posisi pengguna dalam hierarki halaman.", "guidance": "Gunakan nav dengan label deskriptif. Tandai hanya halaman saat ini dengan aria-current dan ganti href contoh dengan rute aplikasi." },
+  { "id": "pagination", "title": "Pagination", "category": "navigation", "description": "Navigasi hasil dengan halaman aktif dan keadaan sebelumnya tidak tersedia.", "guidance": "Gunakan tautan nyata agar halaman bisa dibuka di tab baru. Jangan beri href pada navigasi nonaktif; gunakan parameter halaman dari aplikasi." },
+  { "id": "badge", "title": "Badge", "category": "feedback", "description": "Label ringkas: netral, success, warning, danger, dan info.", "guidance": "Gunakan teks yang menjelaskan status, bukan hanya warna. Jika pengguna harus bertindak, gunakan tautan atau tombol terpisah." },
+  { "id": "alert", "title": "Alert", "category": "feedback", "description": "Pesan informasi atau kesalahan yang muncul di dekat konteks terkait.", "guidance": "Jelaskan apa yang terjadi dan tindakan selanjutnya. Gunakan role=\"alert\" hanya untuk pesan mendesak yang muncul dinamis." },
+  { "id": "progress", "title": "Progress", "category": "feedback", "description": "Progres dengan label dan nilai yang dikenali pembaca layar.", "guidance": "Hilangkan value jika durasi tidak diketahui. Perbarui teks persentase bersama nilai komponen." },
+  { "id": "empty-state", "title": "Empty state", "category": "feedback", "description": "Penjelasan saat data kosong, dengan satu tindakan berikutnya.", "guidance": "Bedakan data belum ada, pencarian tanpa hasil, dan gagal memuat; sesuaikan tindakan dengan penyebabnya." },
+  { "id": "dialog", "title": "Dialog", "category": "feedback", "runtime": true, "description": "Modal native dengan fokus, Escape, dan hasil konfirmasi.", "guidance": "Muat web-init, gunakan ID unik, dan tautkan judul modal. Tangani event close serta dialog.returnValue sebelum melakukan aksi bisnis. Untuk aksi wajib tanpa JS, sediakan halaman terpisah." }
+]

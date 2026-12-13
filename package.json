@@ -42,9 +42,12 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:packages": "pnpm theme:check && pnpm ui:build && node scripts/smoke-packages.mjs",
+    "test:stacks": "pnpm theme:check && pnpm ui:build && node scripts/smoke-packages.mjs --stacks",
     "tokens:sync": "node scripts/sync-brand-tokens.mjs",
     "theme:build": "node scripts/build-theme.mjs",
     "theme:check": "node scripts/build-theme.mjs --check",
+    "ui:build": "vite build --config packages/aapm-ui-vue/vite.config.mts && vue-tsc -p packages/aapm-ui-vue/tsconfig.json && node scripts/prepare-ui-declarations.mjs",
     "capabilities:doc": "node --experimental-strip-types --no-warnings scripts/capabilities-doc.ts",
     "release": "npx bumpp"
   },
@@ -113,8 +116,5 @@
   "simple-git-hooks": {
     "pre-commit": "./node_modules/.bin/nano-staged",
     "pre-push": "pnpm build"
-  },
-  "nano-staged": {
-    "*": "eslint --fix"
   }
 }

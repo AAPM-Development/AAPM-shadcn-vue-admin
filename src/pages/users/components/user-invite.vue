@@ -28,7 +28,7 @@ const isOpen = shallowRef(false)
           </div>
         </ModalTitle>
         <ModalDescription>
-          Invite new user to join your team by sending them an email invitation. Assign a role to define their access level.
+          Kirim undangan lewat email untuk bergabung. Peran menentukan akses pengguna di aplikasi.
         </ModalDescription>
       </ModalHeader>
 
@@ -37,7 +37,7 @@ const isOpen = shallowRef(false)
       <ModalFooter v-if="!isDesktop" class="pt-2">
         <ModalClose as-child>
           <Button variant="outline">
-            Cancel
+            Batal
           </Button>
         </ModalClose>
       </ModalFooter>

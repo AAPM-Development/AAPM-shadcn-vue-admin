@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AAPM UI Kit — Web</title>
+    <link rel="stylesheet" href="../aapm-tokens.css" />
+    <link rel="stylesheet" href="../aapm-web.css" />
+    <link rel="stylesheet" href="./catalog.css" />
+    <script src="../aapm-web.js" defer></script>
+    <script src="./catalog.js" defer></script>
+  </head>
+  <body>
+    <a class="kit-skip" href="#komponen">Langsung ke komponen</a>
+    <header class="kit-top kit-width">
+      <div><strong>AAPM</strong> <span class="kit-note">/ Design System</span></div>
+      <button
+        class="aapm-web-button"
+        type="button"
+        data-variant="outline"
+        data-theme-switch
+        aria-pressed="false"
+        hidden
+      >
+        Mode gelap
+      </button>
+    </header>
+    <main class="kit-width">
+      <section class="kit-intro" aria-labelledby="lintas-stack">
+        <span class="kit-kicker"
+          >WEB KIT ·
+          <!-- count -->
+          KOMPONEN</span
+        >
+        <h1 id="lintas-stack">Mulai dengan HTML.<br />Bawa ke stack Anda.</h1>
+        <p>
+          Pratinjau dan salin kode yang sama untuk halaman statis, template server, atau aplikasi frontend. Tidak perlu
+          akun, CDN, Vue, atau Tailwind.
+        </p>
+        <a class="aapm-web-button" href="#komponen">Jelajahi komponen</a>
+      </section>
+      <section class="kit-setup" aria-labelledby="pasang">
+        <div>
+          <span class="kit-kicker">01 / PASANG</span>
+          <h2 id="pasang">Dua CSS, satu JS opsional</h2>
+          <p class="kit-note">
+            Salin aset ke folder publik dan sesuaikan jalur. Hanya Tabs dan Dialog yang membutuhkan script.
+          </p>
+        </div>
+        <pre
+          tabindex="0"
+          aria-label="Kode pemasangan"
+          translate="no"
+        ><code>&lt;link rel="stylesheet" href="/aapm/aapm-tokens.css"&gt;
+&lt;link rel="stylesheet" href="/aapm/aapm-web.css"&gt;
+&lt;script src="/aapm/aapm-web.js" defer&gt;&lt;/script&gt;</code></pre>
+      </section>
+      <section aria-labelledby="komponen">
+        <span class="kit-kicker">02 / PILIH DAN SALIN</span>
+        <h2 id="komponen" tabindex="-1">Komponen web</h2>
+        <nav class="aapm-web-actions kit-groups" aria-label="Kategori komponen">
+          <!-- groups -->
+        </nav>
+        <div class="aapm-web-field kit-search" data-search hidden>
+          <label class="aapm-web-label" for="cari">Cari komponen</label>
+          <input
+            class="aapm-web-input"
+            id="cari"
+            type="search"
+            placeholder="Contoh: Dialog, formulir, atau status…"
+            autocomplete="off"
+          />
+          <p class="kit-note" role="status" data-search-result>
+            <!-- count -->
+            komponen
+          </p>
+        </div>
+        <p class="kit-note kit-no-results" data-no-results hidden>
+          Tidak ada hasil. Coba kata lain atau hapus pencarian.
+        </p>
+        <!-- recipes -->
+      </section>
+      <footer class="kit-footer">
+        <strong>AAPM UI Kit</strong><span class="kit-note">HTML/CSS portabel · Berjalan offline</span>
+      </footer>
+      <p class="kit-sr-only" role="status" data-copy-status></p>
+    </main>
+  </body>
+</html>
