@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+import { bucketSelectors } from './bucket-selectors.mjs'
 import { buildPortableTokens } from './build-portable-tokens.mjs'
 import { bootstrapSelectors, buildUi } from './build-ui.mjs'
 import { buildWebKit } from './build-web-kit.mjs'
@@ -439,7 +440,8 @@ export async function buildTheme() {
     'aapm-motion.css': `${banner('the app\'s global, utility and motion layer, compiled from src/assets')}${ui.motion}`,
     'aapm-recipes.css': `${banner('ERP recipes: bumper, solid KPI, egg identity, sticky tables, corner wait, tabs and active nav (needs aapm-tokens.css)')}${recipes}`,
     'aapm-theme.css': `${banner('everything for any HTML page: fonts, tokens, base, layout, components, motion')}${core}\n${ui.components.css}\n${ui.motion}\n${recipes}`,
-    'aapm-bootstrap.css': `${banner('everything + the Bootstrap 5.3 adapter; load after bootstrap.css (and aapm-motion.js for state and motion)')}${core}\n${bootstrapTriplets(set)}\n${bootstrap}\n${ui.components.css}\n${bootstrapSelectors(ui.motion)}\n${bootstrapMotion}\n${recipes}`,
+    // selectors rewritten so Chrome files them by id, class, attribute or tag (see bucket-selectors.mjs)
+    'aapm-bootstrap.css': bucketSelectors(`${banner('everything + the Bootstrap 5.3 adapter; load after bootstrap.css (and aapm-motion.js for state and motion)')}${core}\n${bootstrapTriplets(set)}\n${bootstrap}\n${ui.components.css}\n${bootstrapSelectors(ui.motion)}\n${bootstrapMotion}\n${recipes}`).css,
     'aapm-tailwind.css': tailwind4(),
     'tailwind-preset.cjs': tailwind3(),
     'aapm-tokens.mjs': jsModule(m, 'esm'),

@@ -124,6 +124,11 @@ startAapmMotion({ bootstrap: true })
 
 Use `data-bs-theme="light"` or `data-bs-theme="dark"` on `<html>`. Providing `window.bootstrap` lets the bridge resolve Bootstrap instances when closing an animated dropdown or modal.
 
+The build writes the file's selectors in the form Chrome can index: a list such as
+`:is([data-slot='card'], .card)` becomes `:is([data-slot='card']), :is(.card)`, with the same matches and the same
+specificity (`scripts/bucket-selectors.mjs`). Chrome then tries each rule only on elements that carry its class,
+attribute or tag, which keeps style recalculation cheap on large pages. Copy the file as it is; do not hand-edit it.
+
 No Sass build is needed: Bootstrap 5.3 reads its colours as CSS variables, and the adapter points them at
 AAPM tokens. The `--bs-*-rgb` triplets (used by `.text-secondary`, `.bg-primary`, `.text-bg-*`, `.link-*`)
 are computed from the same tokens at build time. Covered: buttons (all status variants and outlines),

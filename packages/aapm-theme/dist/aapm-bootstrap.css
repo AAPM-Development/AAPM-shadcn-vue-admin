@@ -701,7 +701,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-:where(h1, h2, h3) {
+:where(h1), :where(h2), :where(h3) {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
@@ -712,7 +712,12 @@
 
 /* The AAPM focus ring: full-strength --ring (3:1 against the canvas, WCAG 1.4.11) */
 .aapm-focus:focus-visible,
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+:where(a):focus-visible,
+:where(button):focus-visible,
+:where(input):focus-visible,
+:where(select):focus-visible,
+:where(textarea):focus-visible,
+:where([tabindex]):focus-visible {
   outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
@@ -803,20 +808,20 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-:where(img, picture, video, canvas, svg, iframe) {
+:where(img), :where(picture), :where(video), :where(canvas), :where(svg), :where(iframe) {
   max-width: 100%; /* #104 */
 }
-:where(img, video) {
+:where(img), :where(video) {
   height: auto; /* keeps the ratio when the width shrinks; still reserve it with width/height attributes (#121) */
 }
-:where(p, li, dd, dt, td, th, h1, h2, h3, h4, h5, h6, figcaption, blockquote, label, legend, summary) {
+:where(p), :where(li), :where(dd), :where(dt), :where(td), :where(th), :where(h1), :where(h2), :where(h3), :where(h4), :where(h5), :where(h6), :where(figcaption), :where(blockquote), :where(label), :where(legend), :where(summary) {
   overflow-wrap: break-word; /* #39 */
 }
-:where(h1, h2, h3, h4) {
+:where(h1), :where(h2), :where(h3), :where(h4) {
   text-wrap: balance;
 }
 /* A button never grows past its container; a long label wraps inside it (#44, #101) */
-:where(button, input[type='button'], input[type='submit'], input[type='reset']) {
+:where(button), :where(input[type='button']), :where(input[type='submit']), :where(input[type='reset']) {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -1957,7 +1962,7 @@ body {
   border-bottom-width: 1px;
 }
 
-:is([data-slot="accordion-item"], .accordion-item):last-child {
+:is([data-slot="accordion-item"]):last-child, :is(.accordion-item):last-child {
   border-bottom-style: var(--tw-border-style);
   border-bottom-width: 0;
 }
@@ -2006,12 +2011,12 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="accordion-trigger"], .accordion-button):hover {
+  :is([data-slot="accordion-trigger"]):hover, :is(.accordion-button):hover {
     text-decoration-line: underline;
   }
 }
 
-:is([data-slot="accordion-trigger"], .accordion-button):focus-visible {
+:is([data-slot="accordion-trigger"]):focus-visible, :is(.accordion-button):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2019,12 +2024,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="accordion-trigger"], .accordion-button):focus-visible {
+  :is([data-slot="accordion-trigger"]):focus-visible, :is(.accordion-button):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="accordion-trigger"], .accordion-button):disabled {
+:is([data-slot="accordion-trigger"]):disabled, :is(.accordion-button):disabled {
   pointer-events: none;
   opacity: .5;
 }
@@ -2281,7 +2286,7 @@ body {
   overflow: hidden;
 }
 
-:is([data-slot="badge"], .badge):focus-visible {
+:is([data-slot="badge"]):focus-visible, :is(.badge):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2289,7 +2294,7 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="badge"], .badge):focus-visible {
+  :is([data-slot="badge"]):focus-visible, :is(.badge):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
@@ -2363,32 +2368,32 @@ body {
   border-color: #0000;
 }
 
-:is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):focus-visible {
+:is([data-slot="badge"][data-variant="destructive"]):focus-visible, :is(.badge.text-bg-danger):focus-visible, :is(.badge.bg-danger):focus-visible {
   --tw-ring-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):focus-visible {
+  :is([data-slot="badge"][data-variant="destructive"]):focus-visible, :is(.badge.text-bg-danger):focus-visible, :is(.badge.bg-danger):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--destructive) 20%, transparent);
   }
 }
 
-:is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="badge"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.badge.text-bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="badge"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.badge.text-bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--destructive) 60%, transparent);
   }
 }
 
-:is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
+:is([data-slot="badge"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.badge.text-bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
   --tw-ring-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="badge"][data-variant="destructive"], .badge.text-bg-danger, .badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
+  :is([data-slot="badge"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.badge.text-bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.badge.bg-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--destructive) 40%, transparent);
   }
 }
@@ -2467,7 +2472,7 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="breadcrumb-link"], .breadcrumb-item > a):hover {
+  :is([data-slot="breadcrumb-link"]):is(*, _s):hover, :is(.breadcrumb-item > a):hover {
     color: var(--foreground);
   }
 }
@@ -2835,7 +2840,7 @@ body {
   display: inline-flex;
 }
 
-:is([data-slot="button"], .btn, .page-link):focus-visible {
+:is([data-slot="button"]):focus-visible, :is(.btn):focus-visible, :is(.page-link):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -2843,12 +2848,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="button"], .btn, .page-link):focus-visible {
+  :is([data-slot="button"]):focus-visible, :is(.btn):focus-visible, :is(.page-link):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="button"], .btn, .page-link):disabled {
+:is([data-slot="button"]):disabled, :is(.btn):disabled, :is(.page-link):disabled {
   pointer-events: none;
   opacity: .5;
 }
@@ -2890,12 +2895,12 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"]:not([data-variant]), [data-slot="button"][data-variant="default"], .btn-primary):hover {
+  :is([data-slot="button"]:not([data-variant])):hover, :is([data-slot="button"][data-variant="default"]):hover, :is(.btn-primary):is(*, ._s):hover {
     background-color: var(--primary);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="button"]:not([data-variant]), [data-slot="button"][data-variant="default"], .btn-primary):hover {
+    :is([data-slot="button"]:not([data-variant])):hover, :is([data-slot="button"][data-variant="default"]):hover, :is(.btn-primary):is(*, ._s):hover {
       background-color: color-mix(in oklab, var(--primary) 90%, transparent);
     }
   }
@@ -2907,43 +2912,43 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"][data-variant="destructive"], .btn-danger):hover {
+  :is([data-slot="button"][data-variant="destructive"]):hover, :is(.btn-danger):is(*, ._s):hover {
     background-color: var(--destructive);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="button"][data-variant="destructive"], .btn-danger):hover {
+    :is([data-slot="button"][data-variant="destructive"]):hover, :is(.btn-danger):is(*, ._s):hover {
       background-color: color-mix(in oklab, var(--destructive) 90%, transparent);
     }
   }
 }
 
-:is([data-slot="button"][data-variant="destructive"], .btn-danger):focus-visible {
+:is([data-slot="button"][data-variant="destructive"]):focus-visible, :is(.btn-danger):is(*, ._s):focus-visible {
   --tw-ring-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="button"][data-variant="destructive"], .btn-danger):focus-visible {
+  :is([data-slot="button"][data-variant="destructive"]):focus-visible, :is(.btn-danger):is(*, ._s):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--destructive) 20%, transparent);
   }
 }
 
-:is([data-slot="button"][data-variant="destructive"], .btn-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="button"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-danger):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="button"][data-variant="destructive"], .btn-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="button"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-danger):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--destructive) 60%, transparent);
   }
 }
 
-:is([data-slot="button"][data-variant="destructive"], .btn-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
+:is([data-slot="button"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.btn-danger):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
   --tw-ring-color: var(--destructive);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="button"][data-variant="destructive"], .btn-danger):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
+  :is([data-slot="button"][data-variant="destructive"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible, :is(.btn-danger):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--destructive) 40%, transparent);
   }
 }
@@ -2957,30 +2962,30 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"][data-variant="outline"], .btn-outline-primary, .btn-outline-secondary, .btn-outline-dark, .page-item.active > .page-link):hover {
+  :is([data-slot="button"][data-variant="outline"]):is(*, ._s):hover, :is(.btn-outline-primary):is(*, ._s._s):hover, :is(.btn-outline-secondary):is(*, ._s._s):hover, :is(.btn-outline-dark):is(*, ._s._s):hover, :is(.page-item.active > .page-link):hover {
     background-color: var(--accent);
     color: var(--accent-foreground);
   }
 }
 
-:is([data-slot="button"][data-variant="outline"], .btn-outline-primary, .btn-outline-secondary, .btn-outline-dark, .page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="button"][data-variant="outline"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-primary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-secondary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-dark):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   border-color: var(--input);
   background-color: var(--input);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="button"][data-variant="outline"], .btn-outline-primary, .btn-outline-secondary, .btn-outline-dark, .page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="button"][data-variant="outline"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-primary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-secondary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.btn-outline-dark):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--input) 30%, transparent);
   }
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"][data-variant="outline"], .btn-outline-primary, .btn-outline-secondary, .btn-outline-dark, .page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+  :is([data-slot="button"][data-variant="outline"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-primary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-secondary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-dark):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
     background-color: var(--input);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="button"][data-variant="outline"], .btn-outline-primary, .btn-outline-secondary, .btn-outline-dark, .page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+    :is([data-slot="button"][data-variant="outline"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-primary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-secondary):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-outline-dark):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.page-item.active > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
       background-color: color-mix(in oklab, var(--input) 50%, transparent);
     }
   }
@@ -2992,27 +2997,27 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"][data-variant="secondary"], .btn-secondary, .btn-light):hover {
+  :is([data-slot="button"][data-variant="secondary"]):hover, :is(.btn-secondary):is(*, ._s):hover, :is(.btn-light):is(*, ._s):hover {
     background-color: var(--secondary);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="button"][data-variant="secondary"], .btn-secondary, .btn-light):hover {
+    :is([data-slot="button"][data-variant="secondary"]):hover, :is(.btn-secondary):is(*, ._s):hover, :is(.btn-light):is(*, ._s):hover {
       background-color: color-mix(in oklab, var(--secondary) 80%, transparent);
     }
   }
 
-  :is([data-slot="button"][data-variant="ghost"], .btn-ghost, .page-item:not(.active) > .page-link):hover {
+  :is([data-slot="button"][data-variant="ghost"]):is(*, ._s):hover, :is(.btn-ghost):is(*, ._s._s):hover, :is(.page-item:not(.active) > .page-link):hover {
     background-color: var(--accent);
     color: var(--accent-foreground);
   }
 
-  :is([data-slot="button"][data-variant="ghost"], .btn-ghost, .page-item:not(.active) > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+  :is([data-slot="button"][data-variant="ghost"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-ghost):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.page-item:not(.active) > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
     background-color: var(--accent);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="button"][data-variant="ghost"], .btn-ghost, .page-item:not(.active) > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+    :is([data-slot="button"][data-variant="ghost"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.btn-ghost):is(*, ._s._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.page-item:not(.active) > .page-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
       background-color: color-mix(in oklab, var(--accent) 50%, transparent);
     }
   }
@@ -3024,7 +3029,7 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="button"][data-variant="link"], .btn-link):hover {
+  :is([data-slot="button"][data-variant="link"]):hover, :is(.btn-link):is(*, ._s):hover {
     text-decoration-line: underline;
   }
 }
@@ -3035,7 +3040,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="button"]:not([data-size]), [data-slot="button"][data-size="default"], .btn:not(.btn-sm, .btn-lg, .btn-icon)):has( > svg) {
+:is([data-slot="button"]:not([data-size])):has( > svg), :is([data-slot="button"][data-size="default"]):has( > svg), :is(.btn:not(.btn-sm, .btn-lg, .btn-icon)):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -3064,7 +3069,7 @@ body {
   padding-inline: calc(var(--spacing) * 3);
 }
 
-:is([data-slot="button"][data-size="sm"], .btn-sm):has( > svg) {
+:is([data-slot="button"][data-size="sm"]):has( > svg), :is(.btn-sm):is(*, ._s):has( > svg) {
   padding-inline: calc(var(--spacing) * 2.5);
 }
 
@@ -3074,7 +3079,7 @@ body {
   padding-inline: calc(var(--spacing) * 6);
 }
 
-:is([data-slot="button"][data-size="lg"], .btn-lg):has( > svg) {
+:is([data-slot="button"][data-size="lg"]):has( > svg), :is(.btn-lg):is(*, ._s):has( > svg) {
   padding-inline: calc(var(--spacing) * 4);
 }
 
@@ -3132,14 +3137,14 @@ body {
   flex: 1;
 }
 
-:is([data-slot="button-group"]:not([data-orientation]), [data-slot="button-group"][data-orientation="horizontal"]) > :not(:first-child) {
+:is([data-slot="button-group"]:not([data-orientation])) > :not(:first-child), :is([data-slot="button-group"][data-orientation="horizontal"]) > :not(:first-child) {
   border-left-style: var(--tw-border-style);
   border-left-width: 0;
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
 }
 
-:is([data-slot="button-group"]:not([data-orientation]), [data-slot="button-group"][data-orientation="horizontal"]) > :not(:last-child) {
+:is([data-slot="button-group"]:not([data-orientation])) > :not(:last-child), :is([data-slot="button-group"][data-orientation="horizontal"]) > :not(:last-child) {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;
 }
@@ -3299,7 +3304,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="calendar-cell-trigger"]:not([data-size]), [data-slot="calendar-cell-trigger"][data-size="default"]):has( > svg) {
+:is([data-slot="calendar-cell-trigger"]:not([data-size])):has( > svg), :is([data-slot="calendar-cell-trigger"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -3373,7 +3378,7 @@ body {
   width: 100%;
 }
 
-:where([data-slot="calendar-grid"] > :not(:last-child)) {
+:where([data-slot="calendar-grid"]) > :where(:not(:last-child)) {
   --tw-space-x-reverse: 0;
   margin-inline-start: calc(var(--spacing) * var(--tw-space-x-reverse));
   margin-inline-end: calc(var(--spacing) * calc(1 - var(--tw-space-x-reverse)));
@@ -3523,7 +3528,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="calendar-next-button"]:not([data-size]), [data-slot="calendar-next-button"][data-size="default"]):has( > svg) {
+:is([data-slot="calendar-next-button"]:not([data-size])):has( > svg), :is([data-slot="calendar-next-button"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -3706,7 +3711,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="calendar-prev-button"]:not([data-size]), [data-slot="calendar-prev-button"][data-size="default"]):has( > svg) {
+:is([data-slot="calendar-prev-button"]:not([data-size])):has( > svg), :is([data-slot="calendar-prev-button"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -3900,7 +3905,7 @@ body {
   container: card-header / inline-size;
 }
 
-:is([data-slot="card-header"], .card-header):has([data-slot="card-action"]) {
+:is([data-slot="card-header"]):has([data-slot="card-action"]), :is(.card-header):has([data-slot="card-action"]) {
   grid-template-columns: 1fr auto;
 }
 
@@ -4068,7 +4073,7 @@ body {
   flex-shrink: 0;
 }
 
-:is([data-slot="checkbox"], .form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):focus-visible {
+:is([data-slot="checkbox"]):is(*, ._s._s._s):focus-visible, :is(.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -4076,12 +4081,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="checkbox"], .form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):focus-visible {
+  :is([data-slot="checkbox"]):is(*, ._s._s._s):focus-visible, :is(.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="checkbox"], .form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):disabled {
+:is([data-slot="checkbox"]):is(*, ._s._s._s):disabled, :is(.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):disabled {
   cursor: not-allowed;
   opacity: .5;
 }
@@ -4791,12 +4796,12 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="dialog-close"], .modal .btn-close):hover {
+  :is([data-slot="dialog-close"]):is(*, ._s):hover, :is(.modal .btn-close):hover {
     opacity: 1;
   }
 }
 
-:is([data-slot="dialog-close"], .modal .btn-close):focus {
+:is([data-slot="dialog-close"]):is(*, ._s):focus, :is(.modal .btn-close):focus {
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   --tw-ring-color: var(--ring);
@@ -4807,13 +4812,13 @@ body {
 }
 
 @media (forced-colors: active) {
-  :is([data-slot="dialog-close"], .modal .btn-close):focus {
+  :is([data-slot="dialog-close"]):is(*, ._s):focus, :is(.modal .btn-close):focus {
     outline-offset: 2px;
     outline: 2px solid #0000;
   }
 }
 
-:is([data-slot="dialog-close"], .modal .btn-close):disabled {
+:is([data-slot="dialog-close"]):is(*, ._s):disabled, :is(.modal .btn-close):disabled {
   pointer-events: none;
 }
 
@@ -5256,7 +5261,7 @@ body {
   user-select: none;
 }
 
-:is([data-slot="dropdown-menu-item"], .dropdown-item):focus {
+:is([data-slot="dropdown-menu-item"]):focus, :is(.dropdown-item):focus {
   background-color: var(--accent);
   color: var(--accent-foreground);
 }
@@ -5621,7 +5626,7 @@ body {
   flex-direction: column;
 }
 
-:is([data-slot="field"]:not([data-orientation]), [data-slot="field"][data-orientation="vertical"]) > * {
+:is([data-slot="field"]:not([data-orientation])) > *, :is([data-slot="field"][data-orientation="vertical"]) > * {
   width: 100%;
 }
 
@@ -5975,58 +5980,58 @@ body {
   outline-style: none;
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])) ::selection {
+:is([data-slot="input"]):is(*, ._s) ::selection, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])) ::selection {
   background-color: var(--primary);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::selection {
+:is([data-slot="input"]):is(*, ._s)::selection, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::selection {
   background-color: var(--primary);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])) ::selection {
+:is([data-slot="input"]):is(*, ._s) ::selection, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])) ::selection {
   color: var(--primary-foreground);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::selection {
+:is([data-slot="input"]):is(*, ._s)::selection, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::selection {
   color: var(--primary-foreground);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   display: inline-flex;
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   height: calc(var(--spacing) * 7);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   border-style: var(--tw-border-style);
   border-width: 0;
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   background-color: #0000;
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
+:is([data-slot="input"]):is(*, ._s)::file-selector-button, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::file-selector-button {
   color: var(--foreground);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::placeholder {
+:is([data-slot="input"]):is(*, ._s)::placeholder, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"]))::placeholder {
   color: var(--muted-foreground);
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])):focus-visible {
+:is([data-slot="input"]):is(*, ._s):focus-visible, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -6034,12 +6039,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])):focus-visible {
+  :is([data-slot="input"]):is(*, ._s):focus-visible, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])):disabled {
+:is([data-slot="input"]):is(*, ._s):disabled, :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])):disabled {
   pointer-events: none;
   cursor: not-allowed;
   opacity: .5;
@@ -6063,12 +6068,12 @@ body {
   }
 }
 
-:is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="input"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--input);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="input"], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="input"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--input) 30%, transparent);
   }
 }
@@ -6169,11 +6174,11 @@ body {
   order: -9999;
 }
 
-:is([data-slot="input-group-addon"]:not([data-align]), [data-slot="input-group-addon"][data-align="inline-start"]):has( > button) {
+:is([data-slot="input-group-addon"]:not([data-align])):has( > button), :is([data-slot="input-group-addon"][data-align="inline-start"]):has( > button) {
   margin-left: -.45rem;
 }
 
-:is([data-slot="input-group-addon"]:not([data-align]), [data-slot="input-group-addon"][data-align="inline-start"]):has( > kbd) {
+:is([data-slot="input-group-addon"]:not([data-align])):has( > kbd), :is([data-slot="input-group-addon"][data-align="inline-start"]):has( > kbd) {
   margin-left: -.35rem;
 }
 
@@ -6561,12 +6566,12 @@ body {
   display: flex;
 }
 
-:is([data-slot="label"], .form-label, .form-check-label):is(:where(.group)[data-disabled="true"] *) {
+:is([data-slot="label"]):is(:where(.group)[data-disabled="true"] *), :is(.form-label):is(:where(.group)[data-disabled="true"] *), :is(.form-check-label):is(:where(.group)[data-disabled="true"] *) {
   pointer-events: none;
   opacity: .5;
 }
 
-:is([data-slot="label"], .form-label, .form-check-label):is(:where(.peer):disabled ~ *) {
+:is([data-slot="label"]):is(:where(.peer):disabled ~ *), :is(.form-label):is(:where(.peer):disabled ~ *), :is(.form-check-label):is(:where(.peer):disabled ~ *) {
   cursor: not-allowed;
   opacity: .5;
 }
@@ -7266,27 +7271,27 @@ body {
   outline-style: none;
 }
 
-:is([data-slot="native-select"], .form-select) ::selection {
+:is([data-slot="native-select"]) ::selection, :is(.form-select) ::selection {
   background-color: var(--primary);
 }
 
-:is([data-slot="native-select"], .form-select)::selection {
+:is([data-slot="native-select"])::selection, :is(.form-select)::selection {
   background-color: var(--primary);
 }
 
-:is([data-slot="native-select"], .form-select) ::selection {
+:is([data-slot="native-select"]) ::selection, :is(.form-select) ::selection {
   color: var(--primary-foreground);
 }
 
-:is([data-slot="native-select"], .form-select)::selection {
+:is([data-slot="native-select"])::selection, :is(.form-select)::selection {
   color: var(--primary-foreground);
 }
 
-:is([data-slot="native-select"], .form-select)::placeholder {
+:is([data-slot="native-select"])::placeholder, :is(.form-select)::placeholder {
   color: var(--muted-foreground);
 }
 
-:is([data-slot="native-select"], .form-select):focus-visible {
+:is([data-slot="native-select"]):focus-visible, :is(.form-select):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -7294,12 +7299,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="native-select"], .form-select):focus-visible {
+  :is([data-slot="native-select"]):focus-visible, :is(.form-select):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="native-select"], .form-select):disabled {
+:is([data-slot="native-select"]):disabled, :is(.form-select):disabled {
   pointer-events: none;
   cursor: not-allowed;
 }
@@ -7315,23 +7320,23 @@ body {
   }
 }
 
-:is([data-slot="native-select"], .form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="native-select"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--input);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="native-select"], .form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="native-select"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--input) 30%, transparent);
   }
 }
 
 @media (hover: hover) {
-  :is([data-slot="native-select"], .form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+  :is([data-slot="native-select"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
     background-color: var(--input);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="native-select"], .form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
+    :is([data-slot="native-select"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover, :is(.form-select):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *):hover {
       background-color: color-mix(in oklab, var(--input) 50%, transparent);
     }
   }
@@ -7762,7 +7767,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="pagination-first"]:not([data-size]), [data-slot="pagination-first"][data-size="default"]):has( > svg) {
+:is([data-slot="pagination-first"]:not([data-size])):has( > svg), :is([data-slot="pagination-first"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -7865,7 +7870,7 @@ body {
   display: inline-flex;
 }
 
-:is([data-slot="pagination-item"], .page-item):focus-visible {
+:is([data-slot="pagination-item"]):focus-visible, :is(.page-item):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -7873,12 +7878,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="pagination-item"], .page-item):focus-visible {
+  :is([data-slot="pagination-item"]):focus-visible, :is(.page-item):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="pagination-item"], .page-item):disabled {
+:is([data-slot="pagination-item"]):disabled, :is(.page-item):disabled {
   pointer-events: none;
   opacity: .5;
 }
@@ -7920,12 +7925,12 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="pagination-item"]:not([data-variant]), [data-slot="pagination-item"][data-variant="default"]):hover {
+  :is([data-slot="pagination-item"]:not([data-variant])):hover, :is([data-slot="pagination-item"][data-variant="default"]):hover {
     background-color: var(--primary);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="pagination-item"]:not([data-variant]), [data-slot="pagination-item"][data-variant="default"]):hover {
+    :is([data-slot="pagination-item"]:not([data-variant])):hover, :is([data-slot="pagination-item"][data-variant="default"]):hover {
       background-color: color-mix(in oklab, var(--primary) 90%, transparent);
     }
   }
@@ -8065,7 +8070,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="pagination-item"]:not([data-size]), [data-slot="pagination-item"][data-size="default"]):has( > svg) {
+:is([data-slot="pagination-item"]:not([data-size])):has( > svg), :is([data-slot="pagination-item"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -8234,7 +8239,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="pagination-last"]:not([data-size]), [data-slot="pagination-last"][data-size="default"]):has( > svg) {
+:is([data-slot="pagination-last"]:not([data-size])):has( > svg), :is([data-slot="pagination-last"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -8403,7 +8408,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="pagination-next"]:not([data-size]), [data-slot="pagination-next"][data-size="default"]):has( > svg) {
+:is([data-slot="pagination-next"]:not([data-size])):has( > svg), :is([data-slot="pagination-next"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -8572,7 +8577,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="pagination-previous"]:not([data-size]), [data-slot="pagination-previous"][data-size="default"]):has( > svg) {
+:is([data-slot="pagination-previous"]:not([data-size])):has( > svg), :is([data-slot="pagination-previous"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -8907,7 +8912,7 @@ body {
   flex-shrink: 0;
 }
 
-:is([data-slot="radio-group-item"], .form-check-input[type="radio"]):focus-visible {
+:is([data-slot="radio-group-item"]):is(*, ._s):focus-visible, :is(.form-check-input[type="radio"]):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -8915,12 +8920,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="radio-group-item"], .form-check-input[type="radio"]):focus-visible {
+  :is([data-slot="radio-group-item"]):is(*, ._s):focus-visible, :is(.form-check-input[type="radio"]):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="radio-group-item"], .form-check-input[type="radio"]):disabled {
+:is([data-slot="radio-group-item"]):is(*, ._s):disabled, :is(.form-check-input[type="radio"]):disabled {
   cursor: not-allowed;
   opacity: .5;
 }
@@ -8936,12 +8941,12 @@ body {
   }
 }
 
-:is([data-slot="radio-group-item"], .form-check-input[type="radio"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="radio-group-item"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-check-input[type="radio"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--input);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="radio-group-item"], .form-check-input[type="radio"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="radio-group-item"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(.form-check-input[type="radio"]):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--input) 30%, transparent);
   }
 }
@@ -8997,7 +9002,7 @@ body {
   width: 100%;
 }
 
-:where([data-slot="range-calendar-grid"] > :not(:last-child)) {
+:where([data-slot="range-calendar-grid"]) > :where(:not(:last-child)) {
   --tw-space-x-reverse: 0;
   margin-inline-start: calc(var(--spacing) * var(--tw-space-x-reverse));
   margin-inline-end: calc(var(--spacing) * calc(1 - var(--tw-space-x-reverse)));
@@ -9148,7 +9153,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="range-calendar-next-button"]:not([data-size]), [data-slot="range-calendar-next-button"][data-size="default"]):has( > svg) {
+:is([data-slot="range-calendar-next-button"]:not([data-size])):has( > svg), :is([data-slot="range-calendar-next-button"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -9333,7 +9338,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="range-calendar-prev-button"]:not([data-size]), [data-slot="range-calendar-prev-button"][data-size="default"]):has( > svg) {
+:is([data-slot="range-calendar-prev-button"]:not([data-size])):has( > svg), :is([data-slot="range-calendar-prev-button"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -9507,7 +9512,7 @@ body {
   padding-block: calc(var(--spacing) * 2);
 }
 
-:is([data-slot="range-calendar-trigger"]:not([data-size]), [data-slot="range-calendar-trigger"][data-size="default"]):has( > svg) {
+:is([data-slot="range-calendar-trigger"]:not([data-size])):has( > svg), :is([data-slot="range-calendar-trigger"][data-size="default"]):has( > svg) {
   padding-inline: calc(var(--spacing) * 3);
 }
 
@@ -10701,7 +10706,7 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="sidebar-menu-button"]:not([data-variant]), [data-slot="sidebar-menu-button"][data-variant="default"]):hover {
+  :is([data-slot="sidebar-menu-button"]:not([data-variant])):hover, :is([data-slot="sidebar-menu-button"][data-variant="default"]):hover {
     background-color: var(--sidebar-accent);
     color: var(--sidebar-accent-foreground);
     --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, #0000000d);
@@ -11134,7 +11139,7 @@ body {
   display: inline-flex;
 }
 
-:is([data-slot="switch"], .form-check-input[role="switch"], .form-switch > .form-check-input):focus-visible {
+:is([data-slot="switch"]):is(*, ._s):focus-visible, :is(.form-check-input[role="switch"]):focus-visible, :is(.form-switch > .form-check-input):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -11142,12 +11147,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="switch"], .form-check-input[role="switch"], .form-switch > .form-check-input):focus-visible {
+  :is([data-slot="switch"]):is(*, ._s):focus-visible, :is(.form-check-input[role="switch"]):focus-visible, :is(.form-switch > .form-check-input):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="switch"], .form-check-input[role="switch"], .form-switch > .form-check-input):disabled {
+:is([data-slot="switch"]):is(*, ._s):disabled, :is(.form-check-input[role="switch"]):disabled, :is(.form-switch > .form-check-input):disabled {
   cursor: not-allowed;
   opacity: .5;
 }
@@ -11284,7 +11289,7 @@ body {
   white-space: nowrap;
 }
 
-:is([data-slot="table-cell"], .table > * > tr > td):has([role="checkbox"]) {
+:is([data-slot="table-cell"]):is(*, _s _s):has([role="checkbox"]), :is(.table > * > tr > td):has([role="checkbox"]) {
   padding-right: 0;
 }
 
@@ -11380,7 +11385,7 @@ body {
   color: var(--muted-foreground);
 }
 
-:is([data-slot="table-head"], .table > * > tr > th):has([role="checkbox"]) {
+:is([data-slot="table-head"]):is(*, _s _s):has([role="checkbox"]), :is(.table > * > tr > th):has([role="checkbox"]) {
   padding-right: 0;
 }
 
@@ -11433,12 +11438,12 @@ body {
 }
 
 @media (hover: hover) {
-  :is([data-slot="table-row"], .table > * > tr):hover {
+  :is([data-slot="table-row"]):is(*, _s):hover, :is(.table > * > tr):hover {
     background-color: var(--muted);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    :is([data-slot="table-row"], .table > * > tr):hover {
+    :is([data-slot="table-row"]):is(*, _s):hover, :is(.table > * > tr):hover {
       background-color: color-mix(in oklab, var(--muted) 50%, transparent);
     }
   }
@@ -11548,7 +11553,7 @@ body {
   display: inline-flex;
 }
 
-:is([data-slot="tabs-trigger"], :is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
+:is([data-slot="tabs-trigger"]):is(*, ._s):focus-visible, :is(:is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -11556,18 +11561,18 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="tabs-trigger"], :is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
+  :is([data-slot="tabs-trigger"]):is(*, ._s):focus-visible, :is(:is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="tabs-trigger"], :is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
+:is([data-slot="tabs-trigger"]):is(*, ._s):focus-visible, :is(:is(.nav-pills, .nav-tabs) .nav-link):focus-visible {
   outline-style: var(--tw-outline-style);
   outline-width: 1px;
   outline-color: var(--ring);
 }
 
-:is([data-slot="tabs-trigger"], :is(.nav-pills, .nav-tabs) .nav-link):disabled {
+:is([data-slot="tabs-trigger"]):is(*, ._s):disabled, :is(:is(.nav-pills, .nav-tabs) .nav-link):disabled {
   pointer-events: none;
   opacity: .5;
 }
@@ -11578,7 +11583,7 @@ body {
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 
-:is([data-slot="tabs-trigger"], :is(.nav-pills, .nav-tabs) .nav-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="tabs-trigger"]):is(*, ._s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(:is(.nav-pills, .nav-tabs) .nav-link):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   color: var(--muted-foreground);
 }
 
@@ -11652,11 +11657,11 @@ body {
   display: flex;
 }
 
-:is([data-slot="textarea"], textarea.form-control)::placeholder {
+:is([data-slot="textarea"]):is(*, _s)::placeholder, :is(textarea.form-control)::placeholder {
   color: var(--muted-foreground);
 }
 
-:is([data-slot="textarea"], textarea.form-control):focus-visible {
+:is([data-slot="textarea"]):is(*, _s):focus-visible, :is(textarea.form-control):focus-visible {
   border-color: var(--ring);
   --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -11664,12 +11669,12 @@ body {
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="textarea"], textarea.form-control):focus-visible {
+  :is([data-slot="textarea"]):is(*, _s):focus-visible, :is(textarea.form-control):focus-visible {
     --tw-ring-color: color-mix(in oklab, var(--ring) 50%, transparent);
   }
 }
 
-:is([data-slot="textarea"], textarea.form-control):disabled {
+:is([data-slot="textarea"]):is(*, _s):disabled, :is(textarea.form-control):disabled {
   cursor: not-allowed;
   opacity: .5;
 }
@@ -11692,12 +11697,12 @@ body {
   }
 }
 
-:is([data-slot="textarea"], textarea.form-control):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+:is([data-slot="textarea"]):is(*, _s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(textarea.form-control):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
   background-color: var(--input);
 }
 
 @supports (color: color-mix(in lab, red, red)) {
-  :is([data-slot="textarea"], textarea.form-control):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
+  :is([data-slot="textarea"]):is(*, _s):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *), :is(textarea.form-control):is(.dark *, [data-theme="dark"] *, [data-bs-theme="dark"] *) {
     background-color: color-mix(in oklab, var(--input) 30%, transparent);
   }
 }
@@ -12372,7 +12377,7 @@ body[style*="overflow: hidden"] {
     text-wrap: balance;
   }
 
-  :where(h1, h2, h3, h4, p, li, dt, dd, label, td, th, button, a, :is([data-slot="badge"], .badge)) {
+  :where(h1), :where(h2), :where(h3), :where(h4), :where(p), :where(li), :where(dt), :where(dd), :where(label), :where(td), :where(th), :where(button), :where(a), :where(:where([data-slot="badge"])), :where(:where(.badge)) {
     overflow-wrap: anywhere;
   }
 
@@ -12407,7 +12412,7 @@ body[style*="overflow: hidden"] {
   --tw-ring-color: var(--ring);
 }
 
-[data-aapm-table-region] > :is([data-slot="table-container"], .table-responsive) {
+[data-aapm-table-region] > :is([data-slot="table-container"]), [data-aapm-table-region] > :is(.table-responsive) {
   overflow: visible;
 }
 
@@ -12459,13 +12464,13 @@ body[style*="overflow: hidden"] {
   font-weight: 600;
 }
 
-:is([data-slot="card"], .card) {
+:is([data-slot="card"]), :is(.card) {
   box-shadow: var(--card-shadow);
   border-color: #0000;
 }
 
 @media (forced-colors: active) {
-  :is([data-slot="card"], .card) {
+  :is([data-slot="card"]), :is(.card) {
     border-color: canvastext;
   }
 }
@@ -12721,14 +12726,18 @@ h1, [data-display] {
 
 @media (prefers-reduced-motion: no-preference) {
   /* ── Buttons & pressables ─────────────────────────────────────────────────── */
-  :is([data-slot='button'], .btn, .page-link):not(:disabled):active,
+  :is([data-slot='button']):not(:disabled):active,
+  :is(.btn):not(:disabled):active,
+  :is(.page-link):not(:disabled):active,
   [data-slot='sidebar-trigger']:not(:disabled):active,
   [data-slot='calendar-cell-trigger']:not([data-disabled]):active,
   [data-slot='calendar-prev-button']:active,
   [data-slot='calendar-next-button']:active {
     scale: 0.97;
   }
-  :is([data-slot='button'], .btn, .page-link),
+  :is([data-slot='button']),
+  :is(.btn),
+  :is(.page-link),
   [data-slot='sidebar-trigger'],
   [data-slot='calendar-cell-trigger'] {
     transition:
@@ -12809,15 +12818,14 @@ h1, [data-display] {
   }
 
   /* Items inside menus, select and command palette */
-  :is(
-    [data-slot='select-item'],
-    :is([data-slot='dropdown-menu-item'], .dropdown-item),
-    [data-slot='dropdown-menu-radio-item'],
-    [data-slot='dropdown-menu-checkbox-item'],
-    [data-slot='dropdown-menu-sub-trigger'],
-    [data-slot='command-item'],
-    [data-slot='navigation-menu-link']
-  ) {
+  :is([data-slot='select-item']),
+    :is([data-slot='dropdown-menu-item']),
+    :is(.dropdown-item),
+    :is([data-slot='dropdown-menu-radio-item']),
+    :is([data-slot='dropdown-menu-checkbox-item']),
+    :is([data-slot='dropdown-menu-sub-trigger']),
+    :is([data-slot='command-item']),
+    :is([data-slot='navigation-menu-link']) {
     transition:
       background-color 120ms var(--aapm-ease-out),
       color 120ms var(--aapm-ease-out);
@@ -12845,13 +12853,13 @@ h1, [data-display] {
   }
 
   /* ── Radio: dot pops into the new option and shrinks out of the old one ─────── */
-  :is([data-slot='radio-group-item'], .form-check-input[type="radio"]) {
+  :is([data-slot='radio-group-item']):is(*, ._s), :is(.form-check-input[type="radio"]) {
     transition:
       border-color 150ms var(--aapm-ease-out),
       box-shadow 200ms var(--aapm-ease-out),
       scale 120ms var(--aapm-ease-out);
   }
-  :is([data-slot='radio-group-item'], .form-check-input[type="radio"]):not(:disabled):active {
+  :is([data-slot='radio-group-item']):is(*, ._s):not(:disabled):active, :is(.form-check-input[type="radio"]):not(:disabled):active {
     scale: 0.88;
   }
   [data-slot='radio-group-indicator'] svg {
@@ -12862,23 +12870,23 @@ h1, [data-display] {
   }
 
   /* ── Checkbox: fill eases in, the tick draws itself ──────────────────────── */
-  :is([data-slot='checkbox'], .form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)) {
+  :is([data-slot='checkbox']):is(*, ._s._s._s), :is(.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)) {
     transition:
       background-color 150ms var(--aapm-ease-out),
       border-color 150ms var(--aapm-ease-out),
       box-shadow 200ms var(--aapm-ease-out),
       scale 120ms var(--aapm-ease-out);
   }
-  :is([data-slot='checkbox'], .form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):not(:disabled):active {
+  :is([data-slot='checkbox']):is(*, ._s._s._s):not(:disabled):active, :is(.form-check-input[type="checkbox"]:not([role="switch"]):not(.form-switch > *)):not(:disabled):active {
     scale: 0.88;
   }
-  [data-slot='checkbox-indicator'] svg :is(path, polyline) {
+  [data-slot='checkbox-indicator'] svg :is(path), [data-slot='checkbox-indicator'] svg :is(polyline) {
     stroke-dasharray: 24;
     animation: aapm-check-draw 240ms 30ms var(--aapm-ease-out) backwards;
   }
 
   /* ── Switch: springy thumb that squashes while pressed ──────────────────────── */
-  :is([data-slot='switch'], .form-check-input[role="switch"], .form-switch > .form-check-input) {
+  :is([data-slot='switch']):is(*, ._s), :is(.form-check-input[role="switch"]), :is(.form-switch > .form-check-input) {
     transition:
       background-color 200ms var(--aapm-ease-out),
       box-shadow 200ms var(--aapm-ease-out);
@@ -12895,7 +12903,8 @@ h1, [data-display] {
   /* ── Toggle, toggle group, tabs ─────────────────────────────────────────── */
   [data-slot='toggle'],
   [data-slot='toggle-group-item'],
-  :is([data-slot='tabs-trigger'], :is(.nav-pills, .nav-tabs) .nav-link) {
+  :is([data-slot='tabs-trigger']):is(*, ._s),
+  :is(:is(.nav-pills, .nav-tabs) .nav-link) {
     transition:
       background-color 180ms var(--aapm-ease-out),
       color 180ms var(--aapm-ease-out),
@@ -12904,7 +12913,8 @@ h1, [data-display] {
   }
   [data-slot='toggle']:not(:disabled):active,
   [data-slot='toggle-group-item']:not(:disabled):active,
-  :is([data-slot='tabs-trigger'], :is(.nav-pills, .nav-tabs) .nav-link):not(:disabled):active {
+  :is([data-slot='tabs-trigger']):is(*, ._s):not(:disabled):active,
+  :is(:is(.nav-pills, .nav-tabs) .nav-link):not(:disabled):active {
     scale: 0.96;
   }
   :is([data-slot='tabs-content'], .tab-content > .tab-pane)[data-state='active'] {
@@ -12912,13 +12922,13 @@ h1, [data-display] {
   }
 
   /* ── Fields: the focus ring grows in rather than snapping ─────────────────── */
-  :is(
-    :is([data-slot='input'], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])),
-    :is([data-slot='textarea'], textarea.form-control),
-    [data-slot='select-trigger'],
-    [data-slot='command-input'],
-    [data-slot='sidebar-input']
-  ) {
+  :is([data-slot='input']):is(*, ._s),
+    :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])),
+    :is([data-slot='textarea']):is(*, ._s),
+    :where(textarea.form-control):is(*, ._s._s),
+    :is([data-slot='select-trigger']):is(*, ._s),
+    :is([data-slot='command-input']):is(*, ._s),
+    :is([data-slot='sidebar-input']):is(*, ._s) {
     transition:
       color 150ms var(--aapm-ease-out),
       border-color 150ms var(--aapm-ease-out),
@@ -12927,7 +12937,7 @@ h1, [data-display] {
   }
 
   /* ── Disclosure: collapsible (sidebar groups, filters) and accordion ──────── */
-  :is([data-slot='collapsible-content'], .collapse:not(.accordion-collapse, .navbar-collapse)) {
+  :is([data-slot='collapsible-content']):is(*, ._s), :is(.collapse:not(.accordion-collapse, .navbar-collapse)) {
     overflow: hidden;
   }
   :is([data-slot='collapsible-content'], .collapse:not(.accordion-collapse, .navbar-collapse))[data-state='open'] {
@@ -12965,10 +12975,10 @@ h1, [data-display] {
   }
 
   /* ── Data surfaces ──────────────────────────────────────────────────────── */
-  :is([data-slot='table-row'], .table > * > tr) {
+  :is([data-slot='table-row']):is(*, _s), :is(.table > * > tr) {
     transition: background-color 120ms var(--aapm-ease-out);
   }
-  :is([data-slot='progress-indicator'], .progress-bar) {
+  :is([data-slot='progress-indicator']), :is(.progress-bar) {
     transition: transform 520ms var(--aapm-ease-emphasis);
   }
   [data-slot='slider-thumb'] {
@@ -12993,36 +13003,37 @@ h1, [data-display] {
   }
 
   /* ── Every other trigger / close / step control: eased colours + press squeeze ── */
-  :is(
-    [data-slot='dialog-trigger'],
-    [data-slot='alert-dialog-trigger'],
-    [data-slot='sheet-trigger'],
-    [data-slot='drawer-trigger'],
-    [data-slot='popover-trigger'],
-    [data-slot='dropdown-menu-trigger'],
-    [data-slot='context-menu-trigger'],
-    [data-slot='menubar-trigger'],
-    [data-slot='combobox-trigger'],
-    [data-slot='range-calendar-trigger'],
-    :is([data-slot='dialog-close'], .modal .btn-close),
-    :is([data-slot='sheet-close'], .offcanvas .btn-close),
-    [data-slot='drawer-close'],
-    [data-slot='carousel-next'],
-    [data-slot='carousel-previous'],
-    [data-slot='pagination-first'],
-    [data-slot='pagination-last'],
-    [data-slot='pagination-next'],
-    [data-slot='pagination-previous'],
-    [data-slot='range-calendar-next-button'],
-    [data-slot='range-calendar-prev-button'],
-    [data-slot='select-scroll-up-button'],
-    [data-slot='select-scroll-down-button'],
-    [data-slot='message-scroller-button'],
-    [data-slot='sidebar-group-action'],
-    [data-slot='sidebar-menu-action'],
-    [data-slot='card-action'],
-    :is([data-slot='breadcrumb-link'], .breadcrumb-item > a)
-  ) {
+  :is([data-slot='dialog-trigger']):is(*, ._s),
+    :is([data-slot='alert-dialog-trigger']):is(*, ._s),
+    :is([data-slot='sheet-trigger']):is(*, ._s),
+    :is([data-slot='drawer-trigger']):is(*, ._s),
+    :is([data-slot='popover-trigger']):is(*, ._s),
+    :is([data-slot='dropdown-menu-trigger']):is(*, ._s),
+    :is([data-slot='context-menu-trigger']):is(*, ._s),
+    :is([data-slot='menubar-trigger']):is(*, ._s),
+    :is([data-slot='combobox-trigger']):is(*, ._s),
+    :is([data-slot='range-calendar-trigger']):is(*, ._s),
+    :is([data-slot='dialog-close']):is(*, ._s),
+    :is(.modal .btn-close),
+    :is([data-slot='sheet-close']):is(*, ._s),
+    :is(.offcanvas .btn-close),
+    :is([data-slot='drawer-close']):is(*, ._s),
+    :is([data-slot='carousel-next']):is(*, ._s),
+    :is([data-slot='carousel-previous']):is(*, ._s),
+    :is([data-slot='pagination-first']):is(*, ._s),
+    :is([data-slot='pagination-last']):is(*, ._s),
+    :is([data-slot='pagination-next']):is(*, ._s),
+    :is([data-slot='pagination-previous']):is(*, ._s),
+    :is([data-slot='range-calendar-next-button']):is(*, ._s),
+    :is([data-slot='range-calendar-prev-button']):is(*, ._s),
+    :is([data-slot='select-scroll-up-button']):is(*, ._s),
+    :is([data-slot='select-scroll-down-button']):is(*, ._s),
+    :is([data-slot='message-scroller-button']):is(*, ._s),
+    :is([data-slot='sidebar-group-action']):is(*, ._s),
+    :is([data-slot='sidebar-menu-action']):is(*, ._s),
+    :is([data-slot='card-action']):is(*, ._s),
+    :is([data-slot='breadcrumb-link']):is(*, ._s),
+    :where(.breadcrumb-item > a):is(*, ._s._s) {
     transition:
       color 150ms var(--aapm-ease-out),
       background-color 150ms var(--aapm-ease-out),
@@ -13031,31 +13042,31 @@ h1, [data-display] {
       box-shadow 200ms var(--aapm-ease-out),
       scale 110ms var(--aapm-ease-out);
   }
-  :is(
-      [data-slot='dialog-trigger'],
-      [data-slot='alert-dialog-trigger'],
-      [data-slot='sheet-trigger'],
-      [data-slot='drawer-trigger'],
-      [data-slot='popover-trigger'],
-      [data-slot='dropdown-menu-trigger'],
-      [data-slot='menubar-trigger'],
-      [data-slot='combobox-trigger'],
-      [data-slot='range-calendar-trigger'],
-      :is([data-slot='dialog-close'], .modal .btn-close),
-      :is([data-slot='sheet-close'], .offcanvas .btn-close),
-      [data-slot='drawer-close'],
-      [data-slot='carousel-next'],
-      [data-slot='carousel-previous'],
-      [data-slot='pagination-first'],
-      [data-slot='pagination-last'],
-      [data-slot='pagination-next'],
-      [data-slot='pagination-previous'],
-      [data-slot='range-calendar-next-button'],
-      [data-slot='range-calendar-prev-button'],
-      [data-slot='message-scroller-button'],
-      [data-slot='sidebar-group-action'],
-      [data-slot='sidebar-menu-action']
-    ):not(:disabled):active {
+  :is([data-slot='dialog-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='alert-dialog-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='sheet-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='drawer-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='popover-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='dropdown-menu-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='menubar-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='combobox-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='range-calendar-trigger']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='dialog-close']):is(*, ._s):not(:disabled):active,
+      :is(.modal .btn-close):not(:disabled):active,
+      :is([data-slot='sheet-close']):is(*, ._s):not(:disabled):active,
+      :is(.offcanvas .btn-close):not(:disabled):active,
+      :is([data-slot='drawer-close']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='carousel-next']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='carousel-previous']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='pagination-first']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='pagination-last']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='pagination-next']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='pagination-previous']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='range-calendar-next-button']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='range-calendar-prev-button']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='message-scroller-button']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='sidebar-group-action']):is(*, ._s):not(:disabled):active,
+      :is([data-slot='sidebar-menu-action']):is(*, ._s):not(:disabled):active {
     scale: 0.94;
   }
   [data-slot='hover-card-trigger'],
@@ -13064,18 +13075,16 @@ h1, [data-display] {
   }
 
   /* Remaining menu families: context menu, menubar, combobox */
-  :is(
-    [data-slot='context-menu-item'],
-    [data-slot='context-menu-checkbox-item'],
-    [data-slot='context-menu-radio-item'],
-    [data-slot='context-menu-sub-trigger'],
-    [data-slot='menubar-item'],
-    [data-slot='menubar-checkbox-item'],
-    [data-slot='menubar-radio-item'],
-    [data-slot='menubar-sub-trigger'],
-    [data-slot='combobox-item'],
-    [data-slot='item']
-  ) {
+  :is([data-slot='context-menu-item']),
+    :is([data-slot='context-menu-checkbox-item']),
+    :is([data-slot='context-menu-radio-item']),
+    :is([data-slot='context-menu-sub-trigger']),
+    :is([data-slot='menubar-item']),
+    :is([data-slot='menubar-checkbox-item']),
+    :is([data-slot='menubar-radio-item']),
+    :is([data-slot='menubar-sub-trigger']),
+    :is([data-slot='combobox-item']),
+    :is([data-slot='item']) {
     transition:
       background-color 120ms var(--aapm-ease-out),
       color 120ms var(--aapm-ease-out),
@@ -13137,7 +13146,7 @@ h1, [data-display] {
   }
 
   /* One-time codes: each slot lifts when it becomes active and pops when filled */
-  :is([data-slot='input-otp-slot'], [data-slot='pin-input-slot']) {
+  :is([data-slot='input-otp-slot']), :is([data-slot='pin-input-slot']) {
     transition:
       border-color 150ms var(--aapm-ease-out),
       box-shadow 200ms var(--aapm-ease-emphasis),
@@ -13151,13 +13160,12 @@ h1, [data-display] {
   [data-slot='pin-input-slot']:not(:placeholder-shown) {
     animation: aapm-dot-in 200ms var(--aapm-ease-overshoot) backwards;
   }
-  :is(
-    [data-slot='input-otp'],
-    [data-slot='pin-input'],
-    :is([data-slot='native-select'], .form-select),
-    [data-slot='input-group-control'],
-    [data-slot='form-control']
-  ) {
+  :is([data-slot='input-otp']),
+    :is([data-slot='pin-input']),
+    :is([data-slot='native-select']),
+    :is(.form-select),
+    :is([data-slot='input-group-control']),
+    :is([data-slot='form-control']) {
     transition:
       border-color 150ms var(--aapm-ease-out),
       box-shadow 220ms var(--aapm-ease-emphasis);
@@ -13167,12 +13175,12 @@ h1, [data-display] {
   }
 
   /* Validation messages slide in instead of popping */
-  :is([data-slot='field-error'], [data-slot='form-message']) {
+  :is([data-slot='field-error']), :is([data-slot='form-message']) {
     animation: aapm-fade-up 220ms var(--aapm-ease-emphasis) backwards;
   }
 
   /* Conversation, empty states, markers */
-  :is([data-slot='message'], [data-slot='bubble']) {
+  :is([data-slot='message']), :is([data-slot='bubble']) {
     animation: aapm-fade-up 320ms var(--aapm-ease-emphasis) backwards;
   }
   [data-slot='bubble-reactions'] > * {
@@ -13181,7 +13189,7 @@ h1, [data-display] {
   [data-slot='bubble-reactions'] > *:active {
     scale: 0.9;
   }
-  :is([data-slot='empty-content'], [data-slot='marker-content']) {
+  :is([data-slot='empty-content']), :is([data-slot='marker-content']) {
     animation: aapm-fade-up 320ms var(--aapm-ease-emphasis) backwards;
   }
 
@@ -15752,18 +15760,17 @@ svg [data-scan-beam] {
 }
 
 /* ── Panel: corners concentric with the 8px items inside its 4px padding ───── */
-:is([data-slot='select-content'], :is([data-slot='dropdown-menu-content'], .dropdown-menu), [data-slot='dropdown-menu-sub-content']) {
+:is([data-slot='select-content']), :is([data-slot='dropdown-menu-content']), :is(.dropdown-menu), :is([data-slot='dropdown-menu-sub-content']) {
   border-radius: calc(var(--radius) + 2px);
 }
 
 /* ── Items: 36px rows with 8px corners, like the sidebar's menu buttons ─────── */
-:is(
-  [data-slot='select-item'],
-  :is([data-slot='dropdown-menu-item'], .dropdown-item),
-  [data-slot='dropdown-menu-checkbox-item'],
-  [data-slot='dropdown-menu-radio-item'],
-  [data-slot='dropdown-menu-sub-trigger']
-) {
+:is([data-slot='select-item']),
+  :is([data-slot='dropdown-menu-item']),
+  :is(.dropdown-item),
+  :is([data-slot='dropdown-menu-checkbox-item']),
+  :is([data-slot='dropdown-menu-radio-item']),
+  :is([data-slot='dropdown-menu-sub-trigger']) {
   min-height: 2.25rem;
   border-radius: calc(var(--radius) - 2px);
 }
@@ -15967,10 +15974,11 @@ svg [data-scan-beam] {
     0 1px 2px rgb(0 0 0 / 0.08),
     0 0 0 1px var(--border);
 }
-:root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is([data-slot='tabs-trigger'], :is(.nav-pills, .nav-tabs) .nav-link) {
+:root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is([data-slot='tabs-trigger']):is(*, ._s), :root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is(:is(.nav-pills, .nav-tabs) .nav-link) {
   color: var(--muted-foreground);
 }
-:root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is([data-slot='tabs-trigger'], :is(.nav-pills, .nav-tabs) .nav-link):not(:disabled):hover,
+:root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is([data-slot='tabs-trigger']):is(*, ._s):not(:disabled):hover,
+:root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is(:is(.nav-pills, .nav-tabs) .nav-link):not(:disabled):hover,
 :root:not(:is(.dark, [data-theme='dark'], [data-bs-theme='dark'])) :is([data-slot='tabs-list'], .nav-pills, .nav-tabs) > :is([data-slot='tabs-trigger'], :is(.nav-pills, .nav-tabs) .nav-link)[data-state='active'] {
   color: var(--foreground);
 }
@@ -16014,7 +16022,7 @@ svg [data-scan-beam] {
  * Pressed reads like the sidebar's current item: green tint, indicator ring, green icon — clearly
  * different from hover (neutral wash). Toggle groups sit in the same pill track as the segmented
  * control. Unlayered: wins over the stock data-[state=on]:bg-accent utilities. */
-:is([data-slot='toggle'], [data-slot='toggle-group-item']):not(:disabled):hover {
+:is([data-slot='toggle']):not(:disabled):hover, :is([data-slot='toggle-group-item']):not(:disabled):hover {
   background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
   color: var(--foreground);
 }
@@ -16048,7 +16056,7 @@ svg [data-scan-beam] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is([data-slot='toggle'], [data-slot='toggle-group-item']) {
+  :is([data-slot='toggle']), :is([data-slot='toggle-group-item']) {
     transition:
       background-color 160ms var(--aapm-ease-out),
       color 160ms var(--aapm-ease-out),
@@ -16080,29 +16088,25 @@ svg [data-scan-beam] {
  */
 
 /* ── Panels: concentric 8px items in 4px padding (as select.css) ────────────── */
-:is(
-  [data-slot='context-menu-content'],
-  [data-slot='context-menu-sub-content'],
-  [data-slot='menubar-content'],
-  [data-slot='menubar-sub-content'],
-  [data-slot='combobox-list']
-) {
+:is([data-slot='context-menu-content']),
+  :is([data-slot='context-menu-sub-content']),
+  :is([data-slot='menubar-content']),
+  :is([data-slot='menubar-sub-content']),
+  :is([data-slot='combobox-list']) {
   border-radius: calc(var(--radius) + 2px);
 }
 
 /* ── Items: 36px rows with 8px corners, like the sidebar's menu buttons ─────── */
-:is(
-  [data-slot='context-menu-item'],
-  [data-slot='context-menu-checkbox-item'],
-  [data-slot='context-menu-radio-item'],
-  [data-slot='context-menu-sub-trigger'],
-  [data-slot='menubar-item'],
-  [data-slot='menubar-checkbox-item'],
-  [data-slot='menubar-radio-item'],
-  [data-slot='menubar-sub-trigger'],
-  [data-slot='combobox-item'],
-  [data-slot='command-item']
-) {
+:is([data-slot='context-menu-item']),
+  :is([data-slot='context-menu-checkbox-item']),
+  :is([data-slot='context-menu-radio-item']),
+  :is([data-slot='context-menu-sub-trigger']),
+  :is([data-slot='menubar-item']),
+  :is([data-slot='menubar-checkbox-item']),
+  :is([data-slot='menubar-radio-item']),
+  :is([data-slot='menubar-sub-trigger']),
+  :is([data-slot='combobox-item']),
+  :is([data-slot='command-item']) {
   min-height: 2.25rem;
   border-radius: calc(var(--radius) - 2px);
 }
@@ -16137,19 +16141,26 @@ svg [data-scan-beam] {
 /* While the pill exists it is the only highlight. Reka focuses highlighted menu items, so the stock
  * `focus:bg-accent` is neutralised too. Destructive items keep their red highlight. */
 [data-aapm-menu]
-  :is(
-    [data-slot='context-menu-item'],
-    [data-slot='context-menu-checkbox-item'],
-    [data-slot='context-menu-radio-item'],
-    [data-slot='context-menu-sub-trigger'],
-    [data-slot='menubar-item'],
-    [data-slot='menubar-checkbox-item'],
-    [data-slot='menubar-radio-item'],
-    [data-slot='menubar-sub-trigger'],
-    [data-slot='combobox-item'],
-    [data-slot='command-item']
-  ):is([data-highlighted], :focus):not([data-variant='destructive']),
-[data-aapm-menu] :is([data-slot='context-menu-sub-trigger'], [data-slot='menubar-sub-trigger'])[data-state='open'] {
+  :is([data-slot='context-menu-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='context-menu-checkbox-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='context-menu-radio-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='context-menu-sub-trigger']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='menubar-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='menubar-checkbox-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='menubar-radio-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='menubar-sub-trigger']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='combobox-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu]
+  :is([data-slot='command-item']):is([data-highlighted], :focus):not([data-variant='destructive']),
+    [data-aapm-menu] :is([data-slot='context-menu-sub-trigger'], [data-slot='menubar-sub-trigger'])[data-state='open'] {
   background-color: transparent;
   color: var(--nav-active-foreground);
 }
@@ -16174,7 +16185,11 @@ svg [data-scan-beam] {
 }
 [data-aapm-menu]
   [data-highlighted]
-  :is([data-slot='context-menu-shortcut'], [data-slot='menubar-shortcut'], [data-slot='command-shortcut']) {
+  :is([data-slot='context-menu-shortcut']), [data-aapm-menu]
+  [data-highlighted]
+  :is([data-slot='menubar-shortcut']), [data-aapm-menu]
+  [data-highlighted]
+  :is([data-slot='command-shortcut']) {
   color: var(--nav-active-foreground);
 }
 
@@ -16221,12 +16236,13 @@ svg [data-scan-beam] {
   [data-aapm-menu] [data-highlighted] > span:first-child + svg,
   [data-aapm-menu] :is([data-slot$='sub-trigger']) > svg:last-child,
   [data-aapm-menu]
-    :is(
-      [data-slot='dropdown-menu-shortcut'],
-      [data-slot='context-menu-shortcut'],
-      [data-slot='menubar-shortcut'],
-      [data-slot='command-shortcut']
-    ) {
+    :is([data-slot='dropdown-menu-shortcut']),
+  [data-aapm-menu]
+    :is([data-slot='context-menu-shortcut']),
+  [data-aapm-menu]
+    :is([data-slot='menubar-shortcut']),
+  [data-aapm-menu]
+    :is([data-slot='command-shortcut']) {
     transition:
       translate 160ms var(--aapm-ease-emphasis),
       color 120ms var(--aapm-ease-out);
@@ -16240,12 +16256,16 @@ svg [data-scan-beam] {
   }
   [data-aapm-menu]
     [data-highlighted]
-    :is(
-      [data-slot='dropdown-menu-shortcut'],
-      [data-slot='context-menu-shortcut'],
-      [data-slot='menubar-shortcut'],
-      [data-slot='command-shortcut']
-    ) {
+    :is([data-slot='dropdown-menu-shortcut']),
+      [data-aapm-menu]
+    [data-highlighted]
+    :is([data-slot='context-menu-shortcut']),
+      [data-aapm-menu]
+    [data-highlighted]
+    :is([data-slot='menubar-shortcut']),
+      [data-aapm-menu]
+    [data-highlighted]
+    :is([data-slot='command-shortcut']) {
     translate: -2px 0;
   }
 }
@@ -16266,11 +16286,13 @@ svg [data-scan-beam] {
  * Unlayered and loaded after motion.css, so equal-specificity rules here win. */
 
 /* ── Day cells ───────────────────────────────────────────────────────────── */
-:is([data-slot='calendar-cell-trigger'], [data-slot='range-calendar-trigger']) {
+:is([data-slot='calendar-cell-trigger']), :is([data-slot='range-calendar-trigger']) {
   position: relative;
 }
 /* Hover reads as a soft pill in the sidebar's tint, not the stock grey */
-:is([data-slot='calendar-cell-trigger'], [data-slot='range-calendar-trigger']):not([data-selected]):not(
+:is([data-slot='calendar-cell-trigger']):not([data-selected]):not(
+    [data-disabled]
+  ):not([data-unavailable]):hover, :is([data-slot='range-calendar-trigger']):not([data-selected]):not(
     [data-disabled]
   ):not([data-unavailable]):hover {
   background-color: var(--nav-active);
@@ -16339,7 +16361,7 @@ input[role='spinbutton'] {
   [data-slot='calendar-cell-trigger'][data-selected] {
     animation: none;
   }
-  :is([data-slot='calendar-cell-trigger'], [data-slot='range-calendar-trigger']) {
+  :is([data-slot='calendar-cell-trigger']), :is([data-slot='range-calendar-trigger']) {
     transition:
       color 120ms var(--aapm-ease-out),
       background-color 120ms var(--aapm-ease-out),
@@ -16528,13 +16550,13 @@ input[role='spinbutton'] {
     animation-delay: calc(min(var(--aapm-d, 0) * 12ms, 480ms));
   }
   /* Unovis (production trend): series wipe in left → right, axes fade */
-  [data-aapm-inview] :is([class$='-line-component'], [class$='-area-component']) {
+  [data-aapm-inview] :is([class$='-line-component']), [data-aapm-inview] :is([class$='-area-component']) {
     animation: aapm-series-wipe 900ms var(--aapm-ease-emphasis) backwards;
   }
   [data-aapm-inview] [class$='-axis-component'] {
     animation: aapm-axis-fade 500ms var(--aapm-ease-out) backwards;
   }
-  [data-aapm-chart]:not([data-aapm-inview]) :is([class$='-line-component'], [class$='-area-component']) {
+  [data-aapm-chart]:not([data-aapm-inview]) :is([class$='-line-component']), [data-aapm-chart]:not([data-aapm-inview]) :is([class$='-area-component']) {
     clip-path: inset(0 100% 0 0);
   }
 
@@ -16787,29 +16809,33 @@ input[role='spinbutton'] {
   [data-aapm-auth] > main {
     padding-block: calc(var(--spacing) * 4);
   }
-  [data-aapm-auth] :is([data-slot='card'], .card) {
+  [data-aapm-auth] :is([data-slot='card']), [data-aapm-auth] :is(.card) {
     gap: calc(var(--spacing) * 4);
     padding-block: calc(var(--spacing) * 5);
   }
 
-  :is([data-slot='dialog-content'], .modal-content),
+  :is([data-slot='dialog-content']),
+  :is(.modal-content),
   [data-slot='alert-dialog-content'] {
     max-height: calc(100dvh - var(--spacing) * 8);
     overflow-y: auto;
   }
 
-  :is([data-slot='sheet-content'], .offcanvas) {
+  :is([data-slot='sheet-content']), :is(.offcanvas) {
     overflow-y: auto;
   }
 
-  :is([data-slot='popover-content'], .popover) {
+  :is([data-slot='popover-content']), :is(.popover) {
     max-height: min(var(--reka-popover-content-available-height, 100dvh), calc(100dvh - var(--spacing) * 8));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  :is([data-slot='input'], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])),
-  :is([data-slot='button'], .btn, .page-link) {
+  :is([data-slot='input']):is(*, ._s),
+  :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])),
+  :is([data-slot='button']),
+  :is(.btn),
+  :is(.page-link) {
     min-height: 2rem;
   }
 }
@@ -16855,7 +16881,7 @@ html {
   --kpi-hero-min: 14rem;
 }
 
-:root[data-density='dense'] :is(:is([data-slot='input'], .form-control:not(textarea, [type="range"], [type="color"], [type="file"])), :is([data-slot='button'], .btn, .page-link), [data-slot='select-trigger']) {
+:root[data-density='dense'] :is([data-slot='input']):is(*, ._s), :root[data-density='dense'] :is(.form-control:not(textarea, [type="range"], [type="color"], [type="file"])), :root[data-density='dense'] :is([data-slot='button']):is(*, ._s), :root[data-density='dense'] :is(.btn):is(*, ._s), :root[data-density='dense'] :is(.page-link):is(*, ._s), :root[data-density='dense'] :is([data-slot='select-trigger']):is(*, ._s) {
   min-height: 1.75rem;
 }
 
@@ -16870,15 +16896,19 @@ html {
   transition: none;
 }
 :root[data-aapm-motion]
-  :is(
-    .modal.fade,
-    .modal-backdrop.fade,
-    .offcanvas,
-    .tooltip.fade,
-    .popover.fade,
-    .tab-content > .tab-pane.fade,
-    .collapsing
-  ) {
+  :is(.modal.fade):is(*, ._s),
+    :root[data-aapm-motion]
+  :is(.modal-backdrop.fade):is(*, ._s),
+    :root[data-aapm-motion]
+  :is(.offcanvas):is(*, ._s._s),
+    :root[data-aapm-motion]
+  :is(.tooltip.fade):is(*, ._s),
+    :root[data-aapm-motion]
+  :is(.popover.fade):is(*, ._s),
+    :root[data-aapm-motion]
+  :is(.tab-content > .tab-pane.fade),
+    :root[data-aapm-motion]
+  :is(.collapsing):is(*, ._s._s) {
   transition: none;
 }
 /* shadcn's overlay is bg-black/80 at full opacity; Bootstrap would dim it again with its own opacity */
@@ -16978,10 +17008,10 @@ html {
     var(--aapm-bumper-field);
   color: var(--aapm-bumper-ink-soft);
 }
-.aapm-bumper :where(h1, h2, h3, strong) {
+.aapm-bumper :where(h1), .aapm-bumper :where(h2), .aapm-bumper :where(h3), .aapm-bumper :where(strong) {
   color: var(--aapm-bumper-ink);
 }
-.aapm-bumper :where(h1, h2, h3, p, li, label, time) {
+.aapm-bumper :where(h1), .aapm-bumper :where(h2), .aapm-bumper :where(h3), .aapm-bumper :where(p), .aapm-bumper :where(li), .aapm-bumper :where(label), .aapm-bumper :where(time) {
   text-shadow: rgb(11 54 24 / 0.45) 0 1px 12px;
 }
 .aapm-bumper__art {
@@ -17070,7 +17100,7 @@ html {
   background: var(--aapm-bumper-field);
   color: var(--aapm-bumper-ink);
 }
-.aapm-bumper__controls :is(select, input, .btn, button) {
+.aapm-bumper__controls :where(select):is(*, ._s), .aapm-bumper__controls :where(input):is(*, ._s), .aapm-bumper__controls :is(.btn), .aapm-bumper__controls :where(button):is(*, ._s) {
   border-color: var(--aapm-bumper-ink);
   background-color: var(--aapm-bumper-ink);
   color: var(--aapm-bumper-field);
@@ -17128,7 +17158,7 @@ html {
 :is(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-kpi-solid {
   --kpi-field: color-mix(in oklab, var(--kpi-hue) 64%, black);
 }
-.aapm-kpi-solid :where(h2, h3, h4, strong, b, .aapm-kpi-solid__value) {
+.aapm-kpi-solid :where(h2), .aapm-kpi-solid :where(h3), .aapm-kpi-solid :where(h4), .aapm-kpi-solid :where(strong), .aapm-kpi-solid :where(b), .aapm-kpi-solid :where(.aapm-kpi-solid__value) {
   color: var(--kpi-ink);
 }
 .aapm-kpi-solid::before {
@@ -17181,12 +17211,12 @@ html {
   --egg-push: 72%;
   --egg-r: 22deg;
 }
-.aapm-kpi-solid :where(.aapm-chip, .badge) {
+.aapm-kpi-solid :where(.aapm-chip), .aapm-kpi-solid :where(.badge) {
   background: var(--kpi-chip);
   border-color: transparent;
   color: var(--kpi-ink);
 }
-.aapm-kpi-solid :where(.aapm-kpi-solid__action, .btn) {
+.aapm-kpi-solid :where(.aapm-kpi-solid__action), .aapm-kpi-solid :where(.btn) {
   background: var(--kpi-ink);
   border-color: var(--kpi-ink);
   color: var(--kpi-field);
@@ -17196,7 +17226,7 @@ html {
   outline-offset: 2px;
   box-shadow: none;
 }
-.aapm-kpi-solid :where([role='tooltip'], .tooltip, .aapm-tip) {
+.aapm-kpi-solid :where([role='tooltip']), .aapm-kpi-solid :where(.tooltip), .aapm-kpi-solid :where(.aapm-tip) {
   color: var(--foreground);
   text-shadow: none;
 }
@@ -17252,7 +17282,7 @@ th[style*='--egg'] .aapm-egg-swatch,
   z-index: 2;
   background: linear-gradient(var(--muted), var(--muted)), var(--card);
 }
-.aapm-table-sticky tfoot :is(th, td) {
+.aapm-table-sticky tfoot :is(th), .aapm-table-sticky tfoot :is(td) {
   position: sticky;
   inset-block-end: 0;
   z-index: 2;
@@ -17272,7 +17302,7 @@ th[style*='--egg'] .aapm-egg-swatch,
 /* ── 5. Rings in scroll boxes ───────────────────────────────────────────────────────────────────────────────────
  * An overflow box clips its children's rings and shadows at its edge. Rings inside a scroller draw inward; a grid of
  * hoverable cells keeps a 4px gutter pulled back with a negative margin (nothing moves). */
-:where(.aapm-table-scroll, .table-responsive, .aapm-scroll-ring) :focus-visible {
+:where(.aapm-table-scroll) :focus-visible, :where(.table-responsive) :focus-visible, :where(.aapm-scroll-ring) :focus-visible {
   outline-offset: -2px;
 }
 .aapm-scroll-ring--gutter {
@@ -17325,7 +17355,7 @@ th[style*='--egg'] .aapm-egg-swatch,
   border-block-end: 1px solid var(--border);
   scrollbar-width: none;
 }
-.aapm-tabs > :is(a, button) {
+.aapm-tabs > :is(a), .aapm-tabs > :is(button) {
   position: relative;
   flex: none;
   padding: 0.625rem 0.125rem;
@@ -17336,14 +17366,14 @@ th[style*='--egg'] .aapm-egg-swatch,
   text-decoration: none;
   white-space: nowrap;
 }
-.aapm-tabs > :is(a, button):hover {
+.aapm-tabs > :is(a):hover, .aapm-tabs > :is(button):hover {
   color: var(--foreground);
 }
-.aapm-tabs > :is([aria-selected='true'], [aria-current='page'], .active) {
+.aapm-tabs > :is([aria-selected='true']), .aapm-tabs > :is([aria-current='page']), .aapm-tabs > :is(.active) {
   color: var(--foreground);
   font-weight: 600;
 }
-.aapm-tabs > :is([aria-selected='true'], [aria-current='page'], .active)::after {
+.aapm-tabs > :is([aria-selected='true'])::after, .aapm-tabs > :is([aria-current='page'])::after, .aapm-tabs > :is(.active)::after {
   content: '';
   position: absolute;
   inset: auto 0 -1px;
@@ -17351,31 +17381,33 @@ th[style*='--egg'] .aapm-egg-swatch,
   border-radius: 2px;
   background: var(--primary);
 }
-.aapm-tabs > :is(a, button):focus-visible {
+.aapm-tabs > :is(a):focus-visible, .aapm-tabs > :is(button):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
   border-radius: 4px;
 }
 .aapm-nav-active,
-.aapm-nav :is([aria-current='page'], .active) {
+.aapm-nav :is([aria-current='page']),
+.aapm-nav :is(.active) {
   border-radius: calc(var(--radius) + 2px);
   background: color-mix(in oklab, var(--primary) 12%, transparent);
   color: var(--primary);
   font-weight: 600;
 }
-.aapm-nav :is([aria-current='page'], .active) :is(svg, i) {
+.aapm-nav :is([aria-current='page'], .active) :is(svg), .aapm-nav :is([aria-current='page'], .active) :is(i) {
   color: var(--primary);
 }
-.aapm-nav :is(a, button):not([aria-current='page'], .active):hover {
+.aapm-nav :is(a):not([aria-current='page'], .active):hover, .aapm-nav :is(button):not([aria-current='page'], .active):hover {
   background: var(--accent);
   color: var(--accent-foreground);
 }
 @media (forced-colors: active) {
-  .aapm-tabs > :is([aria-selected='true'], [aria-current='page'], .active)::after {
+  .aapm-tabs > :is([aria-selected='true'])::after, .aapm-tabs > :is([aria-current='page'])::after, .aapm-tabs > :is(.active)::after {
     background: Highlight;
   }
   .aapm-nav-active,
-  .aapm-nav :is([aria-current='page'], .active) {
+  .aapm-nav :is([aria-current='page']),
+  .aapm-nav :is(.active) {
     outline: 2px solid Highlight;
   }
 }
