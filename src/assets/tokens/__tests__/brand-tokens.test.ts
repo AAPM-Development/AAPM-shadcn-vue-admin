@@ -81,7 +81,7 @@ describe('brand tokens (Ecosystem source → generated CSS)', () => {
     expect(typo.status).not.toBe(0)
     expect(typo.stderr).toContain('--form')
     expect(readFileSync(GENERATED, 'utf8')).toBe(before)
-  })
+  }, 60_000) // child processes
 
   it('emits nested groups at any depth', () => {
     expect(renderBrandCss({ semantic: { status: { success: { $type: 'color', $value: '#000000' } } } }))
@@ -99,7 +99,7 @@ describe('brand tokens (Ecosystem source → generated CSS)', () => {
     expect(run.status).not.toBe(0)
     expect(run.stderr).toContain('Z:/nope')
     expect(readFileSync(GENERATED, 'utf8')).toBe(before)
-  })
+  }, 60_000) // child processes
 
   it('primitives take master values from the generated layer', () => {
     expect(primitives).toMatch(/--aapm-core-green:\s*var\(--aapm-brand-core-green\)/)

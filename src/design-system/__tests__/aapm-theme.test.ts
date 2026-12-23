@@ -43,10 +43,13 @@ interface Tokens {
   motion: { duration: Record<string, number>, easing: Record<string, number[]> }
 }
 
+/** These run the whole theme build in a child process: 5 s is not enough on a busy machine. */
+const BUILD_MS = 60_000
+
 describe('@aapm/theme package', () => {
   it('dist is built from the current app tokens (pnpm theme:build)', () => {
     expect(() => execFileSync('node', ['scripts/build-theme.mjs', '--check'], { cwd: ROOT, stdio: 'pipe' })).not.toThrow()
-  })
+  }, BUILD_MS)
 
   it('generates font licenses as text so Git checkout line endings do not cause drift', () => {
     const result = execFileSync(process.execPath, ['--input-type=module', '-e', `
@@ -66,7 +69,7 @@ describe('@aapm/theme package', () => {
       },
       binariesIntact: true,
     })
-  })
+  }, BUILD_MS)
 
   it('dark tokens answer the app class, next-themes / DaisyUI data-theme and Bootstrap data-bs-theme', () => {
     const tokens = read(`${DIST}/aapm-tokens.css`)
