@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { canonicalNumberId, formatCompact, formatNumber, formatPercent, formatRelativeId, formatRupiah, formatSigned, parseNumberId } from '../format-id'
+import { canonicalNumberId, formatCompact, formatNumber, formatPercent, formatQuantity, formatRelativeId, formatRupiah, formatSigned, parseNumberId } from '../format-id'
 
 describe('formatNumber', () => {
   it('uses period thousands separators', () => {
@@ -23,16 +23,37 @@ describe('formatPercent', () => {
 })
 
 describe('formatRupiah', () => {
-  it('formats full Rupiah with a plain space', () => {
-    expect(formatRupiah(482650000)).toBe('Rp 482.650.000')
+  // "Rp" and the figure stay on one line: the space between them does not break
+  const rp = (text: string) => text.replace(' ', '\u00A0')
+
+  it('always shows the cents', () => {
+    expect(formatRupiah(1_000_000)).toBe(rp('Rp 1.000.000,00'))
+    expect(formatRupiah(1500.5)).toBe(rp('Rp 1.500,50'))
+    expect(formatRupiah(0)).toBe(rp('Rp 0,00'))
+    expect(formatRupiah(9_999_999_999.99)).toBe(rp('Rp 9.999.999.999,99'))
   })
 
-  it('compacts billions to M', () => {
-    expect(formatRupiah(1_200_000_000, { compact: true })).toBe('Rp 1,2 M')
+  it('puts the minus before Rp and never shows a negative zero', () => {
+    expect(formatRupiah(-1500.5)).toBe(rp('-Rp 1.500,50'))
+    expect(formatRupiah(-0.001)).toBe(rp('Rp 0,00'))
   })
 
-  it('compacts millions to jt', () => {
-    expect(formatRupiah(482_650_000, { compact: true })).toBe('Rp 482,7 jt')
+  it('keeps a stored fraction when asked', () => {
+    expect(formatRupiah(1234.5678, { digits: 4 })).toBe(rp('Rp 1.234,5678'))
+  })
+
+  it('compacts for a chart axis or a headline', () => {
+    expect(formatRupiah(1_200_000_000, { compact: true })).toBe(rp('Rp 1,2 M'))
+    expect(formatRupiah(482_650_000, { compact: true })).toBe(rp('Rp 482,7 jt'))
+  })
+})
+
+describe('formatQuantity', () => {
+  it('shows only the decimals a quantity has', () => {
+    expect(formatQuantity(1500)).toBe('1.500')
+    expect(formatQuantity(1234.5)).toBe('1.234,5')
+    expect(formatQuantity(0.3333, 4)).toBe('0,3333')
+    expect(formatQuantity(-0.001)).toBe('0')
   })
 })
 

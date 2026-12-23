@@ -4,6 +4,7 @@ import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
 import ToneChip from '@/components/aapm/tone/tone-chip.vue'
 import { Button } from '@/components/ui/button'
 import brandTokens from '@/design-system/brand/aapm-brand.tokens.json'
+import { formatRupiah } from '@/lib/format-id'
 
 /** Values come from the vendored Ecosystem token file (src/design-system/brand), never literals. */
 const { core: brandCore } = brandTokens.brand
@@ -119,7 +120,7 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
           </div>
         </div>
         <p class="text-xs text-muted-foreground numeric">
-          0123456789 · Rp 482.650.000 · 92,4%
+          0123456789 · {{ formatRupiah(482_650_000) }} · 92,4%
         </p>
       </article>
 
@@ -129,7 +130,7 @@ const glyphs = ['egg', 'flock', 'feed', 'house', 'mortality', 'vaccine', 'wareho
         <div class="w-full max-w-[17rem] rounded-md border border-neutral-300 bg-white p-4 text-neutral-900">
           <div class="flex items-center justify-between border-b border-neutral-200 pb-2.5">
             <img src="/brand/aapm-logo.svg" width="300" height="86" alt="" class="h-6 w-auto">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Grade A</span>
+            <span class="text-[11px] font-semibold text-neutral-500">Grade A</span>
           </div>
           <dl class="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px]">
             <dt class="text-neutral-500">

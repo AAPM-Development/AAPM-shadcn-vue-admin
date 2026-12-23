@@ -7,6 +7,7 @@
  *   aapm-components.css  every shadcn-vue component's classes (cva variants, cn() strings) compiled into
  *                        `[data-slot]` rules, plus their Bootstrap twins (bootstrap-slots.mjs)
  *   aapm-motion.js/.mjs  the app's motion modules + the Bootstrap bridge, bundled without Vue
+ *   aapm-web.js          the behaviour of the web kit; its fields run on the same src/lib code as the Vue fields
  *   fonts/*              the self-hosted Inter Variable and Outfit Variable files the app loads
  *
  * Called by scripts/build-theme.mjs; everything is generated, nothing is copied by hand.
@@ -146,7 +147,7 @@ async function componentsCss(root, read) {
   return { css, slots: slots.size, dropped }
 }
 
-/* ---------- aapm-motion.js / .mjs ---------- */
+/* ---------- aapm-motion.js / .mjs, aapm-web.js ---------- */
 
 async function bundleRuntime(root, banner) {
   const { build } = await import('vite')
@@ -165,7 +166,7 @@ async function bundleRuntime(root, banner) {
     },
     define: { 'process.env.NODE_ENV': '"production"' },
   }
-  const one = async (entry, format, fileName) => {
+  const one = async (entry, format, fileName, what) => {
     const res = await build({
       ...common,
       build: {
@@ -173,15 +174,17 @@ async function bundleRuntime(root, banner) {
         minify: true,
         target: 'es2022',
         lib: { entry: join(root, 'packages/aapm-theme/src/runtime', entry), formats: [format], name: 'AapmMotion', fileName: () => fileName },
-        rollupOptions: { output: { banner } },
+        rollupOptions: { output: { banner: banner(what) } },
       },
     })
     const outputs = (Array.isArray(res) ? res : [res]).flatMap(r => r.output)
     return outputs.find(o => o.type === 'chunk').code.replace(/^(\/\/ )(?!node_modules\/).+?\/node_modules\//gm, '$1node_modules/')
   }
+  const motion = 'motion runtime (the Vue template\'s motion modules + Bootstrap bridge)'
   return {
-    'aapm-motion.js': await one('auto.ts', 'iife', 'aapm-motion.js'),
-    'aapm-motion.mjs': await one('index.ts', 'es', 'aapm-motion.mjs'),
+    'aapm-motion.js': await one('auto.ts', 'iife', 'aapm-motion.js', motion),
+    'aapm-motion.mjs': await one('index.ts', 'es', 'aapm-motion.mjs', motion),
+    'aapm-web.js': await one('web-app.ts', 'iife', 'aapm-web.js', 'optional behaviour of the web components: menu, number and date fields, document lines, messages, tabs, dialog'),
   }
 }
 
@@ -208,7 +211,7 @@ function fonts(root) {
 
 export async function buildUi({ root, read, banner }) {
   const [motion, components] = await Promise.all([motionCss(root, read), componentsCss(root, read)])
-  const runtime = await bundleRuntime(root, banner('motion runtime (the Vue template\'s motion modules + Bootstrap bridge)'))
+  const runtime = await bundleRuntime(root, banner)
   return { motion, components, runtime, fonts: fonts(root) }
 }
 

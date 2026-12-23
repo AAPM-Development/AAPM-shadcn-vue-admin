@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Table, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useStagedList } from '@/composables/use-staged-list'
-import { formatNumber, formatRupiah } from '@/lib/format-id'
+import { formatNumber, formatQuantity, formatRupiah } from '@/lib/format-id'
 
 import KitSection from './kit-section.vue'
 
@@ -135,7 +135,7 @@ const counter = shallowRef(6793)
               </TableHead>
               <TableHead class="text-right" :aria-sort="ariaSort('value')">
                 <button type="button" class="inline-flex items-center gap-1 font-medium" @click="sortBy('value')">
-                  Nilai (Rp)
+                  Nilai
                   <AapmIcon :name="sortKey === 'value' ? (sortDir === 1 ? 'arrowUp' : 'arrowDown') : 'sort'" :size="13" />
                 </button>
               </TableHead>
@@ -155,10 +155,10 @@ const counter = shallowRef(6793)
                   {{ r.supplier }}
                 </TableCell>
                 <TableCell class="text-right numeric">
-                  {{ formatNumber(r.kg, r.kg % 1 ? 1 : 0) }}
+                  {{ formatQuantity(r.kg) }}
                 </TableCell>
                 <TableCell class="text-right numeric">
-                  {{ formatNumber(r.value) }}
+                  {{ formatRupiah(r.value) }}
                 </TableCell>
                 <TableCell>
                   <StatusChip :status="r.status" />

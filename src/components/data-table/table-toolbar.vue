@@ -12,6 +12,8 @@ import DataTableFacetedFilter from './faceted-filter.vue'
 import DataTableViewOptions from './view-options.vue'
 
 interface DataTableToolbarProps<T extends RowData> {
+  /** What the list holds, at the start of the card. */
+  title?: string
   filters?: DataTableToolbarFilter[]
   searchColumn: string
   searchPlaceholder: string
@@ -19,6 +21,7 @@ interface DataTableToolbarProps<T extends RowData> {
 }
 
 const props = withDefaults(defineProps<DataTableToolbarProps<T>>(), {
+  title: undefined,
   filters: () => [],
 })
 
@@ -32,8 +35,11 @@ function handleSearchInput(event: Event) {
 
 <template>
   <!-- Wraps instead of overflowing: search, filters and the trailing actions each keep their own size -->
-  <div class="flex min-w-0 flex-wrap items-start justify-between gap-2">
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+  <div class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
+    <h2 v-if="title" class="me-auto font-display text-base leading-6 font-semibold tracking-title wrap-anywhere">
+      {{ title }}
+    </h2>
+    <div class="flex min-w-0 flex-wrap items-center gap-2" :class="title ? 'max-sm:w-full' : 'flex-1'">
       <Input
         v-if="searchColumn"
         :model-value="(searchColumn.getFilterValue() as string) ?? ''"
@@ -65,8 +71,8 @@ function handleSearchInput(event: Event) {
     </div>
 
     <div class="flex shrink-0 items-center gap-2">
-      <slot name="actions" />
       <DataTableViewOptions :table="table" />
+      <slot name="actions" />
     </div>
   </div>
 </template>

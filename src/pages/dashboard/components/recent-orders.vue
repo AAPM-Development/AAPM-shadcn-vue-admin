@@ -48,7 +48,7 @@ const STATUS: Record<OrderStatus, { label: string, icon: IconName }> = {
               Qty (kg)
             </TableHead>
             <TableHead class="text-right">
-              Nilai (Rp)
+              Nilai
             </TableHead>
             <TableHead>Status</TableHead>
             <TableHead class="hidden pr-6 lg:table-cell">
@@ -73,7 +73,7 @@ const STATUS: Record<OrderStatus, { label: string, icon: IconName }> = {
               {{ formatNumber(order.qtyKg) }}
             </TableCell>
             <TableCell class="text-right font-semibold numeric">
-              {{ formatRupiah(order.amount).replace('Rp ', '') }}
+              {{ formatRupiah(order.amount) }}
             </TableCell>
             <TableCell>
               <ToneChip :tone="toneOf('order', order.status)" :icon="STATUS[order.status].icon">

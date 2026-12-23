@@ -27,7 +27,6 @@ defineProps<{
       :card-no="billing.id"
       :order-id="billing.orderId || ''"
       :price="billing.amount"
-      currency="$"
       :state="billing.status"
       :updated-at="billing.date"
       :invoice-no="`${billing.id}`"

@@ -1,4 +1,4 @@
-const groups = { forms: 'Aksi dan formulir', data: 'Konten dan data', navigation: 'Navigasi', feedback: 'Status dan overlay' }
+const groups = { application: 'Kerangka dan pola aplikasi', forms: 'Aksi dan formulir', data: 'Konten dan data', navigation: 'Navigasi', feedback: 'Status dan overlay' }
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 
 export function buildWebKit(read) {
@@ -7,12 +7,12 @@ export function buildWebKit(read) {
   const recipes = JSON.parse(manifest)
   const files = { 'web/recipes.json': manifest }
   const cards = new Map(Object.keys(groups).map(category => [category, []]))
-  for (const { id, title, description, guidance, category, runtime } of recipes) {
+  for (const { id, title, description, guidance, category, runtime, wide } of recipes) {
     if (!/^[a-z][a-z0-9-]*$/.test(id) || Object.hasOwn(files, `web/${id}.html`) || id === 'index' || !cards.has(category))
       throw new Error(`Invalid or duplicate web recipe: ${id} (${category})`)
     const html = read(`${prefix}/web/${id}.html`)
     files[`web/${id}.html`] = html
-    cards.get(category).push(`<article id="web-${id}" class="kit-card" data-recipe="${escapeHtml(`${id} ${title} ${description} ${groups[category]}`)}" aria-labelledby="title-${id}">
+    cards.get(category).push(`<article id="web-${id}" class="kit-card"${wide ? ' data-wide' : ''} data-recipe="${escapeHtml(`${id} ${title} ${description} ${groups[category]}`)}" aria-labelledby="title-${id}">
   <div class="kit-card-title">
     <h3 id="title-${id}" translate="no">${escapeHtml(title)}</h3>
     <span class="kit-meta">${runtime ? 'HTML + JS' : 'HTML/CSS'}</span>

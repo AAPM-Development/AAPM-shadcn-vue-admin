@@ -11,7 +11,9 @@ import BillingPlan from './components/billing-plan/index.vue'
     description="Kelola paket dan riwayat tagihan Anda di sini."
   >
     <BillingPlan />
-    <BillingHistory class="mt-2" />
+    <div class="mt-4">
+      <BillingHistory />
+    </div>
   </BasicPage>
 </template>
 

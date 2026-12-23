@@ -1,0 +1,130 @@
+<form action="#simpan" method="post">
+  <div class="aapm-web-lines" data-aapm-lines>
+    <table aria-label="Rincian pembelian">
+      <thead>
+        <tr>
+          <th scope="col">Barang</th>
+          <th scope="col" data-kind="quantity">Jumlah</th>
+          <th scope="col" data-kind="amount">Harga</th>
+          <th scope="col" data-kind="action">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Barang">
+            <input
+              class="aapm-web-input"
+              name="lines[0][item]"
+              value="Jagung giling"
+              aria-label="Barang"
+              autocomplete="off"
+            />
+          </td>
+          <td data-label="Jumlah">
+            <input
+              class="aapm-web-input"
+              name="lines[0][quantity]"
+              value="1250.5"
+              data-aapm-number="quantity"
+              aria-label="Jumlah"
+            />
+          </td>
+          <td data-label="Harga">
+            <input
+              class="aapm-web-input"
+              name="lines[0][price]"
+              value="8640"
+              data-aapm-number="currency"
+              aria-label="Harga"
+            />
+          </td>
+          <td>
+            <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Barang">
+            <input
+              class="aapm-web-input"
+              name="lines[1][item]"
+              value="Bekatul halus"
+              aria-label="Barang"
+              autocomplete="off"
+            />
+          </td>
+          <td data-label="Jumlah">
+            <input
+              class="aapm-web-input"
+              name="lines[1][quantity]"
+              value="800"
+              data-aapm-number="quantity"
+              aria-label="Jumlah"
+            />
+          </td>
+          <td data-label="Harga">
+            <input
+              class="aapm-web-input"
+              name="lines[1][price]"
+              value="4200"
+              data-aapm-number="currency"
+              aria-label="Harga"
+            />
+          </td>
+          <td>
+            <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">
+            <button type="button" class="aapm-web-button" data-aapm-add-line>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Tambah baris
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row" colspan="2">Total</th>
+          <td class="aapm-web-number">Rp&nbsp;14.164.320,00</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    <template data-aapm-line>
+      <tr>
+        <td data-label="Barang">
+          <input class="aapm-web-input" name="lines[__index__][item]" aria-label="Barang" autocomplete="off" />
+        </td>
+        <td data-label="Jumlah">
+          <input
+            class="aapm-web-input"
+            name="lines[__index__][quantity]"
+            data-aapm-number="quantity"
+            aria-label="Jumlah"
+          />
+        </td>
+        <td data-label="Harga">
+          <input class="aapm-web-input" name="lines[__index__][price]" data-aapm-number="currency" aria-label="Harga" />
+        </td>
+        <td>
+          <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+            </svg>
+          </button>
+        </td>
+      </tr>
+    </template>
+  </div>
+</form>

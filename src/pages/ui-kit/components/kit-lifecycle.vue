@@ -16,6 +16,7 @@ import RelatedObjects from '@/components/aapm/work/RelatedObjects.vue'
 import RevisionDiff from '@/components/aapm/work/RevisionDiff.vue'
 import { wrapButtonClass } from '@/components/aapm/work/wrap'
 import { Button } from '@/components/ui/button'
+import { formatRupiah } from '@/lib/format-id'
 
 import KitSection from './kit-section.vue'
 
@@ -113,11 +114,11 @@ const summary = [
   { key: 'Tanggal bisnis', value: '04/11/2026' },
   { key: 'Gudang', value: 'Gudang pakan · Payakumbuh' },
   { key: 'Total berat', value: '12.000', unit: 'kg' },
-  { key: 'Nilai', value: 'Rp 61.200.000' },
+  { key: 'Nilai', value: formatRupiah(61_200_000) },
   { key: 'Catatan', value: '' },
 ]
 const related = [
-  { label: 'Faktur pembelian', ref: 'PI-DEMO-001', state: 'work.completed' as const, to: '/ui-kit#terkait', meta: 'Rp 61.200.000' },
+  { label: 'Faktur pembelian', ref: 'PI-DEMO-001', state: 'work.completed' as const, to: '/ui-kit#terkait', meta: formatRupiah(61_200_000) },
   { label: 'Jurnal stok', ref: 'JS-DEMO-001', state: 'work.completed' as const, to: '/ui-kit#terkait' },
   { label: 'Retur ke pemasok', ref: 'RT-DEMO-001', state: 'work.draft' as const },
 ]

@@ -14,9 +14,17 @@ const FALLBACK_ENV: Env = {
   VITE_SERVER_API_TIMEOUT: 5000,
 }
 
-const result = EnvSchema.safeParse(import.meta.env)
+/** `pnpm dev` works in a fresh clone; a production build still has to name its API. */
+const DEV_ENV: Partial<Env> = import.meta.env.DEV
+  ? { VITE_SERVER_API_URL: 'http://localhost:3000', VITE_SERVER_API_PREFIX: '/api' }
+  : {}
+
+const result = EnvSchema.safeParse({ ...DEV_ENV, ...import.meta.env })
 
 export const envError = result.success ? null : result.error
+
+/** The variables that are missing or wrong, by name. */
+export const envProblems = envError ? Object.keys(z.flattenError(envError).fieldErrors) : []
 
 if (envError) {
   console.error('❌ Invalid env')

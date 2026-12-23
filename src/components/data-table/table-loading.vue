@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Spinner } from '@/components/ui/spinner'
+import WaitRing from '@/components/aapm/kit/WaitRing.vue'
 </script>
 
 <template>
-  <div class="h-120 w-full flex items-center justify-center">
-    <Spinner class="size-10" />
+  <div class="grid h-120 w-full place-items-center">
+    <p class="flex items-center gap-2.5 text-sm text-muted-foreground">
+      <WaitRing class="size-7" />Memuat data…
+    </p>
   </div>
 </template>

@@ -20,7 +20,7 @@
 
 ## AAPM design system
 
-Open `/ui-kit` for Vue components, `/ui-kit#lintas-stack` for 20 framework-free web components, `/ui-kit#ekspor-token` for native and DTCG token files, and `/ui-kit#galeri` for ERP patterns. Install the local `@aapm/theme` tarball and run `npm exec -- aapm-kit web ./public/aapm`, or extract the standalone Web Kit ZIP. The [integration and release guide](docs/design-system/PORTABILITY.md) covers React, Svelte, Angular, PHP, Vue, and native tokens.
+Open `/ui-kit` for Vue components, `/ui-kit#lintas-stack` for 28 framework-free web components, including the application frame, lists and forms, `/ui-kit#ekspor-token` for native and DTCG token files, and `/ui-kit#galeri` for ERP patterns. Install the local `@aapm/theme` tarball and run `npm exec -- aapm-kit web ./public/aapm`, or extract the standalone Web Kit ZIP. The [integration and release guide](docs/design-system/PORTABILITY.md) covers React, Svelte, Angular, PHP, Vue, and native tokens.
 
 <details>
 <summary><strong>Full upstream guide — components, setup, features, and licenses</strong></summary>

@@ -2,21 +2,21 @@
   {
     "id": 1,
     "date": "2024-01-01",
-    "amount": 199.99,
+    "amount": 2990000,
     "plan": "Enterprise",
     "status": "unpaid"
   },
   {
     "id": 2,
     "date": "2024-01-01",
-    "amount": 199.99,
+    "amount": 2990000,
     "plan": "Enterprise",
     "status": "overdue"
   },
   {
     "id": 3,
     "date": "2023-12-01",
-    "amount": 19.99,
+    "amount": 299000,
     "plan": "Small Business",
     "status": "paid",
     "file": "invoice2.pdf",

@@ -36,8 +36,8 @@ const pillId = `segment-${useId()}`
       v-for="option in options" :key="option.value"
       type="button" role="radio" :aria-checked="model === option.value"
       :title="iconOnly ? option.label : undefined"
-      class="relative inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-muted-foreground aapm-focus transition-colors duration-150 ease-aapm hover:text-foreground aria-checked:text-foreground pointer-coarse:min-h-10"
-      :class="iconOnly ? 'min-w-8 px-2' : 'px-3'"
+      class="relative inline-flex min-h-8 items-center justify-center gap-1.5 rounded-full text-xs font-semibold whitespace-nowrap text-muted-foreground aapm-focus transition-colors duration-150 ease-aapm hover:text-foreground aria-checked:text-foreground pointer-coarse:min-h-10"
+      :class="iconOnly ? 'min-w-8 px-2' : 'px-2 sm:px-3'"
       @click="model = option.value"
     >
       <Motion

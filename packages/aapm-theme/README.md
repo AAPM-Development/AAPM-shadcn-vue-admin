@@ -15,22 +15,38 @@ pnpm add @aapm/theme
 Install the versioned file delivered with the kit, then choose **one** of these paths:
 
 ```sh
-npm install ./aapm-theme-0.4.0.tgz
+npm install ./aapm-theme-0.5.0.tgz
 npm exec -- aapm-kit web ./public/aapm
 ```
 
-Open `public/aapm/web/index.html` to browse, try, and download the HTML for 20 components. On a machine without Node.js, extract the Web Kit ZIP and open `web/index.html` directly. Copy `aapm-tokens.css`, `aapm-web.css`, and optionally `aapm-web.js` to any static assets folder. No access to a CDN, Vue, or Tailwind is needed. Only Tabs and Dialog need the optional script.
+Open `public/aapm/web/index.html` to browse, try, and download the HTML for 28 components. On a machine without Node.js, extract the Web Kit ZIP and open `web/index.html` directly. Copy `aapm-tokens.css`, `aapm-web.css`, and optionally `aapm-web.js` to any static assets folder. No access to a CDN, Vue, or Tailwind is needed. The optional script runs the application frame, number and date fields, document lines, messages, Tabs and Dialog; everything else is HTML and CSS.
 
 Alternatively, use your bundler:
 
 ```js
 import '@aapm/theme/tokens'
 import '@aapm/theme/web'
-// Optional, for Tabs and Dialog; run after mounting if your app hydrates.
+// Optional behaviour (menu, fields, lines, messages, tabs, dialog); run after mounting if your app hydrates.
 void import('@aapm/theme/web-init')
 ```
 
 See [`examples/universal/`](examples/universal/README.md) for React, Svelte, Angular, and PHP. Use `@aapm/ui-vue` when you want the native Vue API. `aapm-kit` copies assets without patching your app or overwriting an existing directory.
+
+## Build a whole screen without a framework
+
+The web kit carries the same application shape as the Vue package, for Blade, CodeIgniter, Razor, plain PHP or any other server-rendered page.
+Each part is one file in `dist/web/`:
+
+- `app-frame.html`: nested menu that folds to icons with flyouts, sticky header, page body. Put `data-focus` on an Add or Edit page and the menu folds by itself; the reader's own choice stays in the `aapm_menu` cookie, so the server can print `data-collapsed` and nothing moves while the page loads.
+- `list-card.html` and `stat.html`: one card per list, and figures that shrink with their box instead of being cut off.
+- `form-layout.html`: four columns on a wide screen, two in a narrow card, one on a phone, in a page or a dialog alike.
+- `number-field.html`: `data-aapm-number="currency"` shows `1.000.000,00` and posts `1000000`. Also `quantity`, `percent` and `integer`.
+- `date-field.html`: `data-aapm-date` on a normal date input. Typed and shown day first, posted as `2026-12-23`.
+- `line-items.html`: document lines that can be added and removed, each a stack of fields on a phone.
+- `toast.html`: messages stacked at the bottom right, "Memuat data" always the lowest. From code: send `aapm-toast` or `aapm-wait` to `document`.
+
+Fields and lines report through the `aapm-change` event (`event.detail.value` holds the plain value). Rows and fields added later start by themselves.
+Without JavaScript the menu stays open, a number field takes a plain number and a date field is the browser's own.
 
 ## Pick your stack
 
@@ -54,8 +70,8 @@ See [`examples/universal/`](examples/universal/README.md) for React, Svelte, Ang
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                          |
 | `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                                                                   |
-| `dist/aapm-web.js`                        | Optional initializer for Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                                                                                 |
-| `dist/web/`                               | 20 copyable HTML fragments and their searchable offline catalog.                                                                                                  |
+| `dist/aapm-web.js`                        | Optional behaviour: application frame, number and date fields, document lines, messages, Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                 |
+| `dist/web/`                               | 28 copyable HTML fragments and their searchable offline catalog.                                                                                                  |
 | `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                     |
 | `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                                                                          |
 | `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                                                                                 |
@@ -210,7 +226,7 @@ import '@aapm/theme/tokens'
 import '@aapm/theme/web'
 ```
 
-Without a bundler, copy `dist/aapm-tokens.css` and `dist/aapm-web.css` to your assets and link them in that order. Add `dist/aapm-web.js` with `<script defer>` only if you use Tabs or Dialog. For all 20 components, open the offline catalog at `dist/web/index.html`. The `web` stylesheet does not reset the document or require a framework. Business rules (e.g. submitting a form) belong to the host.
+Without a bundler, copy `dist/aapm-tokens.css` and `dist/aapm-web.css` to your assets and link them in that order. Add `dist/aapm-web.js` with `<script defer>` only if you use one of the interactive parts (application frame, number and date fields, document lines, messages, Tabs and Dialog). For all 28 components, open the offline catalog at `dist/web/index.html`. The `web` stylesheet does not reset the document or require a framework. Business rules (e.g. submitting a form) belong to the host.
 
 Use `@aapm/theme/web-recipes` for the catalog metadata and `@aapm/theme/web-examples/<id>.html` for individual files. Apply `.dark` or `data-theme="dark"` to `<html>`. If you need the larger theme bundle with fonts, global defaults, and layout utilities instead, use:
 

@@ -8,7 +8,19 @@ import type { NavOutline } from '@/design-system/contracts'
 export const NAV_OUTLINE: NavOutline = [
   {
     label: 'Operasional',
-    items: ['/dashboard', '/tasks', '/apps', '/users', '/ai-talk'],
+    items: [
+      '/dashboard',
+      { label: 'Pembelian', icon: 'erpPurchase', children: [
+        { label: 'Faktur pakan', children: [
+          { label: 'Daftar', to: '/purchases/feed-invoices' },
+          { label: 'Tambah', to: '/purchases/feed-invoices/add' },
+        ] },
+      ] },
+      '/tasks',
+      '/apps',
+      '/users',
+      '/ai-talk',
+    ],
   },
   {
     label: 'Halaman',

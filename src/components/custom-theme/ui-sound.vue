@@ -20,7 +20,7 @@ const enabled = computed({
 </script>
 
 <template>
-  <div class="space-y-1.5 pt-6">
+  <div class="grid gap-1.5">
     <div class="flex items-center justify-between gap-3">
       <Label for="ui-sound" class="text-xs">
         Suara antarmuka

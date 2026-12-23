@@ -1,11 +1,14 @@
+import { APPLICATION } from './application'
 import { DISCLOSURE } from './disclosure'
+import { MORE_DISCLOSURE, MORE_FORMS, MORE_FOUNDATIONS } from './essentials'
 import { FORMS } from './forms'
 import { FOUNDATIONS } from './foundations'
 
 export const PACKAGE_SECTIONS = [
-  { name: 'Dasar', families: FOUNDATIONS },
-  { name: 'Formulir', families: FORMS },
-  { name: 'Navigasi & overlay', families: DISCLOSURE },
+  { name: 'Aplikasi', families: APPLICATION },
+  { name: 'Dasar', families: [...FOUNDATIONS, ...MORE_FOUNDATIONS] },
+  { name: 'Formulir', families: [...FORMS, ...MORE_FORMS] },
+  { name: 'Navigasi & overlay', families: [...DISCLOSURE, ...MORE_DISCLOSURE] },
 ]
 
 export const PACKAGE_FAMILIES = PACKAGE_SECTIONS.flatMap(section => section.families)

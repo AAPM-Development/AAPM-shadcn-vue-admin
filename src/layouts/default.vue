@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useCookies } from '@vueuse/integrations/useCookies'
 import { animate } from 'motion-v'
 import { storeToRefs } from 'pinia'
 
@@ -10,7 +9,6 @@ import CommandMenuPanel from '@/components/command-menu-panel/index.vue'
 import ThemePopover from '@/components/custom-theme/theme-popover.vue'
 import LanguageChange from '@/components/language-change.vue'
 import ToggleTheme from '@/components/toggle-theme.vue'
-import { SIDEBAR_COOKIE_NAME } from '@/components/ui/sidebar/utils'
 import { provideAppShell } from '@/composables/use-app-shell'
 import { useSidebarConfigStore } from '@/stores/sidebar-config'
 import { useThemeStore } from '@/stores/theme'
@@ -19,9 +17,9 @@ import { useThemeStore } from '@/stores/theme'
  * route meta + nav outline + permissions + company → site (B2a). */
 provideAppShell()
 
-const defaultOpen = useCookies([SIDEBAR_COOKIE_NAME])
+const route = useRoute()
 const { contentLayout } = storeToRefs(useThemeStore())
-const { navigationMode } = storeToRefs(useSidebarConfigStore())
+const { navigationMode, tone } = storeToRefs(useSidebarConfigStore())
 
 /* Route change: outgoing page fades up and out (140ms); incoming page rises 8px and fades in. */
 function onBeforeEnter(el: Element) {
@@ -40,7 +38,8 @@ function onLeave(el: Element, done: () => void) {
 
 <template>
   <AppShell
-    :default-open="defaultOpen.get(SIDEBAR_COOKIE_NAME) ?? true"
+    :focus="Boolean(route.meta.focus)"
+    :sidebar="tone"
     :nav-mode="navigationMode === 'vercel' ? 'drill' : 'collapsible'"
     :centered="contentLayout === 'centered'"
   >
@@ -53,9 +52,9 @@ function onLeave(el: Element, done: () => void) {
       <ThemePopover />
     </template>
 
-    <router-view v-slot="{ Component, route }">
+    <router-view v-slot="{ Component, route: page }">
       <Transition :css="false" mode="out-in" @before-enter="onBeforeEnter" @enter="onEnter" @leave="onLeave">
-        <component :is="Component" :key="route.path" />
+        <component :is="Component" :key="page.path" />
       </Transition>
     </router-view>
   </AppShell>

@@ -11,7 +11,7 @@ const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') 
 export function routeFacts(records: Pick<RouteRecordNormalized, 'path' | 'meta'>[]): RouteFact[] {
   const facts = new Map<string, RouteFact>()
   for (const record of records) {
-    const { title, shortTitle, permission, parent, bottomNav, icon } = record.meta
+    const { title, shortTitle, permission, parent, bottomNav, focus, icon } = record.meta
     if (!title)
       continue
     const path = normalize(record.path)
@@ -25,6 +25,8 @@ export function routeFacts(records: Pick<RouteRecordNormalized, 'path' | 'meta'>
         meta.parent = parent
       if (bottomNav)
         meta.bottomNav = bottomNav
+      if (focus)
+        meta.focus = focus
       if (icon)
         meta.icon = icon
       facts.set(path, { path, meta })

@@ -1,6 +1,6 @@
 # Contoh integrasi AAPM Web Kit
 
-Mulai dengan `npm install ./aapm-theme-0.4.0.tgz` di proyek Anda. Jika menggunakan instalasi tanpa Node.js, lewati instalasi npm dan gunakan folder dari ZIP Web Kit.
+Mulai dengan `npm install ./aapm-theme-0.5.0.tgz` di proyek Anda. Jika menggunakan instalasi tanpa Node.js, lewati instalasi npm dan gunakan folder dari ZIP Web Kit.
 
 | Proyek                          | Berkas atau langkah                                                                                                                                                                                                                                                                                            |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -5,7 +5,7 @@ const plans = [
   {
     title: 'Gratis',
     price: 0,
-    billingCycle: 'month',
+    billingCycle: 'bulan',
     description: 'Mulai dengan paket gratis dan jelajahi semua fitur.',
     features: [
       'Fitur 1',
@@ -17,9 +17,9 @@ const plans = [
   },
   {
     title: 'Usaha kecil',
-    price: 19.99,
-    discount: 49.99,
-    billingCycle: 'month',
+    price: 299_000,
+    discount: 749_000,
+    billingCycle: 'bulan',
     description: 'Kembangkan usaha Anda dengan paket usaha kecil kami.',
     features: [
       'Semua fitur paket gratis',
@@ -30,14 +30,14 @@ const plans = [
   },
   {
     title: 'Enterprise',
-    price: 199.99,
-    discount: 499.99,
-    billingCycle: 'month',
+    price: 2_990_000,
+    discount: 7_490_000,
+    billingCycle: 'bulan',
     description: 'Semua kebutuhan usaha dalam satu paket enterprise.',
     features: [
       'Semua fitur paket usaha kecil',
-      'Unlimited users',
-      'Unlimited storage',
+      'Pengguna tanpa batas',
+      'Penyimpanan tanpa batas',
     ],
     buttonLabel: 'Pilih paket ini',
   },

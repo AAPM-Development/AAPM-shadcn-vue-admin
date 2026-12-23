@@ -34,7 +34,6 @@ const layout: DataTableLayout = {
   <BasicPage
     title="Tugas"
     description="Pantau dan kelola tugas tim."
-    sticky
   >
     <template #actions>
       <TaskImport />
@@ -43,6 +42,7 @@ const layout: DataTableLayout = {
     <DataTable :data="tasks" :columns="columns" :layout="layout">
       <template #toolbar="{ table }">
         <DataTableToolbar
+          title="Daftar tugas"
           :table="table"
           :filters="filters"
           search-column="title"

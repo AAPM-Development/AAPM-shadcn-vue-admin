@@ -1,11 +1,18 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 
 const root = fileURLToPath(new URL('../packages/aapm-ui-vue/dist/types/', import.meta.url))
 
-function declarationSpecifier(file, specifier) {
+/** `@/lib/utils` is this repository's alias for `src/`: a consumer has no such alias, so it becomes a path inside the package. */
+function withoutAlias(file, specifier) {
+  const path = relative(dirname(file), join(root, 'src', specifier.slice(2))).replaceAll('\\', '/')
+  return path.startsWith('.') ? path : `./${path}`
+}
+
+function declarationSpecifier(file, original) {
+  const specifier = original.startsWith('@/') ? withoutAlias(file, original) : original
   const target = resolve(dirname(file), specifier)
   if (specifier.endsWith('.js') && existsSync(target.replace(/\.js$/, '.d.ts')))
     return specifier
@@ -30,7 +37,7 @@ for (const relativePath of readdirSync(root, { recursive: true }).filter(path =>
       : ts.isImportDeclaration(node) || ts.isExportDeclaration(node)
         ? node.moduleSpecifier
         : undefined
-    if (specifier && ts.isStringLiteral(specifier) && specifier.text.startsWith('.')) {
+    if (specifier && ts.isStringLiteral(specifier) && /^(?:\.|@\/)/.test(specifier.text)) {
       const updated = declarationSpecifier(file, specifier.text)
       if (updated !== specifier.text)
         replacements.push({ start: specifier.getStart(source), end: specifier.end, updated })

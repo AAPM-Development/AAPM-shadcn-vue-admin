@@ -192,6 +192,20 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/purchases/feed-invoices/': RouteRecordInfo<
+      '/purchases/feed-invoices/',
+      '/purchases/feed-invoices',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/purchases/feed-invoices/add': RouteRecordInfo<
+      '/purchases/feed-invoices/add',
+      '/purchases/feed-invoices/add',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/settings/': RouteRecordInfo<
       '/settings/',
       '/settings',
@@ -441,6 +455,22 @@ declare module 'vue-router/auto-routes' {
     'src/pages/prop-components/index.vue': {
       routes:
         | '/prop-components/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/purchases/feed-invoices/index.vue': {
+      routes:
+        | '/purchases/feed-invoices/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/purchases/feed-invoices/add.vue': {
+      routes:
+        | '/purchases/feed-invoices/add'
       views:
         | never
       pathParamNames:

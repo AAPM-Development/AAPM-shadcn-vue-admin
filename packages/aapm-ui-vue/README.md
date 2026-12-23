@@ -36,9 +36,44 @@ import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, DialogTr
 </template>
 ```
 
-## Komponen
+## Isi paket
 
-Accordion, Alert, Avatar, Badge, Button, Card, Checkbox, Dialog, Input, Label, Separator, Switch, Tabs, Textarea, dan Tooltip beserta subkomponennya. Impor `TooltipProvider` saat memasang Tooltip. Isi judul dan deskripsi dialog agar pengguna mendapat konteks.
+**Aplikasi**
+
+- Kerangka: `AppFrame` dan `NavTree`. Menu bertingkat, rel ikon dengan panel samping, header yang menempel. `focus` menciutkan menu pada halaman tambah atau ubah.
+- Daftar: `ListCard`, `StatTile`.
+- Formulir: `FormCard`, `FormGrid`, `FormItem`, `FormActions`, `LineItems`, `NumberInput`, `DateInput`, `DateRangeInput`, `SearchSelect`.
+- Tunggu dan pesan: `AppToasts`, `notify`, `BusyButton`, `WaitRegion`, `WaitRing`, `beginWait`, `waitFor`.
+- Format: `formatRupiah`, `formatQuantity`, `formatNumber`, `formatPercent`, `showDate`, `readDate`.
+
+**Dasar**
+
+Keluarga komponen shadcn-vue bergaya AAPM, antara lain Button, Card, Dialog, Sheet, Popover, DropdownMenu, Select, Table, Tabs, dan Tooltip. Daftar lengkapnya ada di `/ui-kit`.
+
+Paket ini tidak mengenal router, store, atau API. `NavTree` menerima `current` dan memakai `RouterLink` bila aplikasi memasangnya, selain itu tautan biasa. Routing, izin, dan data tetap milik aplikasi. Uang tampil `Rp 1.000.000,00`, tetapi model `NumberInput` tetap angka biasa. Tanggal tampil `23/12/2026`, modelnya `2026-12-23`.
+
+```vue
+<script setup lang="ts">
+import { AppFrame, AppToasts, NavTree } from '@aapm/ui-vue'
+
+const groups = [{ label: 'Operasional', items: [{ label: 'Pembelian', children: [{ label: 'Daftar', to: '/pembelian' }] }] }]
+</script>
+
+<template>
+  <AppFrame>
+    <template #brand="{ rail }">
+      <strong>{{ rail ? 'A' : 'AAPM' }}</strong>
+    </template>
+    <template #menu="{ rail, panelClass }">
+      <NavTree label="Menu utama" :groups="groups" current="/pembelian" :rail="rail" :panel-class="panelClass" />
+    </template>
+    <slot />
+  </AppFrame>
+  <AppToasts />
+</template>
+```
+
+Impor `TooltipProvider` saat memasang Tooltip. Isi judul dan deskripsi dialog agar pengguna mendapat konteks.
 
 Di aplikasi demo, buka `/ui-kit` untuk mencari komponen, menyalin contoh Vue, dan membaca props, slots, events, serta keyboard per bagian. Tautan seperti `/ui-kit#komponen-dialog` membuka dokumentasi komponen langsung. Contoh komposisi aplikasi tersedia di **Galeri ERP**.
 

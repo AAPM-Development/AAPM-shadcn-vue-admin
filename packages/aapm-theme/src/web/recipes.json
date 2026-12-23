@@ -13,7 +13,29 @@
     "description": "Field berlabel dengan petunjuk dan pesan kesalahan yang tertaut ke input.",
     "guidance": "Gunakan ID yang unik per field. Tambahkan aria-invalid dan ID kesalahan ke aria-describedby hanya ketika ada kesalahan. Hilangkan keduanya setelah kesalahan diperbaiki, dan pertahankan ID petunjuk."
   },
-  { "id": "textarea", "title": "Textarea", "category": "forms", "description": "Masukan multibaris yang dapat diperbesar secara vertikal.", "guidance": "Tampilkan label dan batas isi sebelum pengguna mengetik. Gunakan input satu baris untuk nilai pendek seperti kode atau nama." },
+  {
+    "id": "number-field",
+    "title": "Number field",
+    "category": "forms",
+    "runtime": true,
+    "description": "Uang dan jumlah dengan titik ribuan dan koma desimal; formulir tetap mengirim angka baku.",
+    "guidance": "Muat web-init. Tulis value sebagai angka baku dan pilih currency, quantity, percent, atau integer. Nilai baku ada di detail.value pada event aapm-change. Setelah mengubah value dari kode, kirim event change. Tanpa JS field menerima angka baku."
+  },
+  {
+    "id": "date-field",
+    "title": "Date field",
+    "category": "forms",
+    "runtime": true,
+    "description": "Tanggal yang diketik hari lebih dulu, atau dipilih dari kalender perangkat.",
+    "guidance": "Muat web-init. Mulai dari input type=\"date\" biasa: min, max, dan required tetap berlaku dan formulir mengirim 2026-12-23. Tanpa JS field tanggal browser yang dipakai."
+  },
+  {
+    "id": "textarea",
+    "title": "Textarea",
+    "category": "forms",
+    "description": "Masukan multibaris yang dapat diperbesar secara vertikal.",
+    "guidance": "Tampilkan label dan batas isi sebelum pengguna mengetik. Gunakan input satu baris untuk nilai pendek seperti kode atau nama."
+  },
   {
     "id": "select",
     "title": "Native select",
@@ -21,9 +43,70 @@
     "description": "Daftar opsi dengan perilaku keyboard dan pemilih yang mengikuti perangkat.",
     "guidance": "Pakai select untuk opsi yang pendek dan tetap. Kaitkan label, beri name untuk formulir, dan gunakan option disabled untuk petunjuk awal apabila pilihan wajib."
   },
-  { "id": "checkbox", "title": "Checkbox", "category": "forms", "description": "Pilihan independen: terpilih, kosong, atau tidak tersedia.", "guidance": "Buat teks label dapat diklik. Jika beberapa opsi membentuk satu pertanyaan, kelompokkan dengan fieldset dan legend. Kontrol nonaktif tidak dikirim oleh browser." },
-  { "id": "radio-group", "title": "Radio group", "category": "forms", "description": "Memilih tepat satu dari sekumpulan opsi yang terlihat.", "guidance": "Semua radio dalam kelompok berbagi name. Gunakan legend untuk menyebut pertanyaan; tombol panah mengikuti perilaku native." },
-  { "id": "switch", "title": "Switch", "category": "forms", "description": "Pengaturan on/off yang memakai checkbox native.", "guidance": "Pertahankan label yang sama saat berubah. Gunakan switch untuk pengaturan, bukan untuk persetujuan. Pada formulir klasik, nilai off tidak dikirim otomatis." },
+  {
+    "id": "checkbox",
+    "title": "Checkbox",
+    "category": "forms",
+    "description": "Pilihan independen: terpilih, kosong, atau tidak tersedia.",
+    "guidance": "Buat teks label dapat diklik. Jika beberapa opsi membentuk satu pertanyaan, kelompokkan dengan fieldset dan legend. Kontrol nonaktif tidak dikirim oleh browser."
+  },
+  {
+    "id": "radio-group",
+    "title": "Radio group",
+    "category": "forms",
+    "description": "Memilih tepat satu dari sekumpulan opsi yang terlihat.",
+    "guidance": "Semua radio dalam kelompok berbagi name. Gunakan legend untuk menyebut pertanyaan; tombol panah mengikuti perilaku native."
+  },
+  {
+    "id": "switch",
+    "title": "Switch",
+    "category": "forms",
+    "description": "Pengaturan on/off yang memakai checkbox native.",
+    "guidance": "Pertahankan label yang sama saat berubah. Gunakan switch untuk pengaturan, bukan untuk persetujuan. Pada formulir klasik, nilai off tidak dikirim otomatis."
+  },
+  {
+    "id": "app-frame",
+    "title": "App frame",
+    "category": "application",
+    "runtime": true,
+    "wide": true,
+    "description": "Kerangka aplikasi: menu bertingkat yang bisa diciutkan menjadi ikon, header yang menempel, dan isi halaman.",
+    "guidance": "Muat web-init. Beri data-focus pada halaman tambah atau ubah agar menunya langsung menciut. Pilihan pengguna tersimpan di cookie aapm_menu; server boleh mencetak data-collapsed bila nilainya collapsed supaya halaman tidak bergeser saat dimuat. Tanpa JS seluruh menu tetap terbuka."
+  },
+  {
+    "id": "list-card",
+    "title": "List card",
+    "category": "application",
+    "wide": true,
+    "description": "Satu kartu untuk satu daftar: judul dan alat di atas, tabel di tengah, halaman di bawah.",
+    "guidance": "Letakkan Tambah paling akhir. Beri label pada pencarian, dan biarkan tabel bergulir di dalam bingkainya sendiri."
+  },
+  {
+    "id": "stat",
+    "title": "Stat",
+    "category": "application",
+    "wide": true,
+    "description": "Angka penting yang mengecil mengikuti kotaknya dan tidak pernah terpotong.",
+    "guidance": "Tulis angka lengkap dengan desimalnya dan pakai &nbsp; setelah Rp. Susunan kolomnya menyesuaikan ruang yang ada."
+  },
+  {
+    "id": "form-layout",
+    "title": "Form layout",
+    "category": "application",
+    "runtime": true,
+    "wide": true,
+    "description": "Empat kolom di layar lebar, dua di kartu sempit, satu di ponsel, dengan nama field sebaris.",
+    "guidance": "Pakai data-span=\"short\" untuk tanggal dan nominal, data-span=\"full\" untuk catatan. Formulir mengukur lebarnya sendiri sehingga aturannya sama di halaman maupun dialog."
+  },
+  {
+    "id": "line-items",
+    "title": "Line items",
+    "category": "application",
+    "runtime": true,
+    "wide": true,
+    "description": "Baris dokumen yang bisa ditambah dan dihapus; di ruang sempit setiap baris menjadi susunan field.",
+    "guidance": "Muat web-init. Tulis baris baru di template data-aapm-line dan pakai __index__ pada name. Dengarkan aapm-change untuk menghitung ulang jumlah. Isi data-aapm-least bila boleh kosong atau perlu lebih dari satu baris."
+  },
   {
     "id": "card",
     "title": "Card",
@@ -31,9 +114,27 @@
     "description": "Permukaan konten dengan judul, isi, dan footer opsional yang menyesuaikan panjang teks.",
     "guidance": "Gunakan tingkat heading sesuai halaman. Jika kartu berisi aksi, gunakan tombol atau tautan; jangan menjadikan seluruh kartu sebagai kontrol."
   },
-  { "id": "avatar", "title": "Avatar", "category": "data", "description": "Identitas berukuran konsisten dengan fallback inisial.", "guidance": "Tampilkan nama lengkap di samping inisial. Sembunyikan avatar dari pembaca layar jika nama yang sama sudah tersedia." },
-  { "id": "separator", "title": "Separator", "category": "data", "description": "Pemisah tematik antarbagian yang berkaitan.", "guidance": "Gunakan hr untuk pergantian tema. Jika hanya dekorasi, gunakan border di pembungkus." },
-  { "id": "table", "title": "Data table", "category": "data", "description": "Header semantik, angka rata akhir, dan area gulir lokal.", "guidance": "Beri caption dan scope pada header. Biarkan tabel bergulir di wadahnya pada layar sempit; sortir, paginasi, dan state data ditangani aplikasi." },
+  {
+    "id": "avatar",
+    "title": "Avatar",
+    "category": "data",
+    "description": "Identitas berukuran konsisten dengan fallback inisial.",
+    "guidance": "Tampilkan nama lengkap di samping inisial. Sembunyikan avatar dari pembaca layar jika nama yang sama sudah tersedia."
+  },
+  {
+    "id": "separator",
+    "title": "Separator",
+    "category": "data",
+    "description": "Pemisah tematik antarbagian yang berkaitan.",
+    "guidance": "Gunakan hr untuk pergantian tema. Jika hanya dekorasi, gunakan border di pembungkus."
+  },
+  {
+    "id": "table",
+    "title": "Data table",
+    "category": "data",
+    "description": "Header semantik, angka rata akhir, dan area gulir lokal.",
+    "guidance": "Beri caption dan scope pada header. Biarkan tabel bergulir di wadahnya pada layar sempit; sortir, paginasi, dan state data ditangani aplikasi."
+  },
   {
     "id": "disclosure",
     "title": "Disclosure",
@@ -41,12 +142,70 @@
     "description": "Bagian yang bisa diperluas dengan details dan summary; tidak perlu JavaScript atau ARIA tambahan.",
     "guidance": "Tab ke judul dan gunakan Enter atau Spasi untuk membuka atau menutup. Biarkan ikon bawaan browser dan hindari kontrol interaktif lain di dalam summary."
   },
-  { "id": "tabs", "title": "Tabs", "category": "navigation", "runtime": true, "description": "Panel setara dengan navigasi panah, Home/End, dan status terpilih.", "guidance": "Muat web-init. Kunci data-aapm-tab harus berpasangan dengan data-aapm-panel. Tanpa JS, semua panel tetap terbaca. Dengarkan aapm-change jika aplikasi perlu bereaksi." },
-  { "id": "breadcrumb", "title": "Breadcrumb", "category": "navigation", "description": "Jejak posisi pengguna dalam hierarki halaman.", "guidance": "Gunakan nav dengan label deskriptif. Tandai hanya halaman saat ini dengan aria-current dan ganti href contoh dengan rute aplikasi." },
-  { "id": "pagination", "title": "Pagination", "category": "navigation", "description": "Navigasi hasil dengan halaman aktif dan keadaan sebelumnya tidak tersedia.", "guidance": "Gunakan tautan nyata agar halaman bisa dibuka di tab baru. Jangan beri href pada navigasi nonaktif; gunakan parameter halaman dari aplikasi." },
-  { "id": "badge", "title": "Badge", "category": "feedback", "description": "Label ringkas: netral, success, warning, danger, dan info.", "guidance": "Gunakan teks yang menjelaskan status, bukan hanya warna. Jika pengguna harus bertindak, gunakan tautan atau tombol terpisah." },
-  { "id": "alert", "title": "Alert", "category": "feedback", "description": "Pesan informasi atau kesalahan yang muncul di dekat konteks terkait.", "guidance": "Jelaskan apa yang terjadi dan tindakan selanjutnya. Gunakan role=\"alert\" hanya untuk pesan mendesak yang muncul dinamis." },
-  { "id": "progress", "title": "Progress", "category": "feedback", "description": "Progres dengan label dan nilai yang dikenali pembaca layar.", "guidance": "Hilangkan value jika durasi tidak diketahui. Perbarui teks persentase bersama nilai komponen." },
-  { "id": "empty-state", "title": "Empty state", "category": "feedback", "description": "Penjelasan saat data kosong, dengan satu tindakan berikutnya.", "guidance": "Bedakan data belum ada, pencarian tanpa hasil, dan gagal memuat; sesuaikan tindakan dengan penyebabnya." },
-  { "id": "dialog", "title": "Dialog", "category": "feedback", "runtime": true, "description": "Modal native dengan fokus, Escape, dan hasil konfirmasi.", "guidance": "Muat web-init, gunakan ID unik, dan tautkan judul modal. Tangani event close serta dialog.returnValue sebelum melakukan aksi bisnis. Untuk aksi wajib tanpa JS, sediakan halaman terpisah." }
+  {
+    "id": "tabs",
+    "title": "Tabs",
+    "category": "navigation",
+    "runtime": true,
+    "description": "Panel setara dengan navigasi panah, Home/End, dan status terpilih.",
+    "guidance": "Muat web-init. Kunci data-aapm-tab harus berpasangan dengan data-aapm-panel. Tanpa JS, semua panel tetap terbaca. Dengarkan aapm-change jika aplikasi perlu bereaksi."
+  },
+  {
+    "id": "breadcrumb",
+    "title": "Breadcrumb",
+    "category": "navigation",
+    "description": "Jejak posisi pengguna dalam hierarki halaman.",
+    "guidance": "Gunakan nav dengan label deskriptif. Tandai hanya halaman saat ini dengan aria-current dan ganti href contoh dengan rute aplikasi."
+  },
+  {
+    "id": "pagination",
+    "title": "Pagination",
+    "category": "navigation",
+    "description": "Navigasi hasil dengan halaman aktif dan keadaan sebelumnya tidak tersedia.",
+    "guidance": "Gunakan tautan nyata agar halaman bisa dibuka di tab baru. Jangan beri href pada navigasi nonaktif; gunakan parameter halaman dari aplikasi."
+  },
+  {
+    "id": "badge",
+    "title": "Badge",
+    "category": "feedback",
+    "description": "Label ringkas: netral, success, warning, danger, dan info.",
+    "guidance": "Gunakan teks yang menjelaskan status, bukan hanya warna. Jika pengguna harus bertindak, gunakan tautan atau tombol terpisah."
+  },
+  {
+    "id": "alert",
+    "title": "Alert",
+    "category": "feedback",
+    "description": "Pesan informasi atau kesalahan yang muncul di dekat konteks terkait.",
+    "guidance": "Jelaskan apa yang terjadi dan tindakan selanjutnya. Gunakan role=\"alert\" hanya untuk pesan mendesak yang muncul dinamis."
+  },
+  {
+    "id": "progress",
+    "title": "Progress",
+    "category": "feedback",
+    "description": "Progres dengan label dan nilai yang dikenali pembaca layar.",
+    "guidance": "Hilangkan value jika durasi tidak diketahui. Perbarui teks persentase bersama nilai komponen."
+  },
+  {
+    "id": "empty-state",
+    "title": "Empty state",
+    "category": "feedback",
+    "description": "Penjelasan saat data kosong, dengan satu tindakan berikutnya.",
+    "guidance": "Bedakan data belum ada, pencarian tanpa hasil, dan gagal memuat; sesuaikan tindakan dengan penyebabnya."
+  },
+  {
+    "id": "toast",
+    "title": "Toast",
+    "category": "feedback",
+    "runtime": true,
+    "description": "Pesan singkat yang bertumpuk di kanan bawah, dengan penanda Memuat data selalu paling bawah.",
+    "guidance": "Muat web-init. Dari kode: kirim event aapm-toast atau aapm-wait ke document. Dari server: cetak template data-aapm-toast berisi pesan. Perpindahan halaman yang lama ditandai otomatis; beri data-aapm-no-wait pada tautan unduhan."
+  },
+  {
+    "id": "dialog",
+    "title": "Dialog",
+    "category": "feedback",
+    "runtime": true,
+    "description": "Modal native dengan fokus, Escape, dan hasil konfirmasi.",
+    "guidance": "Muat web-init, gunakan ID unik, dan tautkan judul modal. Tangani event close serta dialog.returnValue sebelum melakukan aksi bisnis. Untuk aksi wajib tanpa JS, sediakan halaman terpisah."
+  }
 ]

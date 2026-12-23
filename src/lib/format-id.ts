@@ -1,6 +1,6 @@
 /**
  * Indonesian (id-ID) number formatting for AAPM screens.
- * Period thousands, comma decimals: `12.450 kg`, `92,4%`, `Rp 482.650.000`, `Rp 1,2 M`.
+ * Period thousands, comma decimals: `Rp 1.000.000,00`, `12.450 kg`, `1.234,5 kg`, `92,4%`, `Rp 1,2 M`.
  */
 
 const formatters = new Map<string, Intl.NumberFormat>()
@@ -27,6 +27,11 @@ export function formatNumber(n: number, digits = 0): string {
   return normalize(getFormatter(digits, digits).format(n))
 }
 
+/** A quantity shows only the decimals it has: `1.234,5`, `1.500`. */
+export function formatQuantity(n: number, most = 2): string {
+  return normalize(getFormatter(0, most).format(n)).replace(/^-(?=0$)/, '')
+}
+
 /** `n` is already in percent units: `formatPercent(92.4)` → `92,4%`. */
 export function formatPercent(n: number, digits = 1): string {
   return `${formatNumber(n, digits)}%`
@@ -50,11 +55,17 @@ export function formatCompact(n: number): string {
   return `${normalize(getFormatter(0, 1).format(tenths / 10))} ${unit.suffix}`
 }
 
-export function formatRupiah(n: number, opts: { compact?: boolean } = {}): string {
-  const sign = n < 0 ? '-' : ''
+/** "Rp" never stands alone at the end of a line. */
+const NBSP = '\u00A0'
+
+/**
+ * Money always shows its cents: `Rp 1.000.000,00`, `-Rp 1.500,50`. `compact` (`Rp 1,2 M`) is for a chart axis or a headline
+ * figure whose full amount is on the same screen; `digits` keeps more than two decimals of a stored fraction.
+ */
+export function formatRupiah(n: number, opts: { compact?: boolean, digits?: number } = {}): string {
   const abs = Math.abs(n)
-  const body = opts.compact ? formatCompact(abs) : formatNumber(Math.round(abs))
-  return `${sign}Rp ${body}`
+  const body = opts.compact ? formatCompact(abs) : normalize(getFormatter(2, Math.max(2, opts.digits ?? 2)).format(abs))
+  return `${n < 0 && /[1-9]/.test(body) ? '-' : ''}Rp${NBSP}${body}`
 }
 
 /** Signed delta with a true minus sign: `+3,2%`, `−1,3%`, `0,0%`. */

@@ -89,11 +89,15 @@ onUpdated(measureScroll)
 onMounted(() => nextTick(measureScroll))
 
 const secondary = computed(() => new Set(props.layout?.secondary ?? []))
+const ending = computed(() => new Set(props.layout?.end ?? []))
 function cellClass(column: DataTableColumn<T>) {
   return [
-    { 'bg-background': column.getIsPinned() },
+    { 'bg-card': column.getIsPinned() },
     // secondary data steps aside while the table region is narrower than 56rem
     secondary.value.has(column.id) && '@max-4xl:hidden',
+    // figures end where their heading ends; its sort mark stands before it
+    ending.value.has(column.id) && 'text-end numeric [&>div]:justify-end [&_[data-slot=dropdown-menu-trigger]]:ms-0 [&_[data-slot=dropdown-menu-trigger]]:-me-2.5 [&_[data-slot=dropdown-menu-trigger]]:flex-row-reverse',
+    column.id === 'actions' && 'w-px! text-end [&>*]:ms-auto',
   ]
 }
 
@@ -141,14 +145,17 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
 </script>
 
 <template>
-  <div>
-    <div class="space-y-4">
-      <slot v-if="$slots.toolbar" name="toolbar" :table="table" />
+  <!-- One white card: tools, rows in their own frame, pages. The tools stay in reach under the sticky header while the rows pass. -->
+  <section data-slot="card" data-kit="list-card" :aria-label="regionLabel" class="@container/list min-w-0 rounded-card bg-card p-4 text-card-foreground shadow-card sm:p-6">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-4">
+      <div v-if="$slots.toolbar" data-slot="list-tools" class="-mx-1 -my-2 bg-card px-1 py-2 @min-[48rem]/list:sticky @min-[48rem]/list:top-(--topbar-height) @min-[48rem]/list:z-10">
+        <slot name="toolbar" :table="table" />
+      </div>
 
       <!-- Height follows the row count smoothly so the pagination below never jumps. -->
       <AutoHeight>
         <div ref="frame">
-          <div v-if="view === 'table'" class="border rounded-md">
+          <div v-if="view === 'table'" class="overflow-hidden rounded-control border border-border">
             <!-- The labelled region scrolls sideways (index.css turns off the shadcn container's own scroll) -->
             <div
               ref="region"
@@ -156,7 +163,7 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
               role="region"
               :aria-label="regionLabel"
               :tabindex="scrollable ? 0 : undefined"
-              class="@container overflow-x-auto rounded-md aapm-focus [&>[data-slot=table-container]]:overflow-visible"
+              class="@container overflow-x-auto rounded-control aapm-focus [&>[data-slot=table-container]]:overflow-visible"
             >
               <Table v-bind="$attrs" :aria-busy="loading || undefined">
                 <TableHeader>
@@ -249,7 +256,7 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
                   :key="row.id"
                   data-slot="data-card"
                   :data-state="row.getIsSelected() ? 'selected' : undefined"
-                  class="min-w-0 rounded-card border border-border bg-card p-3 text-card-foreground shadow-card data-[state=selected]:border-primary data-[state=selected]:ring-1 data-[state=selected]:ring-primary"
+                  class="min-w-0 rounded-control border border-border bg-card p-3 text-card-foreground data-[state=selected]:border-primary data-[state=selected]:ring-1 data-[state=selected]:ring-primary"
                 >
                   <div class="flex min-w-0 items-start gap-3">
                     <div v-for="cell in cellsAt(row, 'select')" :key="cell.id" class="flex h-6 shrink-0 items-center">
@@ -278,7 +285,7 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
                 </li>
               </ul>
             </template>
-            <div v-else class="rounded-md border p-6 text-center">
+            <div v-else class="rounded-control border border-border p-6 text-center">
               <Empty>
                 <slot name="empty" :table="table">
                   <EmptyHeader>
@@ -301,5 +308,5 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
     </div>
 
     <slot v-if="$slots['bulk-actions']" name="bulk-actions" :table="table" />
-  </div>
+  </section>
 </template>

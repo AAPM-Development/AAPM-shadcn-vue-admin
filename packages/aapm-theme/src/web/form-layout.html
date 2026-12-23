@@ -1,0 +1,49 @@
+<form class="aapm-web-card aapm-web-form" action="#simpan" method="post">
+  <h3 class="aapm-web-card-title">Uang muka</h3>
+  <div class="aapm-web-form-grid">
+    <div class="aapm-web-field">
+      <label class="aapm-web-label" for="aapm-example-supplier">Pemasok</label>
+      <input
+        class="aapm-web-input"
+        id="aapm-example-supplier"
+        name="supplier"
+        autocomplete="off"
+        required
+        aria-invalid="true"
+        aria-describedby="aapm-example-supplier-error"
+      />
+      <p class="aapm-web-error" id="aapm-example-supplier-error">Isi nama pemasok.</p>
+    </div>
+    <div class="aapm-web-field" data-span="short">
+      <label class="aapm-web-label" for="aapm-example-paid-on">Tanggal</label>
+      <input
+        class="aapm-web-input"
+        id="aapm-example-paid-on"
+        name="paid_on"
+        type="date"
+        value="2026-12-23"
+        data-aapm-date
+      />
+    </div>
+    <div class="aapm-web-field" data-span="short">
+      <label class="aapm-web-label" for="aapm-example-advance">Nominal</label>
+      <span class="aapm-web-affix" data-before="Rp">
+        <input
+          class="aapm-web-input"
+          id="aapm-example-advance"
+          name="amount"
+          value="1500000"
+          data-aapm-number="currency"
+        />
+      </span>
+    </div>
+    <div class="aapm-web-field" data-span="full">
+      <label class="aapm-web-label" for="aapm-example-remark">Catatan</label>
+      <textarea class="aapm-web-input" id="aapm-example-remark" name="note" rows="2"></textarea>
+    </div>
+  </div>
+  <div class="aapm-web-form-actions">
+    <a class="aapm-web-button" data-variant="outline" href="#batal">Batal</a>
+    <button class="aapm-web-button" type="submit">Simpan</button>
+  </div>
+</form>

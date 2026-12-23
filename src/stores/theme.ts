@@ -14,7 +14,7 @@ export const useThemeStore = defineStore('system-config', () => {
     theme.value = newTheme
   }
 
-  const contentLayout = shallowRef<ContentLayout>('centered')
+  const contentLayout = shallowRef<ContentLayout>('full')
   function setContentLayout(newContentLayout: ContentLayout) {
     contentLayout.value = newContentLayout
   }

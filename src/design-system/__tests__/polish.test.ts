@@ -92,7 +92,8 @@ describe('ui polish', () => {
   it('a removed outline always comes with a visible replacement (or is a programmatic focus target)', () => {
     const offenders = vueFiles('components/aapm').filter((f) => {
       const src = read(`src/${f}`)
-      return /\boutline-none\b/.test(src) && !/\baapm-focus\b|focus-visible:/.test(src) && !/tabindex="-1"/.test(src)
+      // a control inside an InputGroup: the group around it draws the ring
+      return /\boutline-none\b/.test(src) && !/\baapm-focus\b|focus-visible:|data-slot="input-group-control"/.test(src) && !/tabindex="-1"/.test(src)
     })
     expect(offenders).toEqual([])
   })
@@ -161,8 +162,10 @@ describe('copy and privacy', () => {
     expect(offenders).toEqual([])
   })
 
-  it('the app shell names the sidebar toggle in the app language', () => {
-    expect(read('src/components/aapm/shell/AppShell.vue')).toMatch(/<SidebarTrigger[^>]*aria-label="Buka atau tutup sidebar"/)
+  it('the app shell names the menu toggle in the app language, on every screen size', () => {
+    const frame = read('src/components/aapm/kit/AppFrame.vue')
+    expect(frame).toContain(`const toggleLabel = 'Buka atau tutup menu'`)
+    expect(frame.match(/:aria-label="toggleLabel"/g)).toHaveLength(2)
   })
 
   it('shadcn focus rings are drawn at full strength by the documented override', () => {

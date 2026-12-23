@@ -43,7 +43,6 @@ function mockLoading() {
   <BasicPage
     title="Pengguna"
     description="Kelola akun pengguna aplikasi."
-    sticky
   >
     <template #actions>
       <UserInvite />
@@ -52,6 +51,7 @@ function mockLoading() {
     <DataTable :loading :data="users" :columns="columns" :layout="layout">
       <template #toolbar="{ table }">
         <DataTableToolbar
+          title="Daftar pengguna"
           :table="table"
           :filters="filters"
           search-column="username"

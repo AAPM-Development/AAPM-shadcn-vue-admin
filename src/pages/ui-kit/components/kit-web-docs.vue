@@ -47,7 +47,7 @@ watch(() => route.hash, (hash) => {
     clear(false)
 })
 onMounted(() => {
-  void import('../../../../packages/aapm-theme/src/web-runtime.js')
+  void import('../../../../packages/aapm-theme/src/runtime/web-app')
 })
 
 const integrations = [

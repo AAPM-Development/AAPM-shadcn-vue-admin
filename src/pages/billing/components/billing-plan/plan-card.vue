@@ -3,6 +3,7 @@ import { BadgeCheckIcon } from '@lucide/vue'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { formatRupiah } from '@/lib/format-id'
 
 interface Props {
   title: string
@@ -34,13 +35,12 @@ defineProps<Props>()
     </CardHeader>
 
     <CardContent>
-      <div class="flex items-center gap-1 mb-2 text-xs">
-        <span v-if="discount" class="text-xl line-through text-muted-foreground">${{ discount }}</span>
-        <span class="text-3xl font-bold text-primary">${{ price }}</span>
-        <div class="text-muted-foreground">
-          <span>/</span>
-          <span>{{ billingCycle }}</span>
+      <div class="mb-3">
+        <div class="numeric min-h-5 text-sm text-muted-foreground line-through">
+          {{ discount ? formatRupiah(discount) : '' }}
         </div>
+        <span class="numeric font-display text-2xl font-semibold whitespace-nowrap">{{ formatRupiah(price) }}</span>
+        <span class="text-xs whitespace-nowrap text-muted-foreground"> / {{ billingCycle }}</span>
       </div>
       <div
         v-for="(feature, index) in features" :key="feature + index"

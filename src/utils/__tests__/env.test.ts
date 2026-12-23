@@ -175,6 +175,23 @@ describe('env module', () => {
     expect(env.VITE_SERVER_API_TIMEOUT).toBe(5000)
   })
 
+  it('starts in development without an .env file', async () => {
+    vi.stubEnv('VITE_SERVER_API_URL', undefined)
+    vi.stubEnv('VITE_SERVER_API_PREFIX', undefined)
+
+    const { env, envProblems } = await import('@/utils/env')
+
+    expect(envProblems).toEqual([])
+    expect(env.VITE_SERVER_API_URL).toBe('http://localhost:3000')
+  })
+
+  it('names the variables that are wrong', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.stubEnv('VITE_SERVER_API_URL', 'not-a-url')
+
+    expect((await import('@/utils/env')).envProblems).toEqual(['VITE_SERVER_API_URL'])
+  })
+
   it('uses the parsed values when env is valid', async () => {
     vi.stubEnv('VITE_SERVER_API_URL', 'https://api.example.com')
     vi.stubEnv('VITE_SERVER_API_PREFIX', '/v1')

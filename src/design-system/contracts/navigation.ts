@@ -19,10 +19,11 @@ export interface NavLink {
   external?: boolean
 }
 
+/** A group in the menu. Groups may hold groups: Pembelian › Faktur pakan › Daftar. */
 export interface NavParent {
   label: string
   icon?: IconName
-  children: NavLink[]
+  children: NavNode[]
 }
 
 export type NavNode = NavLink | NavParent
@@ -44,6 +45,8 @@ export interface PageMeta {
   parent?: string
   /** Offer this page in the phone bottom navigation. */
   bottomNav?: boolean
+  /** A page to fill in (add, edit): the menu steps back to its icon rail while it is open. */
+  focus?: boolean
   icon?: IconName
 }
 
@@ -59,7 +62,12 @@ export interface RouteFact {
  * as written and filtered by its own `permission`.
  */
 export type NavOutlineChild = string | NavLink
-export type NavOutlineEntry = NavOutlineChild | { label: string, icon?: IconName, children: NavOutlineChild[] }
+export interface NavOutlineParent {
+  label: string
+  icon?: IconName
+  children: NavOutlineEntry[]
+}
+export type NavOutlineEntry = NavOutlineChild | NavOutlineParent
 export type NavOutline = { label: string, items: NavOutlineEntry[] }[]
 
 export interface Crumb {

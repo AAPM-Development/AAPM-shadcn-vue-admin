@@ -1,33 +1,33 @@
 <script setup lang="ts">
+import { useIsFetching } from '@tanstack/vue-query'
 import { MotionConfig } from 'motion-v'
-import { toast } from 'vue-sonner'
-import { z } from 'zod'
 
+import { notify } from '@/components/aapm/feedback/notify'
+import AppToasts from '@/components/aapm/kit/AppToasts.vue'
+import { beginWait } from '@/components/aapm/kit/wait'
 import { BLUR_FILTERS } from '@/components/aapm/motion/blur-filters'
 import Loading from '@/components/loading.vue'
-import { Toaster } from '@/components/ui/sonner'
 import { useSystemTheme } from '@/composables/use-system-theme'
-import { envError } from '@/utils/env'
+import { envProblems } from '@/utils/env'
 
 useSystemTheme()
 
+// Any query that takes longer than a moment says so in the corner; pages need no loader of their own.
+const fetching = useIsFetching()
+let done = () => {}
+watch(() => fetching.value > 0, (busy) => {
+  done()
+  done = busy ? beginWait() : () => {}
+})
+
 onMounted(() => {
-  if (envError) {
-    const flattenError = z.flattenError(envError)
-    toast.error('Env error: you should check your .env file', {
-      description: h(
-        'pre',
-        { class: 'mt-2 rounded-md bg-slate-950 p-4 text-wrap' },
-        h('code', { class: 'text-white' }, JSON.stringify(flattenError, null, 2)),
-      ),
-      duration: 10000,
-    })
-  }
+  if (envProblems.length)
+    notify.warning('Pengaturan .env belum lengkap', { description: `Periksa ${envProblems.join(', ')}. Contohnya ada di .env.example.`, duration: 10000 })
 })
 </script>
 
 <template>
-  <Toaster />
+  <AppToasts phone-clearance="var(--shell-clearance)" />
 
   <!-- Shared directional motion-blur filters (levels 1–5 = 0.6/1.2/2/3/4px along one axis) -->
   <svg aria-hidden="true" width="0" height="0" class="pointer-events-none absolute size-0 overflow-hidden">

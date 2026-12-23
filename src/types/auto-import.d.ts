@@ -129,6 +129,6 @@ declare global {
   export type { DemoRole } from '../stores/access'
   import('../stores/access')
   // @ts-ignore
-  export type { NavigationMode } from '../stores/sidebar-config'
+  export type { NavigationMode, SidebarTone } from '../stores/sidebar-config'
   import('../stores/sidebar-config')
 }

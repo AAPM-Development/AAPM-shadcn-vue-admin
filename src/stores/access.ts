@@ -17,8 +17,8 @@ export const ROLE_LABEL: Record<DemoRole, string> = {
 
 export const ROLE_KEYS: Record<DemoRole, string[]> = {
   'admin': ['*'],
-  'manajer': ['tasks.view', 'apps.view', 'users.manage', 'ai.use', 'billing.view'],
-  'staf-gudang': ['tasks.view', 'ai.use'],
+  'manajer': ['purchases.view', 'purchases.create', 'tasks.view', 'apps.view', 'users.manage', 'ai.use', 'billing.view'],
+  'staf-gudang': ['purchases.view', 'tasks.view', 'ai.use'],
 }
 
 export const useAccessStore = defineStore('aapm-access', () => {

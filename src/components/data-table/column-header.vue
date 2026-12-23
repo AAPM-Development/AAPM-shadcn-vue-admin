@@ -34,18 +34,18 @@ export default {
         <Button
           variant="ghost"
           size="sm"
-          class="-ml-3 h-8 data-[state=open]:bg-accent"
+          class="-ms-2.5 h-7 px-2.5 text-xs font-semibold data-[state=open]:bg-accent"
         >
           <template v-if="canPinned">
-            <PinIcon v-if="props.column.getIsPinned()" class="ml-2 size-4 text-primary" />
+            <PinIcon v-if="props.column.getIsPinned()" class="size-3.5 text-primary" />
           </template>
 
           <span>{{ title }}</span>
 
           <template v-if="canSorted">
-            <ArrowDownIcon v-if="props.column.getIsSorted() === 'desc'" class="ml-2 size-4" />
-            <ArrowUpIcon v-else-if="props.column.getIsSorted() === 'asc'" class="ml-2 size-4" />
-            <ChevronsUpDownIcon v-else class="ml-2 size-4" />
+            <ArrowDownIcon v-if="props.column.getIsSorted() === 'desc'" class="size-3.5 opacity-70" />
+            <ArrowUpIcon v-else-if="props.column.getIsSorted() === 'asc'" class="size-3.5 opacity-70" />
+            <ChevronsUpDownIcon v-else class="size-3.5 opacity-70" />
           </template>
         </Button>
       </DropdownMenuTrigger>
@@ -54,11 +54,11 @@ export default {
         <template v-if="canSorted">
           <DropdownMenuItem @click="props.column.toggleSorting(false)">
             <ArrowUpIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Asc
+            Urut naik
           </DropdownMenuItem>
           <DropdownMenuItem @click="props.column.toggleSorting(true)">
             <ArrowDownIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Desc
+            Urut turun
           </DropdownMenuItem>
           <DropdownMenuItem @click="props.column.clearSorting()">
             <ChevronsUpDownIcon class="mr-2 size-4 text-muted-foreground/70" />
@@ -69,22 +69,22 @@ export default {
 
         <DropdownMenuItem @click="props.column.toggleVisibility(false)">
           <EyeOffIcon class="mr-2 size-4 text-muted-foreground/70" />
-          Hide
+          Sembunyikan
         </DropdownMenuItem>
 
         <template v-if="canPinned">
           <DropdownMenuSeparator />
           <DropdownMenuItem @click="props.column.pin('start')">
             <ArrowLeftIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Pin Left
+            Sematkan di kiri
           </DropdownMenuItem>
           <DropdownMenuItem @click="props.column.pin('end')">
             <ArrowRightIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Pin Right
+            Sematkan di kanan
           </DropdownMenuItem>
           <DropdownMenuItem @click="props.column.pin(false)">
             <PinOffIcon class="mr-2 size-4 text-muted-foreground/70" />
-            Unpin
+            Lepas sematan
           </DropdownMenuItem>
         </template>
       </DropdownMenuContent>

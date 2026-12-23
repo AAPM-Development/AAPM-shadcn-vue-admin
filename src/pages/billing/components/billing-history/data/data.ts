@@ -1,16 +1,16 @@
 import { CircleDashedIcon, CircleSlashIcon, ClockAlertIcon, HandCoinsIcon } from '@lucide/vue'
 
 export const plans = [
-  { value: 'basic', label: 'Basic' },
-  { value: 'Small Business', label: 'Small Business' },
+  { value: 'Free', label: 'Gratis' },
+  { value: 'Small Business', label: 'Usaha kecil' },
   { value: 'Enterprise', label: 'Enterprise' },
 ]
 
 export const statuses = [
-  { value: 'paid', label: 'Paid', icon: HandCoinsIcon },
-  { value: 'unpaid', label: 'Unpaid', icon: CircleDashedIcon },
-  { value: 'overdue', label: 'Overdue', icon: ClockAlertIcon },
-  { value: 'cancelled', label: 'Cancelled', icon: CircleSlashIcon },
+  { value: 'paid', label: 'Lunas', icon: HandCoinsIcon },
+  { value: 'unpaid', label: 'Belum dibayar', icon: CircleDashedIcon },
+  { value: 'overdue', label: 'Lewat tempo', icon: ClockAlertIcon },
+  { value: 'cancelled', label: 'Dibatalkan', icon: CircleSlashIcon },
 ]
 
 export type PayState = 'paid' | 'unpaid' | 'overdue' | 'cancelled'

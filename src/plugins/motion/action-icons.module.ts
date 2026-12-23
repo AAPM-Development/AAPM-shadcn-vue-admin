@@ -126,6 +126,7 @@ export const ICON_ACTIONS: Record<string, string> = {
   'zoom-in': 'zoomIn',
   'keyboard': 'tiles',
   'globe': 'quarter',
+  'languages': 'swing',
   'fuel': 'drop',
   'weight': 'hop',
   'signature': 'draw',

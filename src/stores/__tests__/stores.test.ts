@@ -41,4 +41,14 @@ describe('stores', () => {
 
     expect(sidebarConfigStore.navigationMode).toBe('vercel')
   })
+
+  it('keeps the menu dark until the user lets it follow the theme', () => {
+    const sidebarConfigStore = useSidebarConfigStore()
+
+    expect(sidebarConfigStore.tone).toBe('dark')
+
+    sidebarConfigStore.setTone('theme')
+
+    expect(sidebarConfigStore.tone).toBe('theme')
+  })
 })

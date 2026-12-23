@@ -48,7 +48,7 @@ function exportReport() {
       </span>
       <span
         v-if="IS_SAMPLE_DATA"
-        class="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-warning"
+        class="inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"
         title="Angka di halaman ini adalah data contoh dan belum terhubung ke ERP."
       >
         <AapmIcon name="info" :size="13" />

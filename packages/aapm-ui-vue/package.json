@@ -1,8 +1,8 @@
 {
   "name": "@aapm/ui-vue",
   "type": "module",
-  "version": "0.1.0",
-  "description": "AAPM styled UI components for Vue",
+  "version": "0.2.0",
+  "description": "AAPM UI for Vue: application frame, lists, forms and components",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -13,7 +13,9 @@
     "registry": "https://registry.npmjs.org/",
     "access": "restricted"
   },
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/types/packages/aapm-ui-vue/src/index.d.ts",
@@ -24,15 +26,19 @@
       "default": "./dist/styles.css"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "peerDependencies": {
     "vue": "^3.5.0"
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@lucide/vue": "^1.61.0",
     "@vueuse/core": "^15.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
-    "reka-ui": "^2.11.0"
+    "reka-ui": "^2.11.0",
+    "vue-sonner": "^2.0.9"
   }
 }

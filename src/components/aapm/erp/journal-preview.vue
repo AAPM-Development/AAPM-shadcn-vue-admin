@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { formatNumber } from '@/lib/format-id'
+import { formatRupiah } from '@/lib/format-id'
 
 import type { JournalLine } from './types'
 
@@ -11,7 +11,7 @@ const props = defineProps<{ lines: JournalLine[] }>()
 const debit = computed(() => props.lines.reduce((s, l) => s + l.debit, 0))
 const credit = computed(() => props.lines.reduce((s, l) => s + l.credit, 0))
 const balanced = computed(() => debit.value === credit.value)
-const rp = (n: number) => (n ? formatNumber(n) : '-')
+const rp = (n: number) => (n ? formatRupiah(n) : '-')
 </script>
 
 <template>
@@ -22,10 +22,10 @@ const rp = (n: number) => (n ? formatNumber(n) : '-')
           <TableRow>
             <TableHead>Akun</TableHead>
             <TableHead class="text-right">
-              Debit (Rp)
+              Debit
             </TableHead>
             <TableHead class="text-right">
-              Kredit (Rp)
+              Kredit
             </TableHead>
           </TableRow>
         </TableHeader>
@@ -49,10 +49,10 @@ const rp = (n: number) => (n ? formatNumber(n) : '-')
               Total
             </TableCell>
             <TableCell class="text-right font-semibold numeric">
-              {{ formatNumber(debit) }}
+              {{ formatRupiah(debit) }}
             </TableCell>
             <TableCell class="text-right font-semibold numeric">
-              {{ formatNumber(credit) }}
+              {{ formatRupiah(credit) }}
             </TableCell>
           </TableRow>
         </TableFooter>
@@ -60,7 +60,7 @@ const rp = (n: number) => (n ? formatNumber(n) : '-')
     </div>
     <p class="inline-flex items-center gap-1.5 text-xs font-semibold" :class="balanced ? 'text-success' : 'text-danger'" role="status">
       <AapmIcon :name="balanced ? 'success' : 'danger'" :size="14" />
-      {{ balanced ? 'Seimbang: siap diposting' : `Tidak seimbang: selisih Rp ${formatNumber(Math.abs(debit - credit))}` }}
+      {{ balanced ? 'Seimbang: siap diposting' : `Tidak seimbang: selisih ${formatRupiah(Math.abs(debit - credit))}` }}
     </p>
   </div>
 </template>

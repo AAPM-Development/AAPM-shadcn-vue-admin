@@ -70,6 +70,10 @@ export const CASCADE_ITEMS = 8
 const CASCADE_CLEAR_MS = 400
 
 let observer: MutationObserver | undefined
+/** A menu gets its final width a moment after it opens (it is placed against its trigger first): the pill follows. */
+const sizes = typeof ResizeObserver === 'undefined'
+  ? undefined
+  : new ResizeObserver(entries => entries.forEach(entry => placePill(entry.target as HTMLElement)))
 const cascadeTimers = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>()
 
 function reducedMotion(): boolean {
@@ -166,8 +170,10 @@ export function enhanceMenu(content: HTMLElement): void {
   }
   host.setAttribute(HOST, '')
   content.setAttribute(MENU, '')
-  if (fresh)
+  if (fresh) {
     cascadeMenu(content)
+    sizes?.observe(content)
+  }
   placePill(content)
 }
 

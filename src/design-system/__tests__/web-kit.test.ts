@@ -18,11 +18,18 @@ interface Recipe {
 const recipeIds = [
   'button',
   'text-field',
+  'number-field',
+  'date-field',
   'textarea',
   'select',
   'checkbox',
   'radio-group',
   'switch',
+  'app-frame',
+  'list-card',
+  'stat',
+  'form-layout',
+  'line-items',
   'card',
   'avatar',
   'separator',
@@ -35,6 +42,7 @@ const recipeIds = [
   'alert',
   'progress',
   'empty-state',
+  'toast',
   'dialog',
 ]
 
@@ -70,7 +78,7 @@ describe('portable AAPM web kit', () => {
       expect(read(`dist/web/${recipe.id}.html`)).toBe(markup)
       expect(page).toContain(markup.trim())
       expect(recipe.guidance.trim()).not.toBe('')
-      expect(recipe.category).toMatch(/^(?:forms|data|navigation|feedback)$/)
+      expect(recipe.category).toMatch(/^(?:application|forms|data|navigation|feedback)$/)
       expect(markup).not.toMatch(/<script\b|\son\w+\s*=/i)
     }
   })
@@ -81,6 +89,6 @@ describe('portable AAPM web kit', () => {
     expect(read('dist/aapm-web.js')).toContain('data-aapm-tabs')
     expect(read('dist/web/index.html')).toContain('<script src="../aapm-web.js" defer></script>')
     const enhanced = (JSON.parse(read('dist/web/recipes.json')) as Recipe[]).filter(recipe => recipe.runtime)
-    expect(enhanced.map(recipe => recipe.id)).toEqual(['tabs', 'dialog'])
+    expect(enhanced.map(recipe => recipe.id)).toEqual(['number-field', 'date-field', 'app-frame', 'form-layout', 'line-items', 'tabs', 'toast', 'dialog'])
   })
 })

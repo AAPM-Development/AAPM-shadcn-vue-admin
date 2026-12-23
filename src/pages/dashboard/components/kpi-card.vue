@@ -5,7 +5,7 @@ import { SegmentedBar, Sparkline, TrendDelta } from '@/components/aapm/charts'
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
 import AnimatedNumber from '@/components/aapm/motion/animated-number.vue'
 import { Card } from '@/components/ui/card'
-import { formatNumber, formatRupiah } from '@/lib/format-id'
+import { formatCompact, formatNumber, formatRupiah } from '@/lib/format-id'
 
 import type { Kpi } from '../data/farm-overview'
 
@@ -37,7 +37,7 @@ function format(key: Kpi['key'], v: number) {
   switch (key) {
     case 'hdp': return formatNumber(v, 1)
     case 'fcr': return formatNumber(v, 2)
-    case 'sales': return formatRupiah(v, { compact: true }).replace('Rp ', '')
+    case 'sales': return formatCompact(v)
     default: return formatNumber(v)
   }
 }
@@ -108,7 +108,7 @@ const trendLabel = computed(() => `Tren ${props.kpi.label}, ${props.kpi.trend.le
           compare
           compare-label="hari sebelumnya"
           :label="trendLabel"
-          :format="(n: number) => (kpi.unit === 'Rp' ? `Rp ${format(kpi.key, n)}` : format(kpi.key, n))"
+          :format="(n: number) => (kpi.unit === 'Rp' ? formatRupiah(n) : format(kpi.key, n))"
           :delta-unit="kpi.unit === '%' ? 'pt' : undefined"
         />
       </div>

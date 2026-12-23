@@ -8,9 +8,9 @@
 
 | Status | B1 | B2 | B3 | B4 | Total |
 |---|---:|---:|---:|---:|---:|
-| Ada | 6 | 25 | 0 | 1 | 32 |
+| Ada | 6 | 26 | 0 | 1 | 33 |
 | Sebagian | 0 | 9 | 6 | 7 | 22 |
-| Belum | 0 | 4 | 19 | 2 | 25 |
+| Belum | 0 | 3 | 19 | 2 | 24 |
 | Milik produk | 0 | 0 | 0 | 4 | 4 |
 | **Total** | 6 | 38 | 25 | 14 | 83 |
 
@@ -24,7 +24,7 @@
 | UI-FND-012 | Sumber warna brand AAPM yang persis | AAPM Ecosystem | Ada | B1 | P0 | `/ui-kit#brand-token` |  |
 | UI-FRM-003 | Select / Combobox / MultiSelect | AAPM Ecosystem | Ada | B1 | P0 | `/ui-kit#pemilih` |  |
 | UI-FRM-005 | Textarea / catatan panjang | AAPM Ecosystem | Ada | B1 | P0 | `/ui-kit#input` |  |
-| UI-DAT-004 | Kartu metrik | AAPM Ecosystem | Sebagian | B2 | P0 | — | KPI card masih di pages/dashboard; perlu dipindah ke components/aapm dan diberi demo /ui-kit. |
+| UI-DAT-004 | Kartu metrik | AAPM Ecosystem | Sebagian | B2 | P0 | — | StatTile ada di paket; kartu KPI bergrafik masih di pages/dashboard dan belum punya demo /ui-kit. |
 | UI-DAT-005 | Klaster / grid KPI | AAPM Ecosystem | Sebagian | B2 | P0 | — | Grid KPI dashboard ada; belum jadi pola reusable dan belum ada demo /ui-kit. |
 | UI-DAT-007 | Ringkasan record / fakta key-value | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#ringkasan` |  |
 | UI-FND-001 | Shell aplikasi adaptif terautentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#shell` |  |
@@ -35,7 +35,7 @@
 | UI-FND-010 | Shell autentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#autentikasi` |  |
 | UI-FND-011 | Densitas dan geometri responsif | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#kepadatan` |  |
 | UI-FRM-001 | Field berlabel dengan error, hint, dan read-only | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#input` | Field berlabel ada; contoh hint, read-only, dan error per field di /ui-kit#input belum. |
-| UI-FRM-002 | Input angka, mata uang, dan persen | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#pemilih` | Input angka bulat ada; input mata uang (Rp) dan persen belum. |
+| UI-FRM-002 | Input angka, mata uang, dan persen | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#pemilih` |  |
 | UI-FRM-004 | Tanggal, rentang tanggal, waktu, tanggal-waktu | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#pemilih` | Tanggal dan rentang ada; input waktu dan tanggal-waktu belum. |
 | PC05 | Kesiapan dan onboarding perusahaan | ERP · platform | Ada | B2 | P1 | `/ui-kit#kesiapan` |  |
 | PC09 | Persetujuan dan delegasi | ERP · platform | Ada | B2 | P1 | `/ui-kit#delegasi` |  |
@@ -55,7 +55,7 @@
 | UI-FND-007 | Overlay profil, tema, dan notifikasi | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#menu-header` |  |
 | UI-FND-013 | Navigasi bawah web yang sadar safe-area | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#navigasi-bawah` |  |
 | UI-FND-014 | Pemilih hierarki / resource scope | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#lingkup` |  |
-| UI-FRM-006 | Form panjang multi-seksi | AAPM Ecosystem | Belum | B2 | P1 | — |  |
+| UI-FRM-006 | Form panjang multi-seksi | AAPM Ecosystem | Sebagian | B2 | P1 | — | Contoh lengkap di /purchases/feed-invoices/add; draft otomatis dan demo /ui-kit belum. |
 | UI-FRM-007 | Form keputusan yang berdampak | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#keputusan` |  |
 | UI-FRM-008 | Ketersediaan aksi baris beserta alasannya | AAPM Ecosystem | Ada | B2 | P1 | `/ui-kit#aksi-beralasan` |  |
 | UI-FRM-009 | Ringkasan rekonsiliasi | AAPM Ecosystem | Sebagian | B2 | P1 | `/ui-kit#jurnal` | Debit = kredit ada; ringkasan rekonsiliasi umum (selisih, penjelasan) belum. |

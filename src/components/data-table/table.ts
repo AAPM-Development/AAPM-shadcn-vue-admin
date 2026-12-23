@@ -114,6 +114,8 @@ export interface DataTableLayout {
   label?: string
   /** Column ids hidden while the table is narrower than 56rem (secondary data such as phone numbers) */
   secondary?: readonly string[]
+  /** Column ids that hold a figure (amount, quantity): heading and cells end at the right, digits under digits */
+  end?: readonly string[]
   /** Column id -> place in the card view. Default: the first data column is the title, the rest are fields */
   card?: Readonly<Record<string, DataTableCardSlot>>
   /** Column id -> label shown next to a field in the card view (defaults to the column id) */

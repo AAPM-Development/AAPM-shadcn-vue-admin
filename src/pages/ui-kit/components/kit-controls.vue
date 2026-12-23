@@ -8,6 +8,7 @@ import { DateFormatter, getLocalTimeZone, today } from '@internationalized/date'
 import type { IconName } from '@/components/aapm/icon/registry'
 
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import { DateInput, NumberInput } from '@/components/aapm/kit'
 import SegmentedControl from '@/components/aapm/segmented-control.vue'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
@@ -72,6 +73,9 @@ const comboHouse = ref<(typeof HOUSES)[number]>()
 const comboHouses = ref<(typeof HOUSES)[number][] | undefined>([HOUSES[2]!])
 const lots = ref(['JG-DEMO-001', 'KL-DEMO-001'])
 const eggCount = ref(120)
+const price = ref<number | null>(1_000_000)
+const moisture = ref<number | null>(14.5)
+const dueDate = ref<string | null>('2026-12-23')
 
 /* ── Ikon beranimasi ──────────────────────────────────────────────────── */
 const ICON_GALLERY: { title: string, items: { name: IconName, label: string }[] }[] = [
@@ -455,6 +459,21 @@ onMounted(() => sliderWrap.value?.querySelectorAll('[role="slider"]').forEach(t 
               </ComboboxViewport>
             </ComboboxList>
           </Combobox>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid content-start gap-1.5 sm:col-span-2">
+            <Label for="kit-price">Harga</Label>
+            <NumberInput id="kit-price" v-model="price" kind="currency" />
+          </div>
+          <div class="grid content-start gap-1.5">
+            <Label for="kit-moisture">Kadar air</Label>
+            <NumberInput id="kit-moisture" v-model="moisture" kind="percent" />
+          </div>
+          <div class="grid content-start gap-1.5">
+            <Label for="kit-due">Jatuh tempo</Label>
+            <DateInput id="kit-due" v-model="dueDate" />
+          </div>
         </div>
 
         <div class="grid gap-1.5">

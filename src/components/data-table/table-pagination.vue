@@ -6,6 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon 
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { PAGE_SIZES } from '@/constants/app'
+import { formatNumber } from '@/lib/format-id'
 
 import type { DataTableInstance } from './table'
 
@@ -19,6 +20,12 @@ const currentPageSize = computed(() => props.table.atoms.pagination.get().pageSi
 const totalPages = computed(() => props.table.getPageCount())
 const canPreviousPage = computed(() => props.table.getCanPreviousPage())
 const canNextPage = computed(() => props.table.getCanNextPage())
+/** "11-20 dari 1.284" */
+const range = computed(() => {
+  const all = props.table.getRowCount()
+  const first = (currentPage.value - 1) * currentPageSize.value + 1
+  return `${formatNumber(first)}-${formatNumber(Math.min(all, first + currentPageSize.value - 1))} dari ${formatNumber(all)}`
+})
 
 function handlePageSizeChange(value: unknown) {
   if (typeof value !== 'string' && typeof value !== 'number')
@@ -31,18 +38,20 @@ function handlePageSizeChange(value: unknown) {
 </script>
 
 <template>
-  <div class="flex items-center justify-between px-2 py-2 bg-background">
-    <div class="flex-1" />
-    <div class="flex items-center space-x-6 lg:space-x-8">
-      <div class="flex items-center space-x-2">
-        <p class="hidden text-sm font-medium line-clamp-1 md:block">
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+    <p class="text-muted-foreground numeric">
+      {{ range }}
+    </p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div class="flex items-center gap-2">
+        <p class="hidden text-muted-foreground @min-[40rem]/list:block">
           Baris per halaman
         </p>
         <Select
           :model-value="`${currentPageSize}`"
           @update:model-value="handlePageSizeChange"
         >
-          <SelectTrigger class="h-8 w-[70px]">
+          <SelectTrigger class="h-8 w-18" aria-label="Baris per halaman">
             <SelectValue :placeholder="`${currentPageSize}`" />
           </SelectTrigger>
           <SelectContent side="top">
@@ -52,10 +61,10 @@ function handlePageSizeChange(value: unknown) {
           </SelectContent>
         </Select>
       </div>
-      <div class="flex w-[100px] items-center justify-center text-sm font-medium">
+      <p class="whitespace-nowrap numeric">
         Halaman {{ currentPage }} dari {{ totalPages }}
-      </div>
-      <div class="flex items-center space-x-2">
+      </p>
+      <div class="flex items-center gap-1.5">
         <Button
           variant="outline"
           class="hidden size-8 p-0 lg:flex"

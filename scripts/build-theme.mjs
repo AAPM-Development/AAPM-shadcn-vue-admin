@@ -431,7 +431,6 @@ export async function buildTheme() {
   const files = {
     'aapm-tokens.css': `${banner('tokens only (CSS custom properties, light + dark)')}${t}`,
     'aapm-web.css': `${banner('framework-free web components (load after aapm-tokens.css)')}${read('packages/aapm-theme/src/web.css')}`,
-    'aapm-web.js': `${banner('optional native tabs and dialog initializer')}${read('packages/aapm-theme/src/web-runtime.js')}`,
     ...buildWebKit(read),
     'aapm-fonts.css': `${banner('the self-hosted Inter Variable and Outfit Variable faces the app loads')}${ui.fonts.css}`,
     'aapm-layout.css': `${banner('layout guards and primitives only (needs aapm-tokens.css)')}${layout}`,

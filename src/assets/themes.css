@@ -1,3 +1,4 @@
+/* `.theme-x .dark`: a dark island inside a light page (the menu) keeps the accent the user chose. */
 /* theme zinc: neutral primary and focus; AAPM charts, canvas and sidebar base stay */
 .theme-zinc {
   --primary: oklch(0.442 0.017 285.786);
@@ -8,7 +9,8 @@
   --sidebar-ring: oklch(0.442 0.017 285.786);
 }
 
-.theme-zinc.dark {
+.theme-zinc.dark,
+.theme-zinc .dark {
   --primary: oklch(0.92 0.004 286.32);
   --primary-foreground: oklch(0.21 0.006 285.885);
   --ring: oklch(0.552 0.016 285.938);
@@ -52,7 +54,8 @@
   --sidebar-ring: oklch(0.795 0.184 86.047);
 }
 
-.theme-yellow.dark {
+.theme-yellow.dark,
+.theme-yellow .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -121,7 +124,8 @@
   --sidebar-ring: oklch(0.637 0.237 25.331);
 }
 
-.theme-red.dark {
+.theme-red.dark,
+.theme-red .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -190,7 +194,8 @@
   --sidebar-ring: oklch(0.645 0.246 16.439);
 }
 
-.theme-rose.dark {
+.theme-rose.dark,
+.theme-rose .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -259,7 +264,8 @@
   --sidebar-ring: oklch(0.705 0.213 47.604);
 }
 
-.theme-orange.dark {
+.theme-orange.dark,
+.theme-orange .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -328,7 +334,8 @@
   --sidebar-ring: oklch(0.723 0.219 149.579);
 }
 
-.theme-green.dark {
+.theme-green.dark,
+.theme-green .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -397,7 +404,8 @@
   --sidebar-ring: oklch(0.623 0.214 259.815);
 }
 
-.theme-blue.dark {
+.theme-blue.dark,
+.theme-blue .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
@@ -466,7 +474,8 @@
   --sidebar-ring: oklch(0.606 0.25 292.717);
 }
 
-.theme-violet.dark {
+.theme-violet.dark,
+.theme-violet .dark {
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);

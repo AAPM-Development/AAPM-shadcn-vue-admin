@@ -1,5 +1,3 @@
-import { MoveHorizontalIcon, UnfoldHorizontalIcon } from '@lucide/vue'
-
 import brandTokens from '@/design-system/brand/aapm-brand.tokens.json'
 
 export const THEMES = ['aapm', 'zinc', 'red', 'rose', 'orange', 'green', 'blue', 'yellow', 'violet'] as const
@@ -7,16 +5,16 @@ export type Theme = typeof THEMES[number]
 
 export const DEFAULT_THEME: Theme = 'aapm'
 
-export const THEME_PRIMARY_COLORS: { theme: Theme, primaryColor: string }[] = [
-  { theme: 'aapm', primaryColor: brandTokens.brand.core.green.$value },
-  { theme: 'zinc', primaryColor: 'oklch(44.2% 0.017 285.786)' },
-  { theme: 'red', primaryColor: 'oklch(57.7% 0.245 27.325)' },
-  { theme: 'rose', primaryColor: 'oklch(0.645 0.246 16.439)' },
-  { theme: 'orange', primaryColor: 'oklch(0.705 0.213 47.604)' },
-  { theme: 'green', primaryColor: 'oklch(0.723 0.219 149.579)' },
-  { theme: 'blue', primaryColor: 'oklch(48.8% 0.243 264.376)' },
-  { theme: 'yellow', primaryColor: 'oklch(68.1% 0.162 75.834)' },
-  { theme: 'violet', primaryColor: 'oklch(0.606 0.25 292.717)' },
+export const THEME_PRIMARY_COLORS: { theme: Theme, label: string, primaryColor: string }[] = [
+  { theme: 'aapm', label: 'Hijau AAPM', primaryColor: brandTokens.brand.core.green.$value },
+  { theme: 'zinc', label: 'Netral', primaryColor: 'oklch(44.2% 0.017 285.786)' },
+  { theme: 'red', label: 'Merah', primaryColor: 'oklch(57.7% 0.245 27.325)' },
+  { theme: 'rose', label: 'Mawar', primaryColor: 'oklch(0.645 0.246 16.439)' },
+  { theme: 'orange', label: 'Jingga', primaryColor: 'oklch(0.705 0.213 47.604)' },
+  { theme: 'green', label: 'Hijau', primaryColor: 'oklch(0.723 0.219 149.579)' },
+  { theme: 'blue', label: 'Biru', primaryColor: 'oklch(48.8% 0.243 264.376)' },
+  { theme: 'yellow', label: 'Kuning', primaryColor: 'oklch(68.1% 0.162 75.834)' },
+  { theme: 'violet', label: 'Ungu', primaryColor: 'oklch(0.606 0.25 292.717)' },
 ] as const
 
 export type Radius = typeof RADIUS[number]
@@ -24,6 +22,6 @@ export const RADIUS = [0, 0.25, 0.5, 0.75, 1] as const
 
 export type ContentLayout = 'full' | 'centered'
 export const CONTENT_LAYOUTS = [
-  { label: 'Full', value: 'full', icon: UnfoldHorizontalIcon },
-  { label: 'Centered', value: 'centered', icon: MoveHorizontalIcon },
+  { label: 'Penuh', value: 'full' },
+  { label: 'Di tengah', value: 'centered' },
 ] as const

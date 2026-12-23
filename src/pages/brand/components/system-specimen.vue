@@ -49,7 +49,7 @@ const TYPE_SCALE = [
   { name: 'Card title', cls: 'text-lg font-semibold tracking-title', spec: '18 / 28 · 600 · −0,015em', sample: 'Stok terhadap kebutuhan minimum' },
   { name: 'Body', cls: 'text-sm', spec: '14 / 20 · 400', sample: 'Periksa ventilasi dan catatan nekropsi sebelum shift sore.' },
   { name: 'Caption', cls: 'text-xs text-muted-foreground', spec: '12 / 16 · 400', sample: 'Diperbarui 05/11/2026 06.00 WIB' },
-  { name: 'Overline', cls: 'eyebrow text-muted-foreground', spec: '11 / 16 · 600 · +0,14em', sample: 'Antrean tindakan' },
+  { name: 'Overline', cls: 'eyebrow text-muted-foreground', spec: '12 / 16 · 500', sample: 'Antrean tindakan' },
   { name: 'Mono', cls: 'font-mono text-xs', spec: 'ui-monospace 12', sample: 'SO-DEMO-001' },
 ]
 

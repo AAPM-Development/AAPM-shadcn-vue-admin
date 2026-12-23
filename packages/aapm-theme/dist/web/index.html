@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AAPM UI Kit — Web</title>
+    <title>AAPM UI Kit: Web</title>
     <link rel="stylesheet" href="../aapm-tokens.css" />
     <link rel="stylesheet" href="../aapm-web.css" />
     <link rel="stylesheet" href="./catalog.css" />
@@ -28,9 +28,9 @@
     <main class="kit-width">
       <section class="kit-intro" aria-labelledby="lintas-stack">
         <span class="kit-kicker"
-          >WEB KIT ·
-          20
-          KOMPONEN</span
+          >Web Kit,
+          28
+          komponen</span
         >
         <h1 id="lintas-stack">Mulai dengan HTML.<br />Bawa ke stack Anda.</h1>
         <p>
@@ -41,10 +41,10 @@
       </section>
       <section class="kit-setup" aria-labelledby="pasang">
         <div>
-          <span class="kit-kicker">01 / PASANG</span>
+          <span class="kit-kicker">1. Pasang</span>
           <h2 id="pasang">Dua CSS, satu JS opsional</h2>
           <p class="kit-note">
-            Salin aset ke folder publik dan sesuaikan jalur. Hanya Tabs dan Dialog yang membutuhkan script.
+            Salin aset ke folder publik dan sesuaikan jalur. Script hanya diperlukan oleh komponen bertanda HTML + JS.
           </p>
         </div>
         <pre
@@ -56,10 +56,11 @@
 &lt;script src="/aapm/aapm-web.js" defer&gt;&lt;/script&gt;</code></pre>
       </section>
       <section aria-labelledby="komponen">
-        <span class="kit-kicker">02 / PILIH DAN SALIN</span>
+        <span class="kit-kicker">2. Pilih dan salin</span>
         <h2 id="komponen" tabindex="-1">Komponen web</h2>
         <nav class="aapm-web-actions kit-groups" aria-label="Kategori komponen">
-          <a class="aapm-web-button" data-variant="outline" href="#group-forms" data-group-link>Aksi dan formulir</a>
+          <a class="aapm-web-button" data-variant="outline" href="#group-application" data-group-link>Kerangka dan pola aplikasi</a>
+        <a class="aapm-web-button" data-variant="outline" href="#group-forms" data-group-link>Aksi dan formulir</a>
         <a class="aapm-web-button" data-variant="outline" href="#group-data" data-group-link>Konten dan data</a>
         <a class="aapm-web-button" data-variant="outline" href="#group-navigation" data-group-link>Navigasi</a>
         <a class="aapm-web-button" data-variant="outline" href="#group-feedback" data-group-link>Status dan overlay</a>
@@ -74,14 +75,684 @@
             autocomplete="off"
           />
           <p class="kit-note" role="status" data-search-result>
-            20
+            28
             komponen
           </p>
         </div>
         <p class="kit-note kit-no-results" data-no-results hidden>
           Tidak ada hasil. Coba kata lain atau hapus pencarian.
         </p>
-        <section data-recipe-group aria-labelledby="group-forms">
+        <section data-recipe-group aria-labelledby="group-application">
+    <h3 class="kit-group-title" id="group-application">Kerangka dan pola aplikasi</h3>
+    <div class="kit-grid"><article id="web-app-frame" class="kit-card" data-wide data-recipe="app-frame App frame Kerangka aplikasi: menu bertingkat yang bisa diciutkan menjadi ikon, header yang menempel, dan isi halaman. Kerangka dan pola aplikasi" aria-labelledby="title-app-frame">
+  <div class="kit-card-title">
+    <h3 id="title-app-frame" translate="no">App frame</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Kerangka aplikasi: menu bertingkat yang bisa diciutkan menjadi ikon, header yang menempel, dan isi halaman.</p>
+  <div class="kit-demo">
+<div class="aapm-web-app" data-aapm-app>
+  <aside class="aapm-web-sidebar" data-theme="dark">
+    <div class="aapm-web-brand">
+      <a href="#ringkasan">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2c4 0 7 6 7 11a7 7 0 0 1-14 0C5 8 8 2 12 2Z" />
+        </svg>
+        <span>AAPM</span>
+      </a>
+      <button type="button" class="aapm-web-icon-button" data-aapm-menu aria-label="Buka atau tutup menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="2" />
+          <path d="M9 3v18" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Menu utama">
+      <p class="aapm-web-nav-label">Operasional</p>
+      <ul class="aapm-web-nav">
+        <li>
+          <a href="#ringkasan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+            </svg>
+            <span>Ringkasan</span>
+          </a>
+        </li>
+        <li>
+          <button type="button" data-aapm-nav-group>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 4h2l2.5 11h10L20 7H6" />
+              <circle cx="9" cy="19" r="1" />
+              <circle cx="16" cy="19" r="1" />
+            </svg>
+            <span>Pembelian</span>
+          </button>
+          <ul>
+            <li>
+              <button type="button" data-aapm-nav-group><span>Faktur pakan</span></button>
+              <ul>
+                <li><a href="#faktur" aria-current="page">Daftar</a></li>
+                <li><a href="#faktur-tambah">Tambah</a></li>
+              </ul>
+            </li>
+            <li><a href="#pembayaran">Pembayaran</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+  <header class="aapm-web-header">
+    <button type="button" class="aapm-web-icon-button" data-aapm-menu aria-label="Buka atau tutup menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+    <span>Pembelian / Faktur pakan</span>
+  </header>
+  <main class="aapm-web-main">
+    <h2 class="aapm-web-title">Faktur pakan</h2>
+    <p>Isi halaman.</p>
+  </main>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Beri data-focus pada halaman tambah atau ubah agar menunya langsung menciut. Pilihan pengguna tersimpan di cookie aapm_menu; server boleh mencetak data-collapsed bila nilainya collapsed supaya halaman tidak bergeser saat dimuat. Tanpa JS seluruh menu tetap terbuka.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML App frame">Salin HTML</button>
+      <a href="app-frame.html" download class="kit-link" aria-label="Unduh HTML App frame">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML App frame" translate="no"><code>&lt;div class=&quot;aapm-web-app&quot; data-aapm-app&gt;
+  &lt;aside class=&quot;aapm-web-sidebar&quot; data-theme=&quot;dark&quot;&gt;
+    &lt;div class=&quot;aapm-web-brand&quot;&gt;
+      &lt;a href=&quot;#ringkasan&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M12 2c4 0 7 6 7 11a7 7 0 0 1-14 0C5 8 8 2 12 2Z&quot; /&gt;
+        &lt;/svg&gt;
+        &lt;span&gt;AAPM&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button type=&quot;button&quot; class=&quot;aapm-web-icon-button&quot; data-aapm-menu aria-label=&quot;Buka atau tutup menu&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;rect width=&quot;18&quot; height=&quot;18&quot; x=&quot;3&quot; y=&quot;3&quot; rx=&quot;2&quot; /&gt;
+          &lt;path d=&quot;M9 3v18&quot; /&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;nav aria-label=&quot;Menu utama&quot;&gt;
+      &lt;p class=&quot;aapm-web-nav-label&quot;&gt;Operasional&lt;/p&gt;
+      &lt;ul class=&quot;aapm-web-nav&quot;&gt;
+        &lt;li&gt;
+          &lt;a href=&quot;#ringkasan&quot;&gt;
+            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;path d=&quot;M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z&quot; /&gt;
+            &lt;/svg&gt;
+            &lt;span&gt;Ringkasan&lt;/span&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;button type=&quot;button&quot; data-aapm-nav-group&gt;
+            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;path d=&quot;M3 4h2l2.5 11h10L20 7H6&quot; /&gt;
+              &lt;circle cx=&quot;9&quot; cy=&quot;19&quot; r=&quot;1&quot; /&gt;
+              &lt;circle cx=&quot;16&quot; cy=&quot;19&quot; r=&quot;1&quot; /&gt;
+            &lt;/svg&gt;
+            &lt;span&gt;Pembelian&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;ul&gt;
+            &lt;li&gt;
+              &lt;button type=&quot;button&quot; data-aapm-nav-group&gt;&lt;span&gt;Faktur pakan&lt;/span&gt;&lt;/button&gt;
+              &lt;ul&gt;
+                &lt;li&gt;&lt;a href=&quot;#faktur&quot; aria-current=&quot;page&quot;&gt;Daftar&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#faktur-tambah&quot;&gt;Tambah&lt;/a&gt;&lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#pembayaran&quot;&gt;Pembayaran&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/aside&gt;
+  &lt;header class=&quot;aapm-web-header&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;aapm-web-icon-button&quot; data-aapm-menu aria-label=&quot;Buka atau tutup menu&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;path d=&quot;M4 7h16M4 12h16M4 17h16&quot; /&gt;
+      &lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;span&gt;Pembelian / Faktur pakan&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;main class=&quot;aapm-web-main&quot;&gt;
+    &lt;h2 class=&quot;aapm-web-title&quot;&gt;Faktur pakan&lt;/h2&gt;
+    &lt;p&gt;Isi halaman.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-list-card" class="kit-card" data-wide data-recipe="list-card List card Satu kartu untuk satu daftar: judul dan alat di atas, tabel di tengah, halaman di bawah. Kerangka dan pola aplikasi" aria-labelledby="title-list-card">
+  <div class="kit-card-title">
+    <h3 id="title-list-card" translate="no">List card</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Satu kartu untuk satu daftar: judul dan alat di atas, tabel di tengah, halaman di bawah.</p>
+  <div class="kit-demo">
+<section class="aapm-web-card" aria-labelledby="aapm-example-list">
+  <header class="aapm-web-list-head">
+    <h3 class="aapm-web-card-title" id="aapm-example-list">Daftar faktur</h3>
+    <input class="aapm-web-input" type="search" name="q" aria-label="Cari faktur" placeholder="Cari faktur" />
+    <a class="aapm-web-button" href="#faktur-tambah">Tambah</a>
+  </header>
+  <div class="aapm-web-table-scroll" role="region" aria-label="Tabel faktur, dapat digulir" tabindex="0">
+    <table class="aapm-web-table">
+      <thead>
+        <tr>
+          <th scope="col">Nomor</th>
+          <th scope="col">Pemasok</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="aapm-web-number">Nilai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">FP-0048</th>
+          <td>PT Pakan Nusantara</td>
+          <td><span class="aapm-web-badge" data-tone="warning">Belum lunas</span></td>
+          <td class="aapm-web-number">Rp&nbsp;184.500.000,00</td>
+        </tr>
+        <tr>
+          <th scope="row">FP-0047</th>
+          <td>CV Jagung Limapuluh Kota</td>
+          <td><span class="aapm-web-badge" data-tone="success">Lunas</span></td>
+          <td class="aapm-web-number">Rp&nbsp;1.250.000.000,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="aapm-web-list-foot">
+    <p>1-2 dari 12</p>
+    <a href="#halaman-2">Halaman berikutnya</a>
+  </footer>
+</section>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Letakkan Tambah paling akhir. Beri label pada pencarian, dan biarkan tabel bergulir di dalam bingkainya sendiri.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML List card">Salin HTML</button>
+      <a href="list-card.html" download class="kit-link" aria-label="Unduh HTML List card">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML List card" translate="no"><code>&lt;section class=&quot;aapm-web-card&quot; aria-labelledby=&quot;aapm-example-list&quot;&gt;
+  &lt;header class=&quot;aapm-web-list-head&quot;&gt;
+    &lt;h3 class=&quot;aapm-web-card-title&quot; id=&quot;aapm-example-list&quot;&gt;Daftar faktur&lt;/h3&gt;
+    &lt;input class=&quot;aapm-web-input&quot; type=&quot;search&quot; name=&quot;q&quot; aria-label=&quot;Cari faktur&quot; placeholder=&quot;Cari faktur&quot; /&gt;
+    &lt;a class=&quot;aapm-web-button&quot; href=&quot;#faktur-tambah&quot;&gt;Tambah&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;aapm-web-table-scroll&quot; role=&quot;region&quot; aria-label=&quot;Tabel faktur, dapat digulir&quot; tabindex=&quot;0&quot;&gt;
+    &lt;table class=&quot;aapm-web-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Nomor&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Pemasok&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; class=&quot;aapm-web-number&quot;&gt;Nilai&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;FP-0048&lt;/th&gt;
+          &lt;td&gt;PT Pakan Nusantara&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;warning&quot;&gt;Belum lunas&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;aapm-web-number&quot;&gt;Rp&amp;nbsp;184.500.000,00&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;FP-0047&lt;/th&gt;
+          &lt;td&gt;CV Jagung Limapuluh Kota&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;aapm-web-badge&quot; data-tone=&quot;success&quot;&gt;Lunas&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;aapm-web-number&quot;&gt;Rp&amp;nbsp;1.250.000.000,00&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;footer class=&quot;aapm-web-list-foot&quot;&gt;
+    &lt;p&gt;1-2 dari 12&lt;/p&gt;
+    &lt;a href=&quot;#halaman-2&quot;&gt;Halaman berikutnya&lt;/a&gt;
+  &lt;/footer&gt;
+&lt;/section&gt;</code></pre>
+  </details>
+</article>
+<article id="web-stat" class="kit-card" data-wide data-recipe="stat Stat Angka penting yang mengecil mengikuti kotaknya dan tidak pernah terpotong. Kerangka dan pola aplikasi" aria-labelledby="title-stat">
+  <div class="kit-card-title">
+    <h3 id="title-stat" translate="no">Stat</h3>
+    <span class="kit-meta">HTML/CSS</span>
+  </div>
+  <p class="kit-note">Angka penting yang mengecil mengikuti kotaknya dan tidak pernah terpotong.</p>
+  <div class="kit-demo">
+<div class="aapm-web-stats">
+  <div class="aapm-web-stat">
+    <p>Total faktur</p>
+    <strong>Rp&nbsp;12.594.727.350,49</strong>
+    <p>12 faktur</p>
+  </div>
+  <div class="aapm-web-stat">
+    <p>Lewat tempo</p>
+    <strong>Rp&nbsp;21.390.000,00</strong>
+    <p>2 faktur</p>
+  </div>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Tulis angka lengkap dengan desimalnya dan pakai &amp;nbsp; setelah Rp. Susunan kolomnya menyesuaikan ruang yang ada.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Stat">Salin HTML</button>
+      <a href="stat.html" download class="kit-link" aria-label="Unduh HTML Stat">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Stat" translate="no"><code>&lt;div class=&quot;aapm-web-stats&quot;&gt;
+  &lt;div class=&quot;aapm-web-stat&quot;&gt;
+    &lt;p&gt;Total faktur&lt;/p&gt;
+    &lt;strong&gt;Rp&amp;nbsp;12.594.727.350,49&lt;/strong&gt;
+    &lt;p&gt;12 faktur&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;aapm-web-stat&quot;&gt;
+    &lt;p&gt;Lewat tempo&lt;/p&gt;
+    &lt;strong&gt;Rp&amp;nbsp;21.390.000,00&lt;/strong&gt;
+    &lt;p&gt;2 faktur&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-form-layout" class="kit-card" data-wide data-recipe="form-layout Form layout Empat kolom di layar lebar, dua di kartu sempit, satu di ponsel, dengan nama field sebaris. Kerangka dan pola aplikasi" aria-labelledby="title-form-layout">
+  <div class="kit-card-title">
+    <h3 id="title-form-layout" translate="no">Form layout</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Empat kolom di layar lebar, dua di kartu sempit, satu di ponsel, dengan nama field sebaris.</p>
+  <div class="kit-demo">
+<form class="aapm-web-card aapm-web-form" action="#simpan" method="post">
+  <h3 class="aapm-web-card-title">Uang muka</h3>
+  <div class="aapm-web-form-grid">
+    <div class="aapm-web-field">
+      <label class="aapm-web-label" for="aapm-example-supplier">Pemasok</label>
+      <input
+        class="aapm-web-input"
+        id="aapm-example-supplier"
+        name="supplier"
+        autocomplete="off"
+        required
+        aria-invalid="true"
+        aria-describedby="aapm-example-supplier-error"
+      />
+      <p class="aapm-web-error" id="aapm-example-supplier-error">Isi nama pemasok.</p>
+    </div>
+    <div class="aapm-web-field" data-span="short">
+      <label class="aapm-web-label" for="aapm-example-paid-on">Tanggal</label>
+      <input
+        class="aapm-web-input"
+        id="aapm-example-paid-on"
+        name="paid_on"
+        type="date"
+        value="2026-12-23"
+        data-aapm-date
+      />
+    </div>
+    <div class="aapm-web-field" data-span="short">
+      <label class="aapm-web-label" for="aapm-example-advance">Nominal</label>
+      <span class="aapm-web-affix" data-before="Rp">
+        <input
+          class="aapm-web-input"
+          id="aapm-example-advance"
+          name="amount"
+          value="1500000"
+          data-aapm-number="currency"
+        />
+      </span>
+    </div>
+    <div class="aapm-web-field" data-span="full">
+      <label class="aapm-web-label" for="aapm-example-remark">Catatan</label>
+      <textarea class="aapm-web-input" id="aapm-example-remark" name="note" rows="2"></textarea>
+    </div>
+  </div>
+  <div class="aapm-web-form-actions">
+    <a class="aapm-web-button" data-variant="outline" href="#batal">Batal</a>
+    <button class="aapm-web-button" type="submit">Simpan</button>
+  </div>
+</form>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Pakai data-span=&quot;short&quot; untuk tanggal dan nominal, data-span=&quot;full&quot; untuk catatan. Formulir mengukur lebarnya sendiri sehingga aturannya sama di halaman maupun dialog.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Form layout">Salin HTML</button>
+      <a href="form-layout.html" download class="kit-link" aria-label="Unduh HTML Form layout">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Form layout" translate="no"><code>&lt;form class=&quot;aapm-web-card aapm-web-form&quot; action=&quot;#simpan&quot; method=&quot;post&quot;&gt;
+  &lt;h3 class=&quot;aapm-web-card-title&quot;&gt;Uang muka&lt;/h3&gt;
+  &lt;div class=&quot;aapm-web-form-grid&quot;&gt;
+    &lt;div class=&quot;aapm-web-field&quot;&gt;
+      &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-supplier&quot;&gt;Pemasok&lt;/label&gt;
+      &lt;input
+        class=&quot;aapm-web-input&quot;
+        id=&quot;aapm-example-supplier&quot;
+        name=&quot;supplier&quot;
+        autocomplete=&quot;off&quot;
+        required
+        aria-invalid=&quot;true&quot;
+        aria-describedby=&quot;aapm-example-supplier-error&quot;
+      /&gt;
+      &lt;p class=&quot;aapm-web-error&quot; id=&quot;aapm-example-supplier-error&quot;&gt;Isi nama pemasok.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;aapm-web-field&quot; data-span=&quot;short&quot;&gt;
+      &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-paid-on&quot;&gt;Tanggal&lt;/label&gt;
+      &lt;input
+        class=&quot;aapm-web-input&quot;
+        id=&quot;aapm-example-paid-on&quot;
+        name=&quot;paid_on&quot;
+        type=&quot;date&quot;
+        value=&quot;2026-12-23&quot;
+        data-aapm-date
+      /&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;aapm-web-field&quot; data-span=&quot;short&quot;&gt;
+      &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-advance&quot;&gt;Nominal&lt;/label&gt;
+      &lt;span class=&quot;aapm-web-affix&quot; data-before=&quot;Rp&quot;&gt;
+        &lt;input
+          class=&quot;aapm-web-input&quot;
+          id=&quot;aapm-example-advance&quot;
+          name=&quot;amount&quot;
+          value=&quot;1500000&quot;
+          data-aapm-number=&quot;currency&quot;
+        /&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;aapm-web-field&quot; data-span=&quot;full&quot;&gt;
+      &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-remark&quot;&gt;Catatan&lt;/label&gt;
+      &lt;textarea class=&quot;aapm-web-input&quot; id=&quot;aapm-example-remark&quot; name=&quot;note&quot; rows=&quot;2&quot;&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;aapm-web-form-actions&quot;&gt;
+    &lt;a class=&quot;aapm-web-button&quot; data-variant=&quot;outline&quot; href=&quot;#batal&quot;&gt;Batal&lt;/a&gt;
+    &lt;button class=&quot;aapm-web-button&quot; type=&quot;submit&quot;&gt;Simpan&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+  </details>
+</article>
+<article id="web-line-items" class="kit-card" data-wide data-recipe="line-items Line items Baris dokumen yang bisa ditambah dan dihapus; di ruang sempit setiap baris menjadi susunan field. Kerangka dan pola aplikasi" aria-labelledby="title-line-items">
+  <div class="kit-card-title">
+    <h3 id="title-line-items" translate="no">Line items</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Baris dokumen yang bisa ditambah dan dihapus; di ruang sempit setiap baris menjadi susunan field.</p>
+  <div class="kit-demo">
+<form action="#simpan" method="post">
+  <div class="aapm-web-lines" data-aapm-lines>
+    <table aria-label="Rincian pembelian">
+      <thead>
+        <tr>
+          <th scope="col">Barang</th>
+          <th scope="col" data-kind="quantity">Jumlah</th>
+          <th scope="col" data-kind="amount">Harga</th>
+          <th scope="col" data-kind="action">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Barang">
+            <input
+              class="aapm-web-input"
+              name="lines[0][item]"
+              value="Jagung giling"
+              aria-label="Barang"
+              autocomplete="off"
+            />
+          </td>
+          <td data-label="Jumlah">
+            <input
+              class="aapm-web-input"
+              name="lines[0][quantity]"
+              value="1250.5"
+              data-aapm-number="quantity"
+              aria-label="Jumlah"
+            />
+          </td>
+          <td data-label="Harga">
+            <input
+              class="aapm-web-input"
+              name="lines[0][price]"
+              value="8640"
+              data-aapm-number="currency"
+              aria-label="Harga"
+            />
+          </td>
+          <td>
+            <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td data-label="Barang">
+            <input
+              class="aapm-web-input"
+              name="lines[1][item]"
+              value="Bekatul halus"
+              aria-label="Barang"
+              autocomplete="off"
+            />
+          </td>
+          <td data-label="Jumlah">
+            <input
+              class="aapm-web-input"
+              name="lines[1][quantity]"
+              value="800"
+              data-aapm-number="quantity"
+              aria-label="Jumlah"
+            />
+          </td>
+          <td data-label="Harga">
+            <input
+              class="aapm-web-input"
+              name="lines[1][price]"
+              value="4200"
+              data-aapm-number="currency"
+              aria-label="Harga"
+            />
+          </td>
+          <td>
+            <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">
+            <button type="button" class="aapm-web-button" data-aapm-add-line>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Tambah baris
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row" colspan="2">Total</th>
+          <td class="aapm-web-number">Rp&nbsp;14.164.320,00</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    <template data-aapm-line>
+      <tr>
+        <td data-label="Barang">
+          <input class="aapm-web-input" name="lines[__index__][item]" aria-label="Barang" autocomplete="off" />
+        </td>
+        <td data-label="Jumlah">
+          <input
+            class="aapm-web-input"
+            name="lines[__index__][quantity]"
+            data-aapm-number="quantity"
+            aria-label="Jumlah"
+          />
+        </td>
+        <td data-label="Harga">
+          <input class="aapm-web-input" name="lines[__index__][price]" data-aapm-number="currency" aria-label="Harga" />
+        </td>
+        <td>
+          <button type="button" class="aapm-web-icon-button" data-aapm-remove-line aria-label="Hapus baris">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+            </svg>
+          </button>
+        </td>
+      </tr>
+    </template>
+  </div>
+</form>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Tulis baris baru di template data-aapm-line dan pakai __index__ pada name. Dengarkan aapm-change untuk menghitung ulang jumlah. Isi data-aapm-least bila boleh kosong atau perlu lebih dari satu baris.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Line items">Salin HTML</button>
+      <a href="line-items.html" download class="kit-link" aria-label="Unduh HTML Line items">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Line items" translate="no"><code>&lt;form action=&quot;#simpan&quot; method=&quot;post&quot;&gt;
+  &lt;div class=&quot;aapm-web-lines&quot; data-aapm-lines&gt;
+    &lt;table aria-label=&quot;Rincian pembelian&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Barang&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; data-kind=&quot;quantity&quot;&gt;Jumlah&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; data-kind=&quot;amount&quot;&gt;Harga&lt;/th&gt;
+          &lt;th scope=&quot;col&quot; data-kind=&quot;action&quot;&gt;Aksi&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td data-label=&quot;Barang&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[0][item]&quot;
+              value=&quot;Jagung giling&quot;
+              aria-label=&quot;Barang&quot;
+              autocomplete=&quot;off&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td data-label=&quot;Jumlah&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[0][quantity]&quot;
+              value=&quot;1250.5&quot;
+              data-aapm-number=&quot;quantity&quot;
+              aria-label=&quot;Jumlah&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td data-label=&quot;Harga&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[0][price]&quot;
+              value=&quot;8640&quot;
+              data-aapm-number=&quot;currency&quot;
+              aria-label=&quot;Harga&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;button type=&quot;button&quot; class=&quot;aapm-web-icon-button&quot; data-aapm-remove-line aria-label=&quot;Hapus baris&quot;&gt;
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;path d=&quot;M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13&quot; /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td data-label=&quot;Barang&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[1][item]&quot;
+              value=&quot;Bekatul halus&quot;
+              aria-label=&quot;Barang&quot;
+              autocomplete=&quot;off&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td data-label=&quot;Jumlah&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[1][quantity]&quot;
+              value=&quot;800&quot;
+              data-aapm-number=&quot;quantity&quot;
+              aria-label=&quot;Jumlah&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td data-label=&quot;Harga&quot;&gt;
+            &lt;input
+              class=&quot;aapm-web-input&quot;
+              name=&quot;lines[1][price]&quot;
+              value=&quot;4200&quot;
+              data-aapm-number=&quot;currency&quot;
+              aria-label=&quot;Harga&quot;
+            /&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;button type=&quot;button&quot; class=&quot;aapm-web-icon-button&quot; data-aapm-remove-line aria-label=&quot;Hapus baris&quot;&gt;
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;path d=&quot;M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13&quot; /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+      &lt;tfoot&gt;
+        &lt;tr&gt;
+          &lt;td colspan=&quot;4&quot;&gt;
+            &lt;button type=&quot;button&quot; class=&quot;aapm-web-button&quot; data-aapm-add-line&gt;
+              &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+                &lt;path d=&quot;M12 5v14M5 12h14&quot; /&gt;
+              &lt;/svg&gt;
+              Tambah baris
+            &lt;/button&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot; colspan=&quot;2&quot;&gt;Total&lt;/th&gt;
+          &lt;td class=&quot;aapm-web-number&quot;&gt;Rp&amp;nbsp;14.164.320,00&lt;/td&gt;
+          &lt;td&gt;&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tfoot&gt;
+    &lt;/table&gt;
+    &lt;template data-aapm-line&gt;
+      &lt;tr&gt;
+        &lt;td data-label=&quot;Barang&quot;&gt;
+          &lt;input class=&quot;aapm-web-input&quot; name=&quot;lines[__index__][item]&quot; aria-label=&quot;Barang&quot; autocomplete=&quot;off&quot; /&gt;
+        &lt;/td&gt;
+        &lt;td data-label=&quot;Jumlah&quot;&gt;
+          &lt;input
+            class=&quot;aapm-web-input&quot;
+            name=&quot;lines[__index__][quantity]&quot;
+            data-aapm-number=&quot;quantity&quot;
+            aria-label=&quot;Jumlah&quot;
+          /&gt;
+        &lt;/td&gt;
+        &lt;td data-label=&quot;Harga&quot;&gt;
+          &lt;input class=&quot;aapm-web-input&quot; name=&quot;lines[__index__][price]&quot; data-aapm-number=&quot;currency&quot; aria-label=&quot;Harga&quot; /&gt;
+        &lt;/td&gt;
+        &lt;td&gt;
+          &lt;button type=&quot;button&quot; class=&quot;aapm-web-icon-button&quot; data-aapm-remove-line aria-label=&quot;Hapus baris&quot;&gt;
+            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;path d=&quot;M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13&quot; /&gt;
+            &lt;/svg&gt;
+          &lt;/button&gt;
+        &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/template&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+  </details>
+</article></div>
+  </section>
+<section data-recipe-group aria-labelledby="group-forms">
     <h3 class="kit-group-title" id="group-forms">Aksi dan formulir</h3>
     <div class="kit-grid"><article id="web-button" class="kit-card" data-recipe="button Button Tiga pilihan untuk aksi utama, sekunder, dan destruktif; contoh juga menunjukkan keadaan nonaktif. Aksi dan formulir" aria-labelledby="title-button">
   <div class="kit-card-title">
@@ -158,6 +829,126 @@
   /&gt;
   &lt;p class=&quot;aapm-web-hint&quot; id=&quot;aapm-example-email-hint&quot;&gt;Gunakan alamat email perusahaan.&lt;/p&gt;
   &lt;p class=&quot;aapm-web-error&quot; id=&quot;aapm-example-email-error&quot;&gt;Alamat belum lengkap. Tambahkan domain email.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-number-field" class="kit-card" data-recipe="number-field Number field Uang dan jumlah dengan titik ribuan dan koma desimal; formulir tetap mengirim angka baku. Aksi dan formulir" aria-labelledby="title-number-field">
+  <div class="kit-card-title">
+    <h3 id="title-number-field" translate="no">Number field</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Uang dan jumlah dengan titik ribuan dan koma desimal; formulir tetap mengirim angka baku.</p>
+  <div class="kit-demo">
+<div class="aapm-web-flow">
+  <div class="aapm-web-field">
+    <label class="aapm-web-label" for="aapm-example-amount">Nominal</label>
+    <span class="aapm-web-affix" data-before="Rp">
+      <input
+        class="aapm-web-input"
+        id="aapm-example-amount"
+        name="amount"
+        value="1000000"
+        data-aapm-number="currency"
+        aria-describedby="aapm-example-amount-hint"
+      />
+    </span>
+    <p class="aapm-web-hint" id="aapm-example-amount-hint">Tampil 1.000.000,00 dan terkirim 1000000.</p>
+  </div>
+  <div class="aapm-web-field">
+    <label class="aapm-web-label" for="aapm-example-weight">Berat</label>
+    <span class="aapm-web-affix" data-after="kg">
+      <input
+        class="aapm-web-input"
+        id="aapm-example-weight"
+        name="weight"
+        value="1250.5"
+        data-aapm-number="quantity"
+        data-aapm-digits="3"
+      />
+    </span>
+  </div>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Tulis value sebagai angka baku dan pilih currency, quantity, percent, atau integer. Nilai baku ada di detail.value pada event aapm-change. Setelah mengubah value dari kode, kirim event change. Tanpa JS field menerima angka baku.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Number field">Salin HTML</button>
+      <a href="number-field.html" download class="kit-link" aria-label="Unduh HTML Number field">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Number field" translate="no"><code>&lt;div class=&quot;aapm-web-flow&quot;&gt;
+  &lt;div class=&quot;aapm-web-field&quot;&gt;
+    &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-amount&quot;&gt;Nominal&lt;/label&gt;
+    &lt;span class=&quot;aapm-web-affix&quot; data-before=&quot;Rp&quot;&gt;
+      &lt;input
+        class=&quot;aapm-web-input&quot;
+        id=&quot;aapm-example-amount&quot;
+        name=&quot;amount&quot;
+        value=&quot;1000000&quot;
+        data-aapm-number=&quot;currency&quot;
+        aria-describedby=&quot;aapm-example-amount-hint&quot;
+      /&gt;
+    &lt;/span&gt;
+    &lt;p class=&quot;aapm-web-hint&quot; id=&quot;aapm-example-amount-hint&quot;&gt;Tampil 1.000.000,00 dan terkirim 1000000.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;aapm-web-field&quot;&gt;
+    &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-weight&quot;&gt;Berat&lt;/label&gt;
+    &lt;span class=&quot;aapm-web-affix&quot; data-after=&quot;kg&quot;&gt;
+      &lt;input
+        class=&quot;aapm-web-input&quot;
+        id=&quot;aapm-example-weight&quot;
+        name=&quot;weight&quot;
+        value=&quot;1250.5&quot;
+        data-aapm-number=&quot;quantity&quot;
+        data-aapm-digits=&quot;3&quot;
+      /&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-date-field" class="kit-card" data-recipe="date-field Date field Tanggal yang diketik hari lebih dulu, atau dipilih dari kalender perangkat. Aksi dan formulir" aria-labelledby="title-date-field">
+  <div class="kit-card-title">
+    <h3 id="title-date-field" translate="no">Date field</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Tanggal yang diketik hari lebih dulu, atau dipilih dari kalender perangkat.</p>
+  <div class="kit-demo">
+<div class="aapm-web-field">
+  <label class="aapm-web-label" for="aapm-example-date">Tanggal faktur</label>
+  <input
+    class="aapm-web-input"
+    id="aapm-example-date"
+    name="invoice_date"
+    type="date"
+    value="2026-12-23"
+    min="2026-01-01"
+    data-aapm-date
+    aria-describedby="aapm-example-date-hint"
+  />
+  <p class="aapm-web-hint" id="aapm-example-date-hint">Ketik 23/12/2026 atau pilih dari kalender.</p>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Mulai dari input type=&quot;date&quot; biasa: min, max, dan required tetap berlaku dan formulir mengirim 2026-12-23. Tanpa JS field tanggal browser yang dipakai.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Date field">Salin HTML</button>
+      <a href="date-field.html" download class="kit-link" aria-label="Unduh HTML Date field">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Date field" translate="no"><code>&lt;div class=&quot;aapm-web-field&quot;&gt;
+  &lt;label class=&quot;aapm-web-label&quot; for=&quot;aapm-example-date&quot;&gt;Tanggal faktur&lt;/label&gt;
+  &lt;input
+    class=&quot;aapm-web-input&quot;
+    id=&quot;aapm-example-date&quot;
+    name=&quot;invoice_date&quot;
+    type=&quot;date&quot;
+    value=&quot;2026-12-23&quot;
+    min=&quot;2026-01-01&quot;
+    data-aapm-date
+    aria-describedby=&quot;aapm-example-date-hint&quot;
+  /&gt;
+  &lt;p class=&quot;aapm-web-hint&quot; id=&quot;aapm-example-date-hint&quot;&gt;Ketik 23/12/2026 atau pilih dari kalender.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
   </details>
 </article>
@@ -756,6 +1547,65 @@
   &lt;div class=&quot;aapm-web-actions&quot;&gt;
     &lt;a class=&quot;aapm-web-button&quot; href=&quot;#web-text-field&quot;&gt;Lihat contoh formulir&lt;/a&gt;
   &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </details>
+</article>
+<article id="web-toast" class="kit-card" data-recipe="toast Toast Pesan singkat yang bertumpuk di kanan bawah, dengan penanda Memuat data selalu paling bawah. Status dan overlay" aria-labelledby="title-toast">
+  <div class="kit-card-title">
+    <h3 id="title-toast" translate="no">Toast</h3>
+    <span class="kit-meta">HTML + JS</span>
+  </div>
+  <p class="kit-note">Pesan singkat yang bertumpuk di kanan bawah, dengan penanda Memuat data selalu paling bawah.</p>
+  <div class="kit-demo">
+<div class="aapm-web-actions">
+  <button
+    type="button"
+    class="aapm-web-button"
+    data-aapm-notify="success"
+    data-title="Faktur tersimpan"
+    data-text="FP-0048, Rp 184.500.000,00"
+  >
+    Pesan berhasil
+  </button>
+  <button
+    type="button"
+    class="aapm-web-button"
+    data-variant="outline"
+    data-aapm-notify="danger"
+    data-title="Stok tidak cukup"
+    data-text="Kurangi jumlah atau pilih gudang lain."
+  >
+    Pesan kesalahan
+  </button>
+</div>
+  </div>
+  <details class="kit-source">
+    <summary>Kode dan panduan</summary>
+    <p>Muat web-init. Dari kode: kirim event aapm-toast atau aapm-wait ke document. Dari server: cetak template data-aapm-toast berisi pesan. Perpindahan halaman yang lama ditandai otomatis; beri data-aapm-no-wait pada tautan unduhan.</p>
+    <div class="aapm-web-actions">
+      <button type="button" class="aapm-web-button" data-variant="outline" data-copy-source hidden aria-label="Salin HTML Toast">Salin HTML</button>
+      <a href="toast.html" download class="kit-link" aria-label="Unduh HTML Toast">Unduh .html</a>
+    </div>
+    <pre tabindex="0" aria-label="Kode HTML Toast" translate="no"><code>&lt;div class=&quot;aapm-web-actions&quot;&gt;
+  &lt;button
+    type=&quot;button&quot;
+    class=&quot;aapm-web-button&quot;
+    data-aapm-notify=&quot;success&quot;
+    data-title=&quot;Faktur tersimpan&quot;
+    data-text=&quot;FP-0048, Rp 184.500.000,00&quot;
+  &gt;
+    Pesan berhasil
+  &lt;/button&gt;
+  &lt;button
+    type=&quot;button&quot;
+    class=&quot;aapm-web-button&quot;
+    data-variant=&quot;outline&quot;
+    data-aapm-notify=&quot;danger&quot;
+    data-title=&quot;Stok tidak cukup&quot;
+    data-text=&quot;Kurangi jumlah atau pilih gudang lain.&quot;
+  &gt;
+    Pesan kesalahan
+  &lt;/button&gt;
 &lt;/div&gt;</code></pre>
   </details>
 </article>

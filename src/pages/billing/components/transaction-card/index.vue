@@ -4,6 +4,8 @@ import { useClipboard } from '@vueuse/core'
 
 import { toneOf } from '@/components/aapm/tone/tones'
 import FlickeringGrid from '@/components/inspira-ui/flickering-grid.vue'
+import { showDate } from '@/lib/date-field'
+import { formatRupiah } from '@/lib/format-id'
 
 import type { PayState } from '../billing-history/data/data'
 
@@ -13,7 +15,6 @@ interface Props {
   cardNo: number
   orderId: string
   price: number
-  currency: string
   invoiceNo: string
   state: PayState
   updatedAt: string
@@ -35,7 +36,7 @@ const currentState = computed(() => {
   <div class="w-full font-mono rounded-lg shadow-sm bg-background">
     <header class="relative p-5">
       <h1 class="text-lg">
-        Billing Card {{ cardNo }}
+        Kartu tagihan {{ cardNo }}
       </h1>
       <div class="flex items-center gap-2 mt-1">
         <p class="text-stone-600">
@@ -47,18 +48,17 @@ const currentState = computed(() => {
         </button>
       </div>
 
-      <div class="mt-6 text-4xl">
-        <span class="ml-1 text-stone-500">{{ currency }}</span>
-        <span class="font-medium">{{ price }}</span>
+      <div class="numeric mt-6 text-2xl sm:text-3xl">
+        <span class="font-medium whitespace-nowrap">{{ formatRupiah(price) }}</span>
       </div>
     </header>
     <div class="p-6 border-t ">
       <div class="">
         <h2 class="mb-2 text-xl font-extralight">
-          Last update
+          Terakhir diperbarui
         </h2>
         <div class="text-xl">
-          {{ updatedAt }}
+          {{ showDate(updatedAt) }}
         </div>
       </div>
       <div class="w-[1px] bg-stone-200" />
@@ -77,17 +77,17 @@ const currentState = computed(() => {
           <h2 class="text-xl">
             {{ currentState?.label }}
           </h2>
-          <p>{{ updatedAt }}</p>
+          <p>{{ showDate(updatedAt) }}</p>
         </div>
       </div>
     </main>
     <div class="p-6 border-t">
       <div class="text-stone-500 ">
         <h2 class="mt-6 text-xl font-extralight">
-          Notes
+          Catatan
         </h2>
         <p class="text-sm">
-          Invoice #{{ invoiceNo }}
+          Tagihan #{{ invoiceNo }}
         </p>
         <p class="text-sm">
           {{ description }}

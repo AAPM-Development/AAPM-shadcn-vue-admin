@@ -105,7 +105,7 @@ body[style*='overflow: hidden'] {
   /* farm.aapm.co.id heading tracking is -0.015em; large figures tighten slightly more */
   --tracking-display: -0.022em;
   --tracking-title: -0.015em;
-  --tracking-overline: 0.14em;
+  --tracking-overline: 0em;
 
   --ease-aapm: var(--aapm-ease-out);
   --ease-emphasis: var(--aapm-ease-emphasis);
@@ -187,13 +187,13 @@ body[style*='overflow: hidden'] {
   }
 }
 
-/* Uppercase micro label above titles and metrics. (Not `overline`: that is Tailwind's text-decoration utility.) */
+/* Small label above titles and metrics, written as people write: no capitals, no tracking.
+ * (Not `overline`: that is Tailwind's text-decoration utility.) */
 @utility eyebrow {
-  font-size: var(--text-micro);
-  line-height: var(--text-micro--line-height);
-  font-weight: 600;
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: 500;
   letter-spacing: var(--tracking-overline);
-  text-transform: uppercase;
 }
 
 /* Shell tokens (B2a): the steps the navigation shell is built from. No shell component carries its

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AcceptableValue } from 'reka-ui'
 
-import { Icon } from '@iconify/vue'
+import { LanguagesIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
 import type { Language } from '@/plugins/i18n'
@@ -37,7 +37,7 @@ function handleLocaleChange(val: AcceptableValue) {
         aria-label="Ganti bahasa / Change language"
         title="Ganti bahasa / Change language"
       >
-        <Icon icon="mdi:translate" />
+        <LanguagesIcon />
         <span class="sr-only">Ganti bahasa / Change language</span>
       </Button>
     </DropdownMenuTrigger>
@@ -47,11 +47,11 @@ function handleLocaleChange(val: AcceptableValue) {
         @update:model-value="handleLocaleChange"
       >
         <DropdownMenuRadioItem value="id">
-          <Icon icon="flag:id-4x3" />
+          <span aria-hidden="true" class="w-6 text-xs font-semibold text-muted-foreground">ID</span>
           <span>Bahasa Indonesia</span>
         </DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="en">
-          <Icon icon="flag:us-4x3" />
+          <span aria-hidden="true" class="w-6 text-xs font-semibold text-muted-foreground">EN</span>
           <span>English</span>
         </DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>

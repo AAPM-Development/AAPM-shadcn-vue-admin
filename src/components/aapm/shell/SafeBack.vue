@@ -13,7 +13,12 @@ import { useUnsavedGuard } from './use-unsaved-guard'
  * `history.back()` (which can leave the app or land on a stale form), and asks first when the
  * page has unsaved changes.
  */
-const props = defineProps<{ to?: string, crumbs?: Crumb[] }>()
+const props = defineProps<{
+  to?: string
+  crumbs?: Crumb[]
+  /** The arrow alone, for the header: the name is in its label and tooltip. */
+  iconOnly?: boolean
+}>()
 const emit = defineEmits<{ navigate: [to: string] }>()
 
 const shell = inject(SHELL_KEY, null)
@@ -36,7 +41,10 @@ async function back() {
 </script>
 
 <template>
-  <Button v-if="target" data-slot="safe-back" variant="ghost" size="sm" class="-ms-2 text-muted-foreground" :class="[wrapButtonClass('sm')]" :aria-label="`Kembali ke ${target.label}`" @click="back">
+  <Button v-if="target && iconOnly" data-slot="safe-back" variant="outline" size="icon" class="size-8 shrink-0" :aria-label="`Kembali ke ${target.label}`" :title="`Kembali ke ${target.label}`" @click="back">
+    <AapmIcon name="back" :size="16" />
+  </Button>
+  <Button v-else-if="target" data-slot="safe-back" variant="ghost" size="sm" class="-ms-2 text-muted-foreground" :class="[wrapButtonClass('sm')]" :aria-label="`Kembali ke ${target.label}`" @click="back">
     <AapmIcon name="chevronLeft" :size="16" />
     Kembali
   </Button>
