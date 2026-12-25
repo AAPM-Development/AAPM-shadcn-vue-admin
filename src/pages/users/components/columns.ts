@@ -5,7 +5,7 @@ import type { DataTableColumnDef } from '@/components/data-table'
 import ToneChip from '@/components/aapm/tone/tone-chip.vue'
 import { toneOf } from '@/components/aapm/tone/tones'
 import { createSelectColumn, DataTableColumnHeader } from '@/components/data-table'
-import { Copy } from '@/components/prop-ui/copy'
+import { InlineCopyText } from '@/components/inline-copy-text'
 
 import type { User } from '../data/schema'
 
@@ -27,10 +27,8 @@ export const columns: DataTableColumnDef<User>[] = [
     accessorKey: 'email',
     meta: { label: 'Email' },
     header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Email' }),
-    cell: ({ row }) => h('div', { }, [
-      h('span', {}, row.getValue('email')),
-      h(Copy, { class: 'ml-2', size: 'icon-xs', content: (row.getValue('email') || '') as string }),
-    ]),
+    cell: ({ row: { original: { email } } }) =>
+      h(InlineCopyText, { value: email, variant: 'body', size: 'sm', labels: { copyAction: `Salin email ${email}`, copied: 'Email tersalin' } }),
     enableSorting: false,
     enableResizing: true,
   },

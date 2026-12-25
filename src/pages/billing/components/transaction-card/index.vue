@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue'
-import { useClipboard } from '@vueuse/core'
-
 import { toneOf } from '@/components/aapm/tone/tones'
 import FlickeringGrid from '@/components/inspira-ui/flickering-grid.vue'
 import { showDate } from '@/lib/date-field'
@@ -10,6 +7,7 @@ import { formatRupiah } from '@/lib/format-id'
 import type { PayState } from '../billing-history/data/data'
 
 import { statuses } from '../billing-history/data/data'
+import CopyOrderId from '../copy-order-id.vue'
 
 interface Props {
   cardNo: number
@@ -22,9 +20,7 @@ interface Props {
 }
 const props = defineProps<Props>()
 
-const orderId = computed(() => props.orderId || '')
 const cardNo = computed(() => `**${props.cardNo.toString().slice(2)}`)
-const { copy, copied } = useClipboard({ source: orderId })
 
 const state = computed(() => props.state)
 const currentState = computed(() => {
@@ -38,15 +34,7 @@ const currentState = computed(() => {
       <h1 class="text-lg">
         Kartu tagihan {{ cardNo }}
       </h1>
-      <div class="flex items-center gap-2 mt-1">
-        <p class="text-stone-600">
-          {{ orderId }}
-        </p>
-        <button @click="copy(orderId)">
-          <Icon v-if="!copied" icon="carbon:copy" class="duration-300 hover:scale-105" />
-          <Icon v-else icon="carbon:checkmark" class="text-green-500 duration-300" />
-        </button>
-      </div>
+      <CopyOrderId v-if="orderId" :order-id="orderId" class="mt-1" />
 
       <div class="numeric mt-6 text-2xl sm:text-3xl">
         <span class="font-medium whitespace-nowrap">{{ formatRupiah(price) }}</span>
@@ -82,7 +70,7 @@ const currentState = computed(() => {
       </div>
     </main>
     <div class="p-6 border-t">
-      <div class="text-stone-500 ">
+      <div class="text-muted-foreground">
         <h2 class="mt-6 text-xl font-extralight">
           Catatan
         </h2>

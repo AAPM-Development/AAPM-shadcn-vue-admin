@@ -8,6 +8,7 @@ import { formatRupiah } from '@/lib/format-id'
 
 import type { Billing } from './data/schema'
 
+import CopyOrderId from '../copy-order-id.vue'
 import DataTableRowActions from './data-table-row-actions.vue'
 import { plans, statuses } from './data/data'
 
@@ -57,7 +58,7 @@ export const columns: DataTableColumnDef<Billing>[] = [
   {
     accessorKey: 'orderId',
     header: ({ column }) => h(DataTableColumnHeader<Billing>, { column, title: 'Nomor pesanan' }),
-    cell: ({ row }) => h('div', { }, row.getValue('orderId') || 'Belum ada'),
+    cell: ({ row }) => row.original.orderId ? h(CopyOrderId, { orderId: row.original.orderId }) : 'Belum ada',
     enableSorting: false,
     enableHiding: false,
   },
