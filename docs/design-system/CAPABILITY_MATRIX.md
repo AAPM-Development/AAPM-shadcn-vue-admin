@@ -32,7 +32,7 @@
 | UI-FND-005 | Breadcrumb dan kembali yang aman | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#remah-roti` |  |
 | UI-FND-006 | Header halaman dan aksi kontekstual | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#header-halaman` |  |
 | UI-FND-008 | Tab dan segmentasi rute lokal | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#tab-rute` |  |
-| UI-FND-010 | Shell autentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#autentikasi` |  |
+| UI-FND-010 | Shell autentikasi | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#autentikasi` | Untuk stack web tanpa Vue: contoh sign-in.html dan pita di @aapm/theme/words. |
 | UI-FND-011 | Densitas dan geometri responsif | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#kepadatan` |  |
 | UI-FRM-001 | Field berlabel dengan error, hint, dan read-only | AAPM Ecosystem | Sebagian | B2 | P0 | `/ui-kit#input` | Field berlabel ada; contoh hint, read-only, dan error per field di /ui-kit#input belum. |
 | UI-FRM-002 | Input angka, mata uang, dan persen | AAPM Ecosystem | Ada | B2 | P0 | `/ui-kit#pemilih` |  |

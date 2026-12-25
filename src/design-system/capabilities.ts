@@ -29,7 +29,7 @@ export interface Capability {
   components: string[]
   /** `/ui-kit#<anchor>`; always present for `ada`. */
   demo?: string
-  /** What is missing (sebagian) or who owns it (milik-produk). */
+  /** What is missing (sebagian), who owns it (milik-produk) or where else it ships (ada). */
   note?: string
 }
 
@@ -52,7 +52,7 @@ export const CAPABILITIES: readonly Capability[] = Object.freeze([
   eco({ id: 'UI-FND-007', title: 'Overlay profil, tema, dan notifikasi', priority: 'P1', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/ProfileMenu.vue', 'src/components/aapm/shell/NotificationPanel.vue', 'src/components/custom-theme/theme-popover.vue'], demo: '/ui-kit#menu-header' }),
   eco({ id: 'UI-FND-008', title: 'Tab dan segmentasi rute lokal', priority: 'P0', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/RouteTabs.vue'], demo: '/ui-kit#tab-rute' }),
   eco({ id: 'UI-FND-009', title: 'Pencarian dan command surface', priority: 'P2', subproject: 'B4', status: 'sebagian', components: ['src/components/command-menu-panel/index.vue'], demo: '/ui-kit#menu', note: 'Palet perintah ada; pencarian berlingkup (scope) dan hasil lintas modul belum.' }),
-  eco({ id: 'UI-FND-010', title: 'Shell autentikasi', priority: 'P0', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/AuthShell.vue', 'src/components/aapm/brand-bumper.vue', 'src/components/aapm/animated-brand-mark.vue'], demo: '/ui-kit#autentikasi' }),
+  eco({ id: 'UI-FND-010', title: 'Shell autentikasi', priority: 'P0', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/AuthShell.vue', 'src/components/aapm/brand-bumper.vue', 'src/components/aapm/animated-brand-mark.vue', 'packages/aapm-theme/examples/universal/sign-in.html'], demo: '/ui-kit#autentikasi', note: 'Untuk stack web tanpa Vue: contoh sign-in.html dan pita di @aapm/theme/words.' }),
   eco({ id: 'UI-FND-011', title: 'Densitas dan geometri responsif', priority: 'P0', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/DensityControl.vue', 'src/components/aapm/shell/use-density.ts', 'src/assets/adaptive-density.css'], demo: '/ui-kit#kepadatan' }),
   eco({ id: 'UI-FND-012', title: 'Sumber warna brand AAPM yang persis', priority: 'P0', subproject: 'B1', status: 'ada', components: ['scripts/sync-brand-tokens.mjs', 'src/assets/tokens/brand.generated.css', 'src/assets/tokens/primitives.css'], demo: '/ui-kit#brand-token' }),
   eco({ id: 'UI-FND-013', title: 'Navigasi bawah web yang sadar safe-area', priority: 'P1', subproject: 'B2', status: 'ada', components: ['src/components/aapm/shell/BottomNav.vue'], demo: '/ui-kit#navigasi-bawah' }),

@@ -15,7 +15,7 @@ pnpm add @aapm/theme
 Install the versioned file delivered with the kit, then choose **one** of these paths:
 
 ```sh
-npm install ./aapm-theme-0.5.0.tgz
+npm install ./aapm-theme-0.6.0.tgz
 npm exec -- aapm-kit web ./public/aapm
 ```
 
@@ -48,6 +48,51 @@ Each part is one file in `dist/web/`:
 Fields and lines report through the `aapm-change` event (`event.detail.value` holds the plain value). Rows and fields added later start by themselves.
 Without JavaScript the menu stays open, a number field takes a plain number and a date field is the browser's own.
 
+## Ribbon, loader and MotionWords without Vue
+
+The brand ribbon, the AAPM loader and the motion vocabulary of the template, for every web stack. Under `prefers-reduced-motion` and `<html data-aapm-animation="off">` the ribbon stands still and the words show their end state, at most with a short fade. Without WebGL the ribbon leaves the plain ground.
+
+**A page the server renders** (Blade, CodeIgniter, Razor): load the files and write attributes. HTMX, Turbo and Livewire swaps are followed by themselves.
+
+```html
+<link rel="stylesheet" href="/aapm/aapm-tokens.css" />
+<link rel="stylesheet" href="/aapm/aapm-words.css" />
+<script src="/aapm/aapm-words.js" defer></script>
+
+<div style="position: relative; isolation: isolate">
+  <canvas data-aapm-ribbon data-tone="--chart-3" aria-hidden="true"></canvas>
+  <button data-aapm-word="ripple">Simpan</button>
+</div>
+```
+
+| Attribute                                    | What it does                                                                                                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `canvas[data-aapm-ribbon]`                   | The ribbon, behind the content of its parent. `data-tone`: a token name or CSS colour. `data-busy`: the page waits. `data-paused`: stands still       |
+| `button[data-aapm-ribbon-pause]`             | Pauses the ribbon of the same parent. Write it with `hidden`; it shows only while something can move. A `<path>` inside morphs between pause and play |
+| `data-aapm-word="ripple"`                    | A wave from the touch point                                                                                                                           |
+| `magnetic`, `tilt`, `spotlight`, `dock`      | Follow a mouse; nothing on touch                                                                                                                      |
+| `reveal-lines`, `reveal-words`               | A title rises once when it is first seen (loads anime.js). For plain text                                                                             |
+| `scroll-progress`, `parallax`, `auto-hide`   | A reading bar, layers with `data-depth`, a header that steps aside                                                                                    |
+| `morph-button` with `[data-state-for]` parts | Shows its `busy` part while its form is sent and ignores a second press                                                                               |
+
+Several words go together, separated by a space. A form that leaves for another page sets the ribbon behind it to busy, for at most 20 seconds. If your own script sends the form (`fetch`, `hx-post`, `wire:submit`), set `data-busy` on the canvas and call `AapmWords.setActionState(button, 'busy')`, then take both back with the answer. `const stop = AapmWords.startAapmWords()` returns the running cleanup; `data-manual` on the script tag leaves the start to you.
+
+**React, Svelte, Angular or any bundler**: call the words. Each returns its own cleanup, and importing is safe on a server.
+
+```js
+import { mountRibbon, ripple } from '@aapm/theme/words'
+import '@aapm/theme/words.css' // already inside /theme, /bootstrap, /tailwind and /motion
+
+useEffect(() => ripple(button.current), [])
+useEffect(() => mountRibbon(canvas.current, { tone: '--chart-3' }).stop, [])
+```
+
+The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `shareElement`, `swipeRow`, `streamText`, `celebrate`, `flowLines`…) is in the types. `aapm-words` is about 15 kB gzipped. anime.js is a file of its own (31 kB) that `revealText`, `scramble`, `drawLines` and `travel` fetch on first use: a chunk in a bundler, and beside a classic script `aapm-words-anime.js`, found from the script's own URL. Copy both files. Opened from disk (`file://`) a browser refuses that second file, and the text stays as it is.
+
+**The loader**: `<span class="aapm-web-ring" role="img" aria-label="Memuat data"></span>` from `aapm-web.css`; inside an `aapm-web-button` it becomes the small mark in the colour of the label. With Bootstrap, `.spinner-border` draws it.
+
+**A sign-in page**: [`examples/universal/sign-in.html`](examples/universal/sign-in.html), one card over the ribbon with the AAPM lockup, a busy state and a dark theme.
+
 ## Pick your stack
 
 | Stack                                                                                 | Use                                            | Section                                                                                                                     |
@@ -71,6 +116,8 @@ Without JavaScript the menu stays open, a number field takes a plain number and 
 | `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                          |
 | `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                                                                   |
 | `dist/aapm-web.js`                        | Optional behaviour: application frame, number and date fields, document lines, messages, Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                 |
+| `dist/aapm-words.js` · `.mjs` · `.css`    | Brand ribbon and MotionWords [without Vue](#ribbon-loader-and-motionwords-without-vue); `aapm-words-anime.*` is anime.js, fetched on first use                    |
+| `dist/brand/`                             | The Cloud ERP lockup (light and dark) and the white AAPM mark for a sign-in page                                                                                  |
 | `dist/web/`                               | 28 copyable HTML fragments and their searchable offline catalog.                                                                                                  |
 | `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                     |
 | `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                                                                          |
