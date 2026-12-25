@@ -9,7 +9,7 @@
 
 const GRACE_MS = 300
 /** A page that never came (a file was downloaded instead) must not leave the line standing. */
-const GIVE_UP_MS = 20000
+export const GIVE_UP_MS = 20000
 const STAY_MS = 5000
 const STAY_ERROR_MS = 8000
 export const FLASH = 'template[data-aapm-toast]'

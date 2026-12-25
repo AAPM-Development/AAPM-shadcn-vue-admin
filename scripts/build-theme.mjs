@@ -437,6 +437,7 @@ export async function buildTheme() {
   const core = `${ui.fonts.css}\n${t}\n${base}\n${layout}`
   const tokenTypes = dts(m)
   const motionTypes = read('packages/aapm-theme/src/runtime/aapm-motion.d.ts')
+  const wordTypes = read('packages/aapm-theme/src/runtime/aapm-words.d.ts')
   const files = {
     'aapm-tokens.css': `${banner('tokens only (CSS custom properties, light + dark)')}${t}`,
     'aapm-web.css': `${banner('framework-free web components (load after aapm-tokens.css)')}${withMarks(read('packages/aapm-theme/src/web.css'))}`,
@@ -446,6 +447,7 @@ export async function buildTheme() {
     'aapm-core.css': `${banner('fonts + tokens + base + layout')}${core}`,
     'aapm-components.css': `${banner('the shadcn-vue components as [data-slot] rules (+ Bootstrap twins), compiled from src/components/ui')}${ui.components.css}`,
     'aapm-motion.css': `${banner('the app\'s global, utility and motion layer, compiled from src/assets')}${ui.motion}`,
+    'aapm-words.css': `${banner('the brand ribbon, MotionWords and the AAPM loader for pages that keep their own base styles (needs aapm-tokens.css)')}${ui.words}`,
     'aapm-recipes.css': `${banner('ERP recipes: bumper, solid KPI, egg identity, sticky tables, corner wait, tabs and active nav (needs aapm-tokens.css)')}${recipes}`,
     'aapm-theme.css': `${banner('everything for any HTML page: fonts, tokens, base, layout, components, motion')}${core}\n${ui.components.css}\n${ui.motion}\n${recipes}`,
     // selectors rewritten so Chrome files them by id, class, attribute or tag (see bucket-selectors.mjs)
@@ -462,6 +464,7 @@ export async function buildTheme() {
     ...ui.runtime,
     'aapm-motion.d.ts': motionTypes,
     'aapm-motion.d.mts': motionTypes,
+    'aapm-words.d.mts': wordTypes,
     'style.d.ts': 'export {}\n',
     ...ui.fonts.files,
   }

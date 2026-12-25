@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const sets = {
-  web: ['aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'web'],
+  web: ['aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-anime.js', 'aapm-words-anime-LICENSE.txt', 'web'],
   tokens: ['aapm-native-tokens.json', 'aapm-design-tokens.json', 'aapm-tokens.mjs', 'aapm-tokens.cjs', 'aapm-tokens.d.mts', 'aapm-tokens.d.ts'],
 }
 const help = `AAPM Kit — salin aset tanpa mengubah file aplikasi

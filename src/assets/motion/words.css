@@ -8,6 +8,16 @@
   initial-value: 0deg;
 }
 
+/* The brand ribbon by attribute: fills its parent (`position: relative; isolation: isolate`), behind the content. */
+[data-aapm-ribbon] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* A control that changes its content in place */
 .mw-part {
   display: inline-flex;
@@ -45,8 +55,8 @@
   overflow: hidden;
 }
 
-/* Ripple */
-.mw-ripple {
+/* Ripple, and a button whose parts replace each other: both draw over their own box */
+:is(.mw-ripple, [data-aapm-word~='ripple'], [data-aapm-word~='morph-button']) {
   position: relative;
   overflow: clip;
 }
@@ -86,10 +96,10 @@
 }
 
 /* Spotlight: surface and frame light up under the pointer (script sets --mw-x / --mw-y) */
-.mw-spotlight {
+:is(.mw-spotlight, [data-aapm-word~='spotlight']) {
   position: relative;
 }
-.mw-spotlight::after {
+:is(.mw-spotlight, [data-aapm-word~='spotlight'])::after {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -103,7 +113,7 @@
   content: '';
 }
 @media (hover: hover) {
-  .mw-spotlight:hover::after {
+  :is(.mw-spotlight, [data-aapm-word~='spotlight']):hover::after {
     opacity: 1;
   }
 }
@@ -296,7 +306,7 @@ html[data-aapm-sharing]::view-transition-group(aapm-shared) {
   .mw-beam[data-active]::before {
     animation: mw-turn 2.4s linear infinite;
   }
-  .mw-spotlight::after {
+  :is(.mw-spotlight, [data-aapm-word~='spotlight'])::after {
     transition: opacity 220ms var(--aapm-ease-out);
   }
   .mw-deck > * {
@@ -368,10 +378,10 @@ html[data-aapm-sharing]::view-transition-group(aapm-shared) {
     transform-origin: 50% 100%;
     animation: mw-grow 520ms calc(var(--i) * 36ms) var(--aapm-ease-emphasis) backwards;
   }
-  .mw-autohide {
+  :is(.mw-autohide, [data-aapm-word~='auto-hide']) {
     transition: translate 260ms var(--aapm-ease-out);
   }
-  .mw-autohide[data-mw-away] {
+  :is(.mw-autohide, [data-aapm-word~='auto-hide'])[data-mw-away] {
     translate: 0 -110%;
   }
   @supports (animation-timeline: view()) {

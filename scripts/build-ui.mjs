@@ -7,6 +7,8 @@
  *   aapm-components.css  every shadcn-vue component's classes (cva variants, cn() strings) compiled into
  *                        `[data-slot]` rules, plus their Bootstrap twins (bootstrap-slots.mjs)
  *   aapm-motion.js/.mjs  the app's motion modules + the Bootstrap bridge, bundled without Vue
+ *   aapm-words.js/.mjs   the brand ribbon and MotionWords; aapm-words-anime.* is anime.js, loaded by the first word that needs it
+ *   aapm-words.css       their styles alone (also inside aapm-motion.css), for pages that keep their own base styles
  *   aapm-web.js          the behaviour of the web kit; its fields run on the same src/lib code as the Vue fields
  *   fonts/*              the self-hosted Inter Variable and Outfit Variable files the app loads
  *
@@ -85,6 +87,9 @@ async function motionCss(root, read) {
   return `/* ── src/assets/index.css (compiled) ── */\n${compiled}\n${plain}`
 }
 
+/** The styles of the ribbon, the words and the loader, without the app's base layer. */
+const wordsCss = read => ['words.css', 'wait.css'].map(f => widenDark(read(`src/assets/motion/${f}`))).join('\n')
+
 /* ---------- aapm-components.css ---------- */
 
 const BS = new Map(BOOTSTRAP_SLOTS.map(s => [s.slot, s]))
@@ -147,7 +152,7 @@ async function componentsCss(root, read) {
   return { css, slots: slots.size, dropped }
 }
 
-/* ---------- aapm-motion.js / .mjs, aapm-web.js ---------- */
+/* ---------- aapm-motion.js / .mjs, aapm-words.js / .mjs, aapm-web.js ---------- */
 
 async function bundleRuntime(root, banner) {
   const { build } = await import('vite')
@@ -166,25 +171,36 @@ async function bundleRuntime(root, banner) {
     },
     define: { 'process.env.NODE_ENV': '"production"' },
   }
-  const one = async (entry, format, fileName, what) => {
+  const one = async (entry, format, fileName, what, { name = 'AapmMotion', external, ...output } = {}) => {
     const res = await build({
       ...common,
       build: {
         write: false,
         minify: true,
         target: 'es2022',
-        lib: { entry: join(root, 'packages/aapm-theme/src/runtime', entry), formats: [format], name: 'AapmMotion', fileName: () => fileName },
-        rollupOptions: { output: { banner: banner(what) } },
+        lib: { entry: join(root, entry), formats: [format], name, fileName: () => fileName },
+        rollupOptions: { external, output: { banner: banner(what), ...output } },
       },
     })
     const outputs = (Array.isArray(res) ? res : [res]).flatMap(r => r.output)
     return outputs.find(o => o.type === 'chunk').code.replace(/^(\/\/ )(?!node_modules\/).+?\/node_modules\//gm, '$1node_modules/')
   }
+  const runtime = 'packages/aapm-theme/src/runtime'
   const motion = 'motion runtime (the Vue template\'s motion modules + Bootstrap bridge)'
+  const words = 'the brand ribbon and MotionWords'
+  // `import()` in a classic script resolves against the script's own URL, so both builds fetch the file beside them.
+  const lazy = file => ({ name: 'AapmWords', external: [/[\\/]anime-kit$/], paths: id => /[\\/]anime-kit$/.test(id) ? `./${file}` : id })
+  const anime = await one('src/components/aapm/motion/words/anime-kit.ts', 'es', 'aapm-words-anime.mjs', 'anime.js 5 (MIT, Julian Garnier), loaded by the words that need it', { minify: true })
   return {
-    'aapm-motion.js': await one('auto.ts', 'iife', 'aapm-motion.js', motion),
-    'aapm-motion.mjs': await one('index.ts', 'es', 'aapm-motion.mjs', motion),
-    'aapm-web.js': await one('web-app.ts', 'iife', 'aapm-web.js', 'optional behaviour of the web components: menu, number and date fields, document lines, messages, tabs, dialog'),
+    'aapm-motion.js': await one(`${runtime}/auto.ts`, 'iife', 'aapm-motion.js', motion),
+    'aapm-motion.mjs': await one(`${runtime}/index.ts`, 'es', 'aapm-motion.mjs', motion),
+    'aapm-words.js': await one(`${runtime}/words-auto.ts`, 'iife', 'aapm-words.js', words, lazy('aapm-words-anime.js')),
+    'aapm-words.mjs': await one(`${runtime}/words.ts`, 'es', 'aapm-words.mjs', words, lazy('aapm-words-anime.mjs')),
+    // The same module under two names: bundlers need .mjs in a CommonJS package, and nginx and others do not send .mjs as a script.
+    'aapm-words-anime.mjs': anime,
+    'aapm-words-anime.js': anime,
+    'aapm-words-anime-LICENSE.txt': readFileSync(join(root, 'node_modules/animejs/LICENSE.md'), 'utf8').replaceAll('\r\n', '\n'),
+    'aapm-web.js': await one(`${runtime}/web-app.ts`, 'iife', 'aapm-web.js', 'optional behaviour of the web components: menu, number and date fields, document lines, messages, tabs, dialog'),
   }
 }
 
@@ -212,7 +228,7 @@ function fonts(root) {
 export async function buildUi({ root, read, banner }) {
   const [motion, components] = await Promise.all([motionCss(root, read), componentsCss(root, read)])
   const runtime = await bundleRuntime(root, banner)
-  return { motion, components, runtime, fonts: fonts(root) }
+  return { motion, words: wordsCss(read), components, runtime, fonts: fonts(root) }
 }
 
 /**
