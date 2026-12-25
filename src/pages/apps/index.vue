@@ -13,11 +13,11 @@ type AppType = 'all' | 'connected' | 'notConnected'
 
 const searchTerm = shallowRef('')
 const appType = shallowRef<AppType>('all')
-const appTypes: AppType[] = [
-  'all',
-  'connected',
-  'notConnected',
-]
+const APP_TYPES: Record<AppType, string> = {
+  all: 'Semua',
+  connected: 'Terhubung',
+  notConnected: 'Belum terhubung',
+}
 
 const sort = shallowRef<TSort>('asc')
 
@@ -43,25 +43,25 @@ const appList = computed(() => {
 
 <template>
   <BasicPage
-    title="Apps"
-    description="Apps description"
+    title="Aplikasi"
+    description="Hubungkan layanan lain ke ruang kerja Anda."
     sticky
   >
     <div class="flex items-end justify-between sm:items-center">
       <div class="flex flex-col gap-4 sm:flex-row">
         <Input
           v-model:model-value="searchTerm"
-          placeholder="Filter apps..."
+          aria-label="Cari aplikasi" placeholder="Cari aplikasi…"
           class="h-9 w-40 lg:w-[250px]"
         />
 
         <Select v-model:model-value="appType">
-          <SelectTrigger class="w-36">
-            <SelectValue>{{ appType }}</SelectValue>
+          <SelectTrigger class="w-44" aria-label="Status aplikasi">
+            <SelectValue>{{ APP_TYPES[appType] }}</SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem v-for="type in appTypes" :key="type" :value="type">
-              {{ type }}
+            <SelectItem v-for="(name, type) in APP_TYPES" :key="type" :value="type">
+              {{ name }}
             </SelectItem>
           </SelectContent>
         </Select>

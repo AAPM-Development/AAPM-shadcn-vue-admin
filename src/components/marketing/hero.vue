@@ -17,9 +17,9 @@ const images = [
 <template>
   <section class="flex gap-8 justify-between flex-col lg:flex-row">
     <aside class="w-full lg:w-1/3">
-      <p class="text-4xl font-black relative">
+      <h1 class="text-4xl font-black relative">
         {{ $t('marketing.hero.title') }}
-      </p>
+      </h1>
 
       <div class="font-bold mt-2 relative">
         {{ $t('marketing.hero.subtitle') }}
@@ -55,7 +55,7 @@ const images = [
       >
         <CarouselContent>
           <CarouselItem v-for="image in images" :key="image" class="basis-1/3">
-            <img :src="image" width="320" height="320" class="rounded-lg">
+            <img :src="image" alt="" width="320" height="320" class="rounded-lg">
           </CarouselItem>
         </CarouselContent>
         <CarouselPrevious class="hidden lg:flex" />

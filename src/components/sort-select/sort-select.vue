@@ -10,7 +10,7 @@ const sort = defineModel<TSort>('sort', { default: 'asc' })
 
 <template>
   <Select v-model:model-value="sort">
-    <SelectTrigger class="w-16">
+    <SelectTrigger class="w-16" :aria-label="`Urutan: ${sort === 'asc' ? 'A ke Z' : 'Z ke A'}`">
       <SelectValue>
         <SlidersHorizontalIcon :size="16" />
       </SelectValue>
@@ -19,13 +19,13 @@ const sort = defineModel<TSort>('sort', { default: 'asc' })
       <SelectItem value="asc">
         <div class="flex items-center gap-4">
           <ArrowDownAZIcon :size="16" />
-          <span>Ascending</span>
+          <span>A ke Z</span>
         </div>
       </SelectItem>
       <SelectItem value="desc">
         <div class="flex items-center gap-4">
           <ArrowDownZAIcon :size="16" />
-          <span>Descending</span>
+          <span>Z ke A</span>
         </div>
       </SelectItem>
     </SelectContent>

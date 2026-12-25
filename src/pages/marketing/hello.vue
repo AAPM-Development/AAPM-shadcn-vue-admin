@@ -3,7 +3,5 @@
 </script>
 
 <template>
-  <div>
-    hello
-  </div>
+  <h1>Halo</h1>
 </template>

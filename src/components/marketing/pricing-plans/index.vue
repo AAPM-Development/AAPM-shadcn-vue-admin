@@ -108,7 +108,7 @@ const plans = computed<Plan[]>(() => [
         <h3 class="text-xl font-black text-center">
           {{ plan.title }}
         </h3>
-        <div class="text-sm text-center text-neutral-400">
+        <div class="text-center text-sm text-foreground/80">
           {{ plan.description }}
         </div>
 
@@ -119,7 +119,7 @@ const plans = computed<Plan[]>(() => [
           </div>
           <div
             v-if="plan.discount"
-            class="text-sm font-bold line-through text-neutral-400"
+            class="text-sm font-bold text-foreground/80 line-through"
           >
             {{ plan.unit }}{{ plan.discount }}
           </div>

@@ -20,7 +20,7 @@ defineProps<{ app: IApp }>()
           :variant="app.connected ? 'secondary' : 'outline'"
           size="sm"
         >
-          {{ app.connected ? 'Connected' : 'Connect' }}
+          {{ app.connected ? 'Terhubung' : 'Hubungkan' }}
         </Button>
       </div>
     </CardHeader>
