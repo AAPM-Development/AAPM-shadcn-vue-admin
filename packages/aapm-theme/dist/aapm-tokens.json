@@ -301,6 +301,18 @@
       "authGround": {
         "$type": "color",
         "$value": "#ffffff"
+      },
+      "waitMark": {
+        "$type": "color",
+        "$value": "#318139"
+      },
+      "waitAccent": {
+        "$type": "color",
+        "$value": "#d4451a"
+      },
+      "waitTrack": {
+        "$type": "color",
+        "$value": "#31813924"
       }
     },
     "tone": {
@@ -801,6 +813,18 @@
       "authGround": {
         "$type": "color",
         "$value": "#0a0e0a"
+      },
+      "waitMark": {
+        "$type": "color",
+        "$value": "#c2c2c2"
+      },
+      "waitAccent": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "waitTrack": {
+        "$type": "color",
+        "$value": "#ffffff21"
       }
     },
     "tone": {

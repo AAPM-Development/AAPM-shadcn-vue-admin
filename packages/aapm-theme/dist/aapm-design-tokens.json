@@ -826,6 +826,40 @@
             1
           ]
         }
+      },
+      "waitMark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.19215686274509805,
+            0.5058823529411764,
+            0.2235294117647059
+          ]
+        }
+      },
+      "waitAccent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8313725490196079,
+            0.27058823529411763,
+            0.10196078431372549
+          ]
+        }
+      },
+      "waitTrack": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.19215686274509805,
+            0.5058823529411764,
+            0.2235294117647059
+          ],
+          "alpha": 0.1411764705882353
+        }
       }
     },
     "tone": {
@@ -2358,6 +2392,40 @@
             0.054901960784313725,
             0.0392156862745098
           ]
+        }
+      },
+      "waitMark": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7607843137254902,
+            0.7607843137254902,
+            0.7607843137254902
+          ]
+        }
+      },
+      "waitAccent": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "waitTrack": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 0.12941176470588237
         }
       }
     },

@@ -1,0 +1,442 @@
+/*
+ * MotionWords: the vocabulary's CSS side (the script side is components/aapm/motion/words). Plain classes, so any
+ * web stack can use them. Rest state first; motion only inside `no-preference`. Colours come from tokens.
+ */
+@property --mw-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* A control that changes its content in place */
+.mw-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.mw-part[hidden] {
+  display: none;
+}
+
+/* Swap: two things in one place, one of them shown */
+.mw-swap {
+  display: grid;
+  place-items: center;
+}
+.mw-swap > * {
+  grid-area: 1 / 1;
+}
+.mw-swap > [data-off] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Fold: content that opens by its real height */
+.mw-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.mw-fold[data-open] {
+  grid-template-rows: 1fr;
+}
+.mw-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Ripple */
+.mw-ripple {
+  position: relative;
+  overflow: clip;
+}
+.mw-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: currentcolor;
+  pointer-events: none;
+}
+
+/* Border beam: light runs around the frame while something is being worked out */
+.mw-beam {
+  position: relative;
+}
+.mw-beam::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--mw-angle),
+    transparent 58%,
+    var(--aapm-green-500) 76%,
+    var(--aapm-lime-500) 86%,
+    var(--warning-fill) 93%,
+    transparent 97%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+.mw-beam[data-active]::before {
+  opacity: 1;
+}
+
+/* Spotlight: surface and frame light up under the pointer (script sets --mw-x / --mw-y) */
+.mw-spotlight {
+  position: relative;
+}
+.mw-spotlight::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    13rem circle at var(--mw-x, 50%) var(--mw-y, 50%),
+    color-mix(in oklab, var(--aapm-green-500) 16%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+@media (hover: hover) {
+  .mw-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Flow lines */
+.mw-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mw-flow path {
+  fill: none;
+  stroke: var(--input);
+  stroke-width: 1.5;
+}
+.mw-flow .mw-flow-light {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Deck: cards on one pile (script sets --mw-y / --mw-s) */
+.mw-deck {
+  position: relative;
+}
+.mw-deck > * {
+  position: absolute;
+  inset: auto 0 0;
+  transform: translateY(var(--mw-y, 0)) scale(var(--mw-s, 1));
+  transform-origin: 50% 0;
+}
+
+/* Floating label: the label is always there, it only moves out of the way */
+.mw-float {
+  position: relative;
+}
+.mw-float > label {
+  position: absolute;
+  inset-block-start: 1.05rem;
+  inset-inline-start: 0.85rem;
+  color: var(--muted-foreground);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.mw-float > :is(input, textarea) {
+  height: 3.35rem;
+  padding: 1.3rem 0.8rem 0.35rem;
+}
+.mw-float > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+  translate: 0 -0.62rem;
+  scale: 0.78;
+}
+
+/* Drawn strokes: set pathLength="1" */
+.mw-draw path {
+  stroke-dasharray: 1;
+}
+.mw-meter > :last-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--mw-value, 0));
+}
+
+/* Text in the brand's own colours, for one large figure or headline */
+.mw-knockout {
+  background: linear-gradient(
+      100deg,
+      var(--aapm-green-800),
+      var(--aapm-green-500) 34%,
+      var(--brand-accent-ink) 62%,
+      var(--aapm-green-600) 82%,
+      var(--aapm-green-800)
+    )
+    0 0 / 220% 100%;
+  background-clip: text;
+  color: transparent;
+}
+.dark .mw-knockout {
+  background-image: linear-gradient(
+    100deg,
+    var(--aapm-green-400),
+    var(--aapm-lime-500) 34%,
+    var(--warning-fill) 62%,
+    var(--aapm-green-400)
+  );
+}
+
+/* Thinking: light passes over the words while an answer is on its way */
+.mw-think {
+  color: var(--muted-foreground);
+}
+
+.mw-underline {
+  background: linear-gradient(currentcolor 0 0) 0 100% / 0 1.5px no-repeat;
+}
+.mw-underline:is(:hover, :focus-visible) {
+  background-size: 100% 1.5px;
+}
+
+.mw-marquee {
+  overflow: clip;
+  mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.mw-marquee > * {
+  display: flex;
+  width: max-content;
+}
+
+.mw-beacon {
+  position: relative;
+  border-radius: 50%;
+}
+.mw-beacon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+  content: '';
+}
+
+.mw-avatars {
+  display: flex;
+}
+.mw-avatars > * + * {
+  margin-inline-start: -0.6rem;
+}
+
+.mw-photo:not([data-loaded]) {
+  opacity: 0;
+}
+
+.mw-swatch {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+.mw-swatch[aria-checked='true'] {
+  outline-color: var(--foreground);
+  outline-offset: 3px;
+}
+
+/* One cursor for a row of equal steps: --at is the step it stands on */
+.mw-cursor {
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.mw-crumbs i {
+  padding-inline: 0.4rem;
+  color: var(--muted-foreground);
+  font-style: normal;
+}
+.mw-crumb-gap {
+  display: grid;
+  grid-template-columns: 0fr;
+  white-space: nowrap;
+}
+[data-open] > .mw-crumb-gap {
+  grid-template-columns: 1fr;
+}
+.mw-crumb-gap > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
+::view-transition-group(aapm-shared) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--aapm-ease-emphasis);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-swap > * {
+    transition:
+      opacity 180ms var(--aapm-ease-out),
+      scale 220ms var(--aapm-ease-out),
+      filter 180ms var(--aapm-ease-out),
+      visibility 180ms;
+  }
+  .mw-swap > [data-off] {
+    scale: 0.8;
+    filter: blur(3px);
+  }
+  .mw-fold {
+    transition: grid-template-rows 280ms var(--aapm-ease-emphasis);
+  }
+  .mw-beam::before {
+    transition: opacity 250ms var(--aapm-ease-out);
+  }
+  .mw-beam[data-active]::before {
+    animation: mw-turn 2.4s linear infinite;
+  }
+  .mw-spotlight::after {
+    transition: opacity 220ms var(--aapm-ease-out);
+  }
+  .mw-deck > * {
+    transition:
+      transform var(--mw-settle-time) var(--mw-settle),
+      opacity 200ms var(--aapm-ease-out);
+  }
+  .mw-float > label {
+    transition:
+      translate 180ms var(--aapm-ease-out),
+      scale 180ms var(--aapm-ease-out);
+  }
+  .mw-draw path {
+    animation: mw-draw 420ms 60ms var(--aapm-ease-emphasis) backwards;
+  }
+  .mw-meter > :last-child {
+    transition: stroke-dashoffset 700ms var(--aapm-ease-emphasis);
+  }
+  .mw-knockout {
+    animation: mw-drift 9s ease-in-out infinite alternate;
+  }
+  .mw-think {
+    background: linear-gradient(90deg, var(--muted-foreground) 38%, var(--foreground) 50%, var(--muted-foreground) 62%)
+      100% 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: mw-think 1.7s linear infinite;
+  }
+  .mw-underline {
+    transition: background-size 240ms var(--aapm-ease-emphasis);
+  }
+  .mw-marquee > * {
+    animation: mw-marquee var(--mw-loop, 30s) linear infinite;
+  }
+  .mw-marquee:is(:hover, :focus-within) > * {
+    animation-play-state: paused;
+  }
+  .mw-beacon::after {
+    animation: mw-beacon 1.8s var(--aapm-ease-out) infinite;
+  }
+  .mw-avatars > * {
+    transition: translate var(--mw-settle-time) var(--mw-settle);
+  }
+  .mw-avatars:is(:hover, :focus-within) > * {
+    translate: calc(var(--i) * 0.45rem) 0;
+  }
+  .mw-photo {
+    transition:
+      opacity 420ms var(--aapm-ease-out),
+      filter 420ms var(--aapm-ease-out),
+      scale 520ms var(--aapm-ease-emphasis);
+  }
+  .mw-photo:not([data-loaded]) {
+    scale: 1.05;
+    filter: blur(14px);
+  }
+  .mw-swatch {
+    transition:
+      outline-offset var(--mw-snap-time) var(--mw-snap),
+      outline-color 150ms var(--aapm-ease-out);
+  }
+  .mw-cursor {
+    transition: transform var(--mw-settle-time) var(--mw-settle);
+  }
+  .mw-crumb-gap {
+    transition: grid-template-columns 320ms var(--aapm-ease-emphasis);
+  }
+  .mw-grow > * {
+    transform-origin: 50% 100%;
+    animation: mw-grow 520ms calc(var(--i) * 36ms) var(--aapm-ease-emphasis) backwards;
+  }
+  .mw-autohide {
+    transition: translate 260ms var(--aapm-ease-out);
+  }
+  .mw-autohide[data-mw-away] {
+    translate: 0 -110%;
+  }
+  @supports (animation-timeline: view()) {
+    [data-mw-parallax] {
+      view-timeline: --mw-frame;
+    }
+    [data-mw-parallax] [data-depth] {
+      animation: mw-parallax linear both;
+      animation-timeline: --mw-frame;
+    }
+  }
+}
+
+/* The page's own switch (Settings → Animation) stills the loops as the system setting does. */
+html[data-aapm-animation='off']
+  :is(.mw-beam, .mw-knockout, .mw-think, .mw-marquee > *, .mw-beacon, .mw-draw path, .mw-grow > *),
+html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
+  animation: none;
+}
+
+@keyframes mw-turn {
+  to {
+    --mw-angle: 360deg;
+  }
+}
+@keyframes mw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes mw-drift {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes mw-think {
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes mw-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes mw-beacon {
+  from {
+    opacity: 0.55;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes mw-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mw-parallax {
+  from {
+    transform: translateY(calc(var(--mw-depth) * 60px));
+  }
+  to {
+    transform: translateY(calc(var(--mw-depth) * -60px));
+  }
+}

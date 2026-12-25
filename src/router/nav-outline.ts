@@ -48,6 +48,7 @@ export const NAV_OUTLINE: NavOutline = [
         '/settings/display',
       ] },
       '/ui-kit',
+      '/ui-kit/motion',
       '/billing',
       '/help-center',
       { label: 'Repositori sumber', to: 'https://github.com/AAPM-Development/AAPM-shadcn-vue-admin', icon: 'external', external: true },

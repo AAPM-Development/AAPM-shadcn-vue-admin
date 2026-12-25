@@ -76,7 +76,10 @@ const aapm = {
       "navActiveForeground": "#215a28",
       "navActiveIcon": "#318139",
       "navActiveIndicator": "#318139",
-      "authGround": "#ffffff"
+      "authGround": "#ffffff",
+      "waitMark": "#318139",
+      "waitAccent": "#d4451a",
+      "waitTrack": "#31813924"
     },
     "dark": {
       "background": "#0a0a0a",
@@ -153,7 +156,10 @@ const aapm = {
       "navActiveForeground": "#b4e3bd",
       "navActiveIcon": "#5fb16c",
       "navActiveIndicator": "#b4e717",
-      "authGround": "#0a0e0a"
+      "authGround": "#0a0e0a",
+      "waitMark": "#c2c2c2",
+      "waitAccent": "#ffffff",
+      "waitTrack": "#ffffff21"
     }
   },
   "tones": {

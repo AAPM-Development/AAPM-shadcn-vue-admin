@@ -255,6 +255,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/ui-kit/motion': RouteRecordInfo<
+      '/ui-kit/motion',
+      '/ui-kit/motion',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/users/': RouteRecordInfo<
       '/users/',
       '/users',
@@ -527,6 +534,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/ui-kit/index.vue': {
       routes:
         | '/ui-kit/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/ui-kit/motion.vue': {
+      routes:
+        | '/ui-kit/motion'
       views:
         | never
       pathParamNames:

@@ -191,6 +191,141 @@
   --aapm-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   /* gentle back-out for small state changes (dots, checks, thumbs) */
   --aapm-ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Springs of motion-words/motion.json as linear() (words/__tests__/core.test.ts keeps them equal). */
+  --mw-snap: linear(
+    0,
+    0.008 1.7%,
+    0.03 3.3%,
+    0.063 5%,
+    0.104 6.7%,
+    0.203 10%,
+    0.425 16.7%,
+    0.53 20%,
+    0.627 23.3%,
+    0.711 26.7%,
+    0.783 30%,
+    0.843 33.3%,
+    0.891 36.7%,
+    0.929 40%,
+    0.964 44.2%,
+    0.988 48.3%,
+    1.006 53.3%,
+    1.014 58.3%,
+    1.017 69.2%,
+    1
+  );
+  --mw-snap-time: 345ms;
+  --mw-settle: linear(
+    0,
+    0.007 1.7%,
+    0.025 3.3%,
+    0.052 5%,
+    0.087 6.7%,
+    0.127 8.3%,
+    0.193 10.8%,
+    0.407 18.3%,
+    0.498 21.7%,
+    0.601 25.8%,
+    0.673 29.2%,
+    0.736 32.5%,
+    0.79 35.8%,
+    0.835 39.2%,
+    0.873 42.5%,
+    0.911 46.7%,
+    0.944 51.7%,
+    0.97 57.5%,
+    0.987 63.3%,
+    0.997 70%,
+    1.003 78.3%,
+    1.003 99.2%,
+    1
+  );
+  --mw-settle-time: 414ms;
+  --mw-pop: linear(
+    0,
+    0.006 0.8%,
+    0.024 1.7%,
+    0.052 2.5%,
+    0.089 3.3%,
+    0.133 4.2%,
+    0.183 5%,
+    0.298 6.7%,
+    0.616 10.8%,
+    0.738 12.5%,
+    0.795 13.3%,
+    0.9 15%,
+    0.989 16.7%,
+    1.063 18.3%,
+    1.119 20%,
+    1.16 21.7%,
+    1.186 23.3%,
+    1.193 24.2%,
+    1.2 25.8%,
+    1.195 27.5%,
+    1.183 29.2%,
+    1.154 31.7%,
+    1.054 38.3%,
+    1.012 41.7%,
+    0.982 45%,
+    0.963 49.2%,
+    0.96 51.7%,
+    0.963 55%,
+    0.997 67.5%,
+    1.007 74.2%,
+    1
+  );
+  --mw-pop-time: 621ms;
+  --mw-soft: linear(
+    0,
+    0.006 1.7%,
+    0.023 3.3%,
+    0.049 5%,
+    0.1 7.5%,
+    0.182 10.8%,
+    0.385 18.3%,
+    0.493 22.5%,
+    0.59 26.7%,
+    0.659 30%,
+    0.719 33.3%,
+    0.771 36.7%,
+    0.816 40%,
+    0.861 44.2%,
+    0.898 48.3%,
+    0.931 53.3%,
+    0.958 59.2%,
+    0.976 65%,
+    0.989 71.7%,
+    0.996 79.2%,
+    1.001 90.8%,
+    1
+  );
+  --mw-soft-time: 518ms;
+  --mw-sheet: linear(
+    0,
+    0.007 1.7%,
+    0.025 3.3%,
+    0.053 5%,
+    0.088 6.7%,
+    0.173 10%,
+    0.413 18.3%,
+    0.504 21.7%,
+    0.588 25%,
+    0.663 28.3%,
+    0.728 31.7%,
+    0.784 35%,
+    0.832 38.3%,
+    0.879 42.5%,
+    0.916 46.7%,
+    0.949 51.7%,
+    0.971 56.7%,
+    0.988 62.5%,
+    0.998 69.2%,
+    1.004 77.5%,
+    1.004 99.2%,
+    1
+  );
+  --mw-sheet-time: 366ms;
   --aapm-duration-fast: 150ms;
   --aapm-duration-base: 220ms;
   --aapm-duration-slow: 360ms;
@@ -309,6 +444,10 @@
   /* One card floating over the brand ribbon (sign-in, portal); its shade is the ribbon's deep green. */
   --elevation-float: 0 24px 60px -28px rgb(12 36 16 / 0.28);
   --auth-ground: var(--card);
+  /* The loader's emblem and orbit (AAPM SVG Animation Kit v2, colour and dark files) */
+  --wait-mark: var(--aapm-core-green);
+  --wait-accent: var(--aapm-core-orange);
+  --wait-track: rgb(49 129 57 / 0.14);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
@@ -404,6 +543,9 @@
   --elevation-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
   --elevation-float: 0 24px 60px -28px rgb(0 0 0 / 0.8);
   --auth-ground: oklch(0.158 0.011 150);
+  --wait-mark: #c2c2c2;
+  --wait-accent: #fff;
+  --wait-track: rgb(255 255 255 / 0.13);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 
@@ -1628,9 +1770,29 @@ body {
   --bs-progress-bg: var(--muted);
   --bs-progress-border-radius: 999px;
 }
+/* ---------- The AAPM loader: the kit's own animated files (src/marks), as in the ERP ---------- */
+:root {
+  --aapm-loader-orbit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' role='img' aria-label='AAPM Loading'%3E%3Cdefs%3E%3ClinearGradient id='aapm-ring-grad-color-loading' gradientUnits='userSpaceOnUse' x1='4' y1='4' x2='52' y2='52'%3E%3Cstop offset='0%25' stop-color='%23318139'/%3E%3Cstop offset='100%25' stop-color='%23D4451A'/%3E%3C/linearGradient%3E%3Cstyle%3E .aapm-ring-spin %7B transform-origin: 28px 28px; animation: aapmOrbitRotate 1.65s linear infinite; will-change: transform; %7D .aapm-ring-arc %7B stroke-dasharray: 4 200; stroke-dashoffset: 0; animation: aapmOrbitDash 1.65s cubic-bezier(0.42, 0, 0.58, 1) infinite; will-change: stroke-dasharray, stroke-dashoffset; %7D .aapm-emblem-pulse %7B transform-origin: 28px 28px; animation: aapmEmblemPulse 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; will-change: transform; %7D .aapm-outer %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.00s infinite; %7D .aapm-inner %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.22s infinite; %7D .aapm-head %7B animation: aapmWaveHead 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.40s infinite; %7D .aapm-eye %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.52s infinite; %7D %40keyframes aapmOrbitRotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(374.4deg); %7D %7D %40keyframes aapmOrbitDash %7B 0%25 %7B stroke-dasharray: 4 200; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 72 200; stroke-dashoffset: -24; %7D 100%25 %7B stroke-dasharray: 4 200; stroke-dashoffset: -96; %7D %7D %40keyframes aapmEmblemPulse %7B 0%25, 100%25 %7B transform: scale(1); %7D 50%25 %7B transform: scale(0.962); %7D %7D %40keyframes aapmWaveSoft %7B 0%25, 100%25 %7B opacity: 1; %7D 50%25 %7B opacity: 0.72; %7D %7D %40keyframes aapmWaveHead %7B 0%25, 100%25 %7B opacity: 1; %7D 50%25 %7B opacity: 0.84; %7D %7D %40media (prefers-reduced-motion: reduce) %7B *, *::before, *::after %7B animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; %7D %7D %3C/style%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='24.2' stroke='rgba(49, 129, 57, 0.14)' stroke-width='1.4'/%3E%3Cg class='aapm-ring-spin'%3E%3Ccircle class='aapm-ring-arc' pathLength='100' cx='28' cy='28' r='24.2' stroke='url(%23aapm-ring-grad-color-loading)' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3Cg class='aapm-emblem-pulse'%3E%3Cg transform='translate(13.65, 11.93) scale(0.80)'%3E%3Cpath class='aapm-outer' fill='%23318139' fill-rule='evenodd' d='M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06'/%3E%3Cpath class='aapm-inner' fill='%23318139' fill-rule='evenodd' d='M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08'/%3E%3Cpath class='aapm-head' fill='%23D4451A' fill-rule='evenodd' d='M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98'/%3E%3Cpath class='aapm-eye' fill='%23D4451A' fill-rule='evenodd' d='M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --aapm-loader-pure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 44 46.5' fill='none' role='img' aria-label='AAPM Loading'%3E%3Cdefs%3E%3Cstyle%3E .aapm-outer %7B transform-origin: 18.32px 20.09px; animation: aapmPureOuter 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s infinite; %7D .aapm-inner %7B transform-origin: 22.96px 27.14px; animation: aapmPureInner 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s infinite; %7D .aapm-head %7B transform-origin: 22.43px 17.95px; animation: aapmPureHead 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.34s infinite; %7D .aapm-eye %7B transform-origin: 26.59px 17.06px; animation: aapmPureEye 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.48s infinite; %7D %40keyframes aapmPureOuter %7B 0%25, 100%25 %7B opacity: 0.38; transform: scale(0.968); %7D 45%25 %7B opacity: 1; transform: scale(1.008); %7D %7D %40keyframes aapmPureInner %7B 0%25, 100%25 %7B opacity: 0.34; transform: translateY(0.6px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.3px); %7D %7D %40keyframes aapmPureHead %7B 0%25, 100%25 %7B opacity: 0.42; transform: translateY(0.45px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.45px); %7D %7D %40keyframes aapmPureEye %7B 0%25, 100%25 %7B opacity: 0.32; transform: scale(0.84); %7D 45%25 %7B opacity: 1; transform: scale(1.06); %7D %7D %40media (prefers-reduced-motion: reduce) %7B *, *::before, *::after %7B animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; %7D %7D %3C/style%3E%3C/defs%3E%3Cg%3E%3Cpath class='aapm-outer' fill='%23318139' fill-rule='evenodd' d='M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06'/%3E%3Cpath class='aapm-inner' fill='%23318139' fill-rule='evenodd' d='M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08'/%3E%3Cpath class='aapm-head' fill='%23D4451A' fill-rule='evenodd' d='M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98'/%3E%3Cpath class='aapm-eye' fill='%23D4451A' fill-rule='evenodd' d='M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11'/%3E%3C/g%3E%3C/svg%3E");
+  --aapm-loader-pure-on-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 44 46.5' fill='none' role='img' aria-label='AAPM Loading'%3E%3Cdefs%3E%3Cstyle%3E .aapm-outer %7B transform-origin: 18.32px 20.09px; animation: aapmPureOuter 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s infinite; %7D .aapm-inner %7B transform-origin: 22.96px 27.14px; animation: aapmPureInner 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s infinite; %7D .aapm-head %7B transform-origin: 22.43px 17.95px; animation: aapmPureHead 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.34s infinite; %7D .aapm-eye %7B transform-origin: 26.59px 17.06px; animation: aapmPureEye 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.48s infinite; %7D %40keyframes aapmPureOuter %7B 0%25, 100%25 %7B opacity: 0.38; transform: scale(0.968); %7D 45%25 %7B opacity: 1; transform: scale(1.008); %7D %7D %40keyframes aapmPureInner %7B 0%25, 100%25 %7B opacity: 0.34; transform: translateY(0.6px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.3px); %7D %7D %40keyframes aapmPureHead %7B 0%25, 100%25 %7B opacity: 0.42; transform: translateY(0.45px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.45px); %7D %7D %40keyframes aapmPureEye %7B 0%25, 100%25 %7B opacity: 0.32; transform: scale(0.84); %7D 45%25 %7B opacity: 1; transform: scale(1.06); %7D %7D %40media (prefers-reduced-motion: reduce) %7B *, *::before, *::after %7B animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; %7D %7D %3C/style%3E%3C/defs%3E%3Cg%3E%3Cpath class='aapm-outer' fill='%23FFFFFF' fill-rule='evenodd' d='M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06'/%3E%3Cpath class='aapm-inner' fill='%23FFFFFF' fill-rule='evenodd' d='M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08'/%3E%3Cpath class='aapm-head' fill='%23FFFFFF' fill-rule='evenodd' d='M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98'/%3E%3Cpath class='aapm-eye' fill='%23FFFFFF' fill-rule='evenodd' d='M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11'/%3E%3C/g%3E%3C/svg%3E");
+}
+:where(.dark), :where([data-theme='dark']), :where([data-bs-theme='dark']) {
+  --aapm-loader-orbit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' role='img' aria-label='AAPM Loading'%3E%3Cdefs%3E%3ClinearGradient id='aapm-ring-grad-dark-loading' gradientUnits='userSpaceOnUse' x1='4' y1='4' x2='52' y2='52'%3E%3Cstop offset='0%25' stop-color='%23C2C2C2'/%3E%3Cstop offset='100%25' stop-color='%23FFFFFF'/%3E%3C/linearGradient%3E%3Cstyle%3E .aapm-ring-spin %7B transform-origin: 28px 28px; animation: aapmOrbitRotate 1.65s linear infinite; will-change: transform; %7D .aapm-ring-arc %7B stroke-dasharray: 4 200; stroke-dashoffset: 0; animation: aapmOrbitDash 1.65s cubic-bezier(0.42, 0, 0.58, 1) infinite; will-change: stroke-dasharray, stroke-dashoffset; %7D .aapm-emblem-pulse %7B transform-origin: 28px 28px; animation: aapmEmblemPulse 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; will-change: transform; %7D .aapm-outer %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.00s infinite; %7D .aapm-inner %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.22s infinite; %7D .aapm-head %7B animation: aapmWaveHead 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.40s infinite; %7D .aapm-eye %7B animation: aapmWaveSoft 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.52s infinite; %7D %40keyframes aapmOrbitRotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(374.4deg); %7D %7D %40keyframes aapmOrbitDash %7B 0%25 %7B stroke-dasharray: 4 200; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 72 200; stroke-dashoffset: -24; %7D 100%25 %7B stroke-dasharray: 4 200; stroke-dashoffset: -96; %7D %7D %40keyframes aapmEmblemPulse %7B 0%25, 100%25 %7B transform: scale(1); %7D 50%25 %7B transform: scale(0.962); %7D %7D %40keyframes aapmWaveSoft %7B 0%25, 100%25 %7B opacity: 1; %7D 50%25 %7B opacity: 0.72; %7D %7D %40keyframes aapmWaveHead %7B 0%25, 100%25 %7B opacity: 1; %7D 50%25 %7B opacity: 0.84; %7D %7D %40media (prefers-reduced-motion: reduce) %7B *, *::before, *::after %7B animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; %7D %7D %3C/style%3E%3C/defs%3E%3Ccircle cx='28' cy='28' r='24.2' stroke='rgba(255, 255, 255, 0.13)' stroke-width='1.4'/%3E%3Cg class='aapm-ring-spin'%3E%3Ccircle class='aapm-ring-arc' pathLength='100' cx='28' cy='28' r='24.2' stroke='url(%23aapm-ring-grad-dark-loading)' stroke-width='1.6' stroke-linecap='round'/%3E%3C/g%3E%3Cg class='aapm-emblem-pulse'%3E%3Cg transform='translate(13.65, 11.93) scale(0.80)'%3E%3Cpath class='aapm-outer' fill='%23C2C2C2' fill-rule='evenodd' d='M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06'/%3E%3Cpath class='aapm-inner' fill='%23C2C2C2' fill-rule='evenodd' d='M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08'/%3E%3Cpath class='aapm-head' fill='%23FFFFFF' fill-rule='evenodd' d='M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98'/%3E%3Cpath class='aapm-eye' fill='%23FFFFFF' fill-rule='evenodd' d='M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --aapm-loader-pure: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 44 46.5' fill='none' role='img' aria-label='AAPM Loading'%3E%3Cdefs%3E%3Cstyle%3E .aapm-outer %7B transform-origin: 18.32px 20.09px; animation: aapmPureOuter 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0s infinite; %7D .aapm-inner %7B transform-origin: 22.96px 27.14px; animation: aapmPureInner 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.18s infinite; %7D .aapm-head %7B transform-origin: 22.43px 17.95px; animation: aapmPureHead 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.34s infinite; %7D .aapm-eye %7B transform-origin: 26.59px 17.06px; animation: aapmPureEye 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.48s infinite; %7D %40keyframes aapmPureOuter %7B 0%25, 100%25 %7B opacity: 0.38; transform: scale(0.968); %7D 45%25 %7B opacity: 1; transform: scale(1.008); %7D %7D %40keyframes aapmPureInner %7B 0%25, 100%25 %7B opacity: 0.34; transform: translateY(0.6px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.3px); %7D %7D %40keyframes aapmPureHead %7B 0%25, 100%25 %7B opacity: 0.42; transform: translateY(0.45px); %7D 45%25 %7B opacity: 1; transform: translateY(-0.45px); %7D %7D %40keyframes aapmPureEye %7B 0%25, 100%25 %7B opacity: 0.32; transform: scale(0.84); %7D 45%25 %7B opacity: 1; transform: scale(1.06); %7D %7D %40media (prefers-reduced-motion: reduce) %7B *, *::before, *::after %7B animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; %7D %7D %3C/style%3E%3C/defs%3E%3Cg%3E%3Cpath class='aapm-outer' fill='%23C2C2C2' fill-rule='evenodd' d='M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06'/%3E%3Cpath class='aapm-inner' fill='%23C2C2C2' fill-rule='evenodd' d='M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08'/%3E%3Cpath class='aapm-head' fill='%23FFFFFF' fill-rule='evenodd' d='M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98'/%3E%3Cpath class='aapm-eye' fill='%23FFFFFF' fill-rule='evenodd' d='M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11'/%3E%3C/g%3E%3C/svg%3E");
+}
 .spinner-border,
 .spinner-grow {
-  --bs-spinner-animation-speed: 0.9s;
+  border: 0;
+  border-radius: 0;
+  background: var(--aapm-loader-orbit) center / contain no-repeat;
+  opacity: 1;
+  animation: none;
+}
+.btn :is(.spinner-border), .btn :is(.spinner-grow) {
+  background-image: var(--aapm-loader-pure);
+}
+.btn:is(.btn-primary, .btn-success, .btn-danger, .btn-info, .btn-dark) :is(.spinner-border), .btn:is(.btn-primary, .btn-success, .btn-danger, .btn-info, .btn-dark) :is(.spinner-grow) {
+  background-image: var(--aapm-loader-pure-on-fill);
 }
 
 /* ---------- Tables: hairlines, tabular numbers ---------- */
@@ -16646,6 +16808,608 @@ input[role='spinbutton'] {
   from {
     opacity: 0;
     scale: 0.4;
+  }
+}
+
+/*
+ * MotionWords: the vocabulary's CSS side (the script side is components/aapm/motion/words). Plain classes, so any
+ * web stack can use them. Rest state first; motion only inside `no-preference`. Colours come from tokens.
+ */
+@property --mw-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* A control that changes its content in place */
+.mw-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.mw-part[hidden] {
+  display: none;
+}
+
+/* Swap: two things in one place, one of them shown */
+.mw-swap {
+  display: grid;
+  place-items: center;
+}
+.mw-swap > * {
+  grid-area: 1 / 1;
+}
+.mw-swap > [data-off] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Fold: content that opens by its real height */
+.mw-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.mw-fold[data-open] {
+  grid-template-rows: 1fr;
+}
+.mw-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Ripple */
+.mw-ripple {
+  position: relative;
+  overflow: clip;
+}
+.mw-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: currentcolor;
+  pointer-events: none;
+}
+
+/* Border beam: light runs around the frame while something is being worked out */
+.mw-beam {
+  position: relative;
+}
+.mw-beam::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--mw-angle),
+    transparent 58%,
+    var(--aapm-green-500) 76%,
+    var(--aapm-lime-500) 86%,
+    var(--warning-fill) 93%,
+    transparent 97%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+.mw-beam[data-active]::before {
+  opacity: 1;
+}
+
+/* Spotlight: surface and frame light up under the pointer (script sets --mw-x / --mw-y) */
+.mw-spotlight {
+  position: relative;
+}
+.mw-spotlight::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    13rem circle at var(--mw-x, 50%) var(--mw-y, 50%),
+    color-mix(in oklab, var(--aapm-green-500) 16%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+@media (hover: hover) {
+  .mw-spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Flow lines */
+.mw-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.mw-flow path {
+  fill: none;
+  stroke: var(--input);
+  stroke-width: 1.5;
+}
+.mw-flow .mw-flow-light {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* Deck: cards on one pile (script sets --mw-y / --mw-s) */
+.mw-deck {
+  position: relative;
+}
+.mw-deck > * {
+  position: absolute;
+  inset: auto 0 0;
+  transform: translateY(var(--mw-y, 0)) scale(var(--mw-s, 1));
+  transform-origin: 50% 0;
+}
+
+/* Floating label: the label is always there, it only moves out of the way */
+.mw-float {
+  position: relative;
+}
+.mw-float > label {
+  position: absolute;
+  inset-block-start: 1.05rem;
+  inset-inline-start: 0.85rem;
+  color: var(--muted-foreground);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.mw-float > :is(input), .mw-float > :is(textarea) {
+  height: 3.35rem;
+  padding: 1.3rem 0.8rem 0.35rem;
+}
+.mw-float > :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+  translate: 0 -0.62rem;
+  scale: 0.78;
+}
+
+/* Drawn strokes: set pathLength="1" */
+.mw-draw path {
+  stroke-dasharray: 1;
+}
+.mw-meter > :last-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--mw-value, 0));
+}
+
+/* Text in the brand's own colours, for one large figure or headline */
+.mw-knockout {
+  background: linear-gradient(
+      100deg,
+      var(--aapm-green-800),
+      var(--aapm-green-500) 34%,
+      var(--brand-accent-ink) 62%,
+      var(--aapm-green-600) 82%,
+      var(--aapm-green-800)
+    )
+    0 0 / 220% 100%;
+  background-clip: text;
+  color: transparent;
+}
+:is(.dark, [data-theme='dark'], [data-bs-theme='dark']) .mw-knockout {
+  background-image: linear-gradient(
+    100deg,
+    var(--aapm-green-400),
+    var(--aapm-lime-500) 34%,
+    var(--warning-fill) 62%,
+    var(--aapm-green-400)
+  );
+}
+
+/* Thinking: light passes over the words while an answer is on its way */
+.mw-think {
+  color: var(--muted-foreground);
+}
+
+.mw-underline {
+  background: linear-gradient(currentcolor 0 0) 0 100% / 0 1.5px no-repeat;
+}
+.mw-underline:is(:hover, :focus-visible) {
+  background-size: 100% 1.5px;
+}
+
+.mw-marquee {
+  overflow: clip;
+  mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.mw-marquee > * {
+  display: flex;
+  width: max-content;
+}
+
+.mw-beacon {
+  position: relative;
+  border-radius: 50%;
+}
+.mw-beacon::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+  content: '';
+}
+
+.mw-avatars {
+  display: flex;
+}
+.mw-avatars > * + * {
+  margin-inline-start: -0.6rem;
+}
+
+.mw-photo:not([data-loaded]) {
+  opacity: 0;
+}
+
+.mw-swatch {
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+.mw-swatch[aria-checked='true'] {
+  outline-color: var(--foreground);
+  outline-offset: 3px;
+}
+
+/* One cursor for a row of equal steps: --at is the step it stands on */
+.mw-cursor {
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.mw-crumbs i {
+  padding-inline: 0.4rem;
+  color: var(--muted-foreground);
+  font-style: normal;
+}
+.mw-crumb-gap {
+  display: grid;
+  grid-template-columns: 0fr;
+  white-space: nowrap;
+}
+[data-open] > .mw-crumb-gap {
+  grid-template-columns: 1fr;
+}
+.mw-crumb-gap > span {
+  min-width: 0;
+  overflow: hidden;
+}
+
+::view-transition-group(aapm-shared) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--aapm-ease-emphasis);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-swap > * {
+    transition:
+      opacity 180ms var(--aapm-ease-out),
+      scale 220ms var(--aapm-ease-out),
+      filter 180ms var(--aapm-ease-out),
+      visibility 180ms;
+  }
+  .mw-swap > [data-off] {
+    scale: 0.8;
+    filter: blur(3px);
+  }
+  .mw-fold {
+    transition: grid-template-rows 280ms var(--aapm-ease-emphasis);
+  }
+  .mw-beam::before {
+    transition: opacity 250ms var(--aapm-ease-out);
+  }
+  .mw-beam[data-active]::before {
+    animation: mw-turn 2.4s linear infinite;
+  }
+  .mw-spotlight::after {
+    transition: opacity 220ms var(--aapm-ease-out);
+  }
+  .mw-deck > * {
+    transition:
+      transform var(--mw-settle-time) var(--mw-settle),
+      opacity 200ms var(--aapm-ease-out);
+  }
+  .mw-float > label {
+    transition:
+      translate 180ms var(--aapm-ease-out),
+      scale 180ms var(--aapm-ease-out);
+  }
+  .mw-draw path {
+    animation: mw-draw 420ms 60ms var(--aapm-ease-emphasis) backwards;
+  }
+  .mw-meter > :last-child {
+    transition: stroke-dashoffset 700ms var(--aapm-ease-emphasis);
+  }
+  .mw-knockout {
+    animation: mw-drift 9s ease-in-out infinite alternate;
+  }
+  .mw-think {
+    background: linear-gradient(90deg, var(--muted-foreground) 38%, var(--foreground) 50%, var(--muted-foreground) 62%)
+      100% 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: mw-think 1.7s linear infinite;
+  }
+  .mw-underline {
+    transition: background-size 240ms var(--aapm-ease-emphasis);
+  }
+  .mw-marquee > * {
+    animation: mw-marquee var(--mw-loop, 30s) linear infinite;
+  }
+  .mw-marquee:is(:hover, :focus-within) > * {
+    animation-play-state: paused;
+  }
+  .mw-beacon::after {
+    animation: mw-beacon 1.8s var(--aapm-ease-out) infinite;
+  }
+  .mw-avatars > * {
+    transition: translate var(--mw-settle-time) var(--mw-settle);
+  }
+  .mw-avatars:is(:hover, :focus-within) > * {
+    translate: calc(var(--i) * 0.45rem) 0;
+  }
+  .mw-photo {
+    transition:
+      opacity 420ms var(--aapm-ease-out),
+      filter 420ms var(--aapm-ease-out),
+      scale 520ms var(--aapm-ease-emphasis);
+  }
+  .mw-photo:not([data-loaded]) {
+    scale: 1.05;
+    filter: blur(14px);
+  }
+  .mw-swatch {
+    transition:
+      outline-offset var(--mw-snap-time) var(--mw-snap),
+      outline-color 150ms var(--aapm-ease-out);
+  }
+  .mw-cursor {
+    transition: transform var(--mw-settle-time) var(--mw-settle);
+  }
+  .mw-crumb-gap {
+    transition: grid-template-columns 320ms var(--aapm-ease-emphasis);
+  }
+  .mw-grow > * {
+    transform-origin: 50% 100%;
+    animation: mw-grow 520ms calc(var(--i) * 36ms) var(--aapm-ease-emphasis) backwards;
+  }
+  .mw-autohide {
+    transition: translate 260ms var(--aapm-ease-out);
+  }
+  .mw-autohide[data-mw-away] {
+    translate: 0 -110%;
+  }
+  @supports (animation-timeline: view()) {
+    [data-mw-parallax] {
+      view-timeline: --mw-frame;
+    }
+    [data-mw-parallax] [data-depth] {
+      animation: mw-parallax linear both;
+      animation-timeline: --mw-frame;
+    }
+  }
+}
+
+/* The page's own switch (Settings → Animation) stills the loops as the system setting does. */
+html[data-aapm-animation='off']
+  :is(.mw-beam, .mw-knockout, .mw-think, .mw-marquee > *, .mw-beacon, .mw-draw path, .mw-grow > *),
+html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
+  animation: none;
+}
+
+@keyframes mw-turn {
+  to {
+    --mw-angle: 360deg;
+  }
+}
+@keyframes mw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes mw-drift {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes mw-think {
+  to {
+    background-position: -50% 0;
+  }
+}
+@keyframes mw-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes mw-beacon {
+  from {
+    opacity: 0.55;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes mw-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mw-parallax {
+  from {
+    transform: translateY(calc(var(--mw-depth) * 60px));
+  }
+  to {
+    transform: translateY(calc(var(--mw-depth) * -60px));
+  }
+}
+
+/*
+ * The AAPM loader (components/aapm/kit/WaitRing.vue): geometry, timing and easing of the AAPM SVG Animation Kit v2,
+ * as in the ERP. Colours come from --wait-* (tokens/components.css), so it follows the theme and the button it sits in.
+ */
+[data-slot='wait-ring'] {
+  .wait-from {
+    stop-color: var(--wait-mark);
+  }
+  .wait-to {
+    stop-color: var(--wait-accent);
+  }
+  .wait-track {
+    stroke: var(--wait-track);
+  }
+  .wait-arc {
+    stroke-dasharray: 26 200;
+  }
+  [data-part] {
+    fill: var(--wait-mark);
+  }
+  [data-part='head'],
+  [data-part='eye'] {
+    fill: var(--wait-accent);
+  }
+}
+
+/* On a filled button both colours give way to the colour of its text. */
+:is([data-slot='button'], .btn, .page-link):is([data-variant='default'], [data-variant='destructive'], :not([data-variant])) [data-slot='wait-ring'] {
+  --wait-mark: currentcolor;
+  --wait-accent: currentcolor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-kind='orbit'] {
+    .wait-spin {
+      transform-origin: 28px 28px;
+      animation: wait-spin 1.65s linear infinite;
+    }
+    .wait-arc {
+      animation: wait-arc 1.65s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+    }
+    .wait-emblem {
+      transform-origin: 28px 28px;
+      animation: wait-breathe 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    [data-part] {
+      animation: wait-wave 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    [data-part='inner'] {
+      animation-delay: 0.22s;
+    }
+    [data-part='head'] {
+      animation-name: wait-wave-head;
+      animation-delay: 0.4s;
+    }
+    [data-part='eye'] {
+      animation-delay: 0.52s;
+    }
+  }
+  [data-kind='pure'] {
+    [data-part] {
+      animation: wait-pure-outer 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transform-origin: 18.32px 20.09px;
+    }
+    [data-part='inner'] {
+      animation-name: wait-pure-inner;
+      animation-delay: 0.18s;
+    }
+    [data-part='head'] {
+      animation-name: wait-pure-head;
+      animation-delay: 0.34s;
+    }
+    [data-part='eye'] {
+      animation-name: wait-pure-eye;
+      animation-delay: 0.48s;
+      transform-origin: 26.59px 17.06px;
+    }
+  }
+}
+
+@keyframes wait-spin {
+  to {
+    transform: rotate(374.4deg);
+  }
+}
+@keyframes wait-arc {
+  0% {
+    stroke-dasharray: 4 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 72 200;
+    stroke-dashoffset: -24;
+  }
+  100% {
+    stroke-dasharray: 4 200;
+    stroke-dashoffset: -96;
+  }
+}
+@keyframes wait-breathe {
+  50% {
+    transform: scale(0.962);
+  }
+}
+@keyframes wait-wave {
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes wait-wave-head {
+  50% {
+    opacity: 0.84;
+  }
+}
+@keyframes wait-pure-outer {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.968);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.008);
+  }
+}
+@keyframes wait-pure-inner {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translateY(0.6px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.3px);
+  }
+}
+@keyframes wait-pure-head {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translateY(0.45px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.45px);
+  }
+}
+@keyframes wait-pure-eye {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.84);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.06);
   }
 }
 

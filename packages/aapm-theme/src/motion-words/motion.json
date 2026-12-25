@@ -1,0 +1,17 @@
+{
+  "duration": { "press": 110, "exit": 150, "base": 220, "enter": 250, "travel": 360, "reveal": 480, "reduced": 160 },
+  "stagger": { "step": 40, "cap": 240 },
+  "easing": {
+    "out": [0.22, 1, 0.36, 1],
+    "emphasis": [0.16, 1, 0.3, 1],
+    "through": [0.65, 0.05, 0.36, 1],
+    "exit": [0.7, 0, 0.84, 0]
+  },
+  "spring": {
+    "snap": { "stiffness": 520, "damping": 36, "mass": 1 },
+    "settle": { "stiffness": 300, "damping": 30, "mass": 1 },
+    "pop": { "stiffness": 480, "damping": 20, "mass": 1 },
+    "soft": { "stiffness": 180, "damping": 24, "mass": 1 },
+    "sheet": { "stiffness": 390, "damping": 34, "mass": 1 }
+  }
+}

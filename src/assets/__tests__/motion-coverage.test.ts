@@ -14,7 +14,7 @@ import { MOTION_MODULE_NAMES } from '@/plugins/motion/setup'
  */
 const UI_DIR = join(process.cwd(), 'src/components/ui')
 const MOTION_DIR = join(process.cwd(), 'src/assets/motion')
-const FEATURE_FILES = ['caret.css', 'table.css', 'icons.css', 'semantic-icons.css', 'toast.css', 'select.css', 'controls.css', 'menus.css', 'pickers.css', 'charts.css', 'wait.css']
+const FEATURE_FILES = ['caret.css', 'table.css', 'icons.css', 'semantic-icons.css', 'toast.css', 'select.css', 'controls.css', 'menus.css', 'pickers.css', 'charts.css', 'words.css', 'wait.css']
 const BASE_CSS = readFileSync(join(process.cwd(), 'src/assets/motion.css'), 'utf8')
 /** motion.css plus every feature stylesheet in src/assets/motion/ */
 const MOTION_CSS = [BASE_CSS, ...readdirSync(MOTION_DIR).filter(f => f.endsWith('.css')).map(f => readFileSync(join(MOTION_DIR, f), 'utf8'))].join('\n')
