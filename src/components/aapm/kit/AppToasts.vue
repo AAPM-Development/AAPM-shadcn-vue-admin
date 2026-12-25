@@ -48,7 +48,7 @@ const phoneOffset = computed(() => ({ bottom: `calc(${props.phoneClearance} + ${
       :style="{ '--wait-phone': phoneClearance }"
     >
       <slot name="wait-icon">
-        <WaitRing class="size-9" />
+        <WaitRing class="size-10" />
       </slot>
       <span class="min-w-0 wrap-anywhere">{{ waitLabel }}</span>
     </div>

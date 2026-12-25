@@ -22,6 +22,6 @@ const props = withDefaults(defineProps<{
 <template>
   <Button :type="type" :variant="variant" :size="size" :disabled="disabled || busy" :aria-busy="busy || undefined" :class="cn('relative', busy && 'disabled:opacity-100', props.class)">
     <span class="inline-flex min-w-0 items-center gap-2" :class="busy && 'opacity-0'"><slot /></span>
-    <WaitRing v-if="busy" class="absolute inset-0 m-auto size-5 text-current" />
+    <WaitRing v-if="busy" kind="pure" class="absolute inset-0 m-auto size-5" />
   </Button>
 </template>

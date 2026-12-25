@@ -4,8 +4,8 @@ import WaitRing from '@/components/aapm/kit/WaitRing.vue'
 
 <template>
   <div class="grid h-120 w-full place-items-center">
-    <p class="flex items-center gap-2.5 text-sm text-muted-foreground">
-      <WaitRing class="size-7" />Memuat data…
+    <p class="grid justify-items-center gap-3 text-sm text-muted-foreground">
+      <WaitRing class="size-12" />Memuat data…
     </p>
   </div>
 </template>

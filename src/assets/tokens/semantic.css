@@ -111,6 +111,10 @@
   /* One card floating over the brand ribbon (sign-in, portal); its shade is the ribbon's deep green. */
   --elevation-float: 0 24px 60px -28px rgb(12 36 16 / 0.28);
   --auth-ground: var(--card);
+  /* The loader's emblem and orbit (AAPM SVG Animation Kit v2, colour and dark files) */
+  --wait-mark: var(--aapm-core-green);
+  --wait-accent: var(--aapm-core-orange);
+  --wait-track: rgb(49 129 57 / 0.14);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
@@ -204,5 +208,8 @@
   --elevation-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
   --elevation-float: 0 24px 60px -28px rgb(0 0 0 / 0.8);
   --auth-ground: oklch(0.158 0.011 150);
+  --wait-mark: #c2c2c2;
+  --wait-accent: #fff;
+  --wait-track: rgb(255 255 255 / 0.13);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }

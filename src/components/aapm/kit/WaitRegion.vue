@@ -28,8 +28,8 @@ onScopeDispose(() => clearTimeout(timer))
       <slot />
     </div>
     <div v-if="shown" role="status" class="absolute inset-0 grid place-items-center rounded-control bg-card/70">
-      <span class="sticky top-1/3 bottom-1/3 inline-flex items-center gap-2.5 rounded-full border border-border bg-popover py-1.5 ps-2 pe-4 text-sm font-medium text-popover-foreground shadow-(--shadow-pop)">
-        <WaitRing class="size-6" />{{ label }}
+      <span class="sticky top-1/3 bottom-1/3 grid justify-items-center gap-2 text-sm font-medium text-card-foreground">
+        <WaitRing class="size-12" />{{ label }}
       </span>
     </div>
   </div>

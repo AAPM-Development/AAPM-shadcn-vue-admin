@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { toast } from 'vue-sonner'
 
+import WaitRing from '@/components/aapm/kit/WaitRing.vue'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'
 import { Message, MessageAvatar, MessageContent, MessageFooter } from '@/components/ui/message'
-import { Spinner } from '@/components/ui/spinner'
 
 import type { IMessage } from './types'
 
@@ -114,10 +114,10 @@ function handleTypeChange(type: string) {
           <MessageContent>
             <Marker role="status">
               <MarkerIcon>
-                <Spinner />
+                <WaitRing kind="pure" class="size-5" />
               </MarkerIcon>
-              <MarkerContent class="shimmer">
-                Thinking...
+              <MarkerContent class="mw-think">
+                Menyiapkan jawaban…
               </MarkerContent>
             </Marker>
           </MessageContent>
@@ -125,7 +125,7 @@ function handleTypeChange(type: string) {
       </div>
     </div>
 
-    <div class="mx-2 mb-2">
+    <div class="mw-beam mx-2 mb-2 rounded-xl" :data-active="isWaitingReply || undefined">
       <TalkFooter
         class="sticky bottom-2 bg-background"
         @submit="handleSubmit"

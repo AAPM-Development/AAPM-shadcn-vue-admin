@@ -3,8 +3,8 @@ import type { ButtonVariants } from '@/components/ui/button'
 import type { ActionAvailability } from '@/design-system/contracts'
 
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import WaitRing from '@/components/aapm/kit/WaitRing.vue'
 import { Button } from '@/components/ui/button'
-import { Spinner } from '@/components/ui/spinner'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import { wrapButtonClass } from './wrap'
@@ -74,7 +74,7 @@ function onKeydown(event: KeyboardEvent) {
           @mouseenter="showReason = true"
           @mouseleave="showReason = false"
         >
-          <Spinner v-if="state === 'loading'" class="size-4" />
+          <WaitRing v-if="state === 'loading'" kind="pure" class="size-4.5" />
           <AapmIcon v-else-if="state === 'done'" name="success" :size="16" />
           <slot />
           <span v-if="note" class="text-muted-foreground">· {{ note }}</span>

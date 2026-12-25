@@ -1,0 +1,159 @@
+/*
+ * The AAPM loader (components/aapm/kit/WaitRing.vue): geometry, timing and easing of the AAPM SVG Animation Kit v2,
+ * as in the ERP. Colours come from --wait-* (tokens/components.css), so it follows the theme and the button it sits in.
+ */
+[data-slot='wait-ring'] {
+  .wait-from {
+    stop-color: var(--wait-mark);
+  }
+  .wait-to {
+    stop-color: var(--wait-accent);
+  }
+  .wait-track {
+    stroke: var(--wait-track);
+  }
+  .wait-arc {
+    stroke-dasharray: 26 200;
+  }
+  [data-part] {
+    fill: var(--wait-mark);
+  }
+  [data-part='head'],
+  [data-part='eye'] {
+    fill: var(--wait-accent);
+  }
+}
+
+/* On a filled button both colours give way to the colour of its text. */
+[data-slot='button']:is([data-variant='default'], [data-variant='destructive'], :not([data-variant]))
+  [data-slot='wait-ring'] {
+  --wait-mark: currentcolor;
+  --wait-accent: currentcolor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-kind='orbit'] {
+    .wait-spin {
+      transform-origin: 28px 28px;
+      animation: wait-spin 1.65s linear infinite;
+    }
+    .wait-arc {
+      animation: wait-arc 1.65s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+    }
+    .wait-emblem {
+      transform-origin: 28px 28px;
+      animation: wait-breathe 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    [data-part] {
+      animation: wait-wave 3.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+    [data-part='inner'] {
+      animation-delay: 0.22s;
+    }
+    [data-part='head'] {
+      animation-name: wait-wave-head;
+      animation-delay: 0.4s;
+    }
+    [data-part='eye'] {
+      animation-delay: 0.52s;
+    }
+  }
+  [data-kind='pure'] {
+    [data-part] {
+      animation: wait-pure-outer 1.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transform-origin: 18.32px 20.09px;
+    }
+    [data-part='inner'] {
+      animation-name: wait-pure-inner;
+      animation-delay: 0.18s;
+    }
+    [data-part='head'] {
+      animation-name: wait-pure-head;
+      animation-delay: 0.34s;
+    }
+    [data-part='eye'] {
+      animation-name: wait-pure-eye;
+      animation-delay: 0.48s;
+      transform-origin: 26.59px 17.06px;
+    }
+  }
+}
+
+@keyframes wait-spin {
+  to {
+    transform: rotate(374.4deg);
+  }
+}
+@keyframes wait-arc {
+  0% {
+    stroke-dasharray: 4 200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 72 200;
+    stroke-dashoffset: -24;
+  }
+  100% {
+    stroke-dasharray: 4 200;
+    stroke-dashoffset: -96;
+  }
+}
+@keyframes wait-breathe {
+  50% {
+    transform: scale(0.962);
+  }
+}
+@keyframes wait-wave {
+  50% {
+    opacity: 0.72;
+  }
+}
+@keyframes wait-wave-head {
+  50% {
+    opacity: 0.84;
+  }
+}
+@keyframes wait-pure-outer {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.968);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.008);
+  }
+}
+@keyframes wait-pure-inner {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translateY(0.6px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.3px);
+  }
+}
+@keyframes wait-pure-head {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translateY(0.45px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.45px);
+  }
+}
+@keyframes wait-pure-eye {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.84);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}

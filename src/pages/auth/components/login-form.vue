@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import WaitRing from '@/components/aapm/kit/WaitRing.vue'
 import { focusFirstInvalid, shake } from '@/components/aapm/motion/motion-blur'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
-import { Spinner } from '@/components/ui/spinner'
 import { useAuth } from '@/composables/use-auth'
 import { AUTH_CONFIG } from '@/config/auth'
 
@@ -90,7 +90,7 @@ async function submit() {
       </div>
 
       <Button type="submit" class="h-auto min-h-9 w-full whitespace-normal" :disabled="loading" :aria-busy="loading">
-        <Spinner v-if="loading" class="mr-2" />
+        <WaitRing v-if="loading" kind="pure" class="size-5" />
         {{ loading ? $t('auth.signingIn') : $t('auth.title') }}
       </Button>
     </form>

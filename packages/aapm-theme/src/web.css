@@ -1379,21 +1379,21 @@ fieldset.aapm-web-choice-list {
   pointer-events: none;
 }
 
+/* ---------- The AAPM loader: the kit's own animated files (src/marks), as in the ERP ---------- */
+:root {
+  --aapm-loader-orbit: url('mark:aapm-icon-loading');
+}
+:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) {
+  --aapm-loader-orbit: url('mark:aapm-icon-dark-loading');
+}
 .aapm-web-ring {
-  box-sizing: border-box;
   flex: none;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  border: 3px solid color-mix(in oklab, var(--primary) 20%, transparent);
-  border-block-start-color: var(--primary);
-  border-radius: 50%;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  background: var(--aapm-loader-orbit) center / contain no-repeat;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aapm-web-ring {
-    animation: aapm-web-turn 0.9s linear infinite;
-  }
-
   .aapm-web-toast {
     animation: aapm-web-arrive 200ms var(--aapm-ease-out);
   }
@@ -1402,12 +1402,6 @@ fieldset.aapm-web-choice-list {
     transition:
       translate 200ms var(--aapm-ease-out),
       visibility 200ms;
-  }
-}
-
-@keyframes aapm-web-turn {
-  to {
-    rotate: 1turn;
   }
 }
 
