@@ -13,7 +13,7 @@ const { colorMode, options } = useColorModeConfig()
 
 <template>
   <CommandGroup :heading="$t('theme.group')">
-    <CommandItem v-for="option in options" :key="option.value" :value="option.value" @click="colorMode = option.value, $emit('click')">
+    <CommandItem v-for="option in options" :key="option.value" :value="option.value" @select="colorMode = option.value, $emit('click')">
       <CommandItemHasIcon :name="$t(option.labelKey)" :icon="option.icon" />
     </CommandItem>
   </CommandGroup>

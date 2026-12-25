@@ -64,9 +64,9 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
           </Empty>
         </CommandEmpty>
 
-        <CommandToPage @click="handleOpenChange" />
+        <CommandToPage @click="open = false" />
         <CommandSeparator />
-        <CommandChangeTheme @click="handleOpenChange" />
+        <CommandChangeTheme @click="open = false" />
       </CommandList>
     </CommandDialog>
   </div>
