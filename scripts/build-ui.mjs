@@ -37,6 +37,8 @@ const PLAIN_SHEETS = ['motion.css', 'motion/index.css', 'scrollbar.css', 'chart-
 
 /** Classes that mark an element for group- and peer- variants; they have no CSS of their own. */
 const MARKER = /^(?:group|peer)(?:\/[\w-]+)?$/
+/** Classes in components/ui that Tailwind has no CSS for, in the app either. Any other one missing stops the build. */
+const NO_CSS = new Set(['scroll-fade-b', 'origin-top-center'])
 
 function at(css, head) {
   const start = css.indexOf(head)
@@ -118,14 +120,18 @@ async function componentsCss(root, read) {
   const themes = [at(index, '@theme inline {'), at(index, '@theme static {')].join('\n')
   const prelude = `@import 'tailwindcss/theme.css' layer(theme);\n@import 'tw-animate-css';\n${DARK_VARIANT}\n${themes}\n`
 
-  // Drop classes the compiler cannot resolve outside the component (marker classes, typos) and say so.
+  // Drop the classes known to have no CSS and say so. Tailwind has, rarely, answered null for a valid class, which
+  // then vanished from the kit without a word: ask once more, and stop rather than ship a stylesheet with a hole.
   const ds = await tw.__unstable__loadDesignSystem(prelude, { base: root })
   const dropped = new Map()
   const valid = (name, classes) => {
     const list = classes.split(/\s+/).filter(Boolean).filter(c => !MARKER.test(c))
     const css = ds.candidatesToCss(list)
-    const ok = list.filter((_, i) => css[i] !== null)
-    const bad = list.filter((_, i) => css[i] === null)
+    const bad = list.filter((c, i) => css[i] === null && (NO_CSS.has(c) || ds.candidatesToCss([c])[0] === null))
+    const lost = bad.filter(c => !NO_CSS.has(c))
+    if (lost.length)
+      throw new Error(`Tailwind has no CSS for "${lost.join(' ')}" in ${name}. A typo, or run the build again.`)
+    const ok = list.filter(c => !bad.includes(c))
     if (bad.length)
       dropped.set(name, [...(dropped.get(name) ?? []), ...bad])
     return ok.join(' ')
