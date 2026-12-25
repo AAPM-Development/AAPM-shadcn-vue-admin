@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TableRegion from '@/components/aapm/kit/TableRegion.vue'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { formatNumber } from '@/lib/format-id'
 
@@ -24,7 +25,7 @@ const negative = computed(() => rows.value.some(r => r.balance < 0))
       <span class="font-semibold">{{ item }}</span>
       <span class="text-muted-foreground"> · {{ warehouse }} · saldo awal {{ formatNumber(opening) }} {{ unit }}</span>
     </p>
-    <div class="overflow-x-auto rounded-lg border" role="region" aria-label="Kartu stok" tabindex="0">
+    <TableRegion label="Kartu stok" class="rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -61,7 +62,7 @@ const negative = computed(() => rows.value.some(r => r.balance < 0))
           </TableRow>
         </TableBody>
       </Table>
-    </div>
+    </TableRegion>
     <p v-if="negative" role="alert" class="text-xs font-semibold text-danger">
       Saldo negatif terdeteksi. Posting diblokir sampai mutasi dikoreksi.
     </p>

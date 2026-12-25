@@ -63,7 +63,7 @@ function choose(companyId: string, siteId: string) {
     <PopoverContent align="start" :side-offset="8" class="w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-1.5 shadow-(--shadow-pop)">
       <Command class="rounded-surface-core bg-transparent">
         <CommandInput v-if="searchable" placeholder="Cari perusahaan atau lokasi…" />
-        <CommandList class="max-h-[min(24rem,60dvh)]">
+        <CommandList aria-label="Perusahaan dan lokasi" class="max-h-[min(24rem,60dvh)]">
           <CommandEmpty>Tidak ada lokasi yang cocok.</CommandEmpty>
           <CommandGroup v-for="c in scope.companies" :key="c.id" :heading="c.name" class="[&_[cmdk-group-heading]]:wrap-anywhere">
             <CommandItem

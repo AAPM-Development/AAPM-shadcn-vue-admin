@@ -68,7 +68,6 @@ function hide() {
           '--aapm-delay': `${stagger(i, 0.06)}s`,
           'scale': inView ? undefined : '0 1',
         }"
-        :aria-label="`${part.label}: ${format(part.value)} ${unit}, ${formatPercent(share(part.value), 1)}`"
         @pointerenter="show($event, i)" @pointerleave="hide"
       />
     </div>

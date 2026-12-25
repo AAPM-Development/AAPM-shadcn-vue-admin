@@ -74,9 +74,9 @@ async function closePanel() {
 
 /* Shared element */
 const FARMS = [
-  { id: 'a', name: 'Kandang A', eggs: '12.480', color: 'bg-(--chart-1)' },
-  { id: 'b', name: 'Kandang B', eggs: '11.905', color: 'bg-(--chart-2)' },
-  { id: 'c', name: 'Kandang C', eggs: '9.760', color: 'bg-(--chart-3)' },
+  { id: 'a', name: 'Kandang A', eggs: '12.480', color: 'bg-[color-mix(in_oklab,var(--chart-1)_32%,var(--card))]' },
+  { id: 'b', name: 'Kandang B', eggs: '11.905', color: 'bg-[color-mix(in_oklab,var(--chart-2)_32%,var(--card))]' },
+  { id: 'c', name: 'Kandang C', eggs: '9.760', color: 'bg-[color-mix(in_oklab,var(--chart-3)_32%,var(--card))]' },
 ]
 const farm = shallowRef<(typeof FARMS)[number]>()
 const detail = useTemplateRef<HTMLElement>('detail')
@@ -175,11 +175,11 @@ async function go(to: boolean) {
 
   <WordCard id="shared" hint="Ketuk satu kandang">
     <div v-if="!farm" class="grid w-full grid-cols-3 gap-2">
-      <button v-for="f in FARMS" :key="f.id" ref="farmCards" type="button" class="grid aspect-square content-end rounded-xl p-3 text-start text-white aapm-focus" :class="f.color" @click="show(f)">
+      <button v-for="f in FARMS" :key="f.id" ref="farmCards" type="button" class="grid aspect-square content-end rounded-xl p-3 text-start aapm-focus" :class="f.color" @click="show(f)">
         <span class="text-sm font-semibold">{{ f.name }}</span>
       </button>
     </div>
-    <button v-else ref="detail" type="button" class="grid h-full w-full content-between rounded-xl p-4 text-start text-white aapm-focus" :class="farm.color" @click="show(undefined)">
+    <button v-else ref="detail" type="button" class="grid h-full w-full content-between rounded-xl p-4 text-start aapm-focus" :class="farm.color" @click="show(undefined)">
       <span class="flex items-center gap-2 text-sm"><AapmIcon name="back" :size="16" />{{ farm.name }}</span>
       <span class="numeric font-display text-4xl font-semibold">{{ farm.eggs }}</span>
     </button>

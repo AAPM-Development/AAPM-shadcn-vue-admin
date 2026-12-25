@@ -67,7 +67,8 @@ onMounted(() => {
         <p v-if="eyebrow" class="eyebrow text-white/70">
           {{ eyebrow }}
         </p>
-        <p v-if="!identity" class="aapm-bumper-words" :aria-label="plain">
+        <p v-if="!identity" class="aapm-bumper-words">
+          <span class="sr-only">{{ plain }}</span>
           <span v-for="(phrase, pi) in phrases" :key="pi" class="aapm-phrase" aria-hidden="true">
             <span v-for="(word, wi) in phrase" :key="`${pi}-${wi}`" class="aapm-word" :style="{ '--aapm-i': offset(pi) + wi }">{{ word }}</span>
           </span>

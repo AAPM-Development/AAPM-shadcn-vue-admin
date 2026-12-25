@@ -33,7 +33,7 @@ describe('submit preview card', () => {
       props: { rows: [{ label: 'Nama depan', value: 'Noah' }], id: '59794a19-a2e3-4a47-a925-89a3e02ff648' },
     })
     expect(wrapper.find('[data-aapm-bumper][data-size="toast"]').exists()).toBe(true)
-    expect(wrapper.find('.aapm-bumper-words').attributes('aria-label')).toBe('Pratinjau data')
+    expect(wrapper.find('.aapm-bumper-words > .sr-only').text()).toBe('Pratinjau data')
     expect(wrapper.text()).toContain('Nama depan')
     expect(wrapper.text()).toContain('Noah')
     expect(wrapper.text()).toContain('Belum disimpan ke server.')

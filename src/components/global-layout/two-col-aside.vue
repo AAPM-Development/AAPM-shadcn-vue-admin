@@ -11,8 +11,7 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
-const currentPath = computed(() => route.path)
-const activeClass = 'text-primary font-semibold bg-primary/5'
+const currentPath = computed(() => route.path.replace(/(?<=.)\/$/, ''))
 
 const currentLink = computed(() => props.nav.find(link => link.url === currentPath.value))
 </script>
@@ -22,8 +21,9 @@ const currentLink = computed(() => props.nav.find(link => link.url === currentPa
     <router-link
       v-for="link in props.nav" :key="link.url"
       :to="link.url"
-      class="items-center hidden px-2 py-1 rounded-md lg:flex hover:bg-primary/5"
-      :class="link.url === currentPath ? activeClass : ''"
+      class="hidden items-center rounded-md px-2 py-1 aapm-focus lg:flex"
+      :class="link.url === currentPath ? 'bg-card font-semibold text-primary shadow-card' : 'hover:bg-primary/5'"
+      :aria-current="link.url === currentPath ? 'page' : undefined"
     >
       <component :is="link.icon" class="size-4 mr-1" />
       <span>{{ link.title }}</span>

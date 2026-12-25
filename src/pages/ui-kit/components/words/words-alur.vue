@@ -116,7 +116,7 @@ const calm = isCalm()
     </Button>
     <CommandDialog v-model:open="palette" title="Cari halaman" description="Ketik nama halaman">
       <CommandInput placeholder="Ketik nama halaman" />
-      <CommandList>
+      <CommandList aria-label="Halaman">
         <CommandEmpty>Tidak ditemukan.</CommandEmpty>
         <CommandGroup heading="Halaman">
           <CommandItem v-for="t in ['Panen telur', 'Stok pakan', 'Faktur penjualan']" :key="t" :value="t" @select="palette = false">

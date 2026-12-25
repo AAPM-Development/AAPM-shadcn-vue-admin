@@ -11918,6 +11918,24 @@ body[style*="overflow: hidden"] {
   overflow: visible;
 }
 
+:is([data-slot="dialog-content"], [data-slot="sheet-content"]) > button.absolute {
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -.25rem;
+  display: grid;
+}
+
+[data-slot="dialog-content"]:has( > [data-slot="command"]) > button.absolute {
+  margin: 0;
+  top: .375rem;
+  right: .75rem;
+}
+
+[data-slot="dialog-content"] > [data-slot="command"] > [data-slot="command-input-wrapper"] {
+  padding-inline-end: 2.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, :before, :after {
     transition-duration: .01ms !important;

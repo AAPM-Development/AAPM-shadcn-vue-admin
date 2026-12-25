@@ -161,7 +161,7 @@ const form = useForm({
               <Command>
                 <CommandInput placeholder="Cari bahasa..." />
                 <CommandEmpty>Bahasa tidak ditemukan.</CommandEmpty>
-                <CommandList>
+                <CommandList aria-label="Bahasa">
                   <CommandGroup>
                     <CommandItem
                       v-for="language in languages" :key="language.value" :value="language.label"

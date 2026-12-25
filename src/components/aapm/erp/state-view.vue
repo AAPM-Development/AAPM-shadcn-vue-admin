@@ -42,7 +42,7 @@ const copy = computed(() => (props.state === 'loading' ? null : COPY[props.state
 <template>
   <div class="min-h-56 rounded-xl border p-5" :aria-busy="state === 'loading' || state === 'job'" role="status">
     <!-- Loading: skeleton shaped like the real list, layout stays stable -->
-    <div v-if="state === 'loading'" class="grid gap-3" aria-label="Memuat penerimaan barang">
+    <div v-if="state === 'loading'" class="grid gap-3" role="status" aria-label="Memuat penerimaan barang">
       <Skeleton class="h-4 w-40" />
       <div v-for="i in 4" :key="i" class="grid grid-cols-[1fr_6rem_5rem] items-center gap-4">
         <Skeleton class="h-3.5" :style="{ width: `${70 - i * 8}%` }" />

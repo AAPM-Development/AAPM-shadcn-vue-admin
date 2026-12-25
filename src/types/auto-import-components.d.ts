@@ -60,6 +60,7 @@ declare module 'vue' {
     AapmKitNumberInput: typeof import('./../components/aapm/kit/NumberInput.vue')['default']
     AapmKitSearchSelect: typeof import('./../components/aapm/kit/SearchSelect.vue')['default']
     AapmKitStatTile: typeof import('./../components/aapm/kit/StatTile.vue')['default']
+    AapmKitTableRegion: typeof import('./../components/aapm/kit/TableRegion.vue')['default']
     AapmKitWaitRegion: typeof import('./../components/aapm/kit/WaitRegion.vue')['default']
     AapmKitWaitRing: typeof import('./../components/aapm/kit/WaitRing.vue')['default']
     AapmMotionAnimatedNumber: typeof import('./../components/aapm/motion/animated-number.vue')['default']

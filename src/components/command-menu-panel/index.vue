@@ -47,9 +47,9 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
       <SearchIcon />
     </Button>
 
-    <CommandDialog v-model:open="open">
+    <CommandDialog v-model:open="open" title="Cari menu" description="Cari halaman atau ganti tampilan.">
       <CommandInput :placeholder="$t('homePage.commandPlaceholder')" />
-      <CommandList>
+      <CommandList aria-label="Hasil pencarian">
         <CommandEmpty>
           <Empty>
             <EmptyHeader>
@@ -65,7 +65,7 @@ const firstKey = computed(() => navigator?.userAgent.includes('Mac OS') ? '⌘' 
         </CommandEmpty>
 
         <CommandToPage @click="open = false" />
-        <CommandSeparator />
+        <CommandSeparator decorative />
         <CommandChangeTheme @click="open = false" />
       </CommandList>
     </CommandDialog>

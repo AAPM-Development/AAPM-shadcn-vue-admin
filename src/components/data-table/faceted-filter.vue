@@ -83,7 +83,7 @@ function handleSelect(option: FacetedFilterOption) {
         :filter-function="filterFunction"
       >
         <CommandInput :placeholder="title" />
-        <CommandList>
+        <CommandList :aria-label="title">
           <CommandEmpty>Tidak ada hasil.</CommandEmpty>
           <CommandGroup>
             <CommandItem
@@ -112,14 +112,14 @@ function handleSelect(option: FacetedFilterOption) {
           </CommandGroup>
 
           <template v-if="selectedValues.size > 0">
-            <CommandSeparator />
+            <CommandSeparator decorative />
             <CommandGroup>
               <CommandItem
                 :value="{ label: 'Hapus filter' }"
                 class="justify-center text-center"
                 @select="column?.setFilterValue(undefined)"
               >
-                Clear filters
+                Hapus filter
               </CommandItem>
             </CommandGroup>
           </template>

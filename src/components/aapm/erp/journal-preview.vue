@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import TableRegion from '@/components/aapm/kit/TableRegion.vue'
 import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { formatRupiah } from '@/lib/format-id'
 
@@ -16,7 +17,7 @@ const rp = (n: number) => (n ? formatRupiah(n) : '-')
 
 <template>
   <div class="grid gap-2">
-    <div class="overflow-x-auto rounded-lg border" role="region" aria-label="Pratinjau jurnal" tabindex="0">
+    <TableRegion label="Pratinjau jurnal" class="rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>
@@ -57,7 +58,7 @@ const rp = (n: number) => (n ? formatRupiah(n) : '-')
           </TableRow>
         </TableFooter>
       </Table>
-    </div>
+    </TableRegion>
     <p class="inline-flex items-center gap-1.5 text-xs font-semibold" :class="balanced ? 'text-success' : 'text-danger'" role="status">
       <AapmIcon :name="balanced ? 'success' : 'danger'" :size="14" />
       {{ balanced ? 'Seimbang: siap diposting' : `Tidak seimbang: selisih ${formatRupiah(Math.abs(debit - credit))}` }}

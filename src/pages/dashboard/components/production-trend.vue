@@ -5,6 +5,7 @@ import type { ChartConfig } from '@/components/ui/chart'
 
 import { ChartLegend, TrendDelta } from '@/components/aapm/charts'
 import { useChartInView } from '@/components/aapm/charts/use-chart-inview'
+import TableRegion from '@/components/aapm/kit/TableRegion.vue'
 import AnimatedNumber from '@/components/aapm/motion/animated-number.vue'
 import { prefersReducedMotion } from '@/components/aapm/motion/easing'
 import SegmentedControl from '@/components/aapm/segmented-control.vue'
@@ -190,7 +191,7 @@ const stats = computed(() => {
         </div>
       </template>
 
-      <div v-else class="max-h-[300px] overflow-auto rounded-(--radius-panel) border">
+      <TableRegion v-else label="Tabel tren produksi" class="max-h-[300px] rounded-(--radius-panel) border">
         <Table>
           <TableHeader class="sticky top-0 bg-card">
             <TableRow>
@@ -227,7 +228,7 @@ const stats = computed(() => {
             </TableRow>
           </TableBody>
         </Table>
-      </div>
+      </TableRegion>
     </CardContent>
   </Card>
 </template>

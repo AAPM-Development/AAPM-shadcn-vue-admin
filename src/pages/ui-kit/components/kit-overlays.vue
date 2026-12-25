@@ -372,7 +372,7 @@ const loading = shallowRef(true)
 
       <Command class="h-auto rounded-lg border">
         <CommandInput placeholder="Cari perintah atau dokumen…" aria-label="Cari perintah atau dokumen" class="h-9 py-2" />
-        <CommandList>
+        <CommandList aria-label="Perintah dan dokumen">
           <CommandEmpty>Tidak ada yang cocok.</CommandEmpty>
           <CommandGroup heading="Dokumen">
             <CommandItem value="grn baru">
@@ -389,7 +389,7 @@ const loading = shallowRef(true)
               Transfer telur ke gudang
             </CommandItem>
           </CommandGroup>
-          <CommandSeparator />
+          <CommandSeparator decorative />
           <CommandGroup heading="Laporan">
             <CommandItem value="produksi harian">
               <AapmIcon name="chart" :size="16" />

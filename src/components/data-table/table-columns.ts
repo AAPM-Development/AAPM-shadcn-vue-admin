@@ -22,12 +22,12 @@ export function createSelectColumn<T extends RowData>(): DataTableColumnDef<T> {
     header: ({ table }) => h(Checkbox, {
       'modelValue': table.getIsAllPageRowsSelected() || (table.getIsSomePageRowsSelected() && 'indeterminate'),
       'onUpdate:modelValue': value => table.toggleAllPageRowsSelected(!!value),
-      'ariaLabel': 'Pilih semua',
+      'aria-label': 'Pilih semua di halaman ini',
     }),
     cell: ({ row }) => h(Checkbox, {
       'modelValue': row.getIsSelected(),
       'onUpdate:modelValue': value => row.toggleSelected(!!value),
-      'ariaLabel': 'Pilih baris',
+      'aria-label': `Pilih baris ${row.index + 1}`,
     }),
     enableSorting: false,
     enableHiding: false,
