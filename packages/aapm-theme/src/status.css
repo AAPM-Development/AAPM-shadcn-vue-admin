@@ -1,0 +1,272 @@
+/* Inlined by theme:build. The recovery page must work without the application or a CDN. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/outfit-latin-wght-normal.woff2') format('woff2');
+}
+:root {
+  color-scheme: light;
+  /* theme:light */
+  --text-sm: 0.875rem;
+  --text-page: 1.5rem;
+  --text-page--line-height: 2rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    /* theme:dark */
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 var(--text-sm)/1.5 var(--font-sans);
+}
+main {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(5rem, env(safe-area-inset-top)) 1rem max(5rem, env(safe-area-inset-bottom));
+}
+/* Static decoration outside the card, never behind text. No rendering loop. */
+#field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background: radial-gradient(ellipse 4px 5px, var(--primary) 80%, transparent) center/44px 48px;
+  --clear-words: radial-gradient(
+    ellipse min(44vw, 580px) min(52vh, 430px) at 50% 50%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.5) 76%,
+    #000 100%
+  );
+  --clear-logo: radial-gradient(ellipse 400px 250px at 74px 43px, transparent 42%, rgba(0, 0, 0, 0.35) 66%, #000 100%);
+  --clear-clock: radial-gradient(
+    ellipse 400px 250px at calc(100% - 86px) 35px,
+    transparent 42%,
+    rgba(0, 0, 0, 0.35) 66%,
+    #000 100%
+  );
+  --clear-address: radial-gradient(
+    ellipse 380px 150px at 50% calc(100% - 52px),
+    transparent 42%,
+    rgba(0, 0, 0, 0.35) 66%,
+    #000 100%
+  );
+  -webkit-mask-image: var(--clear-words), var(--clear-logo), var(--clear-clock), var(--clear-address);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--clear-words), var(--clear-logo), var(--clear-clock), var(--clear-address);
+  mask-composite: intersect;
+}
+@media (max-width: 640px) {
+  #field {
+    --clear-words: radial-gradient(ellipse 70vw 40vh at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 80%, #000 100%);
+    --clear-logo: radial-gradient(
+      ellipse 240px 190px at 58px 41px,
+      transparent 42%,
+      rgba(0, 0, 0, 0.35) 66%,
+      #000 100%
+    );
+    --clear-clock: radial-gradient(
+      ellipse 240px 190px at calc(100% - 74px) 35px,
+      transparent 42%,
+      rgba(0, 0, 0, 0.35) 66%,
+      #000 100%
+    );
+    --clear-address: radial-gradient(
+      ellipse 300px 130px at 50% calc(100% - 34px),
+      transparent 42%,
+      rgba(0, 0, 0, 0.35) 66%,
+      #000 100%
+    );
+  }
+}
+.corner {
+  position: absolute;
+  top: max(1.25rem, env(safe-area-inset-top));
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.corner.l {
+  left: clamp(1rem, 3vw, 2rem);
+}
+.corner.r {
+  right: clamp(1rem, 3vw, 2rem);
+  font-size: 0.8125rem;
+}
+.brand-logo {
+  display: block;
+  height: 1.875rem;
+  width: auto;
+}
+.stack {
+  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--foreground) 5%, transparent);
+  border-radius: var(--radius-card);
+  color: var(--foreground);
+}
+.stack {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 34rem);
+  min-width: 0;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  text-align: center;
+}
+.mark {
+  font: 600 clamp(5rem, min(12vw, 16vh), 8rem)/1 var(--font-display);
+}
+.mark > span {
+  display: flex;
+  align-items: center;
+  gap: 0.03em;
+}
+.mark .egg0 {
+  width: 0.54em;
+  height: 0.72em;
+}
+.mark .logo {
+  height: 4rem;
+  max-width: 100%;
+}
+.titles {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  min-width: 0;
+}
+.status-info,
+.meta {
+  margin: 0;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.status-info {
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+.status {
+  margin: 0;
+  font: 600 var(--text-page)/var(--text-page--line-height) var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.meta {
+  position: relative;
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  max-width: min(100%, 34rem);
+  min-width: 0;
+  text-align: center;
+}
+.meta code {
+  font: inherit;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.actions {
+  margin-top: 1rem;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  min-height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  text-decoration: none;
+  font: 500 var(--text-sm)/1.35 var(--font-sans);
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--secondary) 95%, var(--foreground));
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.btn:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, var(--secondary));
+}
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, var(--primary));
+}
+.btn svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .btn {
+    min-height: 2.75rem;
+  }
+}
+@media (max-width: 32rem) {
+  .actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btn {
+    min-height: 2.75rem;
+  }
+}
+@media (max-height: 32rem) {
+  main {
+    padding-block: 4rem 1rem;
+  }
+  .stack {
+    padding: 1rem;
+    gap: 0.625rem;
+  }
+  .mark {
+    font-size: 4rem;
+  }
+  .actions {
+    margin-top: 0.5rem;
+  }
+}
+@media (prefers-contrast: more) {
+  .stack,
+  .btn {
+    border-color: currentColor;
+  }
+  .status-info,
+  .meta {
+    color: var(--foreground);
+  }
+}

@@ -14,7 +14,7 @@
  *
  * Single source: src/assets/tokens/*.css and the @theme blocks of src/assets/index.css.
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -468,10 +468,52 @@ function same(path, body) {
   return typeof body === 'string' ? disk.toString('utf8').replace(/\r\n/g, '\n') === body : disk.equals(body)
 }
 
+// Keep each localized page portable: just one HTML file when everything else is down.
+// The package and Vite serve the same optional Latin fonts next to the status directory.
+function standalonePages(files) {
+  const set = tokenSet()
+  const ink = ['background', 'foreground', 'card', 'primary', 'primary-foreground', 'secondary', 'muted-foreground']
+  const common = ['font-sans', 'font-display', 'radius', 'radius-card', 'radius-control']
+  const css = read('packages/aapm-theme/src/status.css').trim().replace(
+    /^( *)\/\* theme:(light|dark) \*\//gm,
+    (_, indent, scheme) => (scheme === 'light' ? [...common, ...ink] : ink)
+      .map(name => `${indent}--${name}: ${set.text(`--${name}`, scheme)};`)
+      .join('\n'),
+  )
+  const js = read('packages/aapm-theme/src/status.js').trim()
+  const assets = new Map()
+  for (const file of readdirSync(STATUS_SRC).filter(f => f.endsWith('.html'))) {
+    const source = read(`public/errors/${file}`)
+    for (const tag of ['style', 'script']) {
+      if (source.split(`<${tag}>`).length !== 2 || source.split(`</${tag}>`).length !== 2)
+        throw new Error(`Expected a single inline ${tag} in ${file}`)
+    }
+    const page = source
+      .replace(/<style>[\s\S]*?<\/style>/, () => `<style>\n${css}\n</style>`)
+      .replace(/<script>[\s\S]*?<\/script>/, () => `<script>\n${js}\n</script>`)
+    assets.set(join(STATUS_SRC, file), page)
+    assets.set(join(DIST, 'status-pages', file), page)
+  }
+  for (const family of ['inter', 'outfit']) {
+    for (const file of [`${family}-latin-wght-normal.woff2`, `${family}-LICENSE.txt`]) {
+      const font = files[`fonts/${file}`]
+      if (!font)
+        throw new Error(`Missing status page font asset: ${file}`)
+      assets.set(join(ROOT, 'public/fonts', file), font)
+    }
+  }
+  return assets
+}
+
 async function main() {
   const check = process.argv.includes('--check')
   const { files, report } = await buildTheme()
+  const pages = standalonePages(files)
   const stale = Object.entries(files).filter(([name, body]) => !same(join(DIST, name), body))
+  for (const [path, body] of pages) {
+    if (!same(path, body))
+      stale.push([path, body])
+  }
   if (check) {
     if (stale.length) {
       console.error(`@aapm/theme dist is out of date: ${stale.map(([n]) => n).join(', ')}. Run pnpm theme:build.`)
@@ -484,8 +526,11 @@ async function main() {
   mkdirSync(join(DIST, 'web'), { recursive: true })
   for (const [name, body] of Object.entries(files))
     writeFileSync(join(DIST, name), body)
-  for (const f of readdirSync(STATUS_SRC).filter(f => f.endsWith('.html')))
-    copyFileSync(join(STATUS_SRC, f), join(DIST, 'status-pages', f))
+  mkdirSync(join(ROOT, 'public/fonts'), { recursive: true })
+  for (const [path, body] of pages) {
+    if (!same(path, body))
+      writeFileSync(path, body)
+  }
   const dropped = [...report.dropped].map(([s, c]) => `${s}: ${c.join(' ')}`).join('; ')
   console.log(`@aapm/theme: wrote ${Object.keys(files).length} files (${report.slots} component slots) and the status pages to packages/aapm-theme/dist`)
   if (dropped)

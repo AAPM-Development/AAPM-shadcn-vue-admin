@@ -101,6 +101,27 @@ describe('@aapm/theme package', () => {
       expect(existsSync(join(ROOT, DIST, 'status-pages', p)), p).toBe(true)
   })
 
+  it('all standalone error pages use the offline ERP card, control sizes and local typefaces', () => {
+    const pages = readdirSync(join(ROOT, 'public/errors')).filter(f => f.endsWith('.html'))
+    const styles = new Set<string>()
+    for (const p of pages) {
+      const html = read(`public/errors/${p}`)
+      const css = (html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '').replace(/:\s+/g, ':').replace(/'/g, '"')
+      styles.add(css)
+      expect(/fonts\.(?:googleapis|gstatic)|requestAnimationFrame|<canvas/.test(html), p).toBe(false)
+      expect(css.includes('font-family:"Inter Variable"') && css.includes('font-family:"Outfit Variable"'), p).toBe(true)
+      expect(css.includes('border-radius:var(--radius-control)') && css.includes('border-radius:var(--radius-card)'), p).toBe(true)
+      expect(css.includes('var(--text-page)') && css.includes('var(--font-display)'), p).toBe(true)
+      expect(html.match(/<h1\b/g)?.length, p).toBe(1)
+      expect(html.includes('class="btn btn-primary"'), p).toBe(true)
+      for (const match of css.matchAll(/url\("([^"?]+\.woff2)"\)/g)) {
+        expect(existsSync(join(ROOT, 'public/errors', match[1]!)), p).toBe(true)
+        expect(existsSync(join(ROOT, DIST, 'status-pages', match[1]!)), p).toBe(true)
+      }
+    }
+    expect(styles.size).toBe(1)
+  })
+
   it('the status pages stay verbatim copies (a formatter once rewrote public/errors on commit)', () => {
     const pages = readdirSync(join(ROOT, 'public/errors')).filter(f => f.endsWith('.html'))
     for (const p of pages) {
