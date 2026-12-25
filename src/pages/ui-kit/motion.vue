@@ -5,6 +5,7 @@ import type { WordGroup } from '@/components/aapm/motion/words/catalog'
 
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
 import { WORD_GROUPS, WORDS } from '@/components/aapm/motion/words/catalog'
+import TableLoading from '@/components/data-table/table-loading.vue'
 import { BasicPage } from '@/components/global-layout'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -13,14 +14,16 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { WORD_QUERY } from './components/words/word-query'
 
 /* MotionWords: every motion word of the theme, live. One group at a time; a search looks through all of them. */
+/** A slow connection sees the loader after 300 ms instead of an empty page. */
+const section = (loader: () => Promise<{ default: Component }>) => defineAsyncComponent({ loader, delay: 300, loadingComponent: () => h(TableLoading, { class: 'col-span-full' }) })
 const SECTIONS: Record<WordGroup, Component> = {
-  morph: defineAsyncComponent(() => import('./components/words/words-morph.vue')),
-  masuk: defineAsyncComponent(() => import('./components/words/words-masuk.vue')),
-  teks: defineAsyncComponent(() => import('./components/words/words-teks.vue')),
-  sentuh: defineAsyncComponent(() => import('./components/words/words-sentuh.vue')),
-  form: defineAsyncComponent(() => import('./components/words/words-form.vue')),
-  status: defineAsyncComponent(() => import('./components/words/words-status.vue')),
-  alur: defineAsyncComponent(() => import('./components/words/words-alur.vue')),
+  morph: section(() => import('./components/words/words-morph.vue')),
+  masuk: section(() => import('./components/words/words-masuk.vue')),
+  teks: section(() => import('./components/words/words-teks.vue')),
+  sentuh: section(() => import('./components/words/words-sentuh.vue')),
+  form: section(() => import('./components/words/words-form.vue')),
+  status: section(() => import('./components/words/words-status.vue')),
+  alur: section(() => import('./components/words/words-alur.vue')),
 }
 const groups = Object.keys(WORD_GROUPS) as WordGroup[]
 

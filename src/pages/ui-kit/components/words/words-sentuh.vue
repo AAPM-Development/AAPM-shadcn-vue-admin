@@ -65,7 +65,7 @@ const note = useTemplateRef<HTMLElement>('note')
 useWord(note, el => swipeDismiss(el, () => (gone.value = true)))
 
 /* Card stack */
-const PAPERS = ['Cuti Rina, 2 hari', 'Lembur gudang, 14 jam', 'Kasbon Budi', 'PO vaksin ND']
+const PAPERS = ['Cuti admin, 2 hari', 'Lembur gudang, 14 jam', 'Perbaikan kipas', 'Pesanan vaksin ND']
 const papers = ref(PAPERS.map((text, id) => ({ text, id })))
 let nextId = PAPERS.length
 const pile = useTemplateRef<HTMLElement>('pile')

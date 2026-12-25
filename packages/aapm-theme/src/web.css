@@ -1380,17 +1380,15 @@ fieldset.aapm-web-choice-list {
 }
 
 /* ---------- The AAPM loader: the kit's own animated files (src/marks), as in the ERP ---------- */
-:root {
-  --aapm-loader-orbit: url('mark:aapm-icon-loading');
-}
-:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) {
-  --aapm-loader-orbit: url('mark:aapm-icon-dark-loading');
-}
 .aapm-web-ring {
   flex: none;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  background: var(--aapm-loader-orbit) center / contain no-repeat;
+  background: url('mark:aapm-icon-loading') center / contain no-repeat;
+}
+
+:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-web-ring {
+  background-image: url('mark:aapm-icon-dark-loading');
 }
 
 @media (prefers-reduced-motion: no-preference) {

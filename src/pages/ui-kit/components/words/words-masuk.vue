@@ -138,8 +138,8 @@ function load() {
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>PO-2026-0918</SheetTitle>
-          <SheetDescription>Jagung pipil, 24 ton. Dikirim besok pagi.</SheetDescription>
+          <SheetTitle>Pesanan jagung pipil</SheetTitle>
+          <SheetDescription>24 ton, dikirim besok pagi.</SheetDescription>
         </SheetHeader>
       </SheetContent>
     </Sheet>

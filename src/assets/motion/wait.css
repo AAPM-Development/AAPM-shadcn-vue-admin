@@ -24,6 +24,11 @@
   }
 }
 
+/* A button that is working is not a button that is off: it keeps its full colour while it cannot be pressed. */
+[data-slot='button'][aria-busy='true']:disabled {
+  opacity: 1;
+}
+
 /* On a filled button both colours give way to the colour of its text. */
 [data-slot='button']:is([data-variant='default'], [data-variant='destructive'], :not([data-variant]))
   [data-slot='wait-ring'] {

@@ -92,12 +92,12 @@ function analyse() {
       </div>
       <div class="flex items-center gap-3" :data-off="!ready || undefined">
         <Avatar class="size-11">
-          <AvatarFallback>RS</AvatarFallback>
+          <AvatarFallback>KG</AvatarFallback>
         </Avatar><div>
           <p class="font-medium">
-            Rina Sari
-          </p><p class="text-sm text-muted-foreground">
             Kepala gudang
+          </p><p class="text-sm text-muted-foreground">
+            Shift pagi
           </p>
         </div>
       </div>
@@ -175,8 +175,8 @@ function analyse() {
     </div>
   </WordCard>
   <WordCard id="avatar-group" hint="Arahkan penunjuk">
-    <div class="mw-avatars" tabindex="0" role="group" aria-label="Rina, Budi, Sari, dan 4 orang lain">
-      <Avatar v-for="(n, i) in ['RS', 'BP', 'SW', '+4']" :key="n" class="size-11 ring-2 ring-card" :style="{ '--i': i }">
+    <div class="mw-avatars" tabindex="0" role="group" aria-label="Admin gudang, keuangan, kandang, dan 4 orang lain">
+      <Avatar v-for="(n, i) in ['AG', 'AK', 'KD', '+4']" :key="n" class="size-11 ring-2 ring-card" :style="{ '--i': i }">
         <AvatarFallback>{{ n }}</AvatarFallback>
       </Avatar>
     </div>

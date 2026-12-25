@@ -4616,7 +4616,7 @@ input[role='spinbutton'] {
   overflow: hidden;
 }
 
-::view-transition-group(aapm-shared) {
+html[data-aapm-sharing]::view-transition-group(aapm-shared) {
   animation-duration: 360ms;
   animation-timing-function: var(--aapm-ease-emphasis);
 }
@@ -4811,6 +4811,11 @@ html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
   [data-part='eye'] {
     fill: var(--wait-accent);
   }
+}
+
+/* A button that is working is not a button that is off: it keeps its full colour while it cannot be pressed. */
+[data-slot='button'][aria-busy='true']:disabled {
+  opacity: 1;
 }
 
 /* On a filled button both colours give way to the colour of its text. */

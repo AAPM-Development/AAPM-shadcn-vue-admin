@@ -270,7 +270,7 @@
   overflow: hidden;
 }
 
-::view-transition-group(aapm-shared) {
+html[data-aapm-sharing]::view-transition-group(aapm-shared) {
   animation-duration: 360ms;
   animation-timing-function: var(--aapm-ease-emphasis);
 }

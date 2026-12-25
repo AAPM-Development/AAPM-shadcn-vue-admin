@@ -167,7 +167,7 @@ const { isGetting, isPending, form } = useSystemConfig({
     </form.Field>
 
     <div class="flex justify-start">
-      <Button type="submit" :disabled="isPending">
+      <Button type="submit" :disabled="isPending" :aria-busy="isPending">
         <WaitRing v-if="isPending" kind="pure" class="size-4.5" />
         Simpan preferensi
       </Button>
