@@ -2,11 +2,11 @@
 import type { PaginationState, RowData, Updater } from '@tanstack/vue-table'
 import type { CSSProperties } from 'vue'
 
-import { FolderOpenIcon } from '@lucide/vue'
 import { FlexRender } from '@tanstack/vue-table'
 import { useElementSize, useResizeObserver } from '@vueuse/core'
 import { toRef } from 'vue'
 
+import ErpIllustration from '@/components/aapm/kit/ErpIllustration.vue'
 import AutoHeight from '@/components/aapm/motion/auto-height.vue'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Table, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -224,8 +224,8 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
                       <Empty>
                         <slot name="empty" :table="table">
                           <EmptyHeader>
-                            <EmptyMedia variant="icon">
-                              <FolderOpenIcon />
+                            <EmptyMedia>
+                              <ErpIllustration name="kosong" />
                             </EmptyMedia>
                             <EmptyTitle>Tidak ada hasil.</EmptyTitle>
                             <EmptyDescription>
@@ -289,8 +289,8 @@ function getCommonPinningStyles(column: DataTableColumn<T>): CSSProperties {
               <Empty>
                 <slot name="empty" :table="table">
                   <EmptyHeader>
-                    <EmptyMedia variant="icon">
-                      <FolderOpenIcon />
+                    <EmptyMedia>
+                      <ErpIllustration name="kosong" />
                     </EmptyMedia>
                     <EmptyTitle>Tidak ada hasil.</EmptyTitle>
                     <EmptyDescription>

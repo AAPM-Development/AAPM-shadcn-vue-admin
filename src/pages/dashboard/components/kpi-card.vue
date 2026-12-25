@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { IconName } from '@/components/aapm/icon/registry'
+import type { ErpArea } from '@/components/aapm/kit/illustrations'
 
 import { SegmentedBar, Sparkline, TrendDelta } from '@/components/aapm/charts'
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import EggCorner from '@/components/aapm/kit/EggCorner.vue'
 import AnimatedNumber from '@/components/aapm/motion/animated-number.vue'
 import { Card } from '@/components/ui/card'
 import { formatCompact, formatNumber, formatRupiah } from '@/lib/format-id'
@@ -25,12 +26,12 @@ const HUE: Record<Kpi['key'], string> = {
   sales: 'var(--chart-5)',
 }
 
-const ICON: Record<Kpi['key'], IconName> = {
-  eggs: 'egg',
-  hdp: 'hdp',
-  fcr: 'fcr',
-  population: 'flock',
-  sales: 'revenue',
+const ART: Record<Kpi['key'], ErpArea> = {
+  eggs: 'produksi',
+  hdp: 'laporan',
+  fcr: 'pakan',
+  population: 'farm-monitoring',
+  sales: 'penjualan',
 }
 
 function format(key: Kpi['key'], v: number) {
@@ -62,18 +63,13 @@ const trendLabel = computed(() => `Tren ${props.kpi.label}, ${props.kpi.trend.le
     :class="hero ? 'min-h-(--kpi-hero-min)' : ''"
   >
     <div class="relative flex h-full flex-col gap-4 p-5" :class="hero ? 'sm:p-7' : ''">
-      <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0 space-y-1">
-          <h3 class="eyebrow text-muted-foreground">
-            {{ kpi.label }}
-          </h3>
-          <p v-if="hero && kpi.note" class="text-sm text-muted-foreground numeric">
-            {{ kpi.note }}
-          </p>
-        </div>
-        <span data-aapm-kpi-icon class="grid shrink-0 place-items-center rounded-lg text-foreground/80" :class="hero ? 'size-10' : 'size-8'">
-          <AapmIcon :name="ICON[kpi.key]" :size="hero ? 22 : 18" />
-        </span>
+      <div class="min-w-0 space-y-1">
+        <h3 class="eyebrow text-muted-foreground">
+          {{ kpi.label }}
+        </h3>
+        <p v-if="hero && kpi.note" class="text-sm text-muted-foreground numeric">
+          {{ kpi.note }}
+        </p>
       </div>
 
       <div class="space-y-2" :class="hero ? '' : 'mt-auto'">
@@ -122,8 +118,9 @@ const trendLabel = computed(() => `Tren ${props.kpi.label}, ${props.kpi.trend.le
       </div>
 
       <!-- Provenance + drilldown (UX-09 / UX-12) -->
-      <div class="-mx-5 -mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/60 px-5 py-1.5 text-xs" :class="hero ? 'sm:-mx-7 sm:-mb-7 sm:px-7' : ''">
-        <span class="flex min-w-0 flex-1 basis-32 flex-wrap items-center gap-1.5 text-muted-foreground">
+      <div class="relative -mx-5 -mb-5 flex min-h-18 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-b-xl border-t border-border/60 py-1.5 pr-[calc(30%+1.25rem)] pl-5 text-xs" :class="hero ? 'sm:-mx-7 sm:-mb-7 sm:min-h-24 sm:pl-7' : ''">
+        <EggCorner :illustration="ART[kpi.key]" />
+        <span class="relative flex min-w-0 flex-1 basis-32 flex-wrap items-center gap-1.5 text-muted-foreground">
           <span
             v-if="state === 'stale'"
             class="inline-flex shrink-0 items-center gap-1 rounded-md bg-warning-soft px-1.5 py-px font-semibold text-warning"
@@ -139,7 +136,7 @@ const trendLabel = computed(() => `Tren ${props.kpi.label}, ${props.kpi.trend.le
         <a
           v-if="kpi.drilldown"
           :href="`#${kpi.drilldown}`"
-          class="-mr-1.5 inline-flex min-h-8 max-w-full items-center gap-0.5 rounded-md px-1.5 font-semibold text-brand outline-none transition-colors duration-150 ease-aapm wrap-anywhere hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
+          class="relative -mr-1.5 inline-flex min-h-8 max-w-full items-center gap-0.5 rounded-md px-1.5 font-semibold text-brand outline-none transition-colors duration-150 ease-aapm wrap-anywhere hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:min-h-11"
         >
           Rincian
           <AapmIcon name="chevronRight" :size="14" />

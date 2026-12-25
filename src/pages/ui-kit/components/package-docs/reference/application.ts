@@ -86,6 +86,30 @@ export const APPLICATION: readonly ComponentFamily[] = [
     ],
   },
   {
+    id: 'erp-banner',
+    name: 'ErpBanner',
+    description: 'Judul laporan atau modul dengan ilustrasi bidang kerja.',
+    note: 'ErpArea: administrasi, farm-monitoring, gudang, keuangan, laporan, pakan, pembelian, penjualan, produksi, sdm. ErpArtwork juga mencakup aman, kosong, dan pilih.',
+    parts: [
+      {
+        name: 'ErpBanner',
+        summary: 'Judul dan keterangan dengan warna sesuai modul.',
+        props: [
+          ['title', 'string · wajib', 'Judul laporan atau modul.'],
+          ['description', 'string', 'Keterangan di bawah judul.'],
+          ['area', 'ErpArea', 'Bidang kerja.', 'laporan'],
+          ['level', '1 | 2 | 3', 'Tingkat judul.', '2'],
+          CLASS_PROP,
+        ],
+      },
+      {
+        name: 'ErpIllustration',
+        summary: 'Ilustrasi dekoratif untuk mendampingi teks, termasuk saat data kosong.',
+        props: [['name', 'ErpArtwork · wajib', 'Nama ilustrasi bawaan.'], CLASS_PROP],
+      },
+    ],
+  },
+  {
     id: 'stat-tile',
     name: 'StatTile',
     description: 'Satu angka penting: apa, berapa, dan keterangannya.',
@@ -98,8 +122,9 @@ export const APPLICATION: readonly ComponentFamily[] = [
           ['label', 'string · wajib', 'Nama angka.'],
           ['value', 'string · wajib', 'Angka yang sudah diformat, misalnya dengan formatRupiah.'],
           ['note', 'string', 'Keterangan kecil di bawah angka.'],
+          ['illustration', 'ErpArtwork', 'Ilustrasi di sudut sebagai pengganti ikon.'],
           ['icon', 'Component', 'Ikon penanda.'],
-          ['tone', 'green | teal | blue | amber | red', 'Warna ikon.', 'green'],
+          ['tone', 'green | teal | blue | amber | red', 'Warna latar ilustrasi atau ikon.', 'green'],
           CLASS_PROP,
         ],
         slots: [['icon', 'VNode', 'Pengganti ikon.']],

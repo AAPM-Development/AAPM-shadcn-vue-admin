@@ -2,6 +2,7 @@
 import type { IconName } from '@/components/aapm/icon/registry'
 
 import AapmIcon from '@/components/aapm/icon/AapmIcon.vue'
+import ErpIllustration from '@/components/aapm/kit/ErpIllustration.vue'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 
@@ -51,7 +52,9 @@ const copy = computed(() => (props.state === 'loading' ? null : COPY[props.state
     </div>
 
     <div v-else-if="copy" class="flex h-full flex-col items-start gap-3">
-      <AapmIcon :name="copy.icon" :size="22" :class="[copy.tone, state === 'job' ? 'animate-spin' : '']" />
+      <ErpIllustration v-if="state === 'empty' || state === 'no-matches'" :name="state === 'empty' ? 'kosong' : 'pilih'" />
+      <ErpIllustration v-else-if="state === 'job'" name="laporan" />
+      <AapmIcon v-else :name="copy.icon" :size="22" :class="copy.tone" />
       <div class="space-y-1">
         <p class="font-semibold">
           {{ copy.title }}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BanknoteIcon, ClockAlertIcon, PlusIcon, ReceiptTextIcon } from '@lucide/vue'
+import { ClockAlertIcon, PlusIcon } from '@lucide/vue'
 
 import type { DataTableLayout, DataTableToolbarFilter } from '@/components/data-table'
 
@@ -31,8 +31,8 @@ const layout: DataTableLayout = {
   <BasicPage title="Faktur pakan">
     <div class="grid grid-cols-[minmax(0,1fr)] gap-4">
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4">
-        <StatTile label="Total faktur" :value="formatRupiah(feedInvoices.reduce((sum, row) => sum + row.amount, 0))" :note="`${feedInvoices.length} faktur`" :icon="ReceiptTextIcon" />
-        <StatTile label="Belum dibayar" :value="formatRupiah(left(feedInvoices))" :icon="BanknoteIcon" tone="amber" />
+        <StatTile label="Total faktur" :value="formatRupiah(feedInvoices.reduce((sum, row) => sum + row.amount, 0))" :note="`${feedInvoices.length} faktur`" illustration="pembelian" />
+        <StatTile label="Belum dibayar" :value="formatRupiah(left(feedInvoices))" illustration="keuangan" tone="amber" />
         <StatTile label="Lewat tempo" :value="formatRupiah(left(overdue))" :note="`${overdue.length} faktur`" :icon="ClockAlertIcon" tone="red" />
       </div>
       <DataTable :data="feedInvoices" :columns="columns" :layout="layout">
