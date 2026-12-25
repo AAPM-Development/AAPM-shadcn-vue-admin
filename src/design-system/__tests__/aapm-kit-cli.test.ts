@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -42,6 +42,26 @@ describe('aapm-kit installer', () => {
       expect(JSON.parse(bytes(join(destination, 'aapm-native-tokens.json')).toString()).schemaVersion).toBe(1)
       expect(JSON.parse(bytes(join(destination, 'aapm-design-tokens.json')).toString()).light.color.primary.$value.colorSpace).toBe('srgb')
       expect(existsSync(join(destination, 'aapm-web.js'))).toBe(false)
+    })
+  })
+
+  it.each(['compose', 'flutter', 'react-native', 'swiftui', 'wpf'])('copies the %s sources with their guide', (platform) => {
+    fixture((directory) => {
+      const destination = join(directory, platform)
+      const result = cli('native', platform, destination)
+      expect(result.stderr).toBe('')
+      expect(readdirSync(destination, { recursive: true }).sort()).toEqual(readdirSync(join(theme, 'dist/native', platform), { recursive: true }).sort())
+      expect(bytes(join(destination, 'README.md')).toString()).toContain('# AAPM for')
+    })
+  })
+
+  it('names the platforms when one is unknown or missing', () => {
+    fixture((directory) => {
+      for (const args of [['native'], ['native', 'cobol', join(directory, 'x')], ['native', '../native', join(directory, 'x')]]) {
+        const result = cli(...args)
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain('compose, flutter, react-native, swiftui, wpf')
+      }
     })
   })
 

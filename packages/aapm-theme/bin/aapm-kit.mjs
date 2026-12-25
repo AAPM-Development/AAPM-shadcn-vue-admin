@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { constants, copyFileSync, cpSync, mkdirSync, statSync } from 'node:fs'
+import { constants, copyFileSync, cpSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -9,24 +9,31 @@ const sets = {
   web: ['aapm-fonts.css', 'fonts', 'aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-anime.js', 'aapm-words-anime-LICENSE.txt', 'brand', 'web'],
   tokens: ['aapm-native-tokens.json', 'aapm-design-tokens.json', 'aapm-tokens.mjs', 'aapm-tokens.cjs', 'aapm-tokens.d.mts', 'aapm-tokens.d.ts'],
 }
+const platforms = ['compose', 'flutter', 'react-native', 'swiftui', 'wpf']
 const help = `AAPM Kit — salin aset tanpa mengubah file aplikasi
 
   aapm-kit web <direktori-baru>      CSS, JS opsional, dan katalog HTML offline
   aapm-kit tokens <direktori-baru>   JSON native, DTCG, dan token JS/TypeScript
+  aapm-kit native <platform> <direktori-baru>
+                                     Tema, gerak, dan loader sebagai kode sumber: ${platforms.join(', ')}
 
 Contoh: npm exec -- aapm-kit web ./public/aapm
 Tidak menimpa direktori tujuan yang sudah ada. Tidak mengakses jaringan.
 `
 
-function main([command, path, ...extra]) {
+function main([command, ...rest]) {
+  const platform = command === 'native' ? rest.shift() : undefined
+  const [path, ...extra] = rest
   if (!command || command === '--help' || command === '-h') {
     process.stdout.write(help)
     return
   }
-  if (!Object.hasOwn(sets, command) || !path?.trim() || path.startsWith('-') || extra.length)
+  const known = platform === undefined ? Object.hasOwn(sets, command) : platforms.includes(platform)
+  if (!known || !path?.trim() || path.startsWith('-') || extra.length)
     throw new Error(`Argumen tidak valid.\n\n${help}`)
-  const files = sets[command].map((name) => {
-    const source = join(dist, name)
+  const root = platform ? join(dist, 'native', platform) : dist
+  const files = (platform ? readdirSync(root) : sets[command]).map((name) => {
+    const source = join(root, name)
     return { name, source, directory: statSync(source).isDirectory() }
   })
   const destination = resolve(path)
@@ -48,7 +55,7 @@ function main([command, path, ...extra]) {
   }
   const message = command === 'web'
     ? `Buka katalog: ${join(destination, 'web', 'index.html')}`
-    : `Token native dan desain: ${destination}`
+    : platform ? `Mulai dari: ${join(destination, 'README.md')}` : `Token native dan desain: ${destination}`
   process.stdout.write(`${message}\n`)
 }
 
