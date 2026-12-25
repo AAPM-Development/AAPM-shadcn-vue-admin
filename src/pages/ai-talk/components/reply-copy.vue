@@ -18,13 +18,13 @@ interface Props {
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger as-child>
-        <Button variant="ghost" size="icon" class="p-1" @click="copy(content)">
+        <Button variant="ghost" size="icon" class="p-1" :aria-label="copied ? 'Tersalin' : 'Salin jawaban'" @click="copy(content)">
           <ClipboardIcon v-if="!copied" />
           <ClipboardCheckIcon v-else />
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        <p>Copy</p>
+        <p>{{ copied ? 'Tersalin' : 'Salin jawaban' }}</p>
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>

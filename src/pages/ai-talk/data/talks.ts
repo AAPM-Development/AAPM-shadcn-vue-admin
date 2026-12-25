@@ -1,4 +1,9 @@
-import type { IMessage } from '../types'
+import type { IMessage, TalkMode } from '../types'
+
+export const TALK_MODES: Record<TalkMode, string> = {
+  'deep-think': 'Pikir mendalam',
+  'online': 'Cari di web',
+}
 
 export const exampleTalks: IMessage[] = [
   {

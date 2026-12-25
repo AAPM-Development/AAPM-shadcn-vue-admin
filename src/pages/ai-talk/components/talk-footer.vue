@@ -29,7 +29,7 @@ function handleSubmit() {
 
 <template>
   <InputGroup>
-    <InputGroupTextarea v-model="text" placeholder="Ask, Search or Chat..." />
+    <InputGroupTextarea v-model="text" aria-label="Pesan untuk asisten" placeholder="Tulis pertanyaan…" />
     <InputGroupAddon align="block-end">
       <TalkType v-model:type="talkType" @update:type="handleTypeChange" />
 
@@ -39,13 +39,13 @@ function handleSubmit() {
         size="icon-xs"
       >
         <PaperclipIcon class="size-4" />
-        <span class="sr-only">Add File</span>
+        <span class="sr-only">Lampirkan berkas</span>
       </InputGroupButton>
 
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
           <InputGroupButton variant="ghost">
-            Auto
+            Otomatis
           </InputGroupButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -53,26 +53,26 @@ function handleSubmit() {
           align="start"
           class="[--radius:0.95rem]"
         >
-          <DropdownMenuItem>Auto</DropdownMenuItem>
-          <DropdownMenuItem>Agent</DropdownMenuItem>
+          <DropdownMenuItem>Otomatis</DropdownMenuItem>
+          <DropdownMenuItem>Agen</DropdownMenuItem>
           <DropdownMenuItem>Manual</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <InputGroupText class="ml-auto">
-        52% used
+      <InputGroupText class="ml-auto max-sm:hidden">
+        52% terpakai
       </InputGroupText>
-      <Separator orientation="vertical" class="h-4!" />
+      <Separator orientation="vertical" class="h-4! max-sm:hidden" />
 
       <InputGroupButton
         variant="default"
-        class="rounded-full"
+        class="rounded-full max-sm:ml-auto"
         size="icon-xs"
         :disabled="!text"
         @click="handleSubmit"
       >
         <ArrowUpIcon class="size-4" />
-        <span class="sr-only">Add File</span>
+        <span class="sr-only">Kirim</span>
       </InputGroupButton>
     </InputGroupAddon>
   </InputGroup>

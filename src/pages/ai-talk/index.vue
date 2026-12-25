@@ -7,7 +7,7 @@ import { Bubble, BubbleContent } from '@/components/ui/bubble'
 import { Marker, MarkerContent, MarkerIcon } from '@/components/ui/marker'
 import { Message, MessageAvatar, MessageContent, MessageFooter } from '@/components/ui/message'
 
-import type { IMessage } from './types'
+import type { IMessage, TalkMode } from './types'
 
 import ReplyCopy from './components/reply-copy.vue'
 import ReplyRefresh from './components/reply-refresh.vue'
@@ -15,7 +15,7 @@ import RobotAvatar from './components/robot-avatar.vue'
 import TalkFooter from './components/talk-footer.vue'
 import ThumbDown from './components/thumb-down.vue'
 import ThumbUp from './components/thumb-up.vue'
-import { exampleTalks } from './data/talks'
+import { exampleTalks, TALK_MODES } from './data/talks'
 
 const talks = shallowRef<IMessage[]>([...exampleTalks])
 const isWaitingReply = shallowRef(false)
@@ -63,19 +63,17 @@ async function handleSubmit(content: string) {
   ]
 }
 
-function handleTypeChange(type: string) {
-  toast('type', {
-    description: h(
-      'pre',
-      { class: 'mt-2 w-[340px] rounded-md bg-slate-950 p-4' },
-      h('code', { class: 'text-white' }, JSON.stringify(type)),
-    ),
-  })
+function handleTypeChange(type: TalkMode) {
+  toast(`Cara menjawab: ${TALK_MODES[type]}`)
 }
 </script>
 
 <template>
-  <div class="flex flex-col overflow-hidden absolute inset-0">
+  <!-- Fills the page, so it keeps clear of the phone navigation itself -->
+  <div class="absolute inset-0 flex flex-col overflow-hidden pb-(--shell-clearance) md:pb-0">
+    <h1 class="sr-only">
+      Asisten AI
+    </h1>
     <div v-auto-animate="{ duration: 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }" class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
       <div
         v-for="(talk, index) in talks"

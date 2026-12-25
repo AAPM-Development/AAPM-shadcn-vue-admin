@@ -9,12 +9,12 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
   <TooltipProvider>
     <Tooltip>
       <TooltipTrigger as-child>
-        <Button variant="ghost" class="p-1">
+        <Button variant="ghost" size="icon" class="p-1" aria-label="Jawaban membantu">
           <ThumbsUpIcon class="size-4" />
         </Button>
       </TooltipTrigger>
       <TooltipContent>
-        <p>Good Job</p>
+        <p>Jawaban membantu</p>
       </TooltipContent>
     </Tooltip>
   </TooltipProvider>
