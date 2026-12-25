@@ -1,8 +1,7 @@
 // @vitest-environment happy-dom
 
 import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { ActionAvailability } from '@/design-system/contracts'
 
@@ -34,8 +33,8 @@ describe('reasonedAction', () => {
     await btn.trigger('keydown', { key: ' ' })
     expect(w.emitted('activate')).toBeUndefined()
     await btn.trigger('focus')
-    await nextTick()
-    expect(document.body.querySelector('[data-slot="tooltip-content"]')?.textContent).toContain(REASON)
+    // Reka loads the tooltip content on first open
+    await vi.waitFor(() => expect(document.body.querySelector('[data-slot="tooltip-content"]')?.textContent ?? '').toContain(REASON))
   })
 
   it('loading blocks activation and keeps its width', async () => {

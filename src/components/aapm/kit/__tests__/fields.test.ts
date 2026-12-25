@@ -3,8 +3,7 @@
 import type { VueWrapper } from '@vue/test-utils'
 
 import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
-import { nextTick } from 'vue'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import DateInput from '../DateInput.vue'
 import DateRangeInput from '../DateRangeInput.vue'
@@ -93,8 +92,8 @@ describe('dateInput', () => {
   it('opens only its own calendar in a range, and keeps the order', async () => {
     wrapper = mount(DateRangeInput, { props: { label: 'Periode', start: '2026-12-01', end: '2026-12-10' }, attachTo: document.body })
     await wrapper.findAll('input:not([type="hidden"])')[1]!.trigger('click')
-    await nextTick()
-    expect(document.querySelectorAll('[data-slot="popover-content"]')).toHaveLength(1)
+    // Reka loads the popover content on first open
+    await vi.waitFor(() => expect(document.querySelectorAll('[data-slot="popover-content"]')).toHaveLength(1))
 
     await wrapper.setProps({ start: '2026-12-15' })
     expect(lastModel(wrapper, 'update:end')).toBe('2026-12-15')
