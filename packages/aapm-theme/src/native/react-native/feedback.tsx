@@ -14,9 +14,10 @@ const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
 export function AapmPressable({ style, onPressIn, onPressOut, ...rest }: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle> }) {
   const reduced = useReducedMotion()
   const depth = useSharedValue(0)
-  const given = useAnimatedStyle(() => (reduced
-    ? { opacity: 1 - 0.2 * depth.value }
-    : { transform: [{ scale: 1 + (FEEL.press.scale - 1) * depth.value }] }))
+  const given = useAnimatedStyle(() => ({
+    opacity: reduced ? 1 - 0.2 * depth.value : 1,
+    transform: [{ scale: reduced ? 1 : 1 + (FEEL.press.scale - 1) * depth.value }],
+  }))
   const down = (event: GestureResponderEvent) => {
     depth.value = withTiming(1, reduced ? CALM : { duration: DURATION.press, easing: Easing.bezier(...EASING.out), ...ALWAYS })
     onPressIn?.(event)

@@ -1,6 +1,6 @@
 # AAPM for React Native and Expo
 
-Needs `react-native-reanimated` 4.1 or later (New Architecture), `react-native-worklets` and `react-native-svg`; checked with React Native 0.89, Reanimated 4.9 and SVG 15.16. Import it from the package, or copy this folder with `npm exec -- aapm-kit native react-native <new folder>`. It is TypeScript source: Metro compiles it with your app, so `react-native-worklets/plugin` must be in your Babel config. `tokens.ts`, `motion.ts`, `outlines.ts` and `shape.ts` are generated.
+Needs `react-native-reanimated` 4.1 or later (New Architecture), `react-native-worklets` and `react-native-svg`; type-checked with React Native 0.89 and Reanimated 4.9, and run on Android 15 in Expo SDK 58 (React Native 0.88, Reanimated 4.7, SVG 15.16). Import it from the package, or copy this folder with `npm exec -- aapm-kit native react-native <new folder>`. It is TypeScript source: Metro compiles it with your app, so `react-native-worklets/plugin` must be in your Babel config. `tokens.ts`, `motion.ts`, `outlines.ts` and `shape.ts` are generated.
 
 ```tsx
 import { AapmEnter, AapmLoader, AapmMorphIcon, AapmPressable, AapmRibbon, AapmRollingNumber, AapmSheet, GLYPHS, useAapmTheme, useShake } from '@aapm/theme/react-native'

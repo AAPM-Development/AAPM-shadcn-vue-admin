@@ -82,7 +82,11 @@ export function AapmSheet({ open, onClose, label, style, children }: AapmSheetPr
   }, [away, height, onClose, reduced, settle])
 
   const shade = useAnimatedStyle(() => ({ opacity: 0.4 * Math.min(1, Math.max(0, 1 - away.value)) }))
-  const place = useAnimatedStyle(() => (reduced ? { opacity: 1 - away.value } : { transform: [{ translateY: away.value * height.value }] }))
+  // Always both: the phone's setting can change while the app runs, and a value that is no longer written stays as it was.
+  const place = useAnimatedStyle(() => ({
+    opacity: reduced ? 1 - away.value : 1,
+    transform: [{ translateY: reduced ? 0 : away.value * height.value }],
+  }))
   if (!mounted)
     return null
   return (

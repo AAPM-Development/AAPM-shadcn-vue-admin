@@ -1266,27 +1266,29 @@ function or() {
 	if (typeof document > "u") return () => {};
 	let e = document;
 	if (e[$]) return e[$];
-	let t = /* @__PURE__ */ new Map(), n = new AbortController(), r = () => {}, i;
-	function a(e) {
+	let t = /* @__PURE__ */ new Map(), n = new AbortController(), r = () => {}, i, a = (e) => [...t.keys()].filter((t) => t.matches(er) && t.parentElement?.contains(e));
+	function o(e) {
 		if (t.has(e) || !e.isConnected || !e.matches(tr)) return;
 		if (e instanceof HTMLCanvasElement && e.matches(er)) {
 			t.set(e, function(e) {
-				let t = () => e.hasAttribute("data-paused"), n = () => {
-					let n = e.dataset.ribbon === "moving" || e.dataset.ribbon === "resting";
-					for (let r of e.parentElement?.querySelectorAll(nr) ?? []) {
-						r.hidden = !n && !t(), r.setAttribute("aria-pressed", String(t()));
-						let e = r.querySelector("path");
-						e && le(e, U[t() ? "play" : "pause"]);
+				let t = "none", n = () => e.hasAttribute("data-paused"), r = () => {
+					let r = t !== "moving" && t !== "resting" && !n();
+					for (let t of e.parentElement?.querySelectorAll(nr) ?? []) {
+						t.hidden !== r && (t.hidden = r), t.setAttribute("aria-pressed", String(n()));
+						let e = t.querySelector("path");
+						e && le(e, U[n() ? "play" : "pause"]);
 					}
-				}, r = ln(e, {
+				}, i = ln(e, {
 					tone: e.dataset.tone,
-					onState: n
-				}), i = () => {
-					r.wear(e.dataset.tone || null), r.busy(e.hasAttribute("data-busy")), r.pause(t()), n();
+					onState: (e) => {
+						t = e, r();
+					}
+				}), a = () => {
+					i.wear(e.dataset.tone || null), i.busy(e.hasAttribute("data-busy")), i.pause(n()), r();
 				};
-				return i(), {
-					stop: r.stop,
-					sync: i
+				return a(), {
+					stop: i.stop,
+					sync: a
 				};
 			}(e));
 			return;
@@ -1294,21 +1296,21 @@ function or() {
 		let n = (e.dataset.aapmWord ?? "").split(/\s+/).flatMap((t) => ir[t]?.(e) ?? []);
 		t.set(e, { stop: () => n.forEach((e) => e()) });
 	}
-	function o(e) {
+	function s(e) {
 		t.get(e)?.stop(), t.delete(e);
 	}
-	function s(e) {
-		a(e), e.querySelectorAll(tr).forEach(a);
+	function c(e) {
+		o(e), e.querySelectorAll(tr).forEach(o);
 	}
-	let c = new MutationObserver((e) => {
-		for (let e of t.keys()) e.isConnected || o(e);
+	let l = new MutationObserver((e) => {
+		for (let e of t.keys()) e.isConnected || s(e);
 		for (let { attributeName: n, target: r, addedNodes: i } of e) {
-			n?.startsWith("data-aapm-") ? (o(r), a(r)) : n && t.get(r)?.sync?.();
-			for (let e of i) e instanceof HTMLElement && s(e);
+			n === "hidden" ? r instanceof Element && r.matches(nr) && a(r).forEach((e) => t.get(e)?.sync?.()) : n?.startsWith("data-aapm-") ? (s(r), o(r)) : n && t.get(r)?.sync?.();
+			for (let e of i) e instanceof HTMLElement && c(e);
 		}
-	}), l = (e) => [...t.keys()].filter((t) => t.matches(er) && t.parentElement?.contains(e));
+	});
 	function u() {
-		s(document.documentElement), c.observe(document.documentElement, {
+		c(document.documentElement), l.observe(document.documentElement, {
 			childList: !0,
 			subtree: !0,
 			attributeFilter: [
@@ -1316,7 +1318,8 @@ function or() {
 				"data-aapm-ribbon",
 				"data-tone",
 				"data-busy",
-				"data-paused"
+				"data-paused",
+				"hidden"
 			]
 		});
 	}
@@ -1326,21 +1329,23 @@ function or() {
 		return !e.defaultPrevented && !t.closest(dn) && t.method !== "dialog" && (!t.target || t.target === "_self");
 	}(e) && function(e, t) {
 		r();
-		let n = l(e), a = t?.matches(rr) ? t : null, o = (e) => {
-			n.forEach((t) => t.toggleAttribute("data-busy", e)), a && T(a, e ? "busy" : "idle");
+		let n = a(e), o = t?.matches(rr) ? t : null, s = (e) => {
+			n.forEach((t) => t.toggleAttribute("data-busy", e)), o && (T(o, e ? "busy" : "idle"), function(e) {
+				if (navigator.vendor.startsWith("Apple")) for (let t of e.getAnimations({ subtree: !0 })) t.effect?.getComputedTiming().endTime !== 1e400 && t.finish();
+			}(o));
 		};
 		r = () => {
-			clearTimeout(i), o(!1), r = () => {};
-		}, i = setTimeout(r, un), o(!0);
+			clearTimeout(i), s(!1), r = () => {};
+		}, i = setTimeout(r, un), s(!0);
 	}(e.target, e.submitter), { signal: d }), document.addEventListener("click", (e) => {
 		let t = e.target instanceof Element && e.target.closest(nr);
-		t && l(t).forEach((e) => e.toggleAttribute("data-paused"));
+		t && a(t).forEach((e) => e.toggleAttribute("data-paused"));
 	}, { signal: d }), addEventListener("pageshow", (e) => e.persisted && r(), { signal: d }), document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", u, {
 		once: !0,
 		signal: d
 	}) : u(), e[$] = () => {
-		delete e[$], n.abort(), c.disconnect(), r();
-		for (let e of t.keys()) o(e);
+		delete e[$], n.abort(), l.disconnect(), r();
+		for (let e of t.keys()) s(e);
 	};
 }
 export { d as DURATION, p as EASE, U as GLYPHS, W as SHAPES, x as SPRINGS, rt as autoHide, D as celebrate, A as connectorPath, H as dock, P as drag, t as drawLines, r as flip, j as flowLines, S as growFrom, m as isCalm, O as layoutDeck, v as loadAnime, z as magnetic, se as morph, le as morphPath, st as morphText, ln as mountRibbon, nt as parallax, g as play, N as release, w as resize, it as revealText, E as ripple, M as rubberband, at as scramble, tt as scrollProgress, T as setActionState, C as shareElement, V as spotlight, i as springAt, u as springEase, s as springLinear, _ as staggerDelay, or as startAapmWords, ct as streamText, I as swipeDismiss, F as swipeRow, B as tilt, n as travel };

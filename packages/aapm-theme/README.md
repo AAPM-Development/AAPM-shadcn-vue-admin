@@ -77,6 +77,24 @@ The brand ribbon, the AAPM loader and the motion vocabulary of the template, for
 
 Several words go together, separated by a space. A form that leaves for another page sets the ribbon behind it to busy, for at most 20 seconds. If your own script sends the form (`fetch`, `hx-post`, `wire:submit`), set `data-busy` on the canvas and call `AapmWords.setActionState(button, 'busy')`, then take both back with the answer. `const stop = AapmWords.startAapmWords()` returns the running cleanup; `data-manual` on the script tag leaves the start to you.
 
+**Livewire** rewrites the page after every answer, as the server last knew it. Put `wire:ignore` around what lives in the browser: the ribbon with its pause button, and every amount. An amount shows `1.000.000,00`, and `wire:model` would send exactly that, so take the plain figure from `aapm-change`. A date works with `wire:model` as it is. Tried with Livewire 4 on Laravel 13:
+
+```blade
+<div wire:ignore>
+  <input class="aapm-web-input" value="{{ $amount }}" data-aapm-number="currency" x-on:aapm-change="$wire.amount = $event.detail.value" />
+</div>
+<input class="aapm-web-input" type="date" wire:model="date" value="{{ $date }}" data-aapm-date />
+
+<form x-data x-on:submit.prevent="
+  AapmWords.setActionState($refs.save, 'busy')
+  $wire.save().finally(() => AapmWords.setActionState($refs.save, 'idle'))
+">
+```
+
+To change an ignored amount from the server, set the input's `value` to the plain figure and send it a `change` event.
+
+Safari stops all movement once a page starts to leave. The button still shows its `busy` part there, but the ribbon and the loader stand still until the next page comes.
+
 **React, Svelte, Angular or any bundler**: call the words. Each returns its own cleanup, and importing is safe on a server.
 
 ```js
@@ -263,18 +281,18 @@ npm exec -- aapm-kit native compose ./app/src/main/kotlin/id/co/aapm/theme
 
 `compose`, `flutter`, `react-native`, `swiftui` or `wpf`; the folder must be new. Each has a `README.md` with the code to paste.
 
-|                         | React Native                        | Jetpack Compose                                      | SwiftUI                      | Flutter                          | WPF                              |
-| ----------------------- | ----------------------------------- | ---------------------------------------------------- | ---------------------------- | -------------------------------- | -------------------------------- |
-| Colours, type, radius   | yes                                 | yes, with Material 3                                 | yes                          | yes, with Material 3             | yes, as a `ResourceDictionary`   |
-| Springs                 | physical                            | physical                                             | physical                     | physical                         | the solved curve as an easing    |
-| Loader (orbit and pure) | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
-| Press, entrance, shake  | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
-| Morph                   | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
-| Rolling number          | yes                                 | yes                                                  | SwiftUI's own, on our spring | yes                              | yes                              |
-| Bottom sheet            | follows the finger                  | follows the finger                                   | follows the finger           | follows the finger               | opens on the spring, no drag     |
-| Ribbon                  | still picture                       | the web's shader (Android 13+), without fibres (10+) | the web's shader in Metal    | moves, without the fine fibres   | still, worked out once in code   |
-| Reduced motion          | followed live                       | followed live                                        | followed live                | live on Android, at build on iOS | read when a movement starts      |
-| Checked by              | type check, run in react-native-web | compiled, run on an Android 15 emulator              | **not compiled**, reviewed   | analysed, widget tests, no phone | compiled and drawn on Windows 11 |
+|                         | React Native                          | Jetpack Compose                                      | SwiftUI                                                   | Flutter                                   | WPF                              |
+| ----------------------- | ------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------- | -------------------------------- |
+| Colours, type, radius   | yes                                   | yes, with Material 3                                 | yes                                                       | yes, with Material 3                      | yes, as a `ResourceDictionary`   |
+| Springs                 | physical                              | physical                                             | physical                                                  | physical                                  | the solved curve as an easing    |
+| Loader (orbit and pure) | yes                                   | yes                                                  | yes                                                       | yes                                       | yes                              |
+| Press, entrance, shake  | yes                                   | yes                                                  | yes                                                       | yes                                       | yes                              |
+| Morph                   | yes                                   | yes                                                  | yes                                                       | yes                                       | yes                              |
+| Rolling number          | yes                                   | yes                                                  | SwiftUI's own, on our spring                              | yes                                       | yes                              |
+| Bottom sheet            | follows the finger                    | follows the finger                                   | follows the finger                                        | follows the finger                        | opens on the spring, no drag     |
+| Ribbon                  | still picture                         | the web's shader (Android 13+), without fibres (10+) | the web's shader in Metal                                 | moves, without the fine fibres            | still, worked out once in code   |
+| Reduced motion          | followed live                         | followed live                                        | followed live                                             | live on Android, at build on iOS          | read when a movement starts      |
+| Checked by              | run in Expo on an Android 15 emulator | compiled, run on an Android 15 emulator              | compiled for macOS and iOS, tested on an iPhone simulator | run on an Android 15 emulator, not on iOS | compiled and drawn on Windows 11 |
 
 What stays on the web: the other MotionWords, the ERP patterns, tables and forms. Use the platform's own controls with these colours.
 

@@ -71,6 +71,10 @@ Tanpa bundler, muat `aapm-tokens.css` dulu, lalu `aapm-web.css`, dan muat `aapm-
 
 Untuk integrasi berbasis alat, gunakan `@aapm/theme/web-recipes` untuk data katalog atau `@aapm/theme/web-examples/<id>.html` untuk fragmen. Berikan ID yang unik saat satu pola dirender lebih dari sekali. Ubah token semantik atau kelas kustom, bukan file build.
 
+**Livewire:** beri `wire:ignore` pada pita dan pada setiap input nominal, lalu ambil angkanya dari `aapm-change`. `wire:model` membaca teks yang tampil (`1.000.000,00`), bukan angkanya. Input tanggal boleh memakai `wire:model`. Contohnya ada di [README paket](../../packages/aapm-theme/README.md#ribbon-loader-and-motionwords-without-vue).
+
+**Sudah dicoba di aplikasi nyata:** Laravel 13 dengan Livewire 4, CodeIgniter 4.7 dengan Bootstrap 5.3, dan Next.js 16, masing-masing di Chromium, Firefox, dan WebKit (mesin Safari).
+
 ### Aplikasi native
 
 ```sh
@@ -83,8 +87,7 @@ Tidak semua platform sama. Tabel lengkap ada di [README paket](../../packages/aa
 
 - **Pita** memakai shader web hanya di Android 13+ dan SwiftUI (Metal). Android 10 sampai 12 dan Flutter bergerak tanpa serat halus. React Native dan WPF diam.
 - **WPF** tidak punya pegas fisik; kurvanya diambil dari solver, dan sheet tidak bisa ditarik.
-- **SwiftUI belum pernah dikompilasi**, karena tidak ada Xcode di mesin pembuatnya. Nilainya diuji, kodenya baru ditinjau terhadap dokumentasi Apple.
-- **Flutter** lolos analyzer dan tes widget, **React Native** lolos pemeriksaan tipe dan berjalan di react-native-web. Keduanya belum dicoba di ponsel.
+- **Belum ada kit yang dicoba di ponsel fisik.** Compose, Flutter, dan React Native (Expo) berjalan di emulator Android 15. SwiftUI dikompilasi dan diuji di simulator iPhone oleh `.github/workflows/native.yml`. Flutter dan React Native belum dicoba di iOS.
 
 ### Gunakan token di luar browser
 

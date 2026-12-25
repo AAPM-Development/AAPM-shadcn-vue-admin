@@ -500,8 +500,8 @@ fieldset.aapm-web-choice-list {
   border: 0;
   border-block-end: 3px solid transparent;
   border-radius: var(--aapm-radius-control) var(--aapm-radius-control) 0 0;
-  background: var(--card);
-  color: var(--card-foreground);
+  background: transparent;
+  color: inherit;
   font: inherit;
   overflow-wrap: anywhere;
   cursor: pointer;

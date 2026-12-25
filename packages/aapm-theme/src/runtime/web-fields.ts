@@ -141,6 +141,7 @@ function upgradeDate(native: HTMLInputElement) {
     if (native.value === iso)
       return
     native.value = iso
+    native.dispatchEvent(new Event('input', { bubbles: true })) // for wire:model, x-model and other listeners
     announce(native, iso)
   }
 
@@ -185,10 +186,14 @@ function upgradeDate(native: HTMLInputElement) {
 export function upgradeField(field: Element) {
   if (!(field instanceof HTMLInputElement) || fields.has(field))
     return
-  if (field.hasAttribute('data-aapm-number'))
+  if (field.hasAttribute('data-aapm-number')) {
+    if (field.getAttributeNames().some(name => /^(?:wire:|x-)model/.test(name)))
+      console.error('AAPM: wire:model and x-model read this field as it is shown ("1.000.000,00"). Take the plain figure from the aapm-change event instead; see Livewire in the README of @aapm/theme.', field)
     upgradeNumber(field)
-  else if (field.hasAttribute('data-aapm-date'))
+  }
+  else if (field.hasAttribute('data-aapm-date')) {
     upgradeDate(field)
+  }
 }
 
 /** `disabled` changed from outside: the twin follows. */

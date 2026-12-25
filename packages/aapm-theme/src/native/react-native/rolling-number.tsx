@@ -60,7 +60,8 @@ function Digit({ value, rises, height, style }: { value: number, rises: boolean,
   return (
     <View style={{ height, overflow: 'hidden' }}>
       <Animated.View style={rolled}>
-        {WHEEL.map((digit, i) => <Text key={i} style={style}>{digit}</Text>)}
+        {/* A line of text is rounded up to whole pixels; without a height of its own a 9 would stand nine roundings too low. */}
+        {WHEEL.map((digit, i) => <Text key={i} style={[style, { height }]}>{digit}</Text>)}
       </Animated.View>
     </View>
   )

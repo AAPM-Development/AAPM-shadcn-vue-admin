@@ -162,4 +162,34 @@ describe('ribbon and words by attribute', () => {
     expect($('canvas').hasAttribute('data-paused')).toBe(true)
     expect(pause.getAttribute('aria-pressed')).toBe('true')
   })
+
+  it('stands at the end at once in Safari, where a leaving page moves no more', () => {
+    document.body.innerHTML = signIn
+    stop = words.startAapmWords()
+    const button = $<HTMLButtonElement>('#masuk button')
+    const animation = (endTime: number) => ({ effect: { getComputedTiming: () => ({ endTime }) }, finish: vi.fn() })
+    const [label, spinner] = [animation(200), animation(Infinity)]
+    button.getAnimations = vi.fn(() => [label, spinner] as unknown as Animation[])
+    const vendor = vi.spyOn(navigator, 'vendor', 'get').mockReturnValue('Google Inc.')
+    send($('#masuk'), button)
+    expect(label.finish).not.toHaveBeenCalled()
+    delete button.dataset.state
+    vendor.mockReturnValue('Apple Computer, Inc.')
+    send($('#masuk'), button)
+    expect(label.finish).toHaveBeenCalled()
+    expect(spinner.finish).not.toHaveBeenCalled()
+  })
+
+  it('keeps the pause button when a Livewire update writes the page as the server knows it', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    document.body.innerHTML = signIn
+    $('canvas').toggleAttribute('data-paused', true)
+    stop = words.startAapmWords()
+    const pause = $('[data-aapm-ribbon-pause]')
+    expect(pause.hidden).toBe(false)
+    $('canvas').removeAttribute('data-ribbon')
+    pause.hidden = true
+    await settle()
+    expect(pause.hidden).toBe(false)
+  })
 })

@@ -1,3 +1,5 @@
+import type { RibbonState } from '@/components/aapm/shell/ribbon'
+
 /**
  * Ribbon and words by attribute, for pages a server renders (Blade, CodeIgniter, Razor):
  *
@@ -69,21 +71,40 @@ function pressOnce(button: HTMLElement): Stop {
   return () => button.removeEventListener('click', guard, { capture: true })
 }
 
+/** Safari stops every animation as soon as a page starts to leave: what the reader must see has to stand there at once. */
+function endInSafari(button: HTMLElement) {
+  if (!navigator.vendor.startsWith('Apple'))
+    return
+  for (const animation of button.getAnimations({ subtree: true })) {
+    if (animation.effect?.getComputedTiming().endTime !== Infinity)
+      animation.finish()
+  }
+}
+
 /** The state lives in the attributes `data-tone`, `data-busy` and `data-paused`, so any stack can set it. */
 function mountPageRibbon(canvas: HTMLCanvasElement): Mounted {
+  // Kept here: an update of the page (Livewire) may take the ribbon's own attribute away.
+  let state: RibbonState = 'none'
   const paused = () => canvas.hasAttribute('data-paused')
   /** Something that keeps moving needs a way to stop it (WCAG 2.2.2); without movement the button is noise. */
   const showPause = () => {
-    const moves = canvas.dataset.ribbon === 'moving' || canvas.dataset.ribbon === 'resting'
+    const away = state !== 'moving' && state !== 'resting' && !paused()
     for (const button of canvas.parentElement?.querySelectorAll<HTMLElement>(PAUSE) ?? []) {
-      button.hidden = !moves && !paused()
+      if (button.hidden !== away)
+        button.hidden = away
       button.setAttribute('aria-pressed', String(paused()))
       const icon = button.querySelector('path')
       if (icon)
         void morphPath(icon, GLYPHS[paused() ? 'play' : 'pause'])
     }
   }
-  const ribbon = mountRibbon(canvas, { tone: canvas.dataset.tone, onState: showPause })
+  const ribbon = mountRibbon(canvas, {
+    tone: canvas.dataset.tone,
+    onState: (next) => {
+      state = next
+      showPause()
+    },
+  })
   const sync = () => {
     ribbon.wear(canvas.dataset.tone || null)
     ribbon.busy(canvas.hasAttribute('data-busy'))
@@ -110,6 +131,9 @@ export function startAapmWords(): Stop {
   let endWait: Stop = () => {}
   let givingUp: ReturnType<typeof setTimeout> | undefined
 
+  /** The ribbons a form or button stands in front of: their parent holds both. */
+  const ribbonsBehind = (el: Element) => [...mounted.keys()].filter(canvas => canvas.matches(RIBBON) && canvas.parentElement?.contains(el))
+
   function mount(el: HTMLElement) {
     if (mounted.has(el) || !el.isConnected || !el.matches(TARGETS))
       return
@@ -135,7 +159,11 @@ export function startAapmWords(): Stop {
         unmount(el)
     }
     for (const { attributeName, target, addedNodes } of changes) {
-      if (attributeName?.startsWith('data-aapm-')) {
+      if (attributeName === 'hidden') {
+        if (target instanceof Element && target.matches(PAUSE))
+          ribbonsBehind(target).forEach(canvas => mounted.get(canvas)?.sync?.())
+      }
+      else if (attributeName?.startsWith('data-aapm-')) {
         unmount(target as Element)
         mount(target as HTMLElement)
       }
@@ -149,17 +177,16 @@ export function startAapmWords(): Stop {
     }
   })
 
-  /** The ribbons a form or button stands in front of: their parent holds both. */
-  const ribbonsBehind = (el: Element) => [...mounted.keys()].filter(canvas => canvas.matches(RIBBON) && canvas.parentElement?.contains(el))
-
   function wait(form: HTMLFormElement, submitter: HTMLElement | null) {
     endWait()
     const ribbons = ribbonsBehind(form)
     const button = submitter?.matches(MORPH_BUTTON) ? submitter : null
     const show = (on: boolean) => {
       ribbons.forEach(canvas => canvas.toggleAttribute('data-busy', on))
-      if (button)
+      if (button) {
         void setActionState(button, on ? 'busy' : 'idle')
+        endInSafari(button)
+      }
     }
     endWait = () => {
       clearTimeout(givingUp)
@@ -175,7 +202,7 @@ export function startAapmWords(): Stop {
     observer.observe(document.documentElement, {
       childList: true,
       subtree: true,
-      attributeFilter: ['data-aapm-word', 'data-aapm-ribbon', 'data-tone', 'data-busy', 'data-paused'],
+      attributeFilter: ['data-aapm-word', 'data-aapm-ribbon', 'data-tone', 'data-busy', 'data-paused', 'hidden'],
     })
   }
 
