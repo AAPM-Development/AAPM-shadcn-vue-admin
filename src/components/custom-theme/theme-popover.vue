@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { PaintbrushIcon } from '@lucide/vue'
-import { useColorMode } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 
 import type { Radius } from '@/constants/themes'
@@ -9,6 +8,7 @@ import type { SidebarTone } from '@/stores/sidebar-config'
 import SegmentedControl from '@/components/aapm/segmented-control.vue'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 import { CONTENT_LAYOUTS, RADIUS, THEME_PRIMARY_COLORS } from '@/constants/themes'
 import { useSidebarConfigStore } from '@/stores/sidebar-config'
 import { useThemeStore } from '@/stores/theme'
@@ -19,13 +19,8 @@ import UiSound from './ui-sound.vue'
 /** How the app looks for this user, on this device. */
 const { theme, radius, contentLayout } = storeToRefs(useThemeStore())
 const { navigationMode, tone } = storeToRefs(useSidebarConfigStore())
-const mode = useColorMode({ emitAuto: true })
+const { colorMode, options: colorModes } = useColorModeConfig()
 
-const MODES: { value: 'light' | 'dark' | 'auto', label: string }[] = [
-  { value: 'light', label: 'Terang' },
-  { value: 'dark', label: 'Gelap' },
-  { value: 'auto', label: 'Sistem' },
-]
 const TONES: { value: SidebarTone, label: string }[] = [
   { value: 'dark', label: 'Gelap' },
   { value: 'theme', label: 'Ikut tema' },
@@ -57,7 +52,7 @@ const corner = computed({
         </p>
       </div>
       <SettingRow label="Mode warna">
-        <SegmentedControl v-model="mode" block label="Mode warna" :options="MODES" />
+        <SegmentedControl v-model="colorMode" block label="Mode warna" :options="colorModes.map(o => ({ value: o.value, label: $t(o.labelKey) }))" />
       </SettingRow>
       <SettingRow label="Sidebar">
         <SegmentedControl v-model="tone" block label="Sidebar" :options="TONES" />

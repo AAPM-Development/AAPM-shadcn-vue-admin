@@ -10,6 +10,7 @@ export {}
 declare global {
   const API_BASE_URL: typeof import('../constants/app-config').API_BASE_URL
   const API_TIMEOUT: typeof import('../constants/app-config').API_TIMEOUT
+  const COLOR_MODE_OPTIONS: typeof import('../composables/use-color-mode-config').COLOR_MODE_OPTIONS
   const CONTENT_LAYOUTS: typeof import('../constants/themes').CONTENT_LAYOUTS
   const DEFAULT_PAGE_SIZE: typeof import('../constants/app').DEFAULT_PAGE_SIZE
   const DEFAULT_THEME: typeof import('../constants/themes').DEFAULT_THEME
@@ -86,6 +87,7 @@ declare global {
   const useAttrs: typeof import('vue').useAttrs
   const useAuth: typeof import('../composables/use-auth').useAuth
   const useAuthStore: typeof import('../stores/auth').useAuthStore
+  const useColorModeConfig: typeof import('../composables/use-color-mode-config').useColorModeConfig
   const useContextStore: typeof import('../stores/context').useContextStore
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
@@ -119,6 +121,9 @@ declare global {
   // @ts-ignore
   export type { AnchorScroller, AnchorScrollOptions } from '../composables/use-anchor-scroll'
   import('../composables/use-anchor-scroll')
+  // @ts-ignore
+  export type { ColorModeOption } from '../composables/use-color-mode-config'
+  import('../composables/use-color-mode-config')
   // @ts-ignore
   export type { StagedListOptions, StagedList } from '../composables/use-staged-list'
   import('../composables/use-staged-list')

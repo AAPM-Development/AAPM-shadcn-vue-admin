@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
-import { useColorMode } from '@vueuse/core'
+import type { BasicColorSchema } from '@vueuse/core'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 
-const mode = useColorMode()
+const { colorMode, options, activeIcon } = useColorModeConfig()
 </script>
 
 <template>
@@ -17,24 +17,17 @@ const mode = useColorMode()
         :aria-label="$t('theme.toggle')"
         :title="$t('theme.toggle')"
       >
-        <SunIcon class="rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-        <MoonIcon class="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+        <component :is="activeIcon" />
         <span class="sr-only">{{ $t('theme.toggle') }}</span>
       </Button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align="end">
-      <DropdownMenuItem @click="mode = 'light'">
-        <SunIcon />
-        {{ $t('theme.light') }}
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="mode = 'dark'">
-        <MoonIcon />
-        {{ $t('theme.dark') }}
-      </DropdownMenuItem>
-      <DropdownMenuItem @click="mode = 'auto'">
-        <SunMoonIcon />
-        {{ $t('theme.system') }}
-      </DropdownMenuItem>
+      <DropdownMenuRadioGroup :model-value="colorMode" @update:model-value="colorMode = $event as BasicColorSchema">
+        <DropdownMenuRadioItem v-for="option in options" :key="option.value" :value="option.value">
+          <component :is="option.icon" />
+          {{ $t(option.labelKey) }}
+        </DropdownMenuRadioItem>
+      </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenu>
 </template>

@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { MoonIcon, SunIcon, SunMoonIcon } from '@lucide/vue'
-import { useColorMode } from '@vueuse/core'
-
 import { CommandGroup, CommandItem } from '@/components/ui/command'
+import { useColorModeConfig } from '@/composables/use-color-mode-config'
 
 import CommandItemHasIcon from './command-item-has-icon.vue'
 
@@ -10,19 +8,13 @@ defineEmits<{
   click: []
 }>()
 
-const mode = useColorMode()
+const { colorMode, options } = useColorModeConfig()
 </script>
 
 <template>
   <CommandGroup :heading="$t('theme.group')">
-    <CommandItem value="light" @click="mode = 'light', $emit('click')">
-      <CommandItemHasIcon :name="$t('theme.light')" :icon="SunIcon" />
-    </CommandItem>
-    <CommandItem value="dark" @click="mode = 'dark', $emit('click')">
-      <CommandItemHasIcon :name="$t('theme.dark')" :icon="MoonIcon" />
-    </CommandItem>
-    <CommandItem value="system" @click="mode = 'auto', $emit('click')">
-      <CommandItemHasIcon :name="$t('theme.system')" :icon="SunMoonIcon" />
+    <CommandItem v-for="option in options" :key="option.value" :value="option.value" @click="colorMode = option.value, $emit('click')">
+      <CommandItemHasIcon :name="$t(option.labelKey)" :icon="option.icon" />
     </CommandItem>
   </CommandGroup>
 </template>
