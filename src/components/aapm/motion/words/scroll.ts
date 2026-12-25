@@ -61,7 +61,7 @@ export function parallax(frame: HTMLElement, scroller: HTMLElement = scrollerOf(
 /** A bar that leaves while reading down and returns at the first move up. Not for toolbars in use. */
 export function autoHide(bar: HTMLElement, scroller: HTMLElement = scrollerOf(bar)): Stop {
   let last = scroller.scrollTop
-  return onScroll(scroller, () => {
+  const stop = onScroll(scroller, () => {
     const y = Math.max(0, scroller.scrollTop)
     if (Math.abs(y - last) < 6)
       return
@@ -69,4 +69,8 @@ export function autoHide(bar: HTMLElement, scroller: HTMLElement = scrollerOf(ba
     bar.toggleAttribute('data-mw-away', y > last && y > 48 && !bar.contains(document.activeElement))
     last = y
   })
+  return () => {
+    stop()
+    bar.removeAttribute('data-mw-away')
+  }
 }

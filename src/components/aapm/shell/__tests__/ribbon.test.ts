@@ -11,13 +11,14 @@ function fakeGl() {
   const known: Record<string, unknown> = {
     getProgramParameter: () => true,
     getUniformLocation: (_: unknown, name: string) => name,
-    getExtension: () => null,
+    getExtension: () => ({ loseContext: known.lost }),
+    lost: vi.fn(),
     uniform1f: (name: string, ...v: number[]) => (uniforms[name] = v),
     uniform2f: (name: string, ...v: number[]) => (uniforms[name] = v),
     uniform3f: (name: string, ...v: number[]) => (uniforms[name] = v),
     drawArrays: vi.fn(),
   }
-  return { uniforms, draws: known.drawArrays as ReturnType<typeof vi.fn>, gl: new Proxy(known, { get: (o, k: string) => o[k] ?? (/^[A-Z_\d]+$/.test(k) ? 1 : () => ({})) }) }
+  return { uniforms, draws: known.drawArrays as ReturnType<typeof vi.fn>, lost: known.lost as ReturnType<typeof vi.fn>, gl: new Proxy(known, { get: (o, k: string) => o[k] ?? (/^[A-Z_\d]+$/.test(k) ? 1 : () => ({})) }) }
 }
 
 let reduced = false
@@ -134,5 +135,16 @@ describe('brand ribbon', () => {
     vi.advanceTimersByTime(80)
     expect(made.uniforms.shown![0]).toBe(1.25)
     expect(made.uniforms.t![0]).toBeGreaterThanOrEqual(clock!)
+  })
+
+  it('gives its WebGL back when the canvas is gone, not while the same canvas may be mounted again', () => {
+    const { canvas, ribbon } = mount()
+    ribbon.stop()
+    vi.advanceTimersByTime(10)
+    expect(made.lost).not.toHaveBeenCalled()
+    ribbon.stop()
+    canvas.remove()
+    vi.advanceTimersByTime(10)
+    expect(made.lost).toHaveBeenCalledOnce()
   })
 })

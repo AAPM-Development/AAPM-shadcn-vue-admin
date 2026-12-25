@@ -406,7 +406,8 @@ export function mountRibbon(canvas: HTMLCanvasElement, options: RibbonOptions = 
       size.disconnect()
       view.disconnect()
       look.disconnect()
-      gl.getExtension('WEBGL_lose_context')?.loseContext()
+      // A canvas still in the page may be mounted again (React StrictMode): only one that left gives its context back.
+      setTimeout(() => canvas.isConnected || gl.getExtension('WEBGL_lose_context')?.loseContext())
     },
   }
 }

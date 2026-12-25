@@ -18,8 +18,8 @@ export async function revealText(el: HTMLElement, { by = 'lines', delay = 0 }: R
     el.style.visibility = ''
     throw error
   })
-  await document.fonts?.ready // line breaks are only right in the final typeface
   const split = splitText(el, { [by]: by === 'lines' ? { wrap: 'clip' } : true, accessible: true })
+  await document.fonts?.ready // the splitter finds the line breaks once the final typeface is there, not before
   el.style.visibility = ''
   const parts = split[by] as HTMLElement[]
   const runs = parts.map((part, i) => play(
@@ -29,12 +29,16 @@ export async function revealText(el: HTMLElement, { by = 'lines', delay = 0 }: R
       : { opacity: [0, 1], transform: [`translateY(${by === 'words' ? 0.4 : 0.25}em)`, 'none'], filter: ['blur(4px)', 'blur(0px)'] },
     { duration: DURATION.reveal, ease: 'emphasis', delay: delay + (by === 'lines' ? i * 80 : staggerDelay(i, parts.length) * 2) },
   ))
+  let over = false
   const revert = () => {
+    if (over) // the page may have changed the text since: never put the old one back
+      return
+    over = true
     runs.forEach(r => r.cancel())
     split.revert()
   }
   // Back to plain text as soon as it is still: selection, wrapping and translation work again.
-  void Promise.all(runs.map(r => r.finished)).then(() => split.revert())
+  void Promise.all(runs.map(r => r.finished)).then(revert)
   return revert
 }
 
