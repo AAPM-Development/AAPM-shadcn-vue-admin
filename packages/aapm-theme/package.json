@@ -58,7 +58,8 @@
       "default": "./dist/aapm-motion.js"
     },
     "./words": { "types": "./dist/aapm-words.d.mts", "default": "./dist/aapm-words.mjs" },
-    "./words.css": { "types": "./dist/style.d.ts", "default": "./dist/aapm-words.css" }
+    "./words.css": { "types": "./dist/style.d.ts", "default": "./dist/aapm-words.css" },
+    "./brand/*": "./dist/brand/*"
   },
   "bin": {
     "aapm-kit": "./bin/aapm-kit.mjs"

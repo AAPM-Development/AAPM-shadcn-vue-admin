@@ -29,6 +29,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PKG = join(ROOT, 'packages/aapm-theme')
 const DIST = join(PKG, 'dist')
 const TOKEN_FILES = ['brand.generated.css', 'primitives.css', 'semantic.css', 'components.css', 'tones.css', 'domain.css']
+/** The artwork of a sign-in page: the lockup for each theme, and the mark under the card. */
+const BRAND_FILES = ['aapm-cloud-erp-stacked', 'aapm-cloud-erp-stacked-white', 'aapm-powered-white']
 const VERSION = JSON.parse(readFileSync(join(PKG, 'package.json'), 'utf8')).version
 
 /** Every stack's dark switch: the Vue app's class, next-themes / DaisyUI's attribute, Bootstrap's attribute. */
@@ -467,6 +469,7 @@ export async function buildTheme() {
     'aapm-words.d.mts': wordTypes,
     'style.d.ts': 'export {}\n',
     ...ui.fonts.files,
+    ...Object.fromEntries(BRAND_FILES.map(name => [`brand/${name}.svg`, read(`public/brand/${name}.svg`)])),
   }
   return { files, report: { slots: ui.components.slots, dropped: ui.components.dropped } }
 }
@@ -537,6 +540,7 @@ async function main() {
   mkdirSync(join(DIST, 'status-pages'), { recursive: true })
   mkdirSync(join(DIST, 'fonts'), { recursive: true })
   mkdirSync(join(DIST, 'web'), { recursive: true })
+  mkdirSync(join(DIST, 'brand'), { recursive: true })
   for (const [name, body] of Object.entries(files))
     writeFileSync(join(DIST, name), body)
   mkdirSync(join(ROOT, 'public/fonts'), { recursive: true })

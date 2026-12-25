@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk ke AAPM Cloud ERP</title>
+    <link rel="stylesheet" href="./aapm/aapm-fonts.css" />
+    <link rel="stylesheet" href="./aapm/aapm-tokens.css" />
+    <link rel="stylesheet" href="./aapm/aapm-web.css" />
+    <link rel="stylesheet" href="./aapm/aapm-words.css" />
+    <script src="./aapm/aapm-words.js" defer></script>
+  </head>
+  <body class="aapm-web-auth">
+    <canvas data-aapm-ribbon aria-hidden="true"></canvas>
+
+    <main class="aapm-web-auth-card">
+      <div class="aapm-web-auth-body">
+        <img
+          class="aapm-web-auth-mark"
+          data-scheme="light"
+          src="./aapm/brand/aapm-cloud-erp-stacked.svg"
+          alt="AAPM Cloud ERP"
+          width="192"
+          height="79"
+        />
+        <img
+          class="aapm-web-auth-mark"
+          data-scheme="dark"
+          src="./aapm/brand/aapm-cloud-erp-stacked-white.svg"
+          alt="AAPM Cloud ERP"
+          width="192"
+          height="79"
+        />
+
+        <header class="aapm-web-auth-head">
+          <h1>Masuk</h1>
+          <p>Masukkan nama pengguna dan kata sandi akun AAPM Anda.</p>
+        </header>
+
+        <form class="aapm-web-flow" method="post" action="/masuk">
+          <div class="aapm-web-field">
+            <label class="aapm-web-label" for="username">Nama pengguna</label>
+            <input
+              class="aapm-web-input"
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <div class="aapm-web-field">
+            <div class="aapm-web-auth-row">
+              <label class="aapm-web-label" for="password">Kata sandi</label>
+              <a href="/lupa-kata-sandi">Lupa kata sandi?</a>
+            </div>
+            <input
+              class="aapm-web-input"
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button class="aapm-web-button" type="submit" data-aapm-word="morph-button">
+            <span class="mw-part" data-state-for="idle">Masuk</span>
+            <span class="mw-part" data-state-for="busy" hidden>
+              <span class="aapm-web-ring" aria-hidden="true"></span>
+              Memeriksa…
+            </span>
+          </button>
+        </form>
+
+        <p class="aapm-web-auth-note">Belum punya akun? Akses diberikan oleh admin TI perusahaan.</p>
+      </div>
+      <p class="aapm-web-auth-foot">
+        Powered by
+        <img src="./aapm/brand/aapm-powered-white.svg" alt="AAPM" width="86" height="20" />
+      </p>
+    </main>
+
+    <button
+      class="aapm-web-auth-pause"
+      type="button"
+      data-aapm-ribbon-pause
+      aria-label="Jeda animasi latar"
+      aria-pressed="false"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5V18.5M15.5 5.5V18.5" /></svg>
+    </button>
+  </body>
+</html>

@@ -1,7 +1,9 @@
 <script>
+  import { magnetic } from '@aapm/theme/words'
   import { onMount } from 'svelte'
   import '@aapm/theme/tokens'
   import '@aapm/theme/web'
+  import '@aapm/theme/words.css'
 
   // Pass a different id for each repeated example on the page.
   let { id = 'svelte-stock' } = $props()
@@ -19,7 +21,8 @@
     <section class="aapm-web-tab-panel" data-aapm-panel="history">Pemeriksaan selesai.</section>
   </div>
   <div>
-    <button class="aapm-web-button" type="button" data-aapm-show-dialog={id}>Buka konfirmasi</button>
+    <!-- A word returns its own cleanup, which is what Svelte runs on unmount. -->
+    <button class="aapm-web-button" type="button" data-aapm-show-dialog={id} {@attach magnetic}>Buka konfirmasi</button>
     <dialog class="aapm-web-dialog" {id} data-aapm-dialog aria-labelledby="{id}-title">
       <h2 id="{id}-title">Tinjau laporan stok</h2>
       <form method="dialog"><button class="aapm-web-button" type="submit">Tutup</button></form>

@@ -1,11 +1,15 @@
-import { afterNextRender, Component, input } from '@angular/core'
+import type { ElementRef } from '@angular/core'
 
-// Add @aapm/theme/tokens and @aapm/theme/web to the app's global styles.
+import { afterNextRender, Component, DestroyRef, inject, input, viewChild } from '@angular/core'
+
+import { spotlight } from '@aapm/theme/words'
+
+// Add @aapm/theme/tokens, @aapm/theme/web and @aapm/theme/words.css to the app's global styles.
 @Component({
   selector: 'aapm-example',
   standalone: true,
   template: `
-    <main class="aapm-web-card">
+    <main #card class="aapm-web-card mw-spotlight">
       <h1>AAPM di Angular</h1>
       <div class="aapm-web-tabs" data-aapm-tabs data-aapm-value="summary">
         <div class="aapm-web-tab-list" data-aapm-tab-list aria-label="Rincian" hidden>
@@ -27,10 +31,14 @@ import { afterNextRender, Component, input } from '@angular/core'
 })
 export class AapmExample {
   readonly dialogId = input('angular-stock')
+  private readonly card = viewChild.required<ElementRef<HTMLElement>>('card')
 
   constructor() {
+    const destroyed = inject(DestroyRef)
     afterNextRender(() => {
       void import('@aapm/theme/web-init')
+      // A word returns its own cleanup.
+      destroyed.onDestroy(spotlight(this.card().nativeElement))
     })
   }
 }

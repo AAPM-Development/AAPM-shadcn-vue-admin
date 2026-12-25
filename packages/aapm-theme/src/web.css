@@ -64,17 +64,17 @@
 }
 
 @media (hover: hover) {
-  .aapm-web-button:hover:not(:disabled) {
+  .aapm-web-button:hover:not(:disabled, [aria-busy='true']) {
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
 }
 
-.aapm-web-button:active:not(:disabled) {
+.aapm-web-button:active:not(:disabled, [aria-busy='true']) {
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
-.aapm-web-button:disabled,
+.aapm-web-button:disabled:not([aria-busy='true']),
 .aapm-web-input:disabled {
   background: var(--muted);
   color: var(--muted-foreground);
@@ -1389,6 +1389,179 @@ fieldset.aapm-web-choice-list {
 
 :where(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-web-ring {
   background-image: url('mark:aapm-icon-dark-loading');
+}
+
+/* In a button: the emblem alone, in the colour of the label. */
+.aapm-web-button .aapm-web-ring {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: currentColor;
+  mask: url('mark:aapm-icon-loading-pure') center / contain no-repeat;
+}
+
+/* ---------- Sign-in: one card over the brand ribbon (canvas[data-aapm-ribbon], aapm-words.css) ---------- */
+.aapm-web-auth {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 29rem);
+  place-content: center;
+  min-block-size: 100dvh;
+  margin: 0;
+  padding: calc(var(--aapm-space-unit) * 14) calc(var(--aapm-space-unit) * 4);
+  background: var(--auth-ground);
+  color: var(--foreground);
+  font-family: var(--font-sans, 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif);
+  line-height: 1.5;
+}
+
+.aapm-web-auth-card {
+  min-inline-size: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-card);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--elevation-float);
+  overflow-wrap: anywhere;
+}
+
+/* Follows the height of the window, so signing in needs no scroll. */
+.aapm-web-auth-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3.2svh, 2rem);
+  padding: clamp(1.5rem, 4.6svh, 2.75rem) clamp(1.25rem, 6vw, 2.75rem) clamp(1.25rem, 3.6svh, 2.25rem);
+}
+
+.aapm-web-auth-mark {
+  justify-self: center;
+  inline-size: clamp(8rem, 23svh, 12rem);
+  block-size: auto;
+}
+
+/* Two files of one logo: the page shows the one for its theme. */
+.aapm-web-auth-mark[data-scheme='dark'],
+:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-web-auth-mark[data-scheme='light'] {
+  display: none;
+}
+
+:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-web-auth-mark[data-scheme='dark'] {
+  display: block;
+}
+
+.aapm-web-auth-head {
+  display: grid;
+  gap: calc(var(--aapm-space-unit) * 1.5);
+  text-align: center;
+}
+
+.aapm-web-auth-head > * {
+  margin: 0;
+}
+
+.aapm-web-auth-head > h1 {
+  font-family: var(
+    --font-display,
+    'Outfit Variable',
+    Outfit,
+    'Inter Variable',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif
+  );
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+:is(.aapm-web-auth-head > p, .aapm-web-auth-note, .aapm-web-auth-foot) {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.aapm-web-auth-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--aapm-space-unit) * 2);
+}
+
+.aapm-web-auth-row > a {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-underline-offset: 0.18em;
+}
+
+.aapm-web-auth-row > a:focus-visible {
+  border-radius: 0.125rem;
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.aapm-web-auth-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--aapm-space-unit) * 2.5);
+  padding: calc(var(--aapm-space-unit) * 3) calc(var(--aapm-space-unit) * 4);
+  border-block-start: 1px solid var(--border);
+}
+
+/* The mark is white artwork: ink on a light card, as drawn on a dark one. */
+.aapm-web-auth-foot > img {
+  opacity: 0.6;
+  filter: brightness(0);
+}
+
+:where(.dark, [data-theme='dark'], [data-bs-theme='dark']) .aapm-web-auth-foot > img {
+  opacity: 1;
+  filter: none;
+}
+
+.aapm-web-auth-pause {
+  position: absolute;
+  inset-block-start: calc(var(--aapm-space-unit) * 2);
+  inset-inline-end: calc(var(--aapm-space-unit) * 2);
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.aapm-web-auth-pause[hidden] {
+  display: none;
+}
+
+.aapm-web-auth-pause:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.aapm-web-auth-pause:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.aapm-web-auth-pause > svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
