@@ -116,7 +116,7 @@ const { isGetting, isPending, form } = useSystemConfig({
             }"
           >
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col items-stretch">
+              <Label class="[&:has([data-state=checked])>div]:border-primary [&:has(:focus-visible)>div]:ring-[3px] [&:has(:focus-visible)>div]:ring-ring flex flex-col items-stretch">
                 <RadioGroupItem value="light" class="sr-only" />
                 <div class="items-center p-1 border-2 rounded-md border-muted hover:border-accent">
                   <div class="space-y-2 rounded-sm bg-[#ecedef] p-2">
@@ -140,7 +140,7 @@ const { isGetting, isPending, form } = useSystemConfig({
               </Label>
             </FormItem>
             <FormItem>
-              <Label class="[&:has([data-state=checked])>div]:border-primary flex flex-col items-stretch">
+              <Label class="[&:has([data-state=checked])>div]:border-primary [&:has(:focus-visible)>div]:ring-[3px] [&:has(:focus-visible)>div]:ring-ring flex flex-col items-stretch">
                 <RadioGroupItem value="dark" class="sr-only" />
                 <div class="items-center p-2 space-y-2 border-2 rounded-md border-muted bg-popover hover:bg-accent hover:text-accent-foreground">
                   <div class="p-2 space-y-2 rounded-md shadow-xs bg-neutral-950">

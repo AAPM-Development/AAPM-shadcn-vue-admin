@@ -31,7 +31,7 @@ const socialMediaAccounts = ref<ISocialMediaAccount[]>([
           <h2 class="mb-2 text-lg font-bold">
             {{ account.title }}
           </h2>
-          <p class="text-sm text-stone-500">
+          <p class="text-sm text-muted-foreground">
             {{ account.desc }}
           </p>
         </a>
