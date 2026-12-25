@@ -14,16 +14,19 @@
  *
  * Called by scripts/build-theme.mjs; everything is generated, nothing is copied by hand.
  */
+import { execFile } from 'node:child_process'
 import { readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
+import process from 'node:process'
 
 import { BOOTSTRAP_SLOTS, SLOT_EXTRAS } from '../packages/aapm-theme/src/bootstrap-slots.mjs'
 import { extractSlots, extraSlot, slotRules } from './ui-slots.mjs'
 
 const require = createRequire(import.meta.url)
 /** @tailwindcss/node is the compiler @tailwindcss/vite uses (a dependency of it, not of the app). */
-const tw = createRequire(require.resolve('@tailwindcss/vite'))('@tailwindcss/node')
+const TAILWIND = require.resolve('@tailwindcss/vite')
+const tw = createRequire(TAILWIND)('@tailwindcss/node')
 
 export const DARK_SELECTORS = ['.dark', `[data-theme='dark']`, `[data-bs-theme='dark']`]
 const DARK_IS = `:is(${DARK_SELECTORS.join(', ')})`
@@ -71,9 +74,40 @@ function replaceOnce(css, from, to) {
   return css.replace(from, to)
 }
 
+const OPTIMIZE = `
+  import { readFileSync, writeFileSync } from 'node:fs'
+  import { createRequire } from 'node:module'
+  const { optimize } = createRequire(process.argv[1])('@tailwindcss/node')
+  writeFileSync(1, optimize(readFileSync(0, 'utf8'), { minify: false }).code)
+`
+
+function optimizeOnce(css) {
+  return new Promise((resolve, reject) => {
+    const child = execFile(process.execPath, ['--input-type=module', '-e', OPTIMIZE, TAILWIND], { encoding: 'utf8', maxBuffer: 1 << 26 }, (error, code) => error ? reject(error) : resolve(code))
+    child.stdin.end(css)
+  })
+}
+
+/**
+ * Lightning CSS (1.30 to 1.33) loses a few rules of our component sheet in about 1 of 60 processes. The same input
+ * gives the same answer for the life of a process, so asking again in this one proves nothing: take the answer that
+ * three processes agree on.
+ */
+async function optimizeCss(css) {
+  const votes = new Map()
+  for (let round = 0; round < 4; round++) {
+    for (const code of await Promise.all([1, 2, 3].map(() => optimizeOnce(css)))) {
+      votes.set(code, (votes.get(code) ?? 0) + 1)
+      if (votes.get(code) === 3)
+        return code
+    }
+  }
+  throw new Error('Lightning CSS gave a different stylesheet on every run. Run the build again.')
+}
+
 async function compileCss(entry, root, candidates = []) {
   const compiler = await tw.compile(entry, { base: root, onDependency: () => {} })
-  return tw.optimize(compiler.build(candidates), { minify: false }).code
+  return optimizeCss(compiler.build(candidates))
 }
 
 /* ---------- aapm-motion.css ---------- */
@@ -120,17 +154,16 @@ async function componentsCss(root, read) {
   const themes = [at(index, '@theme inline {'), at(index, '@theme static {')].join('\n')
   const prelude = `@import 'tailwindcss/theme.css' layer(theme);\n@import 'tw-animate-css';\n${DARK_VARIANT}\n${themes}\n`
 
-  // Drop the classes known to have no CSS and say so. Tailwind has, rarely, answered null for a valid class, which
-  // then vanished from the kit without a word: ask once more, and stop rather than ship a stylesheet with a hole.
+  // Drop the classes known to have no CSS and say so. Any other one is a typo: stop rather than ship a hole.
   const ds = await tw.__unstable__loadDesignSystem(prelude, { base: root })
   const dropped = new Map()
   const valid = (name, classes) => {
     const list = classes.split(/\s+/).filter(Boolean).filter(c => !MARKER.test(c))
     const css = ds.candidatesToCss(list)
-    const bad = list.filter((c, i) => css[i] === null && (NO_CSS.has(c) || ds.candidatesToCss([c])[0] === null))
+    const bad = list.filter((_, i) => css[i] === null)
     const lost = bad.filter(c => !NO_CSS.has(c))
     if (lost.length)
-      throw new Error(`Tailwind has no CSS for "${lost.join(' ')}" in ${name}. A typo, or run the build again.`)
+      throw new Error(`Tailwind has no CSS for "${lost.join(' ')}" in ${name}. A typo?`)
     const ok = list.filter(c => !bad.includes(c))
     if (bad.length)
       dropped.set(name, [...(dropped.get(name) ?? []), ...bad])
