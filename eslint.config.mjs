@@ -27,6 +27,8 @@ export default antfu({
     // Status pages: markup is ours, style and script are inlined by `pnpm theme:build`.
     'public/errors/**',
     'packages/aapm-theme/dist/**',
+    // A link to AGENTS.md. Windows checks it out as text, and a final newline there breaks the link on Linux.
+    '.github/copilot-instructions.md',
   ],
   settings: {
     'import/core-modules': ['vue-router/auto-routes'],

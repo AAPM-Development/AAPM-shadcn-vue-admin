@@ -74,11 +74,12 @@ function replaceOnce(css, from, to) {
   return css.replace(from, to)
 }
 
+// Streams, not readFileSync(0) and writeFileSync(1): on Linux those pipes do not block and a large sheet ends in EAGAIN.
 const OPTIMIZE = `
-  import { readFileSync, writeFileSync } from 'node:fs'
   import { createRequire } from 'node:module'
+  import { text } from 'node:stream/consumers'
   const { optimize } = createRequire(process.argv[1])('@tailwindcss/node')
-  writeFileSync(1, optimize(readFileSync(0, 'utf8'), { minify: false }).code)
+  process.stdout.write(optimize(await text(process.stdin), { minify: false }).code)
 `
 
 function optimizeOnce(css) {

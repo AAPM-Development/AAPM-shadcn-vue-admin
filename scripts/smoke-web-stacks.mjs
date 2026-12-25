@@ -202,6 +202,7 @@ async function checkWord(page, selector) {
     }
     window.wordElement = document.querySelector(selector)
   }, selector)
+  await page.mouse.move(1, 1) // off the element: the browser's own resting pointer would leave it in the middle of the check
   assert.equal(await page.evaluate(() => window.answersPointer(window.wordElement)), 1, `${selector} answers the pointer once`)
   await page.evaluate(() => window.unmountExample())
   await page.waitForFunction(() => !window.wordElement.isConnected)
