@@ -116,6 +116,16 @@ console.log('Node ESM/CJS, Vue SSR, and ' + recipes.length + ' packed HTML recip
   return files.length
 }
 
+/** A folder that cannot be deleted (a virus scanner still reads it) must neither fail a good run nor hide a real error. */
+function cleanUp() {
+  try {
+    rmSync(work, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+  }
+  catch (error) {
+    console.warn(`Could not delete ${work}: ${error.message}`)
+  }
+}
+
 try {
   const archives = ['aapm-theme', 'aapm-ui-vue'].map(pack)
   const vueVersion = require('vue/package.json').version
@@ -155,5 +165,5 @@ finally {
   if (process.env.AAPM_SMOKE_KEEP === '1')
     console.log(`Consumer fixture and tarballs: ${work}`)
   else
-    rmSync(work, { recursive: true, force: true })
+    cleanUp()
 }

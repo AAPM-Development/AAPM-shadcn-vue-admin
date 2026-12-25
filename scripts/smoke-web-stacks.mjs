@@ -3,6 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
+import { homedir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
@@ -23,6 +24,9 @@ const dependencies = [
   'style-dictionary@5.8.0',
 ]
 
+/** `playwright install` deletes every browser it does not know from its folder, so the smoke never uses a shared one. */
+const BROWSERS = join(process.env.LOCALAPPDATA ?? process.env.XDG_CACHE_HOME ?? join(homedir(), '.cache'), 'aapm-smoke-browsers')
+
 const htmlDocument = (title, body, script = '') => `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="icon" href="data:,"><body>${body}${script}</body></html>`
 const read = filename => readFileSync(filename, 'utf8')
 const tscJson = data => JSON.stringify(data, null, 2)
@@ -42,10 +46,8 @@ function tree(dir, prefix, assets) {
 const contentType = path => path.endsWith('.css') ? 'text/css' : path.endsWith('.js') ? 'text/javascript' : 'text/html'
 const follow = (work, sub, file, content) => writeFileSync(join(work, sub, file), content)
 
-async function buildStackExamples({ work, module, packageDir, require }) {
+function buildStackExamples({ work, packageDir, require }) {
   const examples = join(packageDir, 'examples/universal')
-  const { build } = await module('vite')
-  const { svelte } = await module('@sveltejs/vite-plugin-svelte')
   const stacks = join(work, 'stacks')
   for (const name of ['react', 'svelte', 'angular'])
     mkdirSync(join(stacks, name, 'src'), { recursive: true })
@@ -92,12 +94,16 @@ import { AapmExample } from './compiled/aapm-example.component.js'
 await bootstrapApplication(AapmExample)`)
   follow(stacks, 'angular', 'index.html', htmlDocument('AAPM di Angular', '<aapm-example></aapm-example>', '<script type="module" src="./main.js"></script>'))
 
+  // In a process of its own: Windows cannot delete the native bundler of this folder while the smoke itself has it open.
+  follow(work, 'stacks', 'build.mjs', `import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { build } from 'vite'
+for (const name of ['react', 'svelte', 'angular'])
+  await build({ root: name, configFile: false, base: \`/\${name}/\`, plugins: name === 'svelte' ? [svelte()] : [], logLevel: 'warn' })`)
+  node(stacks, ['build.mjs'])
+
   const assets = new Map()
-  for (const name of ['react', 'svelte', 'angular']) {
-    const root = join(stacks, name)
-    await build({ root, configFile: false, base: `/${name}/`, plugins: name === 'svelte' ? [svelte()] : [], logLevel: 'warn' })
-    tree(join(root, 'dist'), `/${name}`, assets)
-  }
+  for (const name of ['react', 'svelte', 'angular'])
+    tree(join(stacks, name, 'dist'), `/${name}`, assets)
   const php = spawnSync('php', ['--version'], { encoding: 'utf8' })
   if (php.status === 0) {
     const root = join(stacks, 'php')
@@ -151,15 +157,16 @@ async function interactions(page) {
 }
 
 async function checkBrowser({ work, assets, require }) {
-  const { AxeBuilder } = require('@axe-core/playwright')
-  const { chromium } = require('playwright-core')
   const channel = process.env.AAPM_BROWSER_CHANNEL
   if (!channel && process.env.AAPM_INSTALL_BROWSER !== '0') {
+    process.env.PLAYWRIGHT_BROWSERS_PATH = BROWSERS // for the install and for playwright-core below
     const root = join(work, 'node_modules/playwright-core')
     const { bin } = JSON.parse(read(join(root, 'package.json')))
     const args = process.env.AAPM_INSTALL_BROWSER === 'with-deps' ? ['--with-deps'] : []
     node(work, [join(root, bin['playwright-core']), 'install', ...args, 'chromium'])
   }
+  const { AxeBuilder } = require('@axe-core/playwright')
+  const { chromium } = require('playwright-core')
   const browser = await chromium.launch(channel ? { channel } : {})
   const { server, origin } = await serve(assets)
   try {
@@ -233,7 +240,7 @@ export async function smokeWebStacks({ work, archives, npm, vueVersion }) {
   const require = createRequire(join(work, 'package.json'))
   const module = name => import(pathToFileURL(require.resolve(name)).href)
   const packageDir = join(work, 'node_modules/@aapm/theme')
-  const assets = await buildStackExamples({ work, module, packageDir, require })
+  const assets = buildStackExamples({ work, packageDir, require })
   const { default: StyleDictionary } = await module('style-dictionary')
   const sd = new StyleDictionary({ source: [join(work, 'vendor-tokens/aapm-design-tokens.json').replaceAll('\\', '/')], usesDtcg: true, platforms: { css: { transformGroup: 'css' } } })
   const { allTokens } = await sd.getPlatformTokens('css')
