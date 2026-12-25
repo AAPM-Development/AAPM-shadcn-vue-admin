@@ -16733,8 +16733,11 @@ html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
 
 
 /* ── src/assets/scrollbar.css ── */
-* {
-  scrollbar-color: #8885 var(--c-border);
+/* Firefox only: once scrollbar-color is set, Chrome ignores the 8px ::-webkit-scrollbar rules below. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: #8885 var(--border);
+  }
 }
 
 ::-webkit-scrollbar {
@@ -16746,7 +16749,7 @@ html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--c-border);
+  background: var(--border);
   border-radius: 1px;
 }
 
