@@ -25,6 +25,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'email',
+    meta: { label: 'Email' },
     header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Email' }),
     cell: ({ row }) => h('div', { }, [
       h('span', {}, row.getValue('email')),
@@ -36,6 +37,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'phoneNumber',
+    meta: { label: 'Nomor telepon' },
     header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Nomor telepon' }),
     cell: ({ row }) => h('div', { }, row.getValue('phoneNumber')),
     enableSorting: false,
@@ -44,6 +46,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'status',
+    meta: { label: 'Status' },
     header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Status' }),
 
     cell: ({ row }) => {
@@ -60,6 +63,7 @@ export const columns: DataTableColumnDef<User>[] = [
 
   {
     accessorKey: 'role',
+    meta: { label: 'Peran' },
     header: ({ column }) => h(DataTableColumnHeader<User>, { column, title: 'Peran' }),
     cell: ({ row }) => {
       const priority = userTypes.find(

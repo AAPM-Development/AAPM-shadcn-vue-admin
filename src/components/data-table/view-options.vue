@@ -6,7 +6,7 @@ import { RefreshCcwIcon, Settings2Icon } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
-import type { DataTableInstance } from './table'
+import type { DataTableColumn, DataTableInstance } from './table'
 
 interface DataTableViewOptionsProps {
   table: DataTableInstance<T>
@@ -19,6 +19,11 @@ const columns = computed(() => props.table.getAllColumns()
     column =>
       typeof column.accessorFn !== 'undefined' && column.getCanHide(),
   ))
+
+/** The column's `meta.label`: the heading in words, where the id is a field name such as `phoneNumber`. */
+function columnLabel(column: DataTableColumn<T>) {
+  return (column.columnDef.meta as { label?: string } | undefined)?.label ?? column.id
+}
 
 function resetColumnVisible() {
   columns.value.forEach(column => column.toggleVisibility(true))
@@ -48,7 +53,7 @@ function resetColumnVisible() {
         :model-value="column.getIsVisible()"
         @update:model-value="(value:boolean) => column.toggleVisibility(!!value)"
       >
-        {{ column.id }}
+        {{ columnLabel(column) }}
       </DropdownMenuCheckboxItem>
 
       <DropdownMenuSeparator />

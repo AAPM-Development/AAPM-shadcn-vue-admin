@@ -2,6 +2,7 @@
 import type { RowData } from '@tanstack/vue-table'
 
 import { XIcon } from '@lucide/vue'
+import { useEventListener } from '@vueuse/core'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -24,10 +25,18 @@ const selectedCount = computed(() => selectedRows.value.length || 0)
 function handleClearSelection() {
   table.resetRowSelection()
 }
+
+/** An open dialog or menu takes Escape first. Capture: look before that layer closes itself. */
+const OPEN_LAYER = ':is([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"])[data-state="open"]'
+useEventListener('keydown', (event: KeyboardEvent) => {
+  if (event.key === 'Escape' && selectedCount.value && !document.querySelector(OPEN_LAYER))
+    handleClearSelection()
+}, { capture: true })
 </script>
 
 <template>
   <div
+    v-if="selectedCount"
     :class="cn(
       'fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-xl',
       'transition-all delay-100 duration-300 ease-out hover:scale-105',
@@ -35,7 +44,7 @@ function handleClearSelection() {
     )"
   >
     <section
-      v-if="selectedCount" :class="cn(
+      :class="cn(
         'p-2 shadow-xl',
         'rounded-xl border',
         'bg-background/95 supports-backdrop-filter:bg-background/60 backdrop-blur-lg',

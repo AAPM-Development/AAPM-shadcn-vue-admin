@@ -22,8 +22,8 @@ const {
   isLoading = false,
   disabled = false,
   destructive = false,
-  cancelButtonText = 'Cancel',
-  confirmButtonText = 'Continue',
+  cancelButtonText = 'Batal',
+  confirmButtonText = 'Lanjutkan',
 } = defineProps<ConfirmDialogProps>()
 
 const emits = defineEmits<{
@@ -41,7 +41,7 @@ function handleConfirm() {
 </script>
 
 <template>
-  <AlertDialog :open="openModel">
+  <AlertDialog v-model:open="openModel">
     <AlertDialogContent>
       <AlertDialogHeader class="text-start">
         <AlertDialogTitle>
@@ -55,7 +55,7 @@ function handleConfirm() {
       <slot />
 
       <AlertDialogFooter>
-        <AlertDialogCancel :disabled="isLoading" @click="openModel = false">
+        <AlertDialogCancel :disabled="isLoading">
           {{ cancelButtonText }}
         </AlertDialogCancel>
 

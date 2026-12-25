@@ -22,6 +22,7 @@ export const columns: DataTableColumnDef<Task>[] = [
   },
   {
     accessorKey: 'title',
+    meta: { label: 'Judul' },
     header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Judul' }),
 
     cell: ({ row }) => {
@@ -36,6 +37,7 @@ export const columns: DataTableColumnDef<Task>[] = [
   },
   {
     accessorKey: 'status',
+    meta: { label: 'Status' },
     header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Status' }),
 
     cell: ({ row }) => {
@@ -52,6 +54,7 @@ export const columns: DataTableColumnDef<Task>[] = [
   },
   {
     accessorKey: 'priority',
+    meta: { label: 'Prioritas' },
     header: ({ column }) => h(DataTableColumnHeader<Task>, { column, title: 'Prioritas' }),
     cell: ({ row }) => {
       const priority = priorities.find(

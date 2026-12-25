@@ -26,7 +26,7 @@ const selectedRows = computed(() => table.getSelectedRowModel().rows)
 const selectedCount = computed(() => selectedRows.value.length || 0)
 function handleConfirm() {
   if (confirmValue.value !== CONFIRM_WORD) {
-    toast.error(`Please type "${CONFIRM_WORD}" to confirm deletion.`)
+    toast.error(`Ketik "${CONFIRM_WORD}" untuk konfirmasi.`)
     return
   }
 
@@ -47,7 +47,7 @@ function handleConfirm() {
 <template>
   <ConfirmDialog
     v-model:open="openModel"
-    confirm-button-text="Delete"
+    confirm-button-text="Hapus"
     destructive
     :disabled="confirmValue.trim() !== CONFIRM_WORD"
     @confirm="handleConfirm"
