@@ -1,0 +1,65 @@
+name: Native
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'packages/aapm-theme/dist/native/swiftui/**'
+      - 'scripts/native/swiftui-check/**'
+      - .github/workflows/native.yml
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  swiftui:
+    name: SwiftUI kit on an iPhone simulator
+    runs-on: macos-15-intel # the Apple silicon runners were full for an hour when this was written
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: scripts/native/swiftui-check
+    env:
+      SHOTS: ${{ github.workspace }}/shots
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Make the project
+        run: |
+          mkdir -p Fonts "$SHOTS"
+          curl -fsSL -o Fonts/Inter.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf'
+          curl -fsSL -o Fonts/Outfit.ttf 'https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf'
+          command -v xcodegen || brew install --quiet xcodegen
+          xcodegen generate
+          xcodebuild -version
+
+      - name: Compile for macOS
+        run: set -o pipefail; xcodebuild build -project AapmCheck.xcodeproj -scheme AapmCheck -destination 'generic/platform=macOS' -derivedDataPath build 2>&1 | tee "$SHOTS/macos.log" | grep -E 'error:|warning:.*swiftui|BUILD' | sort -u
+
+      - name: Compile and test for iOS
+        run: |
+          set -o pipefail
+          PHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')][-1])")
+          echo "PHONE=$PHONE" >> "$GITHUB_ENV"
+          xcrun simctl boot "$PHONE" && xcrun simctl bootstatus "$PHONE" -b | tail -1
+          TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test -project AapmCheck.xcodeproj -scheme AapmCheck -destination "id=$PHONE" -derivedDataPath build 2>&1 | tee "$SHOTS/ios.log" | grep -E 'error:|warning:.*swiftui|Test Case.*(passed|failed|skipped)|TEST'
+
+      - name: Test in dark with Reduce Motion
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          xcrun simctl ui "$PHONE" appearance dark
+          xcrun simctl spawn "$PHONE" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true
+          TEST_RUNNER_CALM=1 TEST_RUNNER_SHOTS="$SHOTS" xcodebuild test -project AapmCheck.xcodeproj -scheme AapmCheck -destination "id=$PHONE" -derivedDataPath build -only-testing:AapmCheckTests/KitTests/testDarkAndReducedMotion 2>&1 | tee "$SHOTS/reduced.log" | grep -E 'error:|Test Case.*(passed|failed|skipped)|TEST'
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: swiftui
+          path: shots
