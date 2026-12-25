@@ -4,7 +4,7 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'nod
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { extname, join } from 'node:path'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
@@ -43,26 +43,37 @@ function tree(dir, prefix, assets) {
   }
 }
 
-const contentType = path => path.endsWith('.css') ? 'text/css' : path.endsWith('.js') ? 'text/javascript' : 'text/html'
+const types = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
+const contentType = path => types[extname(path)] ?? 'text/html'
 const follow = (work, sub, file, content) => writeFileSync(join(work, sub, file), content)
+
+/** The same page for a plain <script> and for a bundler: ribbon, a line of text and an icon, by attribute and from code. */
+const wordsPage = `<div style="position:relative;isolation:isolate;min-height:20rem">
+<canvas data-aapm-ribbon data-tone="--chart-3" aria-hidden="true"></canvas>
+<h1 data-aapm-word="reveal-lines">Produksi telur minggu ini</h1>
+<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20"/></svg>
+<main id="isi"></main></div>`
 
 function buildStackExamples({ work, packageDir, require }) {
   const examples = join(packageDir, 'examples/universal')
   const stacks = join(work, 'stacks')
-  for (const name of ['react', 'svelte', 'angular'])
+  for (const name of ['react', 'svelte', 'angular', 'module'])
     mkdirSync(join(stacks, name, 'src'), { recursive: true })
 
   cpSync(join(examples, 'App.jsx'), join(stacks, 'react/src/App.jsx'))
-  follow(stacks, 'react', 'main.jsx', `import React from 'react'
+  follow(stacks, 'react', 'main.jsx', `import React, { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './src/App.jsx'
-createRoot(document.getElementById('app')).render(<App />)`)
+const root = createRoot(document.getElementById('app'))
+root.render(<StrictMode><App /></StrictMode>)
+window.unmountExample = () => root.unmount()`)
   follow(stacks, 'react', 'index.html', htmlDocument('AAPM di React', '<div id="app"></div>', '<script type="module" src="./main.jsx"></script>'))
 
   cpSync(join(examples, 'App.svelte'), join(stacks, 'svelte/src/App.svelte'))
-  follow(stacks, 'svelte', 'main.js', `import { mount } from 'svelte'
+  follow(stacks, 'svelte', 'main.js', `import { mount, unmount } from 'svelte'
 import App from './src/App.svelte'
-mount(App, { target: document.getElementById('app') })`)
+const app = mount(App, { target: document.getElementById('app') })
+window.unmountExample = () => unmount(app)`)
   follow(stacks, 'svelte', 'index.html', htmlDocument('AAPM di Svelte', '<div id="app"></div>', '<script type="module" src="./main.js"></script>'))
 
   cpSync(join(examples, 'aapm-example.component.ts'), join(stacks, 'angular/src/aapm-example.component.ts'))
@@ -90,20 +101,32 @@ mount(App, { target: document.getElementById('app') })`)
 import { bootstrapApplication } from '@angular/platform-browser'
 import '@aapm/theme/tokens'
 import '@aapm/theme/web'
+import '@aapm/theme/words.css'
 import { AapmExample } from './compiled/aapm-example.component.js'
-await bootstrapApplication(AapmExample)`)
+const app = await bootstrapApplication(AapmExample)
+window.unmountExample = () => app.destroy()`)
   follow(stacks, 'angular', 'index.html', htmlDocument('AAPM di Angular', '<aapm-example></aapm-example>', '<script type="module" src="./main.js"></script>'))
+
+  follow(stacks, 'module', 'main.js', `import '@aapm/theme/tokens'
+import '@aapm/theme/words.css'
+import * as AapmWords from '@aapm/theme/words'
+window.AapmWords = AapmWords
+AapmWords.startAapmWords()`)
+  follow(stacks, 'module', 'index.html', htmlDocument('AAPM dengan bundler', wordsPage, '<script type="module" src="./main.js"></script>'))
 
   // In a process of its own: Windows cannot delete the native bundler of this folder while the smoke itself has it open.
   follow(work, 'stacks', 'build.mjs', `import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { build } from 'vite'
-for (const name of ['react', 'svelte', 'angular'])
+for (const name of ['react', 'svelte', 'angular', 'module'])
   await build({ root: name, configFile: false, base: \`/\${name}/\`, plugins: name === 'svelte' ? [svelte()] : [], logLevel: 'warn' })`)
   node(stacks, ['build.mjs'])
 
   const assets = new Map()
-  for (const name of ['react', 'svelte', 'angular'])
+  for (const name of ['react', 'svelte', 'angular', 'module'])
     tree(join(stacks, name, 'dist'), `/${name}`, assets)
+  assets.set('/html/index.html', readFileSync(join(examples, 'sign-in.html')))
+  assets.set('/html/words.html', htmlDocument('AAPM tanpa bundler', wordsPage, '<script src="./aapm/aapm-words.js"></script>').replace('<body>', '<link rel="stylesheet" href="./aapm/aapm-tokens.css"><link rel="stylesheet" href="./aapm/aapm-words.css"><body>'))
+  tree(join(work, 'vendor-aapm'), '/html/aapm', assets)
   const php = spawnSync('php', ['--version'], { encoding: 'utf8' })
   if (php.status === 0) {
     const root = join(stacks, 'php')
@@ -156,6 +179,143 @@ async function interactions(page) {
   assert.ok(metrics.height >= 40, 'Button CSS did not apply control size')
 }
 
+/** Everything that must stay empty while a page is used. */
+function watch(page) {
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => message.type() === 'error' && errors.push(message.text()))
+  page.on('response', response => response.status() >= 400 && errors.push(`${response.status()} ${response.url()}`))
+  return errors
+}
+
+/** The one word of a framework example: it answers the pointer once, and no longer after the component is gone. */
+async function checkWord(page, selector) {
+  await page.evaluate((selector) => {
+    window.answersPointer = async (el) => {
+      el.removeAttribute('style')
+      el.querySelectorAll('.mw-wave').forEach(wave => wave.remove())
+      for (const type of ['pointerenter', 'pointermove', 'pointerdown'])
+        el.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: 9, clientY: 9 }))
+      const waves = el.querySelectorAll('.mw-wave').length
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      return waves + (el.getAttribute('style') ? 1 : 0)
+    }
+    window.wordElement = document.querySelector(selector)
+  }, selector)
+  assert.equal(await page.evaluate(() => window.answersPointer(window.wordElement)), 1, `${selector} answers the pointer once`)
+  await page.evaluate(() => window.unmountExample())
+  await page.waitForFunction(() => !window.wordElement.isConnected)
+  assert.equal(await page.evaluate(() => window.answersPointer(window.wordElement)), 0, `${selector} is cleaned up on unmount`)
+}
+
+async function checkWords(browser, url, reducedMotion) {
+  const context = await browser.newContext({ reducedMotion })
+  const page = await context.newPage()
+  const errors = watch(page)
+  const engine = []
+  page.on('request', request => request.url().includes('words-anime') && engine.push(request.url()))
+  await page.addInitScript(() => {
+    window.movedLines = 0
+    const { animate } = Element.prototype
+    Element.prototype.animate = function (...args) {
+      if (this.parentElement?.closest('h1'))
+        window.movedLines++
+      return animate.apply(this, args)
+    }
+  })
+  await page.goto(url)
+  const calm = reducedMotion === 'reduce'
+  await page.waitForFunction(() => document.querySelector('canvas').dataset.ribbon)
+  assert.match(await page.locator('canvas').getAttribute('data-ribbon'), calm ? /^(?:still|none)$/ : /^(?:moving|resting|still|none)$/)
+  // The title moves by its attribute and is plain text again afterwards; under reduced motion it only stands there.
+  if (!calm)
+    await page.waitForFunction(() => window.movedLines > 0)
+  await page.waitForFunction(() => {
+    const title = document.querySelector('h1')
+    return title.innerHTML === 'Produksi telur minggu ini' && getComputedStyle(title).visibility === 'visible' && getComputedStyle(title).opacity === '1'
+  })
+
+  const seen = await page.evaluate(async () => {
+    const { GLYPHS, morphPath, startAapmWords } = window.AapmWords
+    const path = document.querySelector('svg path')
+    const shapes = new Set()
+    const drawn = new MutationObserver(() => shapes.add(path.getAttribute('d')))
+    drawn.observe(path, { attributes: true })
+    await morphPath(path, GLYPHS.check)
+    drawn.disconnect()
+
+    const waves = async (html) => {
+      if (html)
+        document.querySelector('#isi').innerHTML = html
+      await new Promise(resolve => setTimeout(resolve))
+      const button = document.querySelector('#isi button')
+      button.querySelectorAll('.mw-wave').forEach(wave => wave.remove())
+      button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+      return button.querySelectorAll('.mw-wave').length
+    }
+    const swapped = await waves('<button type="button" data-aapm-word="ripple">Simpan</button>')
+    startAapmWords()()
+    return { moved: window.movedLines, final: path.getAttribute('d') === GLYPHS.check, shapes: shapes.size, swapped, stopped: await waves() }
+  })
+  assert.equal(seen.moved > 0, !calm, 'Lines move, or stand still under reduced motion')
+  assert.ok(seen.final, 'A morph ends on the exact path')
+  assert.ok(calm ? seen.shapes <= 1 : seen.shapes > 2, 'A morph passes through other shapes, or jumps under reduced motion')
+  assert.deepEqual([seen.swapped, seen.stopped], [calm ? 0 : 1, 0], 'A swapped-in word works once, and not after stop()')
+  assert.equal(new Set(engine).size, calm ? 0 : 1, 'anime.js loads on first use only')
+  assert.deepEqual(errors, [])
+  await context.close()
+}
+
+/** The sign-in example, as Blade or CodeIgniter would serve it. */
+async function checkSignIn(browser, url, AxeBuilder) {
+  for (const webgl of [true, false]) {
+    for (const [width, theme] of [[320, 'light'], [320, 'dark'], [1440, 'light'], [1440, 'dark']]) {
+      const context = await browser.newContext({ viewport: { width, height: 850 } })
+      const page = await context.newPage()
+      const errors = watch(page)
+      if (!webgl)
+        await page.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null))
+      await page.addInitScript(() => addEventListener('submit', event => event.preventDefault())) // on window: after the page has seen it
+      await page.goto(url)
+      await page.evaluate(theme => (document.documentElement.dataset.theme = theme), theme)
+      const canvas = page.locator('canvas')
+      const pause = page.locator('[data-aapm-ribbon-pause]')
+      const [state, offered] = await page.evaluate(() => [document.querySelector('canvas').dataset.ribbon, !document.querySelector('[data-aapm-ribbon-pause]').hidden])
+      assert.ok(webgl ? state : state === 'none', `Ribbon is ${state}`)
+      assert.equal(offered, state === 'moving' || state === 'resting', 'The pause button is there when something moves')
+      const [scroll, viewport] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth])
+      assert.ok(scroll <= viewport, `Sign-in ${width} ${theme} scrolls sideways`)
+      assert.equal(await page.getByRole('img', { name: 'AAPM Cloud ERP' }).count(), 1)
+
+      for (const [on, glyph] of [['true', 'play'], ['false', 'pause']]) {
+        await pause.evaluate(button => button.click()) // a slow runner may still the ribbon, and with it hide the button
+        await page.waitForFunction(([on, glyph]) => {
+          const button = document.querySelector('[data-aapm-ribbon-pause]')
+          return button.getAttribute('aria-pressed') === on && button.querySelector('path').getAttribute('d') === window.AapmWords.GLYPHS[glyph]
+        }, [on, glyph])
+      }
+
+      await page.getByLabel('Nama pengguna').fill('pengguna')
+      await page.getByLabel('Kata sandi').fill('contoh')
+      await page.getByRole('button', { name: 'Masuk' }).press('Enter')
+      const sending = page.getByRole('button', { name: 'Memeriksa' })
+      await sending.waitFor()
+      assert.equal(await sending.getAttribute('aria-busy'), 'true')
+      assert.equal(await canvas.getAttribute('data-busy'), '')
+      await page.waitForFunction(() => document.querySelector('form button').getAnimations({ subtree: true }).every(animation => animation.playState === 'finished'))
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+      assert.deepEqual(violations.map(rule => ({ id: rule.id, nodes: rule.nodes.map(item => item.target) })), [], `Sign-in ${width} ${theme} automated accessibility`)
+      assert.deepEqual(errors, [])
+      await context.close()
+    }
+  }
+  const plain = await browser.newPage({ javaScriptEnabled: false })
+  await plain.goto(url)
+  assert.equal(await plain.getByRole('button').count(), 1)
+  assert.equal(await plain.getByRole('button', { name: 'Masuk', exact: true }).count(), 1)
+  await plain.close()
+}
+
 async function checkBrowser({ work, assets, require }) {
   const channel = process.env.AAPM_BROWSER_CHANNEL
   if (!channel && process.env.AAPM_INSTALL_BROWSER !== '0') {
@@ -170,24 +330,33 @@ async function checkBrowser({ work, assets, require }) {
   const browser = await chromium.launch(channel ? { channel } : {})
   const { server, origin } = await serve(assets)
   try {
-    const names = [['react', 'React'], ['svelte', 'Svelte'], ['angular', 'Angular'], ['php', 'PHP']]
-    for (const [path, label] of names) {
+    const names = [['react', 'React', '.mw-ripple'], ['svelte', 'Svelte', '[data-aapm-show-dialog]'], ['angular', 'Angular', '.mw-spotlight'], ['php', 'PHP']]
+    for (const [path, label, word] of names) {
       if (!assets.has(`/${path}/index.html`))
         continue
       const page = await browser.newPage()
-      const errors = []
-      page.on('pageerror', error => errors.push(error.message))
-      page.on('response', (response) => {
-        if (response.status() >= 400)
-          errors.push(`${response.status()} ${response.url()}`)
+      const errors = watch(page)
+      // A headless runner may report no mouse; words that follow the pointer attach only where there is one.
+      await page.addInitScript(() => {
+        const ask = window.matchMedia.bind(window)
+        window.matchMedia = query => query.includes('pointer: fine') ? { matches: true } : ask(query)
       })
       await page.goto(`${origin}/${path}/index.html`)
       await page.getByRole('heading', { name: `AAPM di ${label}`, level: 1 }).waitFor()
       await interactions(page)
+      if (word)
+        await checkWord(page, word)
       assert.deepEqual(errors, [])
       await page.close()
-      console.log(`${label}: real consumer styles, keyboard tabs, modal focus and Escape passed`)
+      console.log(`${label}: real consumer styles, keyboard tabs, modal focus and Escape${word ? ', motion word and its cleanup' : ''} passed`)
     }
+    for (const path of ['html/words.html', 'module/index.html']) {
+      for (const motion of ['no-preference', 'reduce'])
+        await checkWords(browser, `${origin}/${path}`, motion)
+    }
+    console.log('Ribbon and MotionWords: classic script and bundler, lazy anime.js, exact morph, swap and stop, reduced motion passed')
+    await checkSignIn(browser, `${origin}/html/index.html`, AxeBuilder)
+    console.log('Sign-in example: 320 and 1440px, light and dark, with and without WebGL, busy state, no JS, axe scans passed')
     const local = pathToFileURL(join(work, 'vendor-aapm/web/index.html')).href
     const recipes = require('@aapm/theme/web-recipes')
     const screenshots = process.env.AAPM_SCREENSHOT_DIR

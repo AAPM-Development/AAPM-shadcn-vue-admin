@@ -65,15 +65,20 @@ createApp({ render: () => h('main', demos.map(Demo => h(Demo))) }).mount('#app')
   })
   write('contract.mts', `import { Button, buttonVariants, type ButtonVariants } from '@aapm/ui-vue'
 import { aapmTheme } from '@aapm/theme/js'
+import { mountRibbon, type RibbonState, startAapmWords } from '@aapm/theme/words'
 import '@aapm/theme/web'
 import '@aapm/theme/web-init'
+import '@aapm/theme/words.css'
 import '@aapm/ui-vue/styles.css'
 const size: ButtonVariants['size'] = 'sm'
 const button: string = buttonVariants({ size })
 const color: string = aapmTheme('dark').primary
 // @ts-expect-error an undocumented size must not typecheck
 buttonVariants({ size: 'giant' } satisfies ButtonVariants)
-void [Button, button, color]
+const states: RibbonState[] = []
+const ribbon = (canvas: HTMLCanvasElement): () => void => mountRibbon(canvas, { tone: '--chart-3', onState: state => states.push(state) }).stop
+const stop: () => void = startAapmWords()
+void [Button, button, color, ribbon, stop]
 `)
   write('contract.cts', `import theme = require('@aapm/theme/js')
 const color: string = theme.aapmTheme('light').primary
@@ -87,6 +92,7 @@ import { renderToString } from 'vue/server-renderer'
 import { Button, buttonVariants } from '@aapm/ui-vue'
 import { aapm, aapmTheme } from '@aapm/theme/js'
 import '@aapm/theme/web-init'
+import { GLYPHS, morph, startAapmWords } from '@aapm/theme/words'
 import native from '@aapm/theme/native-tokens' with { type: 'json' }
 import dtcg from '@aapm/theme/design-tokens' with { type: 'json' }
 import recipes from '@aapm/theme/web-recipes' with { type: 'json' }
@@ -96,6 +102,8 @@ assert.match(html.replace(/<!--.*?-->/g, ''), /<button\\b[^>]*data-slot="button"
 assert.match(buttonVariants({ variant: 'outline' }), /\\bborder\\b/)
 assert.equal(aapmTheme('light').primary, aapm.colors.light.primary)
 assert.notEqual(aapmTheme('dark').background, aapmTheme('light').background)
+assert.equal(morph(GLYPHS.play, GLYPHS.pause)(1), GLYPHS.pause)
+startAapmWords()()
 const require = createRequire(import.meta.url)
 assert.deepEqual(require('@aapm/theme/js').aapm, aapm)
 assert.equal(native.colors.dark.primary, aapmTheme('dark').primary)
