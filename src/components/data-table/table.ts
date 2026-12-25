@@ -48,6 +48,18 @@ export interface DataTableServerPagination {
   onChange: OnChangeFn<PaginationState>
 }
 
+/**
+ * The page to stay on once a response confirms the total: the last one when the current page no longer exists.
+ * Call it where the query lives, not in the table, so an old total never overrides a page change under way.
+ */
+export function clampServerPageIndex(state: PaginationState, rowCount: number): PaginationState {
+  if (rowCount <= 0 || state.pageSize <= 0)
+    return state
+
+  const lastPageIndex = Math.ceil(rowCount / state.pageSize) - 1
+  return state.pageIndex > lastPageIndex ? { ...state, pageIndex: lastPageIndex } : state
+}
+
 export const dataTableFeatures = tableFeatures({
   columnFacetingFeature,
   facetedRowModel: createFacetedRowModel(),

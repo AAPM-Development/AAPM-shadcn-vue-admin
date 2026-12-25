@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { computed, effectScope, nextTick, shallowRef } from 'vue'
 
 import { DEFAULT_PAGE_SIZE } from '@/constants/app'
@@ -9,7 +9,7 @@ import { DEFAULT_PAGE_SIZE } from '@/constants/app'
 import type { DataTableColumnDef } from '../table'
 
 import DataTable from '../data-table.vue'
-import { useDataTable } from '../table'
+import { clampServerPageIndex, useDataTable } from '../table'
 
 interface Person {
   id: number
@@ -90,6 +90,48 @@ describe('useDataTable', () => {
     expect(table.getPageCount()).toBe(5)
 
     scope.stop()
+  })
+
+  it('counts server pages from rowCount, not from the rows of this page', async () => {
+    const onChange = vi.fn()
+    const wrapper = mount(DataTable<Person>, {
+      props: { columns, data: data.slice(0, 2), serverPagination: { state: { pageIndex: 0, pageSize: 2 }, rowCount: 9, onChange } },
+    })
+
+    expect(wrapper.text()).toContain('Halaman 1 dari 5')
+    // the heading and both rows: the page is not sliced again
+    expect(wrapper.findAll('[data-slot="table-row"]')).toHaveLength(3)
+
+    await wrapper.findAll('button').find(button => button.text() === 'Ke halaman berikutnya')!.trigger('click')
+    expect(onChange).toHaveBeenCalledOnce()
+
+    wrapper.unmount()
+  })
+
+  it('never changes the server page itself while the total is still the old one', async () => {
+    const onChange = vi.fn()
+    const wrapper = mount(DataTable<Person>, {
+      props: { columns, data, serverPagination: { state: { pageIndex: 0, pageSize: 10 }, rowCount: 12, onChange } },
+    })
+
+    await wrapper.setProps({ serverPagination: { state: { pageIndex: 4, pageSize: 20 }, rowCount: 12, onChange } })
+    await nextTick()
+    expect(onChange).not.toHaveBeenCalled()
+
+    wrapper.unmount()
+  })
+})
+
+describe('clampServerPageIndex', () => {
+  it('moves to the last page when the confirmed total no longer has this one', () => {
+    expect(clampServerPageIndex({ pageIndex: 4, pageSize: 10 }, 12)).toEqual({ pageIndex: 1, pageSize: 10 })
+    expect(clampServerPageIndex({ pageIndex: 2, pageSize: 10 }, 20)).toEqual({ pageIndex: 1, pageSize: 10 })
+  })
+
+  it('returns the same state when the page exists or there are no rows', () => {
+    const state = { pageIndex: 1, pageSize: 10 }
+    expect(clampServerPageIndex(state, 25)).toBe(state)
+    expect(clampServerPageIndex(state, 0)).toBe(state)
   })
 })
 
