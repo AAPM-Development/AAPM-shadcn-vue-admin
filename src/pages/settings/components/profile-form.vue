@@ -165,7 +165,7 @@ function isInvalid(field: any) {
                       @input="subField.handleChange($event.target.value)"
                       @blur="subField.handleBlur"
                     />
-                    <button type="button" class="absolute py-2 pe-3 end-0 text-muted-foreground" @click="field.removeValue(index)">
+                    <button type="button" aria-label="Hapus URL" class="absolute py-2 pe-3 end-0 text-muted-foreground" @click="field.removeValue(index)">
                       <XIcon class="w-3" />
                     </button>
                   </div>
