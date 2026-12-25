@@ -1,0 +1,11 @@
+name: aapm_theme
+description: The AAPM look and motion for Flutter. Generated from @aapm/theme; change it there.
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+  flutter: '>=3.29.0'
+
+dependencies:
+  flutter:
+    sdk: flutter

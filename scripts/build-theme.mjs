@@ -8,6 +8,7 @@
  *   Tailwind CSS 3    tailwind-preset.cjs (presets: [require('@aapm/theme/tailwind-preset')])
  *   JS / TS / Native  aapm-tokens.mjs · aapm-tokens.cjs · aapm-tokens.d.ts (React Native / Expo, charts)
  *   Design tools      aapm-tokens.json (legacy $type/$value token data)
+ *   Native apps       native/ (React Native, Compose, SwiftUI, Flutter, WPF: tokens, springs and a small kit)
  *
  *   node scripts/build-theme.mjs          write dist
  *   node scripts/build-theme.mjs --check  exit 1 if dist is out of date (CI / tests)
@@ -20,6 +21,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 import { bucketSelectors } from './bucket-selectors.mjs'
+import { buildNative } from './build-native.mjs'
 import { buildPortableTokens } from './build-portable-tokens.mjs'
 import { bootstrapSelectors, buildUi } from './build-ui.mjs'
 import { buildWebKit } from './build-web-kit.mjs'
@@ -462,6 +464,7 @@ export async function buildTheme() {
     'aapm-tokens.d.mts': tokenTypes,
     'aapm-tokens.json': dtcg(m),
     ...buildPortableTokens(m, VERSION),
+    ...await buildNative({ root: ROOT, read, model: m, banner }),
     '_aapm.scss': scss(m),
     ...ui.runtime,
     'aapm-motion.d.ts': motionTypes,
@@ -538,11 +541,10 @@ async function main() {
     return
   }
   mkdirSync(join(DIST, 'status-pages'), { recursive: true })
-  mkdirSync(join(DIST, 'fonts'), { recursive: true })
-  mkdirSync(join(DIST, 'web'), { recursive: true })
-  mkdirSync(join(DIST, 'brand'), { recursive: true })
-  for (const [name, body] of Object.entries(files))
+  for (const [name, body] of Object.entries(files)) {
+    mkdirSync(dirname(join(DIST, name)), { recursive: true })
     writeFileSync(join(DIST, name), body)
+  }
   mkdirSync(join(ROOT, 'public/fonts'), { recursive: true })
   for (const [path, body] of pages) {
     if (!same(path, body))

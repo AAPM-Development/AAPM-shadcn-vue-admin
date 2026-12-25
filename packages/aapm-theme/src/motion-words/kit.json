@@ -1,0 +1,47 @@
+{
+  "press": { "scale": 0.98 },
+  "enter": { "rise": 8 },
+  "shake": {
+    "duration": 480,
+    "amplitude": 7,
+    "swings": [0, -1, 0.82, -0.58, 0.36, -0.16, 0],
+    "easing": [0.42, 0, 0.58, 1]
+  },
+  "pull": { "give": 0.55, "coast": 0.18 },
+  "loader": {
+    "accent": ["head", "eye"],
+    "orbit": {
+      "box": 56,
+      "radius": 24.2,
+      "trackWidth": 1.4,
+      "arcWidth": 1.6,
+      "light": [4, 52],
+      "emblem": { "x": 13.65, "y": 11.93, "scale": 0.8 },
+      "still": 26,
+      "spin": { "duration": 1650, "degrees": 374.4 },
+      "arc": { "duration": 1650, "easing": [0.42, 0, 0.58, 1], "length": [4, 72, 4], "start": [0, 24, 96] },
+      "breathe": { "duration": 3300, "scale": 0.962 },
+      "wave": {
+        "duration": 3300,
+        "parts": {
+          "outer": { "delay": 0, "opacity": 0.72 },
+          "inner": { "delay": 220, "opacity": 0.72 },
+          "head": { "delay": 400, "opacity": 0.84 },
+          "eye": { "delay": 520, "opacity": 0.72 }
+        }
+      }
+    },
+    "pure": {
+      "box": [-3, -3, 44, 46.5],
+      "duration": 1850,
+      "peak": 0.45,
+      "parts": {
+        "outer": { "delay": 0, "opacity": [0.38, 1], "scale": [0.968, 1.008], "y": [0, 0], "origin": [18.32, 20.09] },
+        "inner": { "delay": 180, "opacity": [0.34, 1], "scale": [1, 1], "y": [0.6, -0.3], "origin": [18.32, 20.09] },
+        "head": { "delay": 340, "opacity": [0.42, 1], "scale": [1, 1], "y": [0.45, -0.45], "origin": [18.32, 20.09] },
+        "eye": { "delay": 480, "opacity": [0.32, 1], "scale": [0.84, 1.06], "y": [0, 0], "origin": [26.59, 17.06] }
+      }
+    },
+    "easing": [0.45, 0.05, 0.55, 0.95]
+  }
+}

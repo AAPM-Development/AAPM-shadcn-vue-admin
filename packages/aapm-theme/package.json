@@ -2,7 +2,7 @@
   "name": "@aapm/theme",
   "type": "commonjs",
   "version": "0.6.0",
-  "description": "AAPM design tokens, themes, ERP recipes and framework-free web components for every AAPM stack: plain CSS, Bootstrap 5.3 (CSS and Sass), Tailwind CSS 4 and 3, Vue, React / Next.js, Svelte, Laravel, CodeIgniter, React Native / Expo, Capacitor and design tools; offline catalog, stack adapters and asset installer.",
+  "description": "AAPM design tokens, themes, ERP recipes and framework-free web components for every AAPM stack: plain CSS, Bootstrap 5.3 (CSS and Sass), Tailwind CSS 4 and 3, Vue, React / Next.js, Svelte, Laravel, CodeIgniter, React Native / Expo, Jetpack Compose, SwiftUI, Flutter, WPF, Capacitor and design tools; offline catalog, stack adapters and asset installer.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
@@ -48,6 +48,8 @@
     },
     "./json": "./dist/aapm-tokens.json",
     "./native-tokens": "./dist/aapm-native-tokens.json",
+    "./react-native": "./dist/native/react-native/index.ts",
+    "./native/*": "./dist/native/*",
     "./design-tokens": "./dist/aapm-design-tokens.json",
     "./status-pages/*": "./dist/status-pages/*",
     "./motion-js": {
