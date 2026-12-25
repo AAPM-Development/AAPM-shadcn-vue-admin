@@ -780,10 +780,28 @@ function Y(e, t, n) {
 var X = (e) => ({
 	x: e.reduce((e, t) => e + t.x, 0) / e.length,
 	y: e.reduce((e, t) => e + t.y, 0) / e.length
-}), Z = (e, t) => Math.sqrt(e.reduce((e, n) => e + (n.x - t.x) ** 2 + (n.y - t.y) ** 2, 0) / e.length), re = (e, t) => `M${e.map((e) => `${+e.x.toFixed(3)} ${+e.y.toFixed(3)}`).join("L")}${t ? "Z" : ""}`;
-function ie(e, t, n = 96) {
+}), Z = (e) => e < .001 ? 1 : e, Q = (e, t) => Math.sqrt(e.reduce((e, n) => e + (n.x - t.x) ** 2 + (n.y - t.y) ** 2, 0) / e.length);
+function re({ from: e, to: t, start: n, end: r, startSize: i, endSize: a, angle: o }, s) {
+	let c = o * s, l = i + (a - i) * s, u = {
+		x: n.x + (r.x - n.x) * s,
+		y: n.y + (r.y - n.y) * s
+	}, [d, f] = [Math.cos(c), Math.sin(c)];
+	return e.map((e, n) => {
+		let r = (e.x + (t[n].x - e.x) * s) * l, i = (e.y + (t[n].y - e.y) * s) * l;
+		return {
+			x: u.x + r * d - i * f,
+			y: u.y + r * f + i * d
+		};
+	});
+}
+var ie = (e, t) => `M${e.map((e) => `${+e.x.toFixed(3)} ${+e.y.toFixed(3)}`).join("L")}${t ? "Z" : ""}`;
+function ae(e, t, n = 96) {
 	let r = ne(e), i = ne(t);
-	if (!r.length || !i.length) return (n) => n < .5 ? e : t;
+	if (!r.length || !i.length) return {
+		from: e,
+		to: t,
+		tracks: []
+	};
 	let a = (e) => X(Y(e.points, 24, e.closed)), o = [], [s, c, l] = r.length <= i.length ? [
 		r,
 		i,
@@ -810,38 +828,36 @@ function ie(e, t, n = 96) {
 			closed: e.closed
 		}, e);
 	}
-	let f = o.map(({ a: e, b: t }) => {
-		let r = e.closed && t.closed, i = Y(e.points, n, r);
-		return {
-			closed: r,
-			at: function(e, t) {
-				let n = X(e), r = X(t), i = Z(e, n), a = Z(t, r), o = 0, s = 0;
-				e.forEach((e, i) => {
-					let a = t[i];
-					o += (e.x - n.x) * (a.x - r.x) + (e.y - n.y) * (a.y - r.y), s += (e.x - n.x) * (a.y - r.y) - (e.y - n.y) * (a.x - r.x);
+	return {
+		from: e,
+		to: t,
+		tracks: o.map(({ a: e, b: t }) => {
+			let r = e.closed && t.closed, i = Y(e.points, n, r);
+			return function(e, t, n) {
+				let r = X(e), i = X(t), a = Q(e, r), o = Q(t, i), s = 0, c = 0;
+				e.forEach((e, n) => {
+					let a = t[n];
+					s += (e.x - r.x) * (a.x - i.x) + (e.y - r.y) * (a.y - i.y), c += (e.x - r.x) * (a.y - i.y) - (e.y - r.y) * (a.x - i.x);
 				});
-				let c = i < .001 || a < .001 ? 0 : Math.atan2(s, o), l = (e, t, n, r) => {
-					let i = (e.x - t.x) / (n || 1), a = (e.y - t.y) / (n || 1);
+				let l = a < .001 || o < .001 ? 0 : Math.atan2(c, s), u = (e, t, n, r) => {
+					let i = (e.x - t.x) / Z(n), a = (e.y - t.y) / Z(n);
 					return {
 						x: i * Math.cos(r) - a * Math.sin(r),
 						y: i * Math.sin(r) + a * Math.cos(r)
 					};
-				}, u = e.map((e) => l(e, n, i, 0)), d = t.map((e) => l(e, r, a, -c));
-				return (e) => {
-					let t = c * e, o = i + (a - i) * e, s = {
-						x: n.x + (r.x - n.x) * e,
-						y: n.y + (r.y - n.y) * e
-					}, [l, f] = [Math.cos(t), Math.sin(t)];
-					return u.map((t, n) => {
-						let r = (t.x + (d[n].x - t.x) * e) * o, i = (t.y + (d[n].y - t.y) * e) * o;
-						return {
-							x: s.x + r * l - i * f,
-							y: s.y + r * f + i * l
-						};
-					});
+				};
+				return {
+					closed: n,
+					from: e.map((e) => u(e, r, a, 0)),
+					to: t.map((e) => u(e, i, o, -l)),
+					start: r,
+					end: i,
+					startSize: a,
+					endSize: o,
+					angle: l
 				};
 			}(i, function(e, t, n) {
-				let r = X(e), i = X(t), a = (Z(e, r) || 1) * (Z(t, i) || 1) * e.length, o = (t, n) => {
+				let r = X(e), i = X(t), a = Z(Q(e, r)) * Z(Q(t, i)) * e.length, o = (t, n) => {
 					let o = 0, s = 0;
 					for (let a = 0; a < e.length; a++) {
 						let c = t[(a + n) % t.length], [l, u, d, f] = [
@@ -867,36 +883,42 @@ function ie(e, t, n = 96) {
 					});
 				}
 				return e.map((e, n) => s.list[(n + s.shift) % t.length]);
-			}(i, Y(t.points, n, r), r))
-		};
-	});
-	return (n) => n === 0 ? e : n === 1 ? t : f.map((e) => re(e.at(n), e.closed)).join("");
+			}(i, Y(t.points, n, r), r), r);
+		})
+	};
+}
+function oe({ from: e, to: t, tracks: n }, r) {
+	return r === 0 || r === 1 || !n.length ? r < .5 ? e : t : n.map((e) => ie(re(e, r), e.closed)).join("");
+}
+function se(e, t, n) {
+	let r = ae(e, t, n);
+	return (e) => oe(r, e);
 }
 // src/components/aapm/motion/words/morph-path.ts
-var Q = /* @__PURE__ */ new WeakMap();
-function ae(e, t, n = {}) {
-	Q.get(e)?.();
+var ce = /* @__PURE__ */ new WeakMap();
+function le(e, t, n = {}) {
+	ce.get(e)?.();
 	let r = e.getAttribute("d") ?? "";
 	if (r === t || !r || m() || typeof requestAnimationFrame > "u") return e.setAttribute("d", t), Promise.resolve();
-	let o = ie(r, t, n.points), s = x[n.spring ?? "settle"], c = a(s);
+	let o = se(r, t, n.points), s = x[n.spring ?? "settle"], c = a(s);
 	return new Promise((n) => {
 		let r = 0, a = 0, l = () => {
-			cancelAnimationFrame(a), Q.delete(e), n();
+			cancelAnimationFrame(a), ce.delete(e), n();
 		}, u = (n) => {
 			r ||= n;
 			let d = n - r;
 			d >= c ? (e.setAttribute("d", t), l()) : (e.setAttribute("d", o(i(s, d / 1e3))), a = requestAnimationFrame(u));
 		};
-		Q.set(e, l), a = requestAnimationFrame(u);
+		ce.set(e, l), a = requestAnimationFrame(u);
 	});
 }
 // src/components/aapm/motion/words/scroll.ts
-var oe = () => typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("animation-timeline: scroll()");
-function se(e) {
+var ue = () => typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("animation-timeline: scroll()");
+function de(e) {
 	for (let t = e.parentElement; t && t !== document.body; t = t.parentElement) if (/auto|scroll/.test(getComputedStyle(t).overflowY)) return t;
 	return document.scrollingElement ?? document.documentElement;
 }
-function ce(e, t) {
+function et(e, t) {
 	let n = e === document.scrollingElement || e === document.documentElement ? window : e, r = 0, i = () => {
 		r ||= requestAnimationFrame(() => {
 			r = 0, t();
@@ -906,27 +928,27 @@ function ce(e, t) {
 		cancelAnimationFrame(r), n.removeEventListener("scroll", i), removeEventListener("resize", i);
 	};
 }
-function le(e, t = se(e)) {
-	return e.style.transformOrigin = "0 50%", ce(t, () => {
+function tt(e, t = de(e)) {
+	return e.style.transformOrigin = "0 50%", et(t, () => {
 		let n = t.scrollHeight - t.clientHeight;
 		e.style.transform = `scaleX(${n > 0 ? Math.min(1, t.scrollTop / n) : 0})`;
 	});
 }
-function ue(e, t = se(e)) {
+function nt(e, t = de(e)) {
 	if (m()) return () => {};
 	let n = [...e.querySelectorAll("[data-depth]")];
-	if (oe()) {
+	if (ue()) {
 		e.dataset.mwParallax = "";
 		for (let e of n) e.style.setProperty("--mw-depth", e.dataset.depth);
 		return () => delete e.dataset.mwParallax;
 	}
-	return ce(t, () => {
+	return et(t, () => {
 		let r = t.getBoundingClientRect(), i = e.getBoundingClientRect(), a = (i.top + i.height / 2 - (t === document.documentElement ? innerHeight / 2 : r.top + r.height / 2)) / i.height;
 		for (let e of n) e.style.transform = `translateY(${-a * Number(e.dataset.depth) * 60}px)`;
 	});
 }
-function de(e, t = se(e)) {
-	let n = t.scrollTop, r = ce(t, () => {
+function rt(e, t = de(e)) {
+	let n = t.scrollTop, r = et(t, () => {
 		let r = Math.max(0, t.scrollTop);
 		Math.abs(r - n) < 6 || (e.toggleAttribute("data-mw-away", r > n && r > 48 && !e.contains(document.activeElement)), n = r);
 	});
@@ -935,7 +957,7 @@ function de(e, t = se(e)) {
 	};
 }
 // src/components/aapm/motion/words/text.ts
-async function et(e, { by: t = "lines", delay: n = 0 } = {}) {
+async function it(e, { by: t = "lines", delay: n = 0 } = {}) {
 	if (m()) return g(e, {}, { calm: "in" }), () => {};
 	e.style.visibility = "hidden";
 	let { splitText: r } = await v().catch((t) => {
@@ -958,7 +980,7 @@ async function et(e, { by: t = "lines", delay: n = 0 } = {}) {
 	};
 	return Promise.all(o.map((e) => e.finished)).then(c), c;
 }
-async function tt(e, t) {
+async function at(e, t) {
 	if (m()) {
 		e.textContent = t;
 		return;
@@ -972,17 +994,17 @@ async function tt(e, t) {
 		duration: 640
 	}) }), e.contains(i) && (e.textContent = t);
 }
-function nt(e) {
+function ot(e) {
 	return typeof Intl < "u" && "Segmenter" in Intl ? Array.from(new Intl.Segmenter("id", { granularity: "grapheme" }).segment(e), (e) => e.segment) : Array.from(e);
 }
-async function rt(e, t) {
+async function st(e, t) {
 	let n = e.dataset.aapmText ?? e.textContent ?? "";
 	if (n === t) return;
 	if (e.dataset.aapmText = t, m() || !e.isConnected) {
 		e.textContent = t, g(e, {}, { calm: "in" });
 		return;
 	}
-	let r = (e) => nt(e).map((e) => {
+	let r = (e) => ot(e).map((e) => {
 		let t = document.createElement("span");
 		return t.textContent = e, t.style.cssText = "display:inline-block;white-space:pre", t;
 	}), i = r(n);
@@ -1023,7 +1045,7 @@ async function rt(e, t) {
 	];
 	await Promise.all(y.map((e) => e.finished)), e.dataset.aapmText === t && (e.textContent = t, v === "static" && (e.style.position = ""), delete e.dataset.aapmText);
 }
-function it(e, { perSecond: t = 90 } = {}) {
+function ct(e, { perSecond: t = 90 } = {}) {
 	let n = [], r = 0, i = 0, a = 0, o;
 	e.dataset.aapmStreaming = "";
 	let s = () => {
@@ -1035,7 +1057,7 @@ function it(e, { perSecond: t = 90 } = {}) {
 	};
 	return {
 		push(t) {
-			m() ? e.append(t) : (n.push(...nt(t)), r ||= (i = 0, requestAnimationFrame(c)));
+			m() ? e.append(t) : (n.push(...ot(t)), r ||= (i = 0, requestAnimationFrame(c)));
 		},
 		end: () => new Promise((e) => {
 			o = e, r || s();
@@ -1046,7 +1068,7 @@ function it(e, { perSecond: t = 90 } = {}) {
 	};
 }
 // src/components/aapm/shell/ribbon.ts
-var at = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nuniform float t, aspect; uniform vec2 lean;\nvarying vec2 at; varying float turn;\nvec2 path(float u, float w) {\n  vec2 p0 = vec2(-1.3 * w, -.62), p1 = vec2(-.45 * w, -1.5), p2 = vec2(.2 * w, 1.35), p3 = vec2(1.35 * w, .5);\n  float k = 1. - u;\n  vec2 p = k*k*k*p0 + 3.*k*k*u*p1 + 3.*k*u*u*p2 + u*u*u*p3;\n  return p + vec2(0., .05 * sin(u * 5. + t * .32)) + lean * (.35 + .65 * sin(u * 3.1416)) * .07;\n}\nvoid main() {\n  float u = a.x, v = a.y;\n  // Both cut ends stay outside the frame. A narrow screen fits the whole curve instead of bending it tighter.\n  float w = max(aspect, 1.5);\n  vec2 p = path(u, w), d = normalize(path(u + .004, w) - path(u - .004, w)), n = vec2(-d.y, d.x);\n  turn = -.75 + 3.5 * u + .34 * sin(u * 4.2 - t * .26) + .3 * v * sin(u * 3.4 + t * .19);\n  float width = (.50 + .16 * sin(u * 3.6 + .7 + t * .15)) * mix(.72, 1., smoothstep(.5, 1.6, aspect));\n  p += n * v * width * cos(turn);\n  p += d * v * width * .32 * sin(turn);\n  p += n * .035 * sin(v * 2.6 + u * 7. + t * .4);\n  at = vec2(u, v);\n  gl_Position = vec4(p.x / w, p.y, 0., 1.);\n}\n", ot = "\nprecision highp float;\nvarying vec2 at; varying float turn;\nuniform float t, shown, dark, own, rush, head; uniform vec3 tone;\nfloat hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\nfloat noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);\n  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }\nvec3 brand(float s) {\n  vec3 mist = vec3(.80,.94,.82), leaf = vec3(.36,.73,.42), pine = vec3(.12,.46,.22), lime = vec3(.62,.80,.36), gold = vec3(.98,.79,.36), sun = vec3(.93,.52,.27);\n  vec3 c = mix(mist, leaf, smoothstep(.02, .3, s));\n  c = mix(c, pine, smoothstep(.28, .52, s));\n  c = mix(c, lime, smoothstep(.55, .74, s));\n  c = mix(c, gold, smoothstep(.72, .87, s));\n  return mix(c, sun, smoothstep(.88, 1.02, s));\n}\n// Light to deep to light, like the brand ramp, from the colour of one app.\nvec3 single(float s) {\n  vec3 c = mix(mix(tone, vec3(1.), .72), tone, smoothstep(.02, .36, s));\n  c = mix(c, tone * .56, smoothstep(.3, .56, s));\n  c = mix(c, tone, smoothstep(.58, .78, s));\n  return mix(c, mix(tone, vec3(1.), .5), smoothstep(.8, 1.02, s));\n}\nvoid main() {\n  float u = at.x, v = at.y;\n  float s = v * .5 + .5 + .13 * sin(u * 5.2 + t * .21) - .06;\n  // Silk: fibres along the length, in two sizes.\n  float fibre = noise(vec2(v * 26. + u * 3., u * 2.2)) * .6 + noise(vec2(v * 95. + u * 6., u * 4.)) * .4;\n  float where = s + (fibre - .5) * .10;\n  vec3 c = mix(brand(where), single(where), own);\n  float light = cos(turn + v * .55);\n  c = mix(c * .80, c, smoothstep(-.35, .45, abs(light)));\n  c = mix(c, vec3(1.), pow(max(0., cos(turn - .55 + v * .8)), 18.) * .34);\n  // The wait: light with a clear front and a long tail, carried by the fibres.\n  float ahead = u - head + (fibre - .5) * .05;\n  c = mix(c, vec3(1.), exp(-ahead * ahead * (ahead > 0. ? 420. : 26.)) * rush * (.34 + .3 * fibre));\n  c += (fibre - .5) * .07;\n  c += (hash(gl_FragCoord.xy) - .5) * .035;\n  c = mix(c, c * vec3(.62,.74,.66), dark);\n  float alpha = smoothstep(-1., -.35, v) * smoothstep(1., .965, v);\n  alpha *= smoothstep(shown, shown - .22, u) * mix(.96, .82, dark);\n  gl_FragColor = vec4(clamp(c, 0., 1.) * alpha, alpha);\n}\n", st = [
+var lt = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nuniform float t, aspect; uniform vec2 lean;\nvarying vec2 at; varying float turn;\nvec2 path(float u, float w) {\n  vec2 p0 = vec2(-1.3 * w, -.62), p1 = vec2(-.45 * w, -1.5), p2 = vec2(.2 * w, 1.35), p3 = vec2(1.35 * w, .5);\n  float k = 1. - u;\n  vec2 p = k*k*k*p0 + 3.*k*k*u*p1 + 3.*k*u*u*p2 + u*u*u*p3;\n  return p + vec2(0., .05 * sin(u * 5. + t * .32)) + lean * (.35 + .65 * sin(u * 3.1416)) * .07;\n}\nvoid main() {\n  float u = a.x, v = a.y;\n  // Both cut ends stay outside the frame. A narrow screen fits the whole curve instead of bending it tighter.\n  float w = max(aspect, 1.5);\n  vec2 p = path(u, w), d = normalize(path(u + .004, w) - path(u - .004, w)), n = vec2(-d.y, d.x);\n  turn = -.75 + 3.5 * u + .34 * sin(u * 4.2 - t * .26) + .3 * v * sin(u * 3.4 + t * .19);\n  float width = (.50 + .16 * sin(u * 3.6 + .7 + t * .15)) * mix(.72, 1., smoothstep(.5, 1.6, aspect));\n  p += n * v * width * cos(turn);\n  p += d * v * width * .32 * sin(turn);\n  p += n * .035 * sin(v * 2.6 + u * 7. + t * .4);\n  at = vec2(u, v);\n  gl_Position = vec4(p.x / w, p.y, 0., 1.);\n}\n", ut = "\nprecision highp float;\nvarying vec2 at; varying float turn;\nuniform float t, shown, dark, own, rush, head; uniform vec3 tone;\nfloat hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\nfloat noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);\n  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }\nvec3 brand(float s) {\n  vec3 mist = vec3(.80,.94,.82), leaf = vec3(.36,.73,.42), pine = vec3(.12,.46,.22), lime = vec3(.62,.80,.36), gold = vec3(.98,.79,.36), sun = vec3(.93,.52,.27);\n  vec3 c = mix(mist, leaf, smoothstep(.02, .3, s));\n  c = mix(c, pine, smoothstep(.28, .52, s));\n  c = mix(c, lime, smoothstep(.55, .74, s));\n  c = mix(c, gold, smoothstep(.72, .87, s));\n  return mix(c, sun, smoothstep(.88, 1.02, s));\n}\n// Light to deep to light, like the brand ramp, from the colour of one app.\nvec3 single(float s) {\n  vec3 c = mix(mix(tone, vec3(1.), .72), tone, smoothstep(.02, .36, s));\n  c = mix(c, tone * .56, smoothstep(.3, .56, s));\n  c = mix(c, tone, smoothstep(.58, .78, s));\n  return mix(c, mix(tone, vec3(1.), .5), smoothstep(.8, 1.02, s));\n}\nvoid main() {\n  float u = at.x, v = at.y;\n  float s = v * .5 + .5 + .13 * sin(u * 5.2 + t * .21) - .06;\n  // Silk: fibres along the length, in two sizes.\n  float fibre = noise(vec2(v * 26. + u * 3., u * 2.2)) * .6 + noise(vec2(v * 95. + u * 6., u * 4.)) * .4;\n  float where = s + (fibre - .5) * .10;\n  vec3 c = mix(brand(where), single(where), own);\n  float light = cos(turn + v * .55);\n  c = mix(c * .80, c, smoothstep(-.35, .45, abs(light)));\n  c = mix(c, vec3(1.), pow(max(0., cos(turn - .55 + v * .8)), 18.) * .34);\n  // The wait: light with a clear front and a long tail, carried by the fibres.\n  float ahead = u - head + (fibre - .5) * .05;\n  c = mix(c, vec3(1.), exp(-ahead * ahead * (ahead > 0. ? 420. : 26.)) * rush * (.34 + .3 * fibre));\n  c += (fibre - .5) * .07;\n  c += (hash(gl_FragCoord.xy) - .5) * .035;\n  c = mix(c, c * vec3(.62,.74,.66), dark);\n  float alpha = smoothstep(-1., -.35, v) * smoothstep(1., .965, v);\n  alpha *= smoothstep(shown, shown - .22, u) * mix(.96, .82, dark);\n  gl_FragColor = vec4(clamp(c, 0., 1.) * alpha, alpha);\n}\n", dt = [
 	"t",
 	"aspect",
 	"lean",
@@ -1056,13 +1078,13 @@ var at = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nu
 	"tone",
 	"rush",
 	"head"
-], ct = 1.7, lt = -.15, ut = 1.65, dt = 3.4, en = {
+], en = 1.7, tn = -.15, nn = 1.65, rn = 3.4, an = {
 	pause() {},
 	busy() {},
 	wear() {},
 	stop() {}
 };
-function tn(e, t) {
+function on(e, t) {
 	let n = [];
 	for (let r = 0; r < e; r++) {
 		for (let i = 0; i <= t; i++) {
@@ -1073,16 +1095,16 @@ function tn(e, t) {
 	}
 	return new Float32Array(n);
 }
-var nn = "aapm-ribbon";
-function rn(e) {
+var sn = "aapm-ribbon";
+function cn(e) {
 	try {
-		sessionStorage.setItem(nn, JSON.stringify({
+		sessionStorage.setItem(sn, JSON.stringify({
 			clock: e,
 			at: Date.now()
 		}));
 	} catch {}
 }
-function an(e, t = {}) {
+function ln(e, t = {}) {
 	let n, r = (r) => {
 		r !== n && (n = e.dataset.ribbon = r, t.onState?.(r));
 	}, i = e.getContext("webgl", {
@@ -1090,26 +1112,26 @@ function an(e, t = {}) {
 		antialias: !0,
 		premultipliedAlpha: !0,
 		powerPreference: "low-power"
-	}), a = (navigator.hardwareConcurrency || 8) <= 4, o = a ? tn(96, 16) : tn(150, 24), s = i && function(e, t) {
+	}), a = (navigator.hardwareConcurrency || 8) <= 4, o = a ? on(96, 16) : on(150, 24), s = i && function(e, t) {
 		let n = e.createProgram();
-		for (let [t, r] of [[e.VERTEX_SHADER, at], [e.FRAGMENT_SHADER, ot]]) {
+		for (let [t, r] of [[e.VERTEX_SHADER, lt], [e.FRAGMENT_SHADER, ut]]) {
 			let i = e.createShader(t);
 			e.shaderSource(i, r), e.compileShader(i), e.attachShader(n, i);
 		}
 		if (e.linkProgram(n), !e.getProgramParameter(n, e.LINK_STATUS)) return null;
 		e.useProgram(n), e.bindBuffer(e.ARRAY_BUFFER, e.createBuffer()), e.bufferData(e.ARRAY_BUFFER, t, e.STATIC_DRAW);
 		let r = e.getAttribLocation(n, "a");
-		return e.enableVertexAttribArray(r), e.vertexAttribPointer(r, 2, e.FLOAT, !1, 0, 0), e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA), Object.fromEntries(st.map((t) => [t, e.getUniformLocation(n, t)]));
+		return e.enableVertexAttribArray(r), e.vertexAttribPointer(r, 2, e.FLOAT, !1, 0, 0), e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA), Object.fromEntries(dt.map((t) => [t, e.getUniformLocation(n, t)]));
 	}(i, o);
-	if (!i || !s) return r("none"), en;
+	if (!i || !s) return r("none"), an;
 	let c = a ? 7e3 : 15e3, l = a ? 6e5 : 12e5, u = matchMedia("(prefers-reduced-motion: reduce)"), d = document.documentElement, f = function() {
 		try {
-			let e = JSON.parse(sessionStorage.getItem(nn) ?? "null");
+			let e = JSON.parse(sessionStorage.getItem(sn) ?? "null");
 			return e && Date.now() - e.at < 6e4 && Number.isFinite(e.clock) ? e.clock : null;
 		} catch {
 			return null;
 		}
-	}(), p = f ?? 6, m = f === null ? 0 : 1, h = 1, g = 0, _ = lt, v = 0, y = [
+	}(), p = f ?? 6, m = f === null ? 0 : 1, h = 1, g = 0, _ = tn, v = 0, y = [
 		.36,
 		.73,
 		.42
@@ -1135,8 +1157,8 @@ function an(e, t = {}) {
 		}
 		let n = Math.min(t / 1e3, .1), i = (e) => Math.min(1, n * e);
 		w && (k = e);
-		let o = w ? dt : +(e - k < c);
-		h += (o - h) * i(w ? 4 : 1.5), p += n * h, m = Math.min(1, m + n / 1.8), (g += (+!!w - g) * i(5)) > .01 && (_ += n * 1.7999999999999998 / ct) > ut && (_ = lt), x.forEach((e, t) => x[t] = e + (S[t] - e) * i(2.2)), v += (+!!T - v) * i(5), y = y.map((e, t) => e + (b[t] - e) * i(5)), F(), h < .01 ? r("resting") : R();
+		let o = w ? rn : +(e - k < c);
+		h += (o - h) * i(w ? 4 : 1.5), p += n * h, m = Math.min(1, m + n / 1.8), (g += (+!!w - g) * i(5)) > .01 && (_ += n * 1.7999999999999998 / en) > nn && (_ = tn), x.forEach((e, t) => x[t] = e + (S[t] - e) * i(2.2)), v += (+!!T - v) * i(5), y = y.map((e, t) => e + (b[t] - e) * i(5)), F(), h < .01 ? r("resting") : R();
 	}
 	function R() {
 		A = window.setTimeout(() => {
@@ -1158,7 +1180,7 @@ function an(e, t = {}) {
 	});
 	U(window, "keydown", V), U(window, "pointerdown", V), U(window, "pointermove", (e) => {
 		V(), e.pointerType === "mouse" && (S = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]);
-	}), U(window, "pagehide", () => rn(p)), U(document, "visibilitychange", B), U(u, "change", B), U(e, "webglcontextlost", () => {
+	}), U(window, "pagehide", () => cn(p)), U(document, "visibilitychange", B), U(u, "change", B), U(e, "webglcontextlost", () => {
 		z(), D = !0, r("none");
 	});
 	let W = new ResizeObserver(() => F());
@@ -1200,28 +1222,28 @@ function an(e, t = {}) {
 			C = e, B();
 		},
 		busy(e) {
-			e && !w && g < .01 && (_ = lt), w = e, e && V();
+			e && !w && g < .01 && (_ = tn), w = e, e && V();
 		},
 		wear: q,
 		stop() {
-			rn(p), z(), H.abort(), W.disconnect(), G.disconnect(), K.disconnect(), setTimeout(() => e.isConnected || i.getExtension("WEBGL_lose_context")?.loseContext());
+			cn(p), z(), H.abort(), W.disconnect(), G.disconnect(), K.disconnect(), setTimeout(() => e.isConnected || i.getExtension("WEBGL_lose_context")?.loseContext());
 		}
 	};
 }
 // packages/aapm-theme/src/runtime/web-messages.ts
-var on = 2e4, sn = "[data-aapm-no-wait]", 
+var un = 2e4, dn = "[data-aapm-no-wait]", 
 // packages/aapm-theme/src/runtime/word-attributes.ts
-cn = "canvas[data-aapm-ribbon]", ln = `${cn}, [data-aapm-word]`, un = "button[data-aapm-ribbon-pause]", dn = "button[data-aapm-word~=\"morph-button\"]", er = {
+er = "canvas[data-aapm-ribbon]", tr = `${er}, [data-aapm-word]`, nr = "button[data-aapm-ribbon-pause]", rr = "button[data-aapm-word~=\"morph-button\"]", ir = {
 	ripple: E,
 	magnetic: (e) => z(e),
 	tilt: (e) => B(e),
 	spotlight: V,
 	dock: (e) => H(e),
-	"reveal-lines": (e) => tr(e, "lines"),
-	"reveal-words": (e) => tr(e, "words"),
-	parallax: (e) => ue(e),
-	"scroll-progress": (e) => le(e),
-	"auto-hide": (e) => de(e),
+	"reveal-lines": (e) => ar(e, "lines"),
+	"reveal-words": (e) => ar(e, "words"),
+	parallax: (e) => nt(e),
+	"scroll-progress": (e) => tt(e),
+	"auto-hide": (e) => rt(e),
 	"morph-button": function(e) {
 		let t = (t) => {
 			e.dataset.state === "busy" && (t.preventDefault(), t.stopImmediatePropagation());
@@ -1229,9 +1251,9 @@ cn = "canvas[data-aapm-ribbon]", ln = `${cn}, [data-aapm-word]`, un = "button[da
 		return e.addEventListener("click", t, { capture: !0 }), () => e.removeEventListener("click", t, { capture: !0 });
 	}
 };
-function tr(e, t) {
+function ar(e, t) {
 	let n = !1, r = () => {}, i = new IntersectionObserver((a) => {
-		a.some((e) => e.isIntersecting) && (i.disconnect(), et(e, { by: t }).then((e) => {
+		a.some((e) => e.isIntersecting) && (i.disconnect(), it(e, { by: t }).then((e) => {
 			r = e, n && e();
 		}, () => {}));
 	});
@@ -1240,23 +1262,23 @@ function tr(e, t) {
 	};
 }
 var $ = Symbol.for("aapm.words");
-function nr() {
+function or() {
 	if (typeof document > "u") return () => {};
 	let e = document;
 	if (e[$]) return e[$];
 	let t = /* @__PURE__ */ new Map(), n = new AbortController(), r = () => {}, i;
 	function a(e) {
-		if (t.has(e) || !e.isConnected || !e.matches(ln)) return;
-		if (e instanceof HTMLCanvasElement && e.matches(cn)) {
+		if (t.has(e) || !e.isConnected || !e.matches(tr)) return;
+		if (e instanceof HTMLCanvasElement && e.matches(er)) {
 			t.set(e, function(e) {
 				let t = () => e.hasAttribute("data-paused"), n = () => {
 					let n = e.dataset.ribbon === "moving" || e.dataset.ribbon === "resting";
-					for (let r of e.parentElement?.querySelectorAll(un) ?? []) {
+					for (let r of e.parentElement?.querySelectorAll(nr) ?? []) {
 						r.hidden = !n && !t(), r.setAttribute("aria-pressed", String(t()));
 						let e = r.querySelector("path");
-						e && ae(e, U[t() ? "play" : "pause"]);
+						e && le(e, U[t() ? "play" : "pause"]);
 					}
-				}, r = an(e, {
+				}, r = ln(e, {
 					tone: e.dataset.tone,
 					onState: n
 				}), i = () => {
@@ -1269,14 +1291,14 @@ function nr() {
 			}(e));
 			return;
 		}
-		let n = (e.dataset.aapmWord ?? "").split(/\s+/).flatMap((t) => er[t]?.(e) ?? []);
+		let n = (e.dataset.aapmWord ?? "").split(/\s+/).flatMap((t) => ir[t]?.(e) ?? []);
 		t.set(e, { stop: () => n.forEach((e) => e()) });
 	}
 	function o(e) {
 		t.get(e)?.stop(), t.delete(e);
 	}
 	function s(e) {
-		a(e), e.querySelectorAll(ln).forEach(a);
+		a(e), e.querySelectorAll(tr).forEach(a);
 	}
 	let c = new MutationObserver((e) => {
 		for (let e of t.keys()) e.isConnected || o(e);
@@ -1284,7 +1306,7 @@ function nr() {
 			n?.startsWith("data-aapm-") ? (o(r), a(r)) : n && t.get(r)?.sync?.();
 			for (let e of i) e instanceof HTMLElement && s(e);
 		}
-	}), l = (e) => [...t.keys()].filter((t) => t.matches(cn) && t.parentElement?.contains(e));
+	}), l = (e) => [...t.keys()].filter((t) => t.matches(er) && t.parentElement?.contains(e));
 	function u() {
 		s(document.documentElement), c.observe(document.documentElement, {
 			childList: !0,
@@ -1301,17 +1323,17 @@ function nr() {
 	let { signal: d } = n;
 	return document.addEventListener("submit", (e) => function(e) {
 		let t = e.target;
-		return !e.defaultPrevented && !t.closest(sn) && t.method !== "dialog" && (!t.target || t.target === "_self");
+		return !e.defaultPrevented && !t.closest(dn) && t.method !== "dialog" && (!t.target || t.target === "_self");
 	}(e) && function(e, t) {
 		r();
-		let n = l(e), a = t?.matches(dn) ? t : null, o = (e) => {
+		let n = l(e), a = t?.matches(rr) ? t : null, o = (e) => {
 			n.forEach((t) => t.toggleAttribute("data-busy", e)), a && T(a, e ? "busy" : "idle");
 		};
 		r = () => {
 			clearTimeout(i), o(!1), r = () => {};
-		}, i = setTimeout(r, on), o(!0);
+		}, i = setTimeout(r, un), o(!0);
 	}(e.target, e.submitter), { signal: d }), document.addEventListener("click", (e) => {
-		let t = e.target instanceof Element && e.target.closest(un);
+		let t = e.target instanceof Element && e.target.closest(nr);
 		t && l(t).forEach((e) => e.toggleAttribute("data-paused"));
 	}, { signal: d }), addEventListener("pageshow", (e) => e.persisted && r(), { signal: d }), document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", u, {
 		once: !0,
@@ -1321,4 +1343,4 @@ function nr() {
 		for (let e of t.keys()) o(e);
 	};
 }
-export { d as DURATION, p as EASE, U as GLYPHS, W as SHAPES, x as SPRINGS, de as autoHide, D as celebrate, A as connectorPath, H as dock, P as drag, t as drawLines, r as flip, j as flowLines, S as growFrom, m as isCalm, O as layoutDeck, v as loadAnime, z as magnetic, ie as morph, ae as morphPath, rt as morphText, an as mountRibbon, ue as parallax, g as play, N as release, w as resize, et as revealText, E as ripple, M as rubberband, tt as scramble, le as scrollProgress, T as setActionState, C as shareElement, V as spotlight, i as springAt, u as springEase, s as springLinear, _ as staggerDelay, nr as startAapmWords, it as streamText, I as swipeDismiss, F as swipeRow, B as tilt, n as travel };
+export { d as DURATION, p as EASE, U as GLYPHS, W as SHAPES, x as SPRINGS, rt as autoHide, D as celebrate, A as connectorPath, H as dock, P as drag, t as drawLines, r as flip, j as flowLines, S as growFrom, m as isCalm, O as layoutDeck, v as loadAnime, z as magnetic, se as morph, le as morphPath, st as morphText, ln as mountRibbon, nt as parallax, g as play, N as release, w as resize, it as revealText, E as ripple, M as rubberband, at as scramble, tt as scrollProgress, T as setActionState, C as shareElement, V as spotlight, i as springAt, u as springEase, s as springLinear, _ as staggerDelay, or as startAapmWords, ct as streamText, I as swipeDismiss, F as swipeRow, B as tilt, n as travel };
