@@ -42,8 +42,9 @@ Paket Vue mengekspor keluarga yang tercantum di [katalog Vue](../../packages/aap
 | Pita dan MotionWords di semua stack web               | `@aapm/theme/words` + `/words.css`; tanpa bundler `aapm-words.js`         | Pita dan gerak template Vue lewat atribut `data-aapm-ribbon` / `data-aapm-word` atau fungsi, tanpa memuat Vue                           |
 | Bootstrap 5.3                                         | `@aapm/theme/bootstrap` (setelah Bootstrap); opsi Sass `@aapm/theme/scss` | Styling; Bootstrap tetap memiliki perilaku komponen                                                                                     |
 | Tailwind 4 / 3                                        | `@aapm/theme/tailwind` / `@aapm/theme/tailwind-preset` + CSS tema         | Nama utility dan token; bukan paket React atau Svelte                                                                                   |
-| React Native / Expo                                   | `@aapm/theme/js`                                                          | Nilai token light/dark; gunakan kontrol native                                                                                          |
-| Flutter, SwiftUI, Kotlin/Compose, atau native lain    | `@aapm/theme/native-tokens`                                               | JSON berisi warna sRGB, skala jarak, radius, nama font, dan motion. Pakai kontrol native.                                               |
+| React Native / Expo                                   | `@aapm/theme/react-native`; nilai saja: `@aapm/theme/js`                  | Tema, loader, tekan, goyang, morph, angka bergulir, sheet, dan pita diam                                                                |
+| Jetpack Compose, SwiftUI, Flutter, WPF                | `aapm-kit native <platform> <folder>` (`@aapm/theme/native/*`)            | Kode sumber tema dan gerak dalam bahasa platform, dengan panduan di tiap folder                                                         |
+| Native lain                                           | `@aapm/theme/native-tokens`                                               | JSON berisi warna sRGB, skala jarak, radius, nama font, dan motion. Pakai kontrol native.                                               |
 | Alat desain dan build token                           | `@aapm/theme/design-tokens`                                               | DTCG 2025.10; `@aapm/theme/json` tetap ada untuk integrasi lama.                                                                        |
 | ERP, autentikasi, atau chart                          | Galeri dan kontrak `src/design-system/contracts/`                         | Referensi desain dan komposisi; aturan domain, izin, dan API tetap milik produk                                                         |
 
@@ -70,6 +71,21 @@ Tanpa bundler, muat `aapm-tokens.css` dulu, lalu `aapm-web.css`, dan muat `aapm-
 
 Untuk integrasi berbasis alat, gunakan `@aapm/theme/web-recipes` untuk data katalog atau `@aapm/theme/web-examples/<id>.html` untuk fragmen. Berikan ID yang unik saat satu pola dirender lebih dari sekali. Ubah token semantik atau kelas kustom, bukan file build.
 
+### Aplikasi native
+
+```sh
+npm exec -- aapm-kit native compose ./app/src/main/kotlin/id/co/aapm/theme
+```
+
+Platform: `compose`, `flutter`, `react-native`, `swiftui`, `wpf`. Angka dibuat dari sumber yang sama dengan web: token, `motion.json`, `kit.json`, garis ikon, dan solver pegas. Kode kit di `packages/aapm-theme/src/native/` adalah berkas biasa yang disalin apa adanya. Setiap bagian mengikuti setelan gerak perangkat dan menggantinya dengan pudar singkat.
+
+Tidak semua platform sama. Tabel lengkap ada di [README paket](../../packages/aapm-theme/README.md#native-apps-compose-swiftui-flutter-wpf); yang perlu diketahui sebelum memilih:
+
+- **Pita** memakai shader web hanya di Android 13+ dan SwiftUI (Metal). Android 10 sampai 12 dan Flutter bergerak tanpa serat halus. React Native dan WPF diam.
+- **WPF** tidak punya pegas fisik; kurvanya diambil dari solver, dan sheet tidak bisa ditarik.
+- **SwiftUI belum pernah dikompilasi**, karena tidak ada Xcode di mesin pembuatnya. Nilainya diuji, kodenya baru ditinjau terhadap dokumentasi Apple.
+- **Flutter** lolos analyzer dan tes widget, **React Native** lolos pemeriksaan tipe dan berjalan di react-native-web. Keduanya belum dicoba di ponsel.
+
 ### Gunakan token di luar browser
 
 ```sh
@@ -83,11 +99,11 @@ Gunakan `aapm-native-tokens.json` dengan parser JSON platform Anda; warna `#RRGG
 - Publik: `exports` di `package.json`, prop/event/slot yang terdokumentasi, token semantik yang dikonsumsi adapter, dan kelas/atribut pada contoh HTML. Jangan mengimpor path internal atau mengandalkan struktur DOM privat Vue.
 - Untuk perubahan kompatibel, perluas kontrak secara aditif. Deprekasi sebelum mengganti nama token, kelas, atau prop. Perubahan perilaku yang tidak kompatibel perlu versi dan catatan migrasi.
 - Versi `@aapm/theme` 0.5.0 dan `@aapm/ui-vue` 0.2.0 menambah kerangka, daftar, formulir, dan pesan tunggu secara aditif. Tidak ada nama lama yang dihapus.
-- Versi `@aapm/theme` 0.6.0 menambah `./words`, `./words.css`, dan `./brand/*` secara aditif. `aapm-kit web` kini juga menyalin font, lockup, dan berkas gerak.
+- Versi `@aapm/theme` 0.6.0 menambah `./words`, `./words.css`, `./brand/*`, `./react-native`, `./native/*`, dan `aapm-kit native` secara aditif. `aapm-kit web` kini juga menyalin font, lockup, dan berkas gerak.
 - Promosikan komponen ke permukaan paket setelah contohnya berjalan di konsumen tanpa adapter app, termasuk kondisi fokus, variasi tema, konten panjang, dan state yang relevan. Komponen di galeri saja belum dianggap API publik.
 - Sebelum rilis, jalankan `pnpm lint`, `pnpm test:run`, `pnpm build`, dan `pnpm test:stacks`. Jika token atau fragmen berubah, jalankan `pnpm theme:build` dan sertakan `dist` yang dihasilkan. `pnpm test:packages` menguji kontrak tarball dan build seluruh contoh Vue; `pnpm test:stacks` juga menjalankan konsumen React, Svelte, Angular, PHP (jika CLI tersedia), pita dan MotionWords dengan dan tanpa bundler, contoh halaman masuk, katalog offline, serta ekspor Style Dictionary. Chromium untuk tes ini disimpan di folder cache sendiri (`aapm-smoke-browsers`), bukan di folder Playwright bersama. Gunakan Node.js 22.22.3+ pada cabang 22, 24.15.0+ pada cabang 24, atau 26+ untuk matriks Angular.
 - Set `AAPM_ARTIFACT_DIR` ke direktori baru untuk menghasilkan tarball, `web-kit/`, dan `tokens/` setelah tes lulus. Workflow **Check** yang dipicu manual mengunggah folder tersebut sebagai artefak; tidak ada publikasi otomatis ke npm. Kedua paket memakai `publishConfig.access: restricted`.
 
 ## Belum termasuk
 
-Lapisan web menggunakan standar DOM/CSS modern, bukan custom element. Kerangka aplikasinya HTML biasa, sehingga routing dan izin tetap diatur aplikasi konsumen. Setup dan SSR perlu mengikuti aturan stack tujuan. Aplikasi native memakai token saja, bukan komponen HTML, dan katalog tidak menggantikan validasi perangkat, pembaca layar, atau browser yang ditargetkan tiap produk. Pola ERP, data grid interaktif lanjutan, dan aturan bisnis tetap di tingkat aplikasi.
+Lapisan web menggunakan standar DOM/CSS modern, bukan custom element. Kerangka aplikasinya HTML biasa, sehingga routing dan izin tetap diatur aplikasi konsumen. Setup dan SSR perlu mengikuti aturan stack tujuan. Aplikasi native mendapat token dan kit gerak kecil, bukan komponen HTML atau pola ERP, dan katalog tidak menggantikan validasi perangkat, pembaca layar, atau browser yang ditargetkan tiap produk. Pola ERP, data grid interaktif lanjutan, dan aturan bisnis tetap di tingkat aplikasi.

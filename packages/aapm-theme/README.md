@@ -103,7 +103,8 @@ The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `share
 | React / Next.js 15–16 + Tailwind 4 (farm.aapm.co.id web, aapm-operations)             | `@aapm/theme/tailwind`                         | [Next.js](#nextjs-app-router)                                                                                               |
 | React 18 + **Tailwind 3**, Laravel Mix + Tailwind 3 (academy, getpress)               | `tailwind-preset.cjs` + `aapm-theme.css`       | [Tailwind 3](#tailwind-css-3)                                                                                               |
 | Svelte / SvelteKit, Astro, vanilla Vite                                               | `@aapm/theme/tailwind` or `aapm-theme.css`     | [Tailwind 4](#tailwind-css-4-vite-nextjs-laravel-sveltekit-astro) / [Plain CSS](#plain-css-capacitor-webviews-static-pages) |
-| React Native / Expo (farm mobile)                                                     | `@aapm/theme/js`                               | [React Native](#react-native--expo)                                                                                         |
+| React Native / Expo (farm mobile)                                                     | `@aapm/theme/react-native`                     | [React Native](#react-native--expo)                                                                                         |
+| Jetpack Compose, SwiftUI, Flutter, WPF                                                | `aapm-kit native <platform> <folder>`          | [Native apps](#native-apps-compose-swiftui-flutter-wpf)                                                                     |
 | Capacitor / WebView, static pages, email-free HTML                                    | `aapm-theme.css`                               | [Plain CSS](#plain-css-capacitor-webviews-static-pages)                                                                     |
 | Charts in any JS library (ECharts, Chart.js, Unovis)                                  | `@aapm/theme/js`                               | [JS tokens](#js--ts-tokens-charts-node-scripts)                                                                             |
 | Design tools with DTCG 2025.10 support                                                | `@aapm/theme/design-tokens`                    | [Design tools](#design-tools)                                                                                               |
@@ -129,6 +130,7 @@ The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `share
 | `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                                                                            |
 | `dist/aapm-tokens.json`                   | resolved values in the legacy `$type` / `$value` token format                                                                                                     |
 | `dist/aapm-native-tokens.json`            | Resolved light/dark values for non-web UIs, independent of language and framework.                                                                                |
+| `dist/native/<platform>/`                 | Source files for React Native, Jetpack Compose, SwiftUI, Flutter and WPF: tokens, springs, loader, motion and a guide                                             |
 | `dist/aapm-design-tokens.json`            | Structured DTCG 2025.10 tokens, including alpha colors, dimensions, durations and layered shadow.                                                                 |
 | `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                                                                              |
 
@@ -251,9 +253,34 @@ The preset reads the CSS variables, so light/dark and opacity modifiers (`bg-pri
 has the same colour names as the Tailwind 4 theme (checked by the tests). Needs Tailwind 3.4.1 or later
 (the `dark` variant uses `darkMode: ['variant', …]`). See `examples/tailwind3/`.
 
+## Native apps (Compose, SwiftUI, Flutter, WPF)
+
+The same theme and the same movement where there is no HTML. The numbers are generated from the sources the web uses (`src/assets/tokens`, `src/motion-words/motion.json` and `kit.json`, the icon outlines, the spring solver), each in the units and the language of the platform. Around them is a small hand-written kit of ordinary source files that belongs in your app:
+
+```sh
+npm exec -- aapm-kit native compose ./app/src/main/kotlin/id/co/aapm/theme
+```
+
+`compose`, `flutter`, `react-native`, `swiftui` or `wpf`; the folder must be new. Each has a `README.md` with the code to paste.
+
+|                         | React Native                        | Jetpack Compose                                      | SwiftUI                      | Flutter                          | WPF                              |
+| ----------------------- | ----------------------------------- | ---------------------------------------------------- | ---------------------------- | -------------------------------- | -------------------------------- |
+| Colours, type, radius   | yes                                 | yes, with Material 3                                 | yes                          | yes, with Material 3             | yes, as a `ResourceDictionary`   |
+| Springs                 | physical                            | physical                                             | physical                     | physical                         | the solved curve as an easing    |
+| Loader (orbit and pure) | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
+| Press, entrance, shake  | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
+| Morph                   | yes                                 | yes                                                  | yes                          | yes                              | yes                              |
+| Rolling number          | yes                                 | yes                                                  | SwiftUI's own, on our spring | yes                              | yes                              |
+| Bottom sheet            | follows the finger                  | follows the finger                                   | follows the finger           | follows the finger               | opens on the spring, no drag     |
+| Ribbon                  | still picture                       | the web's shader (Android 13+), without fibres (10+) | the web's shader in Metal    | moves, without the fine fibres   | still, worked out once in code   |
+| Reduced motion          | followed live                       | followed live                                        | followed live                | live on Android, at build on iOS | read when a movement starts      |
+| Checked by              | type check, run in react-native-web | compiled, run on an Android 15 emulator              | **not compiled**, reviewed   | analysed, widget tests, no phone | compiled and drawn on Windows 11 |
+
+What stays on the web: the other MotionWords, the ERP patterns, tables and forms. Use the platform's own controls with these colours.
+
 ## React Native / Expo
 
-CSS variables do not exist in React Native, so use the resolved values:
+`@aapm/theme/react-native` is the kit of the table above; its [guide](dist/native/react-native/README.md) lists what it needs. For the values alone, without Reanimated, CSS variables do not exist in React Native, so use the resolved ones:
 
 ```ts
 import { useColorScheme } from 'react-native'

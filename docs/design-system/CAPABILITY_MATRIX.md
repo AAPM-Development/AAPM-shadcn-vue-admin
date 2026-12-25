@@ -87,7 +87,7 @@
 | PC16 | Pencarian dan lookup | ERP · platform | Sebagian | B3 | P1 | `/ui-kit#pemilih` | Combobox ada; lookup berlingkup dengan paging dan referensi nonaktif historis belum. |
 | UI-DAT-003 | Tabel ledger / mutasi | AAPM Ecosystem | Sebagian | B3 | P1 | `/ui-kit#stok` | Kartu stok ada; tabel ledger umum dengan filter, paging, dan saldo berjalan belum. |
 | UI-FRM-012 | Unggah / ambil bukti di web | AAPM Ecosystem | Belum | B3 | P1 | — |  |
-| UI-FND-015 | Ekspor interoperabilitas token (DTCG) | AAPM Ecosystem | Ada | B4 | P0 | `/ui-kit#ekspor-token` |  |
+| UI-FND-015 | Ekspor interoperabilitas token (DTCG) | AAPM Ecosystem | Ada | B4 | P0 | `/ui-kit#ekspor-token` | Kode tema dan gerak untuk React Native, Compose, SwiftUI, Flutter, dan WPF ikut dibuat. Compose dan WPF dikompilasi dan dijalankan; Flutter lolos tes widget; React Native lolos tipe dan react-native-web; SwiftUI belum dikompilasi. |
 | PC01 | Identitas dan pemulihan akses | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#mfa` | Masuk dan MFA ada; pemulihan akun dan penegakan oleh backend belum. |
 | PC02 | Lingkup tenant / perusahaan | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#konteks` | Pemilih perusahaan ada; isolasi tab A/B dan penolakan lingkup hilang belum. |
 | PC03 | Peran, aksi, dan otoritas | ERP · platform | Sebagian | B4 | P1 | `/ui-kit#tanpa-akses` | Tampilan tanpa akses ada; aksi yang mengikuti grant efektif belum. |

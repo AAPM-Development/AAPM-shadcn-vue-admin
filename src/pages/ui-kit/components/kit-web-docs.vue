@@ -54,7 +54,8 @@ const integrations = [
   { label: 'Komponen Vue', stacks: 'Vue 3.5+, Nuxt', entry: '@aapm/ui-vue', detail: 'Komponen interaktif dan CSS terkompilasi. Tidak perlu memasang Tailwind di aplikasi konsumen.' },
   { label: 'Web tanpa ketergantungan framework', stacks: 'HTML, Laravel/Blade, CodeIgniter, React, Svelte, Angular', entry: '@aapm/theme/tokens + /web + /web-init', detail: 'Salin markup. CSS tidak me-reset halaman; script opsional mengaktifkan Tabs dan Dialog.' },
   { label: 'Adapter styling', stacks: 'Bootstrap 5.3, Tailwind 4 atau 3', entry: '@aapm/theme/bootstrap · /tailwind · /tailwind-preset', detail: 'Pakai komponen dan perilaku dari stack tujuan, lalu terapkan tema AAPM.' },
-  { label: 'Token tanpa CSS', stacks: 'React Native, Flutter, SwiftUI, Compose, alat desain', entry: '@aapm/theme/js · /design-tokens', detail: 'Pakai nilai tema dengan komponen native masing-masing. Paket ini tidak mencoba menjalankan HTML di UI native.' },
+  { label: 'Aplikasi native', stacks: 'React Native, Jetpack Compose, SwiftUI, Flutter, WPF', entry: 'aapm-kit native <platform> <folder>', detail: 'Tema, loader, dan gerak utama sebagai kode sumber platform, dengan panduan di foldernya. Kemampuan tiap platform berbeda; SwiftUI belum dikompilasi.' },
+  { label: 'Token tanpa CSS', stacks: 'Alat desain, grafik, dan UI native lain', entry: '@aapm/theme/js · /native-tokens · /design-tokens', detail: 'Pakai nilai tema dengan komponen masing-masing. Paket ini tidak mencoba menjalankan HTML di UI native.' },
 ]
 const install = `npm install ./aapm-theme-${theme.version}.tgz\nnpm exec -- aapm-kit web ./public/aapm`
 const imports = `import '@aapm/theme/tokens'\nimport '@aapm/theme/web'\n\n// Jalankan setelah mount, hanya jika memakai Tabs atau Dialog:\nvoid import('@aapm/theme/web-init')`

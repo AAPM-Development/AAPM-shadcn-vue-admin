@@ -65,6 +65,8 @@ Loaders never cover the sidebar or the header. In the ERP all of this is wired b
 
 1. Edit the source (`src/assets/tokens/*.css` for tokens, `packages/aapm-theme/src/*.css` for base, layout, Bootstrap and
    recipes), never `dist/`.
+   Movement: `src/motion-words/motion.json` and `kit.json`; the native kits in `src/native/<platform>/` read both. The
+   ribbon is the exception: a change in `ribbon.ts` goes by hand into every kit that draws it.
 2. `node scripts/build-theme.mjs`, then `pnpm build` and `pnpm lint:fix` at the repo root.
 3. Bump `version` in `packages/aapm-theme/package.json` (minor for new tokens or recipes, major for a renamed or removed one)
    and say in the commit what consumers must change.
