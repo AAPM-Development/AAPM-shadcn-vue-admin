@@ -223,8 +223,12 @@ function align(a: Pt[], b: Pt[], closed: boolean): Pt[] {
   return a.map((_, i) => best.list[(i + best.shift) % b.length]!)
 }
 
-/** Interpolates a → b with rotation, scale and position on separate tracks. */
-function track(a: Pt[], b: Pt[]) {
+/** One outline on its way to another. Plain data, so a plan made on one thread can be drawn on the next. */
+interface Track { closed: boolean, from: Pt[], to: Pt[], start: Pt, end: Pt, startSize: number, endSize: number, angle: number }
+export interface MorphPlan { from: string, to: string, tracks: Track[] }
+
+/** a → b with rotation, scale and position on separate tracks. */
+function track(a: Pt[], b: Pt[], closed: boolean): Track {
   const ca = centre(a)
   const cb = centre(b)
   const sa = size(a, ca)
@@ -243,33 +247,32 @@ function track(a: Pt[], b: Pt[]) {
     const y = (p.y - c.y) / unit(s)
     return { x: x * Math.cos(r) - y * Math.sin(r), y: x * Math.sin(r) + y * Math.cos(r) }
   }
-  const from = a.map(p => local(p, ca, sa, 0))
-  const to = b.map(p => local(p, cb, sb, -angle))
-  return (t: number): Pt[] => {
-    const r = angle * t
-    const s = sa + (sb - sa) * t
-    const c = { x: ca.x + (cb.x - ca.x) * t, y: ca.y + (cb.y - ca.y) * t }
-    const [cos, sin] = [Math.cos(r), Math.sin(r)]
-    return from.map((p, i) => {
-      const x = (p.x + (to[i]!.x - p.x) * t) * s
-      const y = (p.y + (to[i]!.y - p.y) * t) * s
-      return { x: c.x + x * cos - y * sin, y: c.y + x * sin + y * cos }
-    })
-  }
+  return { closed, from: a.map(p => local(p, ca, sa, 0)), to: b.map(p => local(p, cb, sb, -angle)), start: ca, end: cb, startSize: sa, endSize: sb, angle }
+}
+
+function place({ from, to, start, end, startSize, endSize, angle }: Track, t: number): Pt[] {
+  const r = angle * t
+  const s = startSize + (endSize - startSize) * t
+  const c = { x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t }
+  const [cos, sin] = [Math.cos(r), Math.sin(r)]
+  return from.map((p, i) => {
+    const x = (p.x + (to[i]!.x - p.x) * t) * s
+    const y = (p.y + (to[i]!.y - p.y) * t) * s
+    return { x: c.x + x * cos - y * sin, y: c.y + x * sin + y * cos }
+  })
 }
 
 const print = (points: Pt[], closed: boolean) => `M${points.map(p => `${+p.x.toFixed(3)} ${+p.y.toFixed(3)}`).join('L')}${closed ? 'Z' : ''}`
 
 /**
- * `morph(from, to)` → `(t) => path data`. t = 0 and t = 1 return the originals exactly; values outside
- * 0..1 are fine (a spring overshoots). Outlines are paired by nearness; one without a partner grows out
- * of, or folds into, the nearest one.
+ * The work before the first frame: outlines are paired by nearness; one without a partner grows out of, or folds into,
+ * the nearest one.
  */
-export function morph(from: string, to: string, points = 96): (t: number) => string {
+export function planMorph(from: string, to: string, points = 96): MorphPlan {
   const a = flatten(from)
   const b = flatten(to)
   if (!a.length || !b.length)
-    return t => (t < 0.5 ? from : to)
+    return { from, to, tracks: [] }
   const mid = (s: Sub) => centre(resample(s.points, 24, s.closed))
   const pairs: { a: Sub, b: Sub }[] = []
   const [few, many, flip] = a.length <= b.length ? [a, b, false] as const : [b, a, true] as const
@@ -290,7 +293,20 @@ export function morph(from: string, to: string, points = 96): (t: number) => str
   const tracks = pairs.map(({ a, b }) => {
     const closed = a.closed && b.closed
     const pa = resample(a.points, points, closed)
-    return { closed, at: track(pa, align(pa, resample(b.points, points, closed), closed)) }
+    return track(pa, align(pa, resample(b.points, points, closed), closed), closed)
   })
-  return t => (t === 0 ? from : t === 1 ? to : tracks.map(k => print(k.at(t), k.closed)).join(''))
+  return { from, to, tracks }
+}
+
+/** t = 0 and t = 1 return the originals exactly; values outside 0..1 are fine (a spring overshoots). */
+export function drawMorph({ from, to, tracks }: MorphPlan, t: number): string {
+  if (t === 0 || t === 1 || !tracks.length)
+    return t < 0.5 ? from : to
+  return tracks.map(k => print(place(k, t), k.closed)).join('')
+}
+
+/** `morph(from, to)` → `(t) => path data`. */
+export function morph(from: string, to: string, points?: number): (t: number) => string {
+  const plan = planMorph(from, to, points)
+  return t => drawMorph(plan, t)
 }
