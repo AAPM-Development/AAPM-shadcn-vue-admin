@@ -17281,7 +17281,8 @@ html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
 }
 
 /* On a filled button both colours give way to the colour of its text. */
-:is([data-slot='button'], .btn, .page-link):is([data-variant='default'], [data-variant='destructive'], :not([data-variant])) [data-slot='wait-ring'] {
+:is([data-slot='button'], .btn, .page-link):is([data-variant='default'], [data-variant='destructive'], :not([data-variant]))
+  [data-slot='wait-ring'] {
   --wait-mark: currentcolor;
   --wait-accent: currentcolor;
 }

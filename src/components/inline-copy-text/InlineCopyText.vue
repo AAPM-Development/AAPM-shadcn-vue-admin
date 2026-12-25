@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 
-import { CheckIcon, CopyIcon } from '@lucide/vue'
 import { useClipboard } from '@vueuse/core'
 
+import MorphIcon from '@/components/aapm/motion/words/MorphIcon.vue'
 import { cn } from '@/lib/utils'
 
 import type { InlineCopyTextLabels, InlineCopyTextSize, InlineCopyTextVariant } from './variants'
@@ -60,11 +60,11 @@ async function handleClick() {
     <span :class="cn('min-w-0 wrap-anywhere', inlineCopyTextVariants.variant[variant], resolveInlineCopyTextSize(variant, size))">
       <slot>{{ value }}</slot>
     </span>
-    <CheckIcon v-if="copied" class="size-3.5 shrink-0" aria-hidden="true" />
-    <CopyIcon
-      v-else-if="isSupported"
-      class="size-3.5 shrink-0 opacity-0 transition-opacity group-hover/inline-copy:opacity-100 group-focus-visible/inline-copy:opacity-100 pointer-coarse:opacity-100"
-      aria-hidden="true"
+    <MorphIcon
+      v-if="isSupported"
+      :name="copied ? 'check' : 'copy'" :size="14" spring="snap"
+      class="shrink-0 transition-opacity group-hover/inline-copy:opacity-100 group-focus-visible/inline-copy:opacity-100 pointer-coarse:opacity-100"
+      :class="!copied && 'opacity-0'"
     />
     <span class="sr-only" aria-live="polite">{{ copied ? labels.copied ?? 'Tersalin' : '' }}</span>
   </button>
