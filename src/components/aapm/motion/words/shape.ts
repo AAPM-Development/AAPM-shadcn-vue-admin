@@ -189,6 +189,8 @@ export function resample(points: Pt[], count: number, closed: boolean): Pt[] {
 }
 
 const centre = (p: Pt[]): Pt => ({ x: p.reduce((s, q) => s + q.x, 0) / p.length, y: p.reduce((s, q) => s + q.y, 0) / p.length })
+/** Rounding leaves a dot a size of about 1e-14; dividing by that would throw it off its place. */
+const unit = (size: number) => (size < 1e-3 ? 1 : size)
 const size = (p: Pt[], c: Pt) => Math.sqrt(p.reduce((s, q) => s + (q.x - c.x) ** 2 + (q.y - c.y) ** 2, 0) / p.length)
 
 /**
@@ -198,7 +200,7 @@ const size = (p: Pt[], c: Pt) => Math.sqrt(p.reduce((s, q) => s + (q.x - c.x) **
 function align(a: Pt[], b: Pt[], closed: boolean): Pt[] {
   const ca = centre(a)
   const cb = centre(b)
-  const area = (size(a, ca) || 1) * (size(b, cb) || 1) * a.length
+  const area = unit(size(a, ca)) * unit(size(b, cb)) * a.length
   const cost = (list: Pt[], shift: number) => {
     let dot = 0
     let cross = 0
@@ -237,8 +239,8 @@ function track(a: Pt[], b: Pt[]) {
   const flat = sa < 1e-3 || sb < 1e-3 // one side is a dot: nothing to rotate
   const angle = flat ? 0 : Math.atan2(cross, dot)
   const local = (p: Pt, c: Pt, s: number, r: number): Pt => {
-    const x = (p.x - c.x) / (s || 1)
-    const y = (p.y - c.y) / (s || 1)
+    const x = (p.x - c.x) / unit(s)
+    const y = (p.y - c.y) / unit(s)
     return { x: x * Math.cos(r) - y * Math.sin(r), y: x * Math.sin(r) + y * Math.cos(r) }
   }
   const from = a.map(p => local(p, ca, sa, 0))

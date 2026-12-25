@@ -139,6 +139,20 @@ describe('morph', () => {
     expect(at(1)).toBe(CROSS)
   })
 
+  it('folds a spare outline straight into its neighbour, without a sideways jump', () => {
+    // Both bars cross in the middle: whatever is left of them stays centred there on the way.
+    const centres = flatten(morph('M12 5V19M5 12H19', 'M5 12H19')(0.5)).map(({ points }) => ({
+      x: (points[0]!.x + points.at(-1)!.x) / 2,
+      y: (points[0]!.y + points.at(-1)!.y) / 2,
+    }))
+    const spot = flatten(morph('M8 5.5V18.5L18.5 12Z', 'M8.5 5.5V18.5M15.5 5.5V18.5')(0.5))[1]!.points
+    expect(spot.every(p => Math.abs(p.x - spot[0]!.x) < 0.01)).toBe(true)
+    // Halfway between the bar at 15.5 and the nearest point of the triangle, at about 16.
+    expect(spot[0]!.x).toBeCloseTo(15.757, 2)
+    expect(centres).toHaveLength(2)
+    expect(centres[0]!.x).toBeCloseTo(12, 1)
+  })
+
   it('accepts the overshoot of a spring', () => {
     expect(morph(CIRCLE, SQUARE)(1.08)).not.toMatch(/NaN/)
   })
