@@ -9,7 +9,7 @@ import horizontal from '../../../public/brand/aapm-cloud-erp-horizontal.svg?raw'
 import stackedWhite from '../../../public/brand/aapm-cloud-erp-stacked-white.svg?raw'
 import stacked from '../../../public/brand/aapm-cloud-erp-stacked.svg?raw'
 import { buildLockupMarkup } from './brand/brand-markup'
-import { liveTimeline } from './brand/live-timeline'
+import { LIVE_SETTLED, liveTimeline } from './brand/live-timeline'
 
 /**
  * The official AAPM Cloud ERP lockup with the intro of erp.aapm.co.id: the emblem drops in from a
@@ -23,6 +23,8 @@ const props = withDefaults(defineProps<{
   onDark?: boolean
   label?: string
   paused?: boolean
+  /** Play the intro and stay: no closing, no repeat. For a logo beside something people read or fill in. */
+  once?: boolean
 }>(), { variant: 'erp', onDark: false, label: 'AAPM Cloud ERP', paused: false })
 
 const mode = useColorMode()
@@ -112,15 +114,24 @@ function halt() {
   frame = 0
 }
 
+const settled = () => props.once && clock >= LIVE_SETTLED
+
 function tick(now: number) {
-  clock += Math.min(0.1, (now - last) / 1000)
+  // `once` keeps to real time: on a slow PC the logo must not stand half finished beside a form.
+  clock += Math.min(props.once ? 0.5 : 0.1, (now - last) / 1000)
   last = now
+  if (settled()) {
+    clock = LIVE_SETTLED
+    paint(clock)
+    halt()
+    return
+  }
   paint(clock)
   frame = requestAnimationFrame(tick)
 }
 
 function sync() {
-  const run = !props.paused && !reduced.value && documentVisibility.value !== 'hidden' && visible.value && !!timeline
+  const run = !props.paused && !settled() && !reduced.value && documentVisibility.value !== 'hidden' && visible.value && !!timeline
   if (!run) {
     halt()
     return

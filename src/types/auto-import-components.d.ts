@@ -68,6 +68,7 @@ declare module 'vue' {
     AapmSegmentedControl: typeof import('./../components/aapm/segmented-control.vue')['default']
     AapmShellAppBreadcrumbs: typeof import('./../components/aapm/shell/AppBreadcrumbs.vue')['default']
     AapmShellAppShell: typeof import('./../components/aapm/shell/AppShell.vue')['default']
+    AapmShellAuthRibbon: typeof import('./../components/aapm/shell/AuthRibbon.vue')['default']
     AapmShellAuthShell: typeof import('./../components/aapm/shell/AuthShell.vue')['default']
     AapmShellBottomNav: typeof import('./../components/aapm/shell/BottomNav.vue')['default']
     AapmShellContextBanner: typeof import('./../components/aapm/shell/ContextBanner.vue')['default']

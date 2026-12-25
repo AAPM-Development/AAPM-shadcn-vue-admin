@@ -94,7 +94,7 @@ To add a page: give it a `title` (and a `permission` if it is restricted) in its
 | Phones                 | `BottomNav`                        | ≤ 5 of the role's destinations over the safe area; hidden while the keyboard is open.                            |
 | Filters and reports    | `ScopePicker`                      | Several sites across companies; company boxes check fully or "mixed".                                            |
 | Header menus           | `ProfileMenu`, `NotificationPanel` | Intents only; inbox rules (PC13) live in B4.                                                                     |
-| Sign-in                | `AuthShell`                        | Brand bumper + form slot; pause control for the brand motion.                                                    |
+| Sign-in                | `AuthShell`                        | One card over the brand ribbon (`AuthRibbon`), as in the ERP; `busy`, `tone`, `variant="panel"`. Pausable.       |
 | Density                | `DensityControl`                   | Otomatis / Nyaman / Ringkas / Padat via `data-density` on `<html>`; targets stay ≥ 24 px.                        |
 
 `/ui-kit` → **Shell & konteks** demos each one, with a role switch that re-filters the menu live.

@@ -1,67 +1,40 @@
 <script setup lang="ts">
+import { notify } from '@/components/aapm/feedback/notify'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { PinInput, PinInputGroup, PinInputInput } from '@/components/ui/pin-input'
 import { AUTH_CONFIG } from '@/config/auth.ts'
 
-import AuthTitle from './components/auth-title.vue'
+import AuthHead from './components/auth-head.vue'
 
 const value = ref<string[]>([])
-function handleComplete(e: string[]) {
-  // eslint-disable-next-line no-alert
-  alert(e.join(''))
+function verify() {
+  notify.success('Kode diterima')
 }
 </script>
 
 <template>
-  <div class="flex items-center justify-center min-h-dvh p-4">
-    <div class="flex flex-col gap-4">
-      <AuthTitle />
-      <Card class="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle class="text-2xl">
-            {{ $t('otpPage.title') }}
-          </CardTitle>
-          <CardDescription>
-            {{ $t('otpPage.description') }}
-          </CardDescription>
-        </CardHeader>
-        <CardContent class="grid gap-4">
-          <div class="grid items-center justify-center gap-2">
-            <PinInput
-              id="pin-input"
-              v-model="value"
-              placeholder="○"
-              @complete="handleComplete"
-            >
-              <span v-if="AUTH_CONFIG.otpPrefix" class="text-xl">{{ AUTH_CONFIG.otpPrefix }}</span>
-              <span v-if="AUTH_CONFIG.otpPrefix">-</span>
+  <form class="grid min-w-0 grid-cols-1 gap-6" @submit.prevent="verify">
+    <AuthHead :title="$t('otpPage.title')" :description="$t('otpPage.description')" />
+    <div class="flex justify-center">
+      <PinInput id="pin-input" v-model="value" placeholder="○" @complete="verify">
+        <span v-if="AUTH_CONFIG.otpPrefix" class="text-xl">{{ AUTH_CONFIG.otpPrefix }}</span>
+        <span v-if="AUTH_CONFIG.otpPrefix">-</span>
 
-              <PinInputGroup>
-                <PinInputInput
-                  v-for="(id, index) in 6"
-                  :key="id"
-                  :index="index"
-                />
-              </PinInputGroup>
-            </PinInput>
-          </div>
-        </CardContent>
-        <CardFooter class="flex flex-col gap-2">
-          <Button class="w-full" :disabled="value.length < 6">
-            {{ $t('otpPage.verify') }}
-          </Button>
-
-          <CardDescription>
-            {{ $t('otpPage.notReceived') }}
-            <Button variant="link" class="px-0 text-muted-foreground">
-              {{ $t('otpPage.resend') }}
-            </Button>
-          </CardDescription>
-        </CardFooter>
-      </Card>
+        <PinInputGroup>
+          <PinInputInput v-for="(id, index) in 6" :key="id" :index="index" />
+        </PinInputGroup>
+      </PinInput>
     </div>
-  </div>
+    <Button type="submit" class="w-full" :disabled="value.length < 6">
+      {{ $t('otpPage.verify') }}
+    </Button>
+    <p class="text-center text-sm text-muted-foreground">
+      {{ $t('otpPage.notReceived') }}
+      <Button type="button" variant="link" class="h-auto p-0">
+        {{ $t('otpPage.resend') }}
+      </Button>
+    </p>
+  </form>
 </template>
 
 <route lang="yaml">

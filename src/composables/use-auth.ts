@@ -2,12 +2,14 @@ import { storeToRefs } from 'pinia'
 
 import { useAuthStore } from '@/stores/auth'
 
+/** Shared: the form disables its button and the auth shell shows the wait on its ribbon. */
+const loading = shallowRef(false)
+
 export function useAuth() {
   const router = useRouter()
 
   const authStore = useAuthStore()
   const { isLogin } = storeToRefs(authStore)
-  const loading = shallowRef(false)
 
   function logout() {
     isLogin.value = false
@@ -21,8 +23,8 @@ export function useAuth() {
 
   async function login() {
     loading.value = true
-    await new Promise(resolve => setTimeout(resolve, 10))
-    // mock login
+    // mock login: about as long as a real one, so the wait can be seen and designed
+    await new Promise(resolve => setTimeout(resolve, 900))
     isLogin.value = true
     loading.value = false
 

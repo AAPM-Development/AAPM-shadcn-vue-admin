@@ -218,6 +218,9 @@
   --elevation-card: 0 0 0 1px rgb(0 0 0 / 0.045), 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.12);
   --elevation-card-hover: 0 0 0 1px rgb(0 0 0 / 0.07), 0 2px 4px rgb(0 0 0 / 0.05), 0 18px 36px -18px rgb(0 0 0 / 0.2);
   --elevation-pop: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.14);
+  /* One card floating over the brand ribbon (sign-in, portal); its shade is the ribbon's deep green. */
+  --elevation-float: 0 24px 60px -28px rgb(12 36 16 / 0.28);
+  --auth-ground: var(--card);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.8);
 }
 
@@ -311,6 +314,8 @@
   --elevation-card-hover:
     inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.12), 0 18px 36px -18px rgb(0 0 0 / 0.75);
   --elevation-pop: 0 0 0 1px rgb(255 255 255 / 0.06), 0 20px 40px -20px rgb(0 0 0 / 0.7);
+  --elevation-float: 0 24px 60px -28px rgb(0 0 0 / 0.8);
+  --auth-ground: oklch(0.158 0.011 150);
   --edge-highlight: inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 

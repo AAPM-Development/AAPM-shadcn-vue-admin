@@ -209,7 +209,7 @@ const inbox = useNotificationStore()
       </div>
     </KitSection>
 
-    <KitSection id="autentikasi" eyebrow="AuthShell" title="Shell autentikasi" description="Dua kolom: panel hijau brand dan form. Di bawah lg panel brand diganti judul di atas form.">
+    <KitSection id="autentikasi" eyebrow="AuthShell" title="Shell autentikasi" description="Satu kartu di atas pita brand, sama dengan ERP, AAPM App, dan app.aapm.co.id. Langkah berganti di dalam kartu; pita tidak dimulai ulang. busy menampilkan proses tunggu pada pita, tone memberi warna satu aplikasi, dan variant=&quot;panel&quot; memakai panel hijau dua kolom.">
       <AuthShell embedded>
         <div class="grid gap-2 text-sm">
           <p class="text-lg font-semibold">

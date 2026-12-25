@@ -14,10 +14,6 @@
   [data-aapm-auth] > main {
     padding-block: calc(var(--spacing) * 4);
   }
-  [data-aapm-auth] [data-slot='card'] {
-    gap: calc(var(--spacing) * 4);
-    padding-block: calc(var(--spacing) * 5);
-  }
 
   [data-slot='dialog-content'],
   [data-slot='alert-dialog-content'] {

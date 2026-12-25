@@ -133,12 +133,22 @@ describe('shell widgets', () => {
     expect(document.documentElement.dataset.density).toBe('dense')
   })
 
-  it('auth shell renders the brand panel and the form slot', () => {
-    const { wrapper } = mountInShell(AuthShell, { props: { words: 'Selamat datang / kembali.' }, slots: { default: '<form id="f">form</form>', title: '<h2 id="t">Masuk</h2>' }, stubs: { AnimatedBrandMark: true } })
+  it('auth shell puts one card over the brand ribbon; the green panel is the opt-in', () => {
+    const { wrapper } = mountInShell(AuthShell, { slots: { default: '<form id="f">form</form>' }, stubs: { AnimatedBrandMark: true } })
+    expect(wrapper.get('[data-slot="auth-card"]').find('#f').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="auth-ribbon"]').exists()).toBe(true)
+    expect(wrapper.find('[data-aapm-bumper]').exists()).toBe(false)
+    // No WebGL here: nothing moves, so there is nothing to pause.
+    expect(wrapper.find('[data-slot="auth-motion-toggle"]').exists()).toBe(false)
+  })
+
+  it('auth shell keeps the two-column brand panel as a variant', () => {
+    const { wrapper } = mountInShell(AuthShell, { props: { variant: 'panel', words: 'Selamat datang / kembali.' }, slots: { default: '<form id="f">form</form>' }, stubs: { AnimatedBrandMark: true } })
     // happy-dom reports the brand mark's cancelled infinite animations as unhandled; browsers do not.
     expect(wrapper.find('[data-aapm-auth]').exists()).toBe(true)
     expect(wrapper.find('#f').exists()).toBe(true)
-    expect(wrapper.find('#t').exists()).toBe(true)
-    expect(wrapper.get('button[aria-pressed]').attributes('aria-label')).toBe('Jeda animasi')
+    expect(wrapper.find('[data-aapm-bumper]').exists()).toBe(true)
+    expect(wrapper.find('[data-slot="auth-ribbon"]').exists()).toBe(false)
+    expect(wrapper.get('button[aria-pressed]').attributes('aria-label')).toBe('Jeda animasi latar')
   })
 })

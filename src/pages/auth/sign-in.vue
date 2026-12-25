@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import SignInSplit from './components/sign-in-split.vue'
+import LoginForm from './components/login-form.vue'
 </script>
 
 <template>
-  <SignInSplit />
+  <LoginForm />
 </template>
 
 <route lang="yaml">

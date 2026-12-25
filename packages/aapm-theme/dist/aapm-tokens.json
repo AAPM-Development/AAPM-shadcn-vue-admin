@@ -297,6 +297,10 @@
       "navActiveIndicator": {
         "$type": "color",
         "$value": "#318139"
+      },
+      "authGround": {
+        "$type": "color",
+        "$value": "#ffffff"
       }
     },
     "tone": {
@@ -793,6 +797,10 @@
       "navActiveIndicator": {
         "$type": "color",
         "$value": "#b4e717"
+      },
+      "authGround": {
+        "$type": "color",
+        "$value": "#0a0e0a"
       }
     },
     "tone": {

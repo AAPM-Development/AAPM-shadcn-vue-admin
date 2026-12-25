@@ -8,6 +8,8 @@
 /** Seconds until the last tween ends. */
 export const LIVE_LENGTH = 19
 export const LIVE_REPEAT_DELAY = 0.7
+/** Seconds until the lockup stands complete and the light pass has left it. */
+export const LIVE_SETTLED = 4.5
 export const LIVE_CYCLE = LIVE_LENGTH + LIVE_REPEAT_DELAY
 
 /** The emblem's resting fit: centred on the artwork and scaled up (the large start). */
