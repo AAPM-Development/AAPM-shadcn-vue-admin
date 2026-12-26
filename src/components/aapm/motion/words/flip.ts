@@ -94,6 +94,38 @@ export async function shareElement(from: HTMLElement, update: () => unknown, to:
   }
 }
 
+/**
+ * The new state of the whole page opens as a circle from where it was chosen: the theme from its switch, an app's
+ * colour from its tile. `update` changes the page. Without View Transitions, and in calm mode, it simply changes.
+ */
+export async function revealFrom(origin: Element | { x: number, y: number }, update: () => unknown): Promise<void> {
+  if (isCalm() || typeof document.startViewTransition !== 'function') {
+    await update()
+    return
+  }
+  const box = origin instanceof Element ? origin.getBoundingClientRect() : undefined
+  const x = box ? box.left + box.width / 2 : (origin as { x: number }).x
+  const y = box ? box.top + box.height / 2 : (origin as { y: number }).y
+  const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  const root = document.documentElement
+  root.dataset.aapmRevealing = '' // the CSS switches the browser's own cross-fade off for this one transition
+  const transition = document.startViewTransition(() => update())
+  try {
+    await transition.ready
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+      { duration: 420, easing: EASE.through, pseudoElement: '::view-transition-new(root)' },
+    )
+    await transition.finished
+  }
+  catch {
+    // A transition the browser skipped (a hidden tab, a second one started) has still changed the page.
+  }
+  finally {
+    delete root.dataset.aapmRevealing
+  }
+}
+
 /** Swaps content in place and lets its box change size smoothly: morphing buttons, menus, tab panels. */
 export async function resize(el: HTMLElement, change: () => unknown): Promise<void> {
   const from = el.getBoundingClientRect()

@@ -7,6 +7,7 @@ import { flip, growFrom, MorphButton, MorphIcon, MorphText, play, shareElement }
 import { Button } from '@/components/ui/button'
 
 import WordCard from './word-card.vue'
+import WordsMorphMore from './words-morph-more.vue'
 
 /* Morph icon */
 const playing = shallowRef(false)
@@ -247,4 +248,5 @@ async function go(to: boolean) {
       </div>
     </div>
   </WordCard>
+  <WordsMorphMore />
 </template>

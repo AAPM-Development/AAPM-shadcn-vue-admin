@@ -34,7 +34,8 @@ describe('@aapm/theme/words bundle', () => {
 
   it('stays small: anime.js is a file of its own beside the module and beside the classic script', () => {
     for (const [file, engine] of [['aapm-words.mjs', './aapm-words-anime.mjs'], ['aapm-words.js', './aapm-words-anime.js']] as const) {
-      expect(gzipSync(dist(file)).length, file).toBeLessThan(20_000)
+      // 106 words and the ribbon. A bundler ships only what a page imports; the classic script carries them all.
+      expect(gzipSync(dist(file)).length, file).toBeLessThan(28_000)
       expect(dist(file).match(/import\([^)]*\)/g)?.map(call => call.slice(8, -2)), file).toEqual([engine])
       expect(dist(engine)).not.toMatch(/\bimport\s*[({"']/)
     }
@@ -178,6 +179,84 @@ describe('ribbon and words by attribute', () => {
     send($('#masuk'), button)
     expect(label.finish).toHaveBeenCalled()
     expect(spinner.finish).not.toHaveBeenCalled()
+  })
+
+  it('lets a held button tell the page, and sends its form unless the page says no', () => {
+    document.body.innerHTML = '<form><button data-aapm-word="hold" data-ms="300">Hapus</button></form>'
+    stop = words.startAapmWords()
+    const button = $<HTMLButtonElement>('button')
+    const sent = vi.fn((event: Event) => event.preventDefault())
+    $('form').addEventListener('submit', sent)
+    const hold = () => {
+      button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+      vi.advanceTimersByTime(300)
+      button.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))
+      vi.advanceTimersByTime(100)
+    }
+    button.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+    vi.advanceTimersByTime(200)
+    button.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }))
+    vi.advanceTimersByTime(400)
+    expect(sent).not.toHaveBeenCalled()
+    hold()
+    expect(sent).toHaveBeenCalledTimes(1)
+    document.addEventListener('aapm-confirm', event => event.preventDefault(), { once: true })
+    hold()
+    expect(sent).toHaveBeenCalledTimes(1)
+  })
+
+  it('moves a row with the keyboard and tells the page where it went', async () => {
+    document.body.innerHTML = '<ol data-aapm-word="reorder"><li tabindex="0">A</li><li tabindex="0">B</li><li tabindex="0">C</li></ol>'
+    stop = words.startAapmWords()
+    const moved = vi.fn()
+    document.addEventListener('aapm-reorder', event => moved((event as CustomEvent).detail), { once: true })
+    const row = $('li')
+    for (const key of [' ', 'ArrowDown']) {
+      row.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+      await settle()
+    }
+    expect([...$('ol').children].map(el => el.textContent)).toEqual(['B', 'A', 'C'])
+    expect(moved).toHaveBeenCalledExactlyOnceWith({ from: 0, to: 1 })
+  })
+
+  it('pops a badge when its figure changes, hands dropped files to the page, and hides a toast whose time is up', async () => {
+    document.body.innerHTML = `
+      <b data-aapm-word="bump">3</b>
+      <label class="mw-drop" data-aapm-word="drop-zone"><input type="file" accept=".pdf"></label>
+      <div class="mw-timed" data-aapm-word="timed"><i class="mw-timer" style="--mw-time: 2s"></i></div>`
+    const animate = vi.spyOn(Element.prototype, 'animate')
+    stop = words.startAapmWords()
+    $('b').textContent = '4'
+    await settle()
+    expect(animate.mock.contexts).toEqual([$('b')])
+
+    const got = vi.fn()
+    document.addEventListener('aapm-files', event => got((event as CustomEvent).detail.files.map((file: File) => file.name)), { once: true })
+    const files = [new File(['x'], 'nota.pdf'), new File(['x'], 'foto.png')]
+    $('label').dispatchEvent(Object.assign(new Event('drop', { bubbles: true, cancelable: true }), { dataTransfer: { types: ['Files'], files } }))
+    expect(got).toHaveBeenCalledExactlyOnceWith(['nota.pdf'])
+
+    await vi.advanceTimersByTimeAsync(1900)
+    expect($('.mw-timed').hidden).toBe(false)
+    await vi.advanceTimersByTimeAsync(200)
+    expect($('.mw-timed').hidden).toBe(true)
+  })
+
+  it('runs the page line for a link that leaves, gives up when no page comes, and stays away for a link that stays', async () => {
+    document.body.innerHTML = '<i class="mw-route" data-aapm-word="route-progress"></i><a id="pergi" href="/laporan">Laporan</a><a id="tetap" href="#atas">Ke atas</a><a id="unduh" href="/ekspor.xlsx" download>Ekspor</a>'
+    stop = words.startAapmWords()
+    const line = $('.mw-route')
+    const press = (id: string) => $(id).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    for (const id of ['#tetap', '#unduh']) {
+      press(id)
+      await vi.advanceTimersByTimeAsync(400)
+      expect(line.dataset.mwLoading, id).toBeUndefined()
+    }
+    press('#pergi')
+    await vi.advanceTimersByTimeAsync(400)
+    expect(line.dataset.mwLoading).toBe('')
+    await vi.advanceTimersByTimeAsync(20_000)
+    expect(line.dataset.mwLoading).toBeUndefined()
   })
 
   it('keeps the pause button when a Livewire update writes the page as the server knows it', async () => {

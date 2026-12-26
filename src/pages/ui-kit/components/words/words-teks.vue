@@ -4,6 +4,7 @@ import { revealText, RollingNumber, scramble, streamText } from '@/components/aa
 import { Button } from '@/components/ui/button'
 
 import WordCard from './word-card.vue'
+import WordsTeksMore from './words-teks-more.vue'
 
 const lines = useTemplateRef<HTMLElement>('lines')
 const words = useTemplateRef<HTMLElement>('words')
@@ -106,4 +107,5 @@ onBeforeUnmount(() => clearInterval(thinking))
       </li>
     </ol>
   </WordCard>
+  <WordsTeksMore />
 </template>

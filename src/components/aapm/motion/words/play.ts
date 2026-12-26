@@ -53,6 +53,16 @@ export function play(el: Element, frames: Keyframe[] | PropertyIndexedKeyframes,
   return { cancel: () => run.cancel(), finish: () => run.finish(), finished: run.finished.catch(() => {}) }
 }
 
+/**
+ * element.animate() for the few words whose animation is a clock or a measure rather than a movement, so it also runs
+ * in calm mode. Cancelling such an animation rejects its `finished`; nobody waits for that.
+ */
+export function run(el: Element, frames: Keyframe[] | PropertyIndexedKeyframes, options: KeyframeAnimationOptions): Animation | undefined {
+  const animation = typeof el.animate === 'function' ? el.animate(frames, options) : undefined
+  animation?.finished.catch(() => {})
+  return animation
+}
+
 /** Delay of item `i` in a list of `count`: 40ms apart, the whole list started within 240ms. */
 export function staggerDelay(i: number, count: number): number {
   const { step, cap } = spec.stagger

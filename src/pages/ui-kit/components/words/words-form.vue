@@ -12,6 +12,7 @@ import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 
 import WordCard from './word-card.vue'
+import WordsFormMore from './words-form-more.vue'
 
 const pin = ref<string[]>([])
 const lamp = shallowRef(true)
@@ -113,4 +114,5 @@ const field = useTemplateRef<HTMLElement>('field')
       </p>
     </div>
   </WordCard>
+  <WordsFormMore />
 </template>

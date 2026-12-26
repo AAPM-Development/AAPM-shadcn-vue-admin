@@ -9,10 +9,10 @@ import type { RibbonState } from '@/components/aapm/shell/ribbon'
  * It follows the page: a part that HTMX, Turbo or Livewire swaps in is mounted, one that leaves is cleaned up, one that
  * only moves is left alone.
  */
-import { autoHide, dock, GLYPHS, magnetic, morphPath, parallax, revealText, ripple, scrollProgress, setActionState, spotlight, tilt } from '@/components/aapm/motion/words/core'
+import { autoHide, bump, countdown, dock, dropZone, flash, GLYPHS, holdToConfirm, liveList, magnetic, morphPath, moveChild, parallax, pullToRefresh, raiseBar, reorder, revealText, ripple, rotateWords, routeProgress, scrollEdges, scrollProgress, scrollSpy, setActionState, spotlight, tilt, whenTimed, zoom } from '@/components/aapm/motion/words/core'
 import { mountRibbon } from '@/components/aapm/shell/ribbon'
 
-import { GIVE_UP_MS, sendsPage } from './web-messages'
+import { GIVE_UP_MS, leavesPage, sendsPage } from './web-messages'
 
 type Stop = () => void
 interface Mounted { stop: Stop, sync?: () => void }
@@ -22,7 +22,11 @@ const TARGETS = `${RIBBON}, [data-aapm-word]`
 const PAUSE = 'button[data-aapm-ribbon-pause]'
 const MORPH_BUTTON = 'button[data-aapm-word~="morph-button"]'
 
-/** Only words that need nothing but their element. One that takes a value or answers an event is called from code. */
+/**
+ * Only words that need nothing but their element. What a word has to tell the page it sends as an event that bubbles
+ * (`aapm-confirm`, `aapm-reorder`, `aapm-files`, `aapm-refresh`, `aapm-done`, `aapm-timeout`); where a plain page has an
+ * obvious next step (send the form, reload, hide the toast) the word takes it unless the event is cancelled.
+ */
 const WORDS: Record<string, (el: HTMLElement) => Stop> = {
   'ripple': ripple,
   'magnetic': el => magnetic(el),
@@ -35,6 +39,98 @@ const WORDS: Record<string, (el: HTMLElement) => Stop> = {
   'scroll-progress': el => scrollProgress(el),
   'auto-hide': el => autoHide(el),
   'morph-button': pressOnce,
+  'live-list': el => liveList(el),
+  'flash': el => flash(el, el.dataset.tone).cancel,
+  'bump': bumpOnChange,
+  'zoom': el => (el instanceof HTMLImageElement ? zoom(el) : () => {}),
+  'highlight': el => seenOnce(el, () => (el.dataset.mwOn = '')),
+  'scroll-spy': el => scrollSpy(el),
+  'scroll-edges': scrollEdges,
+  'raise-bar': el => raiseBar(el),
+  'rotate-words': el => rotateWords(el, (el.dataset.words ?? '').split('|').map(word => word.trim()).filter(Boolean)),
+  'countdown': el => countdown(el, Number(el.dataset.seconds) || 30, () => tell(el, 'aapm-done')).stop,
+  'timed': el => whenTimed(el, () => tell(el, 'aapm-timeout') && (el.hidden = true)),
+  'hold': el => holdToConfirm(el, () => tell(el, 'aapm-confirm') && (el as HTMLButtonElement).form?.requestSubmit(el), { ms: Number(el.dataset.ms) || undefined }),
+  'reorder': el => reorder(el, { onMove: (from, to) => {
+    moveChild(el, from, to)
+    tell(el, 'aapm-reorder', { from, to })
+  } }),
+  'drop-zone': fileZone,
+  'pull-refresh': el => pullToRefresh(el, () => {
+    let wait: unknown
+    // A page that fetches by itself cancels the event and hands over its promise; any other page is loaded again.
+    if (tell(el, 'aapm-refresh', { wait: (promise: unknown) => (wait = promise) }))
+      location.reload()
+    return wait
+  }),
+  'route-progress': pageLine,
+}
+
+/** Tells the page; false when a listener cancelled it. */
+function tell(el: HTMLElement, name: string, detail?: object): boolean {
+  return el.dispatchEvent(new CustomEvent(name, { bubbles: true, cancelable: true, composed: true, detail }))
+}
+
+function seenOnce(el: HTMLElement, show: () => void): Stop {
+  const view = new IntersectionObserver((entries) => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      view.disconnect()
+      show()
+    }
+  }, { threshold: 0.6 })
+  view.observe(el)
+  return () => view.disconnect()
+}
+
+/** A badge pops when the figure the server wrote into it changes. */
+function bumpOnChange(el: HTMLElement): Stop {
+  let text = el.textContent
+  const watch = new MutationObserver(() => {
+    if (el.textContent === text)
+      return
+    text = el.textContent
+    if (text?.trim())
+      bump(el)
+  })
+  watch.observe(el, { childList: true, characterData: true, subtree: true })
+  return () => watch.disconnect()
+}
+
+/** Dropped files go into the zone's own file input, so the form sends them like chosen ones. */
+function fileZone(zone: HTMLElement): Stop {
+  const input = zone.querySelector<HTMLInputElement>('input[type="file"]')
+  return dropZone(zone, (files) => {
+    if (input && typeof DataTransfer === 'function') {
+      const carry = new DataTransfer()
+      files.forEach(file => carry.items.add(file))
+      input.files = carry.files
+    }
+    tell(zone, 'aapm-files', { files })
+  })
+}
+
+/** The line runs from the click or the form that leaves for another page until that page is there. */
+function pageLine(bar: HTMLElement): Stop {
+  const line = routeProgress(bar)
+  const gone = new AbortController()
+  let givingUp: ReturnType<typeof setTimeout> | undefined
+  const leave = (leaves: boolean) => {
+    if (!leaves)
+      return
+    line.start()
+    clearTimeout(givingUp)
+    givingUp = setTimeout(line.stop, GIVE_UP_MS) // a file came instead of a page
+  }
+  const { signal } = gone
+  // After the page's own handlers: one of them may have kept the click or the form.
+  addEventListener('click', event => leave(leavesPage(event)), { signal })
+  addEventListener('submit', event => leave(sendsPage(event)), { signal })
+  addEventListener('pageshow', event => event.persisted && line.stop(), { signal })
+  return () => {
+    gone.abort()
+    clearTimeout(givingUp)
+    line.stop()
+  }
 }
 
 /** The text moves when it is first seen. Without anime.js (offline, blocked) it simply stands there. */

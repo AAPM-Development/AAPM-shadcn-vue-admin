@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel'
 
 import WordCard from './word-card.vue'
+import WordsSentuhMore from './words-sentuh-more.vue'
 
 const wave = useTemplateRef<HTMLElement>('wave')
 useWord(wave, ripple)
@@ -189,4 +190,5 @@ onBeforeUnmount(() => stopTop())
       </div>
     </div>
   </WordCard>
+  <WordsSentuhMore />
 </template>

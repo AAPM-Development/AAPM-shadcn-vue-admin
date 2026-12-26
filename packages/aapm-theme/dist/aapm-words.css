@@ -179,6 +179,10 @@
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--mw-value, 0));
 }
+/* The ring of a countdown: full at the start, the script empties it */
+[data-mw-ring] {
+  stroke-dasharray: 1;
+}
 
 /* Text in the brand's own colours, for one large figure or headline */
 .mw-knockout {
@@ -279,6 +283,454 @@
 .mw-crumb-gap > span {
   min-width: 0;
   overflow: hidden;
+}
+
+/* ---------- Second set ---------- */
+
+/* Edges of a scrolling box: registered, so the fade itself can glide */
+@property --mw-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --mw-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+:is(.mw-edges, [data-aapm-word~='scroll-edges']) {
+  --mw-edge: 1.5rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--mw-fade-start),
+    #000 calc(100% - var(--mw-fade-end)),
+    transparent
+  );
+}
+:is(.mw-edges, [data-aapm-word~='scroll-edges'])[data-axis='y'] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--mw-fade-start),
+    #000 calc(100% - var(--mw-fade-end)),
+    transparent
+  );
+}
+:is(.mw-edges, [data-aapm-word~='scroll-edges'])[data-mw-start] {
+  --mw-fade-start: var(--mw-edge);
+}
+:is(.mw-edges, [data-aapm-word~='scroll-edges'])[data-mw-end] {
+  --mw-fade-end: var(--mw-edge);
+}
+
+/* A bar that becomes a sheet once the page has moved under it: two states, the bar itself stays put */
+:is(.mw-raise, [data-aapm-word~='raise-bar']) {
+  border-block-end: 1px solid transparent;
+}
+:is(.mw-raise, [data-aapm-word~='raise-bar'])[data-mw-raised] {
+  border-block-end-color: var(--border);
+  background-color: var(--mw-raise-surface, var(--card));
+}
+
+/* Table of contents: one marker for the section being read (script sets --mw-spy-y / --mw-spy-h) */
+:is(.mw-spy, [data-aapm-word~='scroll-spy']) {
+  position: relative;
+}
+:is(.mw-spy, [data-aapm-word~='scroll-spy'])::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  height: var(--mw-spy-h, 0);
+  border-radius: 2px;
+  background: var(--primary);
+  transform: translateY(var(--mw-spy-y, 0));
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-spy, [data-aapm-word~='scroll-spy']) a[aria-current='location'] {
+  color: var(--foreground);
+}
+
+/* The line of a page on its way */
+.mw-route {
+  height: 2px;
+  background: var(--primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Hold to confirm: the fill is the progress of the press */
+.mw-hold {
+  position: relative;
+  overflow: clip;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.mw-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, currentcolor 20%, transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+.mw-hold[data-mw-armed] {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Pull to refresh: a mark above the top edge (script moves it and sets data-state) */
+.mw-pull {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: -2.75rem 0 0 -1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--elevation-pop);
+  color: var(--muted-foreground);
+  opacity: 0;
+  pointer-events: none;
+}
+:is(.mw-pull, [data-mw-pull]) > * {
+  grid-area: 1 / 1;
+}
+:is(.mw-pull, [data-mw-pull]) > [data-mw-pull-busy] {
+  width: 1.5rem;
+  height: 1.5rem;
+  opacity: 0;
+}
+:is(.mw-pull, [data-mw-pull])[data-state='busy'] > [data-mw-pull-busy] {
+  opacity: 1;
+}
+:is(.mw-pull, [data-mw-pull])[data-state='busy'] > [data-mw-pull-arrow] {
+  opacity: 0;
+}
+:is(.mw-pull, [data-mw-pull])[data-state='ready'] {
+  color: var(--primary);
+}
+:is(.mw-pull, [data-mw-pull])[data-state='ready'] > [data-mw-pull-arrow] {
+  rotate: 180deg;
+}
+
+/* Reorder: the lifted item lies above its neighbours, which only step aside */
+[data-mw-handle] {
+  cursor: grab;
+  touch-action: none;
+}
+[data-mw-sorting] {
+  user-select: none;
+}
+[data-mw-dragging] {
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--elevation-pop);
+}
+[data-mw-sorting] [data-mw-handle] {
+  cursor: grabbing;
+}
+
+/* Zoom: the picture over a dimmed page */
+.mw-zoomable {
+  cursor: zoom-in;
+}
+dialog.mw-zoom {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-out;
+}
+dialog.mw-zoom::backdrop {
+  background: none;
+}
+.mw-zoom-shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--background) 90%, transparent);
+}
+.mw-zoom > img {
+  position: absolute;
+  max-width: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.mw-zoom-close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.mw-zoom-close:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Drop zone */
+.mw-drop {
+  border: 1.5px dashed var(--input);
+  border-radius: var(--aapm-radius-card);
+}
+.mw-drop[data-mw-near] {
+  border-color: var(--primary);
+}
+.mw-drop[data-mw-over] {
+  border-style: solid;
+  border-color: var(--primary);
+  background-color: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+.mw-drop[data-mw-refused] {
+  border-color: var(--danger-fill);
+}
+
+/* A figure that just moved: tint and a small arrow, beside the figure so nothing shifts */
+[data-mw-delta] {
+  position: relative;
+}
+[data-mw-delta='up'] {
+  color: var(--success);
+}
+[data-mw-delta='down'] {
+  color: var(--danger);
+}
+[data-mw-delta]::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  width: 0.5em;
+  height: 0.42em;
+  margin: -0.21em 0 0 0.3em;
+  background: currentcolor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: '';
+}
+[data-mw-delta='down']::after {
+  rotate: 180deg;
+}
+
+/* Highlighter drawn behind a phrase */
+:is(.mw-highlight, [data-aapm-word~='highlight']) {
+  --mw-ink: color-mix(in oklab, var(--warning-fill) 30%, transparent);
+  background: linear-gradient(var(--mw-ink) 0 0) 0 88% / 0% 0.6em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:is(.mw-highlight, [data-aapm-word~='highlight'])[data-mw-on] {
+  background-size: 100% 0.6em;
+}
+
+/* Someone is typing */
+.mw-typing {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.mw-typing > i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.45;
+}
+
+/* Scanner: four corners around the code, a line that sweeps while the camera reads */
+.mw-scan {
+  --mw-scan: currentcolor;
+  position: relative;
+  overflow: clip;
+}
+.mw-scan::before,
+.mw-scan::after {
+  position: absolute;
+  inset: 14%;
+  pointer-events: none;
+  content: '';
+}
+.mw-scan::before {
+  background:
+    linear-gradient(var(--mw-scan) 0 0) 0 0 / 1.25rem 3px,
+    linear-gradient(var(--mw-scan) 0 0) 0 0 / 3px 1.25rem,
+    linear-gradient(var(--mw-scan) 0 0) 100% 0 / 1.25rem 3px,
+    linear-gradient(var(--mw-scan) 0 0) 100% 0 / 3px 1.25rem,
+    linear-gradient(var(--mw-scan) 0 0) 0 100% / 1.25rem 3px,
+    linear-gradient(var(--mw-scan) 0 0) 0 100% / 3px 1.25rem,
+    linear-gradient(var(--mw-scan) 0 0) 100% 100% / 1.25rem 3px,
+    linear-gradient(var(--mw-scan) 0 0) 100% 100% / 3px 1.25rem;
+  background-repeat: no-repeat;
+}
+.mw-scan::after {
+  background: linear-gradient(var(--primary) 0 0) 0 0 / 100% 2px no-repeat;
+  opacity: 0;
+}
+.mw-scan[data-active]:not([data-found])::after {
+  opacity: 1;
+}
+.mw-scan[data-found]::before {
+  --mw-scan: var(--success-fill);
+  inset: 20%;
+}
+
+/* Password strength: data-level 0 to 4; say the level in words as well */
+.mw-strength {
+  --mw-tone: var(--danger-fill);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+.mw-strength > i {
+  position: relative;
+  height: 0.25rem;
+  overflow: clip;
+  border-radius: 1rem;
+  background: var(--muted);
+}
+.mw-strength > i::after {
+  position: absolute;
+  inset: 0;
+  background: var(--mw-tone);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  content: '';
+}
+.mw-strength[data-level='2'] {
+  --mw-tone: var(--warning-fill);
+}
+.mw-strength[data-level='3'] {
+  --mw-tone: var(--info-fill);
+}
+.mw-strength[data-level='4'] {
+  --mw-tone: var(--success-fill);
+}
+.mw-strength[data-level='1'] > :nth-child(-n + 1)::after,
+.mw-strength[data-level='2'] > :nth-child(-n + 2)::after,
+.mw-strength[data-level='3'] > :nth-child(-n + 3)::after,
+.mw-strength[data-level='4'] > ::after {
+  transform: none;
+}
+
+/* Steps of a form: <li data-state="done | current">, the line to a step fills when it is reached */
+.mw-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: mw-step;
+}
+.mw-steps > li {
+  position: relative;
+  display: grid;
+  flex: 1;
+  gap: 0.4rem;
+  justify-items: center;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  text-align: center;
+  counter-increment: mw-step;
+}
+.mw-steps > li::before {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1.5px solid var(--input);
+  border-radius: 50%;
+  background: var(--card);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  content: counter(mw-step);
+}
+.mw-steps > li + li::after {
+  position: absolute;
+  inset-block-start: calc(0.875rem - 1px);
+  inset-inline-end: 50%;
+  width: 100%;
+  height: 2px;
+  background:
+    linear-gradient(var(--primary) 0 0) 0 0 / var(--mw-fill, 0%) 100% no-repeat,
+    var(--border);
+  content: '';
+}
+.mw-steps > li:is([data-state='done'], [data-state='current']) {
+  --mw-fill: 100%;
+}
+.mw-steps > li[data-state='current'] {
+  color: var(--foreground);
+}
+.mw-steps > li[data-state='current']::before {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 16%, transparent);
+  color: var(--foreground);
+}
+.mw-steps > li[data-state='done']::before {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Sparkline: the line draws itself, then its last point lands */
+.mw-spark {
+  overflow: visible;
+}
+.mw-spark path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.mw-spark circle {
+  fill: currentcolor;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/*
+ * A toast that leaves by itself. The bar is the clock (`whenTimed` waits for its end), so resting the pointer or the
+ * focus on `.mw-timed` stops both. With reduced motion the clock still runs; only the bar is not shown.
+ */
+.mw-timer {
+  height: 2px;
+  background: currentcolor;
+  transform-origin: 0 50%;
+  animation: mw-timer-calm var(--mw-time, 6s) linear forwards;
+}
+.mw-timed:is(:hover, :focus-within) .mw-timer {
+  animation-play-state: paused;
+}
+
+/* The page changes as a circle from where it was chosen (revealFrom): the browser's own cross-fade is off for it */
+html[data-aapm-revealing]::view-transition-old(root),
+html[data-aapm-revealing]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: none;
 }
 
 html[data-aapm-sharing]::view-transition-group(aapm-shared) {
@@ -394,13 +846,135 @@ html[data-aapm-sharing]::view-transition-group(aapm-shared) {
       animation-timeline: --mw-frame;
     }
   }
+  :is(.mw-edges, [data-aapm-word~='scroll-edges']) {
+    transition:
+      --mw-fade-start 180ms var(--aapm-ease-out),
+      --mw-fade-end 180ms var(--aapm-ease-out);
+  }
+  :is(.mw-raise, [data-aapm-word~='raise-bar']) {
+    transition:
+      background-color 180ms var(--aapm-ease-out),
+      border-color 180ms var(--aapm-ease-out);
+  }
+  :is(.mw-spy, [data-aapm-word~='scroll-spy'])::before {
+    transition:
+      transform var(--mw-settle-time) var(--mw-settle),
+      height 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-pull, [data-mw-pull]) > * {
+    transition:
+      opacity 150ms var(--aapm-ease-out),
+      rotate var(--mw-snap-time) var(--mw-snap);
+  }
+  [data-mw-sorting] > :not([data-mw-dragging]) {
+    transition: transform var(--mw-snap-time) var(--mw-snap);
+  }
+  [data-mw-dragging] {
+    scale: 1.02;
+  }
+  .mw-drop {
+    transition:
+      border-color 150ms var(--aapm-ease-out),
+      background-color 150ms var(--aapm-ease-out);
+  }
+  [data-mw-delta] {
+    transition: color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-highlight, [data-aapm-word~='highlight']) {
+    transition: background-size 420ms var(--aapm-ease-emphasis);
+  }
+  .mw-typing > i {
+    animation: mw-typing 1.2s ease-in-out infinite;
+  }
+  .mw-typing > :nth-child(2) {
+    animation-delay: 150ms;
+  }
+  .mw-typing > :nth-child(3) {
+    animation-delay: 300ms;
+  }
+  .mw-scan::before {
+    transition: inset var(--mw-pop-time) var(--mw-pop);
+  }
+  .mw-scan[data-active]:not([data-found])::after {
+    animation: mw-scan 1.6s ease-in-out infinite alternate;
+  }
+  .mw-strength > i::after {
+    transition:
+      transform 220ms var(--aapm-ease-out),
+      background-color 200ms var(--aapm-ease-out);
+  }
+  .mw-strength > :nth-child(2)::after {
+    transition-delay: 40ms;
+  }
+  .mw-strength > :nth-child(3)::after {
+    transition-delay: 80ms;
+  }
+  .mw-strength > :nth-child(4)::after {
+    transition-delay: 120ms;
+  }
+  .mw-steps > li + li::after {
+    transition: background-size 360ms var(--aapm-ease-emphasis);
+  }
+  .mw-steps > li::before {
+    transition:
+      background-color 200ms var(--aapm-ease-out),
+      border-color 200ms var(--aapm-ease-out),
+      box-shadow 200ms var(--aapm-ease-out),
+      color 200ms var(--aapm-ease-out);
+  }
+  .mw-spark path {
+    animation: mw-draw 700ms var(--aapm-ease-emphasis) backwards;
+  }
+  .mw-spark circle {
+    animation: mw-pop var(--mw-pop-time) 560ms var(--mw-pop) backwards;
+  }
+  .mw-timer {
+    animation-name: mw-timer;
+  }
+  [data-slot='navigation-menu-viewport'] {
+    transition:
+      width var(--mw-settle-time) var(--mw-settle),
+      height var(--mw-settle-time) var(--mw-settle);
+  }
+}
+
+/* Reduced motion: what stands for a wait or a clock stays, without travelling. */
+@media (prefers-reduced-motion: reduce) {
+  .mw-route[data-mw-loading] {
+    opacity: 0.5;
+    transform: none;
+  }
+  /* The page's reset shortens every animation; this one is a clock and must keep its time. */
+  .mw-timer {
+    animation-duration: var(--mw-time, 6s) !important;
+  }
 }
 
 /* The page's own switch (Settings → Animation) stills the loops as the system setting does. */
 html[data-aapm-animation='off']
-  :is(.mw-beam, .mw-knockout, .mw-think, .mw-marquee > *, .mw-beacon, .mw-draw path, .mw-grow > *),
-html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
+  :is(
+    .mw-beam,
+    .mw-knockout,
+    .mw-think,
+    .mw-marquee > *,
+    .mw-beacon,
+    .mw-draw path,
+    .mw-grow > *,
+    .mw-typing > i,
+    .mw-spark path,
+    .mw-spark circle
+  ),
+html[data-aapm-animation='off'] .mw-beam::before,
+html[data-aapm-animation='off'] .mw-beacon::after,
+html[data-aapm-animation='off'] .mw-scan::after {
   animation: none;
+}
+html[data-aapm-animation='off'] .mw-route[data-mw-loading] {
+  opacity: 0.5;
+  transform: none;
+}
+html[data-aapm-animation='off'] .mw-timer {
+  animation-name: mw-timer-calm;
 }
 
 @keyframes mw-turn {
@@ -449,6 +1023,39 @@ html[data-aapm-animation='off'] :is(.mw-beam::before, .mw-beacon::after) {
   }
   to {
     transform: translateY(calc(var(--mw-depth) * -60px));
+  }
+}
+@keyframes mw-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.45;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -0.22rem;
+  }
+}
+@keyframes mw-scan {
+  to {
+    transform: translateY(calc(100% - 2px));
+  }
+}
+@keyframes mw-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes mw-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes mw-timer-calm {
+  from,
+  to {
+    opacity: 0;
   }
 }
 

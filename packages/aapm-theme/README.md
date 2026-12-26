@@ -74,6 +74,17 @@ The brand ribbon, the AAPM loader and the motion vocabulary of the template, for
 | `reveal-lines`, `reveal-words`               | A title rises once when it is first seen (loads anime.js). For plain text                                                                             |
 | `scroll-progress`, `parallax`, `auto-hide`   | A reading bar, layers with `data-depth`, a header that steps aside                                                                                    |
 | `morph-button` with `[data-state-for]` parts | Shows its `busy` part while its form is sent and ignores a second press                                                                               |
+| `live-list`                                  | Children that are added, removed or reordered (by HTMX, Livewire, your script) fade and glide by themselves                                           |
+| `flash`, `bump`                              | A row that came in changed is tinted for a moment (`data-tone`); a badge pops when its text changes                                                   |
+| `hold`                                       | A button that acts only when held: sends `aapm-confirm`, then submits its form. `data-ms`                                                             |
+| `reorder`                                    | Drag `[data-mw-handle]` or use Space and the arrows; sends `aapm-reorder` with `detail.from` and `detail.to`                                          |
+| `drop-zone` on `.mw-drop`                    | Dropped files go into the `<input type="file">` inside, as if chosen; sends `aapm-files`                                                              |
+| `countdown` with `data-seconds`              | Seconds into `[data-mw-seconds]`, a `[data-mw-ring]` stroke empties; sends `aapm-done`                                                                |
+| `timed` on `.mw-timed`                       | Hides itself when its `.mw-timer` bar has run out (`aapm-timeout`); rests while hovered or focused                                                    |
+| `route-progress` on `.mw-route`              | A thin line from the click or form that leaves for another page until that page is there                                                              |
+| `scroll-spy`, `scroll-edges`, `raise-bar`    | A table of contents that follows the reader, faded edges on a box that scrolls, a bar that becomes a sheet                                            |
+| `zoom`, `highlight`, `rotate-words`          | A picture that opens large (`data-zoom-src`), a marker behind a phrase, a slot that turns through `data-words="a\|b"`                                 |
+| `pull-refresh`                               | Touch: pull the list down to reload the page, or cancel `aapm-refresh` and pass your promise to `detail.wait`                                         |
 
 Several words go together, separated by a space. A form that leaves for another page sets the ribbon behind it to busy, for at most 20 seconds. If your own script sends the form (`fetch`, `hx-post`, `wire:submit`), set `data-busy` on the canvas and call `AapmWords.setActionState(button, 'busy')`, then take both back with the answer. `const stop = AapmWords.startAapmWords()` returns the running cleanup; `data-manual` on the script tag leaves the start to you.
 
@@ -105,7 +116,7 @@ useEffect(() => ripple(button.current), [])
 useEffect(() => mountRibbon(canvas.current, { tone: '--chart-3' }).stop, [])
 ```
 
-The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `shareElement`, `swipeRow`, `streamText`, `celebrate`, `flowLines`…) is in the types. `aapm-words` is about 15 kB gzipped. anime.js is a file of its own (31 kB) that `revealText`, `scramble`, `drawLines` and `travel` fetch on first use: a chunk in a bundler, and beside a classic script `aapm-words-anime.js`, found from the script's own URL. Copy both files. Opened from disk (`file://`) a browser refuses that second file, and the text stays as it is.
+The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `shareElement`, `revealFrom`, `flyTo`, `delta`, `swipeRow`, `streamText`, `celebrate`, `flowLines`…) is in the types. Words that only need a class (`mw-typing`, `mw-scan`, `mw-strength`, `mw-steps`, `mw-spark`, `mw-highlight`) are in `words.css`. A word that has something to tell the page sends an event that bubbles; where a plain page has an obvious next step (send the form, reload, hide the toast) the word takes it unless you cancel the event. `aapm-words.js` is about 24 kB gzipped; with a bundler you only ship the words you import. anime.js is a file of its own (31 kB) that `revealText`, `scramble`, `drawLines` and `travel` fetch on first use: a chunk in a bundler, and beside a classic script `aapm-words-anime.js`, found from the script's own URL. Copy both files. Opened from disk (`file://`) a browser refuses that second file, and the text stays as it is.
 
 **The loader**: `<span class="aapm-web-ring" role="img" aria-label="Memuat data"></span>` from `aapm-web.css`; inside an `aapm-web-button` it becomes the small mark in the colour of the label. With Bootstrap, `.spinner-border` draws it.
 

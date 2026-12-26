@@ -11,6 +11,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import WordCard from './word-card.vue'
+import WordsAlurMore from './words-alur-more.vue'
 
 const page = shallowRef(2)
 const pages = [1, 2, 3, 4, 5]
@@ -211,4 +212,5 @@ const calm = isCalm()
       </p>
     </div>
   </WordCard>
+  <WordsAlurMore />
 </template>

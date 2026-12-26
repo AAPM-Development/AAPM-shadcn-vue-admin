@@ -3,6 +3,7 @@
  * needs one of them; the text itself stays in the page for screen readers, search and copy.
  */
 import { loadAnime } from './anime'
+import { spoken as hiddenText } from './aria'
 import { DURATION, EASE, isCalm, play, staggerDelay } from './play'
 
 export interface RevealOptions { by?: 'lines' | 'words' | 'chars', delay?: number }
@@ -52,10 +53,8 @@ export async function scramble(el: HTMLElement, text: string): Promise<void> {
   const shown = document.createElement('span')
   shown.setAttribute('aria-hidden', 'true')
   shown.textContent = el.textContent
-  const spoken = document.createElement('span')
-  spoken.className = 'sr-only'
-  spoken.textContent = text
-  el.replaceChildren(shown, spoken)
+  // Not a class: a page without Tailwind would show the code twice.
+  el.replaceChildren(shown, hiddenText(text))
   await animate(shown, { innerHTML: scrambleText({ text, chars: '0123456789ABCDEFGHJKLMNPQRSTUVWXYZ', duration: 640 }) })
   if (el.contains(shown))
     el.textContent = text

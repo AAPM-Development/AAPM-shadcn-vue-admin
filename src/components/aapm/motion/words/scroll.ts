@@ -74,3 +74,89 @@ export function autoHide(bar: HTMLElement, scroller: HTMLElement = scrollerOf(ba
     bar.removeAttribute('data-mw-away')
   }
 }
+
+/**
+ * A table of contents that knows where the reader is: the link of the section under the upper third of the view gets
+ * `aria-current="location"`, and `--mw-spy-y` / `--mw-spy-h` on the nav place its marker (`.mw-spy`). At the very end
+ * the last section counts, also when it is too short to reach the line.
+ */
+export function scrollSpy(nav: HTMLElement, scroller?: HTMLElement): Stop {
+  const links = () => [...nav.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')].filter(a => a.hash.length > 1 && document.getElementById(decodeURIComponent(a.hash.slice(1))))
+  const sectionOf = (a: HTMLAnchorElement) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!
+  const first = links()[0]
+  const box = scroller ?? (first ? scrollerOf(sectionOf(first)) : document.documentElement)
+  const whole = box === document.documentElement || box === document.scrollingElement
+  let last: HTMLAnchorElement | undefined
+  const stop = onScroll(box, () => {
+    const view = whole ? { top: 0, height: innerHeight } : box.getBoundingClientRect()
+    const line = view.top + Math.min(view.height * 0.3, 160)
+    const all = links()
+    let current: HTMLAnchorElement | undefined = all[0]
+    for (const a of all) {
+      if (sectionOf(a).getBoundingClientRect().top <= line)
+        current = a
+    }
+    if (box.scrollTop > 0 && box.scrollHeight - box.clientHeight - box.scrollTop < 2)
+      current = all.at(-1)
+    if (current !== last) {
+      last?.removeAttribute('aria-current')
+      current?.setAttribute('aria-current', 'location')
+      last = current
+    }
+    if (current) {
+      const n = nav.getBoundingClientRect()
+      const c = current.getBoundingClientRect()
+      nav.style.setProperty('--mw-spy-y', `${c.top - n.top + nav.scrollTop - nav.clientTop}px`)
+      nav.style.setProperty('--mw-spy-h', `${c.height}px`)
+    }
+  })
+  return () => {
+    stop()
+    last?.removeAttribute('aria-current')
+    nav.style.removeProperty('--mw-spy-y')
+    nav.style.removeProperty('--mw-spy-h')
+  }
+}
+
+/**
+ * Says that a scrolling box holds more: `data-mw-start` and `data-mw-end` are set while there is content that way, and
+ * the CSS fades that edge (`.mw-edges`). Sideways by default, upright with `data-axis="y"`. For wide tables, tab rows
+ * and chip rows, where a cut-off column is easy to miss.
+ */
+export function scrollEdges(el: HTMLElement): Stop {
+  let frame = 0
+  const run = () => {
+    frame = 0
+    const upright = el.dataset.axis === 'y'
+    const at = upright ? el.scrollTop : Math.abs(el.scrollLeft)
+    const room = upright ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth
+    el.toggleAttribute('data-mw-start', at > 1)
+    el.toggleAttribute('data-mw-end', at < room - 1)
+  }
+  const queue = () => (frame ||= requestAnimationFrame(run))
+  el.addEventListener('scroll', queue, { passive: true })
+  const sizes = typeof ResizeObserver === 'function' ? new ResizeObserver(queue) : undefined
+  sizes?.observe(el)
+  for (const child of el.children)
+    sizes?.observe(child)
+  run()
+  return () => {
+    cancelAnimationFrame(frame)
+    el.removeEventListener('scroll', queue)
+    sizes?.disconnect()
+    el.removeAttribute('data-mw-start')
+    el.removeAttribute('data-mw-end')
+  }
+}
+
+/**
+ * A bar that lies flat on the page at the top and becomes a sheet once the page has moved under it: `data-mw-raised`
+ * (`.mw-raise`). Two states and nothing in between, and the bar itself never moves.
+ */
+export function raiseBar(bar: HTMLElement, scroller: HTMLElement = scrollerOf(bar)): Stop {
+  const stop = onScroll(scroller, () => bar.toggleAttribute('data-mw-raised', scroller.scrollTop > 4))
+  return () => {
+    stop()
+    bar.removeAttribute('data-mw-raised')
+  }
+}

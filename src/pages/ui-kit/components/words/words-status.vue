@@ -8,6 +8,7 @@ import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 
 import WordCard from './word-card.vue'
+import WordsStatusMore from './words-status-more.vue'
 
 const ready = shallowRef(false)
 let wait = 0
@@ -186,4 +187,5 @@ function analyse() {
       <WaitRing class="size-16" />Memuat data…
     </div>
   </WordCard>
+  <WordsStatusMore />
 </template>

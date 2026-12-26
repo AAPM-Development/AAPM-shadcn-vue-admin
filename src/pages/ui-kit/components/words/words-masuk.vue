@@ -13,6 +13,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import WordCard from './word-card.vue'
+import WordsMasukMore from './words-masuk-more.vue'
 
 const ROWS = ['Penerimaan jagung', 'Pemakaian pakan', 'Panen telur', 'Pengiriman']
 
@@ -220,4 +221,5 @@ function load() {
       </div>
     </div>
   </WordCard>
+  <WordsMasukMore />
 </template>
