@@ -150,7 +150,7 @@ export function lens(img: HTMLImageElement, options: LensOptions = {}): Stop {
     Object.assign(inner.style, {
       width: `${box.width}px`,
       height: `${box.height}px`,
-      backgroundImage: `url("${encodeURI(decodeURI(img.dataset.zoomSrc ?? (img.currentSrc || img.src))).replaceAll('"', '%22')}")`,
+      backgroundImage: `url("${(img.dataset.zoomSrc ?? (img.currentSrc || img.src)).replace(/["\\\n]/g, encodeURIComponent)}")`,
       transform: `translate(${size / 2 - x * box.width * zoom}px, ${size / 2 - y * box.height * zoom}px) scale(${zoom})`,
     })
   }

@@ -81,7 +81,7 @@ useWord(row, el => longPress(el, () => (open.value = true)))
     </div>
   </WordCard>
 
-  <WordCard id="focus-glide" hint="Klik tombol pertama, lalu tekan Tab">
+  <WordCard id="focus-glide" hint="Klik Simpan, lalu Tab">
     <div ref="ringed" class="grid max-w-72 justify-items-center gap-3">
       <div class="flex gap-2">
         <Button size="sm">

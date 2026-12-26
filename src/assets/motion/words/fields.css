@@ -1,1 +1,314 @@
 /* MotionWords, the `fields` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- rating: radios under stars; without the script :has() fills them ---------- */
+.mw-rating {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mw-rating label {
+  position: relative;
+  display: grid;
+  padding: 0.25rem;
+  border-radius: var(--aapm-radius-control);
+  cursor: pointer;
+}
+.mw-rating input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mw-rating svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: transparent;
+  stroke: color-mix(in oklab, var(--foreground) 50%, var(--card));
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.mw-rating label[data-mw-on] svg,
+.mw-rating:not([data-mw-value]) label:has(input:checked) svg,
+.mw-rating:not([data-mw-value]) label:has(~ label input:checked) svg {
+  fill: var(--warning-fill);
+  stroke: color-mix(in oklab, var(--warning-fill) 55%, var(--foreground));
+}
+.mw-rating label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+}
+
+/* ---------- tag-input ---------- */
+.mw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.3125rem 0.375rem;
+  border: 1px solid var(--input);
+  border-radius: var(--aapm-radius-control);
+  background: var(--card);
+  cursor: text;
+}
+.mw-tags:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.mw-tags > input {
+  flex: 1 1 6rem;
+  min-width: 6rem;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.mw-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 1.5rem;
+  padding-inline-start: 0.5rem;
+  border-radius: calc(var(--aapm-radius-control) - 2px);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.8125rem;
+  cursor: default;
+}
+.mw-tag > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mw-tag > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.mw-tag > button:hover {
+  color: var(--foreground);
+}
+.mw-tag > button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.mw-tag svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.mw-tag[data-mw-marked] {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+/* ---------- peek-password ---------- */
+.mw-peek svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.mw-peek [data-mw-slash] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1.05;
+}
+.mw-peek[data-mw-open] [data-mw-slash] {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- field-check ---------- */
+.mw-field {
+  position: relative;
+}
+.mw-field [data-mw-slot] {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+}
+.mw-field [data-mw-slot] > * {
+  grid-area: 1 / 1;
+}
+/* Taken out while it is not needed: an unseen loop still costs power. */
+.mw-field:not([data-mw-late]) [data-mw-busy] {
+  display: none;
+}
+.mw-field [data-mw-mark] {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.mw-field [data-mw-mark='invalid'] {
+  stroke: var(--danger);
+}
+.mw-field-note {
+  margin: 0.375rem 0 0;
+  color: var(--success);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.mw-field-note[data-mw-tone='invalid'] {
+  color: var(--danger);
+}
+.mw-field-note[data-mw-tone='idle'] {
+  color: var(--muted-foreground);
+}
+
+/* ---------- char-limit ---------- */
+.mw-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.mw-limit > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  rotate: -90deg;
+}
+.mw-limit > svg > :first-child {
+  stroke: color-mix(in oklab, var(--foreground) 16%, var(--card));
+}
+.mw-limit > svg > :last-child {
+  stroke-dasharray: 1 1;
+}
+.mw-limit[data-mw-tone='near'] {
+  color: var(--warning);
+}
+.mw-limit[data-mw-tone='near'] > svg {
+  stroke: var(--warning-fill);
+}
+.mw-limit[data-mw-tone='full'] {
+  color: var(--danger);
+  font-weight: 600;
+}
+.mw-limit[data-mw-tone='full'] > svg {
+  stroke: var(--danger);
+}
+
+/* ---------- clearable ---------- */
+.mw-clear {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  translate: 0 -50%;
+}
+.mw-clear:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.mw-clear:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.mw-clear svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+/* ---------- check-mixed: check and dash are one shape of six corners ---------- */
+.mw-check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 50%, var(--card));
+  border-radius: 5px;
+  appearance: none;
+  background: var(--card);
+  cursor: pointer;
+}
+.mw-check::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--primary-foreground);
+  clip-path: polygon(14% 48%, 0 65%, 0 65%, 0 65%, 14% 48%, 14% 48%);
+  content: '';
+}
+.mw-check:is(:checked, :indeterminate) {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.mw-check:checked::before {
+  clip-path: polygon(14% 48%, 0 65%, 42% 100%, 100% 16%, 84% 2%, 40% 71%);
+}
+.mw-check:indeterminate::before {
+  clip-path: polygon(4% 40%, 4% 60%, 50% 60%, 96% 60%, 96% 40%, 50% 40%);
+}
+.mw-check:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .mw-check {
+    appearance: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-rating svg {
+    transition:
+      fill var(--aapm-duration-fast) linear,
+      stroke var(--aapm-duration-fast) linear;
+  }
+  .mw-peek [data-mw-slash] {
+    transition: stroke-dashoffset var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-limit > svg > :last-child {
+    transition: stroke-dashoffset var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  .mw-check,
+  .mw-check::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out) var(--mw-check-delay, 0ms),
+      background-color var(--aapm-duration-fast) linear var(--mw-check-delay, 0ms),
+      border-color var(--aapm-duration-fast) linear var(--mw-check-delay, 0ms);
+  }
+}

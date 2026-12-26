@@ -233,7 +233,8 @@ export function snapCorner(el: HTMLElement, options: SnapCornerOptions = {}): St
     if (event.button > 0 || hand)
       return
     gone.forEach(run => run.stop())
-    // `stop` leaves it where it is only if nothing writes after it.
+    // Caught at once: a quick throw has left a small button before its first move arrives.
+    el.setPointerCapture?.(event.pointerId)
     hand = { id: event.pointerId, x: event.clientX, y: event.clientY, fromX: x, fromY: y, moved: false, trail: [] }
   }
   const move = (event: PointerEvent) => {
@@ -245,7 +246,6 @@ export function snapCorner(el: HTMLElement, options: SnapCornerOptions = {}): St
       if (Math.hypot(dx, dy) < 4)
         return
       hand.moved = true
-      el.setPointerCapture?.(event.pointerId)
       el.setAttribute('data-mw-dragging', '')
     }
     hand.trail.push({ t: event.timeStamp, x: event.clientX, y: event.clientY })

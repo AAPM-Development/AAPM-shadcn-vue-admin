@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const sets = {
-  web: ['aapm-fonts.css', 'fonts', 'aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-anime.js', 'aapm-words-anime-LICENSE.txt', 'brand', 'web'],
+  web: ['aapm-fonts.css', 'fonts', 'aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-more.js', 'aapm-words-anime.js', 'aapm-words-anime-LICENSE.txt', 'brand', 'web'],
   tokens: ['aapm-native-tokens.json', 'aapm-design-tokens.json', 'aapm-tokens.mjs', 'aapm-tokens.cjs', 'aapm-tokens.d.mts', 'aapm-tokens.d.ts'],
 }
 const platforms = ['compose', 'flutter', 'react-native', 'swiftui', 'wpf']

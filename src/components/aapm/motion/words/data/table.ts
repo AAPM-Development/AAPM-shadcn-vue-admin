@@ -482,7 +482,7 @@ export function resizeColumns(table: HTMLTableElement, options: ResizeOptions = 
   const max = options.max ?? 960
   const label = options.label ?? (column => `Lebar kolom ${column}`)
   const found = { layout: table.style.tableLayout, width: table.style.width, styled: table.hasAttribute('style') }
-  const heads = () => [...(table.tHead?.rows[0]?.cells ?? [])] as HTMLTableCellElement[]
+  const heads = () => [...(table.querySelector('thead > tr')?.children ?? [])] as HTMLTableCellElement[]
   const grips = () => [...table.querySelectorAll<HTMLElement>('[data-mw-grip]')]
   const clamp = (width: number) => Math.round(Math.max(min, Math.min(max, width)))
   let group: HTMLElement | undefined

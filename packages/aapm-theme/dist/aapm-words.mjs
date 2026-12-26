@@ -477,7 +477,7 @@ function N(e, t, n, r = 12) {
 	let v = Math.sign(g - m), y = Math.sign(_ - h), b = Math.min(r, Math.abs(g - m) / 2, Math.abs(_ - h) / 2), x = (m + g) / 2, S = (h + _) / 2;
 	return s ? `M${p(m)} ${p(h)}H${p(x - v * b)}Q${p(x)} ${p(h)} ${p(x)} ${p(h + y * b)}V${p(_ - y * b)}Q${p(x)} ${p(_)} ${p(x + v * b)} ${p(_)}H${p(g)}` : `M${p(m)} ${p(h)}V${p(S - y * b)}Q${p(m)} ${p(S)} ${p(m + v * b)} ${p(S)}H${p(g - v * b)}Q${p(g)} ${p(S)} ${p(g)} ${p(S + y * b)}V${p(_)}`;
 }
-function P(e) {
+function ee(e) {
 	let t = document.createElementNS(M, "svg");
 	t.setAttribute("class", "mw-flow"), t.setAttribute("aria-hidden", "true"), e.prepend(t);
 	let n = /* @__PURE__ */ new Map(), r = !1, i = (t) => (t.dataset.flowTo ?? "").split(" ").flatMap((t) => {
@@ -525,10 +525,10 @@ function P(e) {
 	};
 }
 // src/components/aapm/motion/words/gesture.ts
-function F(e, t, n = .55) {
+function P(e, t, n = .55) {
 	return t ? Math.sign(e) * (1 - 1 / (Math.abs(e) * n / t + 1)) * t : 0;
 }
-function I(e, t, n, r, o = "sheet") {
+function F(e, t, n, r, o = "sheet") {
 	let s = S[o], c = t - e, l = 0, u = () => {};
 	return {
 		stop: () => u(),
@@ -548,7 +548,7 @@ function I(e, t, n, r, o = "sheet") {
 		})
 	};
 }
-function L(e, { axis: t, onStart: n, onMove: r, onEnd: i, handle: a = e }) {
+function I(e, { axis: t, onStart: n, onMove: r, onEnd: i, handle: a = e }) {
 	let o = -1, s = !1, c = {
 		x: 0,
 		y: 0
@@ -561,13 +561,13 @@ function L(e, { axis: t, onStart: n, onMove: r, onEnd: i, handle: a = e }) {
 		}, l = [{
 			t: e.timeStamp,
 			p: 0
-		}]);
+		}], h(!0));
 	}, p = (e) => {
 		if (e.pointerId !== o) return;
 		let t = u(e);
 		if (!s) {
 			if (Math.abs(d(e)) > 10 && Math.abs(d(e)) > Math.abs(t)) {
-				o = -1;
+				o = -1, h(!1);
 				return;
 			}
 			if (Math.abs(t) < 6) return;
@@ -578,7 +578,7 @@ function L(e, { axis: t, onStart: n, onMove: r, onEnd: i, handle: a = e }) {
 			p: t
 		}), l = l.filter((t) => e.timeStamp - t.t < 90), r(t);
 	}, m = (e) => {
-		if (e.pointerId !== o || (o = -1, !s)) return;
+		if (e.pointerId !== o || (o = -1, h(!1), !s)) return;
 		s = !1;
 		let t = u(e), n = l[0], r = e.timeStamp > n.t ? (t - n.p) / (e.timeStamp - n.t) * 1e3 : 0;
 		i(t, r, t + r * .18);
@@ -589,30 +589,31 @@ function L(e, { axis: t, onStart: n, onMove: r, onEnd: i, handle: a = e }) {
 			capture: !0,
 			once: !0
 		}), setTimeout(() => a.removeEventListener("click", c, { capture: !0 }), 0);
-	}, h = {
-		pointerdown: f,
-		pointermove: p,
-		pointerup: m,
-		pointercancel: m
 	};
-	for (let [e, t] of Object.entries(h)) a.addEventListener(e, t);
-	return () => {
-		for (let [e, t] of Object.entries(h)) a.removeEventListener(e, t);
+	function h(e) {
+		for (let [t, n] of [
+			["pointermove", p],
+			["pointerup", m],
+			["pointercancel", m]
+		]) e ? window.addEventListener(t, n) : window.removeEventListener(t, n);
+	}
+	return a.addEventListener("pointerdown", f), () => {
+		a.removeEventListener("pointerdown", f), h(!1), o = -1, s = !1;
 	};
 }
-function ee(e, t) {
+function te(e, t) {
 	let n = 0, r = 0, i = () => {}, a = (t) => {
 		n = t, e.style.transform = t ? `translateX(${t}px)` : "";
 	}, o = (e, r = 0) => {
-		i(), i = I(n, e ? -t.width : 0, r, a, "sheet").stop, t.onToggle?.(e);
-	}, s = L(e, {
+		i(), i = F(n, e ? -t.width : 0, r, a, "sheet").stop, t.onToggle?.(e);
+	}, s = I(e, {
 		axis: "x",
 		onStart: () => {
 			i(), r = n;
 		},
 		onMove: (e) => {
 			let n = r + e;
-			a(n > 0 ? F(n, 120) : n < -t.width ? -t.width + F(n + t.width, 120) : n);
+			a(n > 0 ? P(n, 120) : n < -t.width ? -t.width + P(n + t.width, 120) : n);
 		},
 		onEnd: (e, n, i) => o(r + i < -t.width / 2, n)
 	});
@@ -624,27 +625,27 @@ function ee(e, t) {
 		}
 	};
 }
-function te(e, t) {
+function ne(e, t) {
 	let n = () => {}, r = (t) => {
 		e.style.transform = t ? `translateX(${t}px)` : "", e.style.opacity = t ? String(Math.max(0, 1 - Math.abs(t) / (e.offsetWidth || 1))) : "";
 	};
-	return L(e, {
+	return I(e, {
 		axis: "x",
 		onStart: () => n(),
 		onMove: r,
 		onEnd: (i, a, o) => {
 			if (Math.abs(o) < e.offsetWidth / 3) {
-				n = I(i, 0, a, r, "snap").stop;
+				n = F(i, 0, a, r, "snap").stop;
 				return;
 			}
-			let s = I(i, Math.sign(o) * e.offsetWidth * 1.05, a, r, "sheet");
+			let s = F(i, Math.sign(o) * e.offsetWidth * 1.05, a, r, "sheet");
 			n = s.stop, s.finished.then(t);
 		}
 	});
 }
-var R = () => typeof matchMedia == "function" && matchMedia("(hover: hover) and (pointer: fine)").matches;
-function z(e, t, n) {
-	if (!R() || m()) return () => {};
+var re = () => typeof matchMedia == "function" && matchMedia("(hover: hover) and (pointer: fine)").matches;
+function L(e, t, n) {
+	if (!re() || m()) return () => {};
 	let r = 0, i, a, o = () => i = e.getBoundingClientRect(), s = (n) => {
 		a = n, r ||= requestAnimationFrame(() => {
 			r = 0, t(a, i ??= e.getBoundingClientRect());
@@ -656,37 +657,37 @@ function z(e, t, n) {
 		c(), e.removeEventListener("pointerenter", o), e.removeEventListener("pointermove", s), e.removeEventListener("pointerleave", c);
 	};
 }
-function B(e) {
+function R(e) {
 	let t = getComputedStyle(e).transform;
 	e.style.transform = "", t && t !== "none" && g(e, { transform: [t, "none"] }, { spring: "settle" });
 }
-function V(e, t = .22) {
-	return z(e, (n, r) => {
+function ie(e, t = .22) {
+	return L(e, (n, r) => {
 		e.style.transform = `translate(${(n.clientX - r.left - r.width / 2) * t}px, ${(n.clientY - r.top - r.height / 2) * t}px)`;
-	}, () => B(e));
+	}, () => R(e));
 }
-function H(e, t = 6) {
-	return z(e, (n, r) => {
+function z(e, t = 6) {
+	return L(e, (n, r) => {
 		let i = (n.clientX - r.left) / r.width, a = (n.clientY - r.top) / r.height;
 		e.style.transform = `perspective(800px) rotateX(${(.5 - a) * t * 2}deg) rotateY(${(i - .5) * t * 2}deg)`, e.style.setProperty("--mw-x", `${i * 100}%`), e.style.setProperty("--mw-y", `${a * 100}%`);
-	}, () => B(e));
+	}, () => R(e));
 }
-function ne(e) {
-	return z(e, (t, n) => {
+function ae(e) {
+	return L(e, (t, n) => {
 		e.style.setProperty("--mw-x", `${t.clientX - n.left}px`), e.style.setProperty("--mw-y", `${t.clientY - n.top}px`);
 	}, () => {});
 }
-function re(e, t = {}) {
+function oe(e, t = {}) {
 	let { grow: n = .45, reach: r = 72 } = t, i = () => [...e.children];
-	return z(e, (t) => {
+	return L(e, (t) => {
 		for (let a of i()) {
 			let i = a.offsetLeft + a.offsetWidth / 2 + e.getBoundingClientRect().left - e.scrollLeft, o = Math.exp(-(((t.clientX - i) / r) ** 2) * 2);
 			a.style.transform = `translateY(${-o * 8}px) scale(${1 + o * n})`;
 		}
-	}, () => i().forEach(B));
+	}, () => i().forEach(R));
 }
 // src/components/aapm/motion/words/glyphs.ts
-var U = {
+var se = {
 	play: "M8 5.5V18.5L18.5 12Z",
 	pause: "M8.5 5.5V18.5M15.5 5.5V18.5",
 	stop: "M6.5 6.5H17.5V17.5H6.5Z",
@@ -702,7 +703,7 @@ var U = {
 	download: "M12 4V15M7 10.5L12 15.5L17 10.5M5 20H19",
 	sun: "M12 8A4 4 0 1 1 12 16A4 4 0 1 1 12 8ZM12 2.5V4.5M12 19.5V21.5M2.5 12H4.5M19.5 12H21.5",
 	moon: "M20 14.5A8.5 8.5 0 1 1 9.5 4A6.8 6.8 0 0 0 20 14.5Z"
-}, ie = {
+}, ce = {
 	egg: "M12 2.5C8 2.5 4.8 8.6 4.8 13.6A7.2 7.2 0 0 0 19.2 13.6C19.2 8.6 16 2.5 12 2.5Z",
 	drop: "M12 2.5C12 2.5 5.2 10 5.2 14.6A6.8 6.8 0 0 0 18.8 14.6C18.8 10 12 2.5 12 2.5Z",
 	leaf: "M20.5 3.5C9 3.5 4 8.5 4 14.5A6 6 0 0 0 10 20.5C16.5 20.5 20.5 14.5 20.5 3.5Z",
@@ -711,18 +712,18 @@ var U = {
 	sun: "M12 4.5A7.5 7.5 0 1 1 12 19.5A7.5 7.5 0 1 1 12 4.5Z"
 };
 // src/components/aapm/motion/words/aria.ts
-function W(e = "", t = !1) {
+function B(e = "", t = !1) {
 	let n = document.createElement("span");
 	return n.style.cssText = "position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap", t && n.setAttribute("role", "status"), n.textContent = e, n;
 }
 // src/components/aapm/motion/words/hold.ts
-var ae = 0;
-function oe(e, t, n = {}) {
+var le = 0;
+function ue(e, t, n = {}) {
 	let { ms: r = 900, hint: i = "Tahan untuk melanjutkan, atau aktifkan dua kali.", again: a = "Aktifkan sekali lagi untuk melanjutkan." } = n, o = document.createElement("span");
 	o.className = "mw-hold-fill", o.setAttribute("aria-hidden", "true");
-	let s = W(i);
-	s.id = `mw-hold-${++ae}`;
-	let c = W("", !0), l = e.getAttribute("aria-describedby");
+	let s = B(i);
+	s.id = `mw-hold-${++le}`;
+	let c = B("", !0), l = e.getAttribute("aria-describedby");
 	e.classList.add("mw-hold"), e.setAttribute("aria-describedby", [l, s.id].filter(Boolean).join(" ")), e.append(o, s, c);
 	let u, f, p, m = !1, h = !1, v = () => e.matches(":disabled, [aria-disabled=\"true\"]"), y = () => {
 		clearTimeout(f), f = void 0, delete e.dataset.mwArmed, c.textContent = "";
@@ -779,7 +780,7 @@ function oe(e, t, n = {}) {
 		clearTimeout(u), y(), p?.cancel(), o.remove(), s.remove(), c.remove(), e.classList.remove("mw-hold"), delete e.dataset.mwHolding, l ? e.setAttribute("aria-describedby", l) : e.removeAttribute("aria-describedby");
 	};
 }
-function se(e, t, n = {}) {
+function de(e, t, n = {}) {
 	let { threshold: r = 64, label: i = "Memuat ulang" } = n, a = e === document.documentElement || e === document.body, o = a ? document.body : e, s = a ? document.documentElement : e, c = !n.mark, l = n.mark ?? document.createElement("div");
 	c && (l.className = "mw-pull", l.innerHTML = "<svg data-mw-pull-arrow viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5V18M6.5 12.5L12 18L17.5 12.5\"/></svg><span data-mw-pull-busy class=\"aapm-web-ring\" aria-hidden=\"true\"></span>", o.append(l)), l.setAttribute("role", "status"), a && (l.style.position = "fixed");
 	let u = !a && !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position);
@@ -803,17 +804,17 @@ function se(e, t, n = {}) {
 			if (t < 8) return;
 			m = !0;
 		}
-		e.cancelable && e.preventDefault(), y(F(Math.max(0, t - 8), r * 4, .8));
+		e.cancelable && e.preventDefault(), y(P(Math.max(0, t - 8), r * 4, .8));
 	};
 	async function S() {
 		if (p = !1, m) {
-			if (m = !1, g < r) _ = I(g, 0, 0, y, "snap").stop;
+			if (m = !1, g < r) _ = F(g, 0, 0, y, "snap").stop;
 			else {
-				h = !0, y(g), l.setAttribute("aria-label", i), _ = I(g, r * .8, 0, y, "sheet").stop;
+				h = !0, y(g), l.setAttribute("aria-label", i), _ = F(g, r * .8, 0, y, "sheet").stop;
 				try {
 					await t();
 				} finally {
-					h = !1, l.removeAttribute("aria-label"), _(), _ = I(g, 0, 0, y, "snap").stop;
+					h = !1, l.removeAttribute("aria-label"), _(), _ = F(g, 0, 0, y, "snap").stop;
 				}
 			}
 		}
@@ -830,12 +831,12 @@ function se(e, t, n = {}) {
 	};
 }
 // src/components/aapm/motion/words/live.ts
-function ce(e) {
+function fe(e) {
 	let t = e.cloneNode(!0);
 	for (let e of [t, ...t.querySelectorAll("[id], [data-aapm-word]")]) e.removeAttribute("id"), e.removeAttribute("data-aapm-word");
 	return t.setAttribute("aria-hidden", "true"), t.inert = !0, t;
 }
-function le(e, { limit: t = 60 } = {}) {
+function pe(e, { limit: t = 60 } = {}) {
 	let n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Set(), a = !1, o = () => [...e.children].filter((e) => !i.has(e)), s = (t) => {
 		let n = t.getBoundingClientRect(), r = e.getBoundingClientRect();
 		return {
@@ -854,7 +855,7 @@ function le(e, { limit: t = 60 } = {}) {
 	function f(t, n, r) {
 		if (/^(?:TABLE|THEAD|TBODY|TFOOT|TR)$/.test(e.tagName)) return;
 		!a && !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position) && (e.style.position = "relative", a = !0);
-		let o = ce(t);
+		let o = fe(t);
 		o.style.cssText += `;position:absolute;left:${n.x - e.clientLeft}px;top:${n.y - e.clientTop}px;width:${n.w}px;height:${n.h}px;margin:0;box-sizing:border-box;pointer-events:none`, i.add(o), e.insertBefore(o, r?.parentNode === e ? r : null), g(o, {
 			opacity: [1, 0],
 			transform: ["none", "scale(0.96)"]
@@ -898,7 +899,7 @@ function le(e, { limit: t = 60 } = {}) {
 		p.disconnect(), l?.disconnect(), r.forEach((e) => e.cancel()), i.forEach((e) => e.remove()), a && (e.style.position = "");
 	};
 }
-function ue(e, t = "--primary") {
+function me(e, t = "--primary") {
 	if (typeof e.animate != "function") return {
 		finished: Promise.resolve(),
 		cancel() {},
@@ -921,13 +922,13 @@ function ue(e, t = "--primary") {
 		finished: i.finished.catch(() => {})
 	};
 }
-async function de(e, t) {
+async function he(e, t) {
 	let n = e.getBoundingClientRect(), r = t.getBoundingClientRect();
 	if (m() || !n.width || !r.width || typeof e.animate != "function") {
 		await g(t, {}, { calm: "in" }).finished;
 		return;
 	}
-	let i = ce(e);
+	let i = fe(e);
 	i.style.cssText += `;position:fixed;left:${n.left}px;top:${n.top}px;width:${n.width}px;height:${n.height}px;margin:0;pointer-events:none;z-index:60`, document.body.append(i);
 	let a = r.left + r.width / 2 - (n.left + n.width / 2), o = r.top + r.height / 2 - (n.top + n.height / 2), s = Math.hypot(a, o), c = Math.max(.15, Math.min(1, Math.max(r.width / n.width, r.height / n.height))), l = Math.min(96, s * .3);
 	await g(i, Array.from({ length: 9 }, (e, t) => {
@@ -940,12 +941,12 @@ async function de(e, t) {
 		duration: Math.min(520, 300 + s * .25),
 		ease: "through",
 		fill: "forwards"
-	}).finished, i.remove(), await et(t).finished;
+	}).finished, i.remove(), await ge(t).finished;
 }
-function et(e) {
+function ge(e) {
 	return g(e, { transform: ["scale(1.28)", "none"] }, { spring: "pop" });
 }
-function tt(e) {
+function _e(e) {
 	return g(e, [
 		0,
 		15,
@@ -961,16 +962,16 @@ function tt(e) {
 		ease: "through"
 	});
 }
-var G = /* @__PURE__ */ new WeakMap();
-function nt(e, t, n = 1800) {
-	clearTimeout(G.get(e));
+var et = /* @__PURE__ */ new WeakMap();
+function tt(e, t, n = 1800) {
+	clearTimeout(et.get(e));
 	let r = () => {
-		clearTimeout(G.get(e)), G.delete(e), delete e.dataset.mwDelta;
+		clearTimeout(et.get(e)), et.delete(e), delete e.dataset.mwDelta;
 	};
-	return t ? (e.dataset.mwDelta = t > 0 ? "up" : "down", g(e, { transform: [`translateY(${t > 0 ? 5 : -5}px)`, "none"] }, { spring: "snap" }), G.set(e, setTimeout(r, n))) : r(), r;
+	return t ? (e.dataset.mwDelta = t > 0 ? "up" : "down", g(e, { transform: [`translateY(${t > 0 ? 5 : -5}px)`, "none"] }, { spring: "snap" }), et.set(e, setTimeout(r, n))) : r(), r;
 }
 // src/components/aapm/motion/words/shape.ts
-var rt = /([a-z])|([-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?)/gi, it = {
+var nt = /([a-z])|([-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?)/gi, rt = {
 	m: 2,
 	l: 2,
 	h: 1,
@@ -982,15 +983,15 @@ var rt = /([a-z])|([-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?)/gi, it = {
 	a: 7,
 	z: 0
 };
-function at(e) {
+function it(e) {
 	let t = [], n = "", r = [], i = e.replace(/a[^a-df-z]+/gi, (e) => e.replace(/([-+.\d]+(?:e[-+]?\d+)?)[\s,]+([-+.\d]+(?:e[-+]?\d+)?)[\s,]+([-+.\d]+(?:e[-+]?\d+)?)[\s,]*([01])[\s,]*([01])/gi, "$1 $2 $3 $4 $5 ")), a = () => {
-		let e = it[n.toLowerCase()];
+		let e = rt[n.toLowerCase()];
 		e && r.length === e && (t.push([n, ...r]), r = [], n === "m" ? n = "l" : n === "M" && (n = "L"));
 	};
-	for (let e of i.matchAll(rt)) e[1] ? (n = e[1], r = [], n.toLowerCase() === "z" && t.push([n])) : (r.push(Number(e[2])), a());
+	for (let e of i.matchAll(nt)) e[1] ? (n = e[1], r = [], n.toLowerCase() === "z" && t.push([n])) : (r.push(Number(e[2])), a());
 	return t;
 }
-function ot(e, [t, n, r, i, a, o, s], c) {
+function at(e, [t, n, r, i, a, o, s], c) {
 	let l = Math.abs(t), u = Math.abs(n);
 	if (!l || !u || e.x === o && e.y === s) return [{
 		x: o,
@@ -1007,7 +1008,7 @@ function ot(e, [t, n, r, i, a, o, s], c) {
 		};
 	});
 }
-var K = 24;
+var ot = 24;
 function st(e) {
 	let t = [], n = {
 		x: 0,
@@ -1019,7 +1020,7 @@ function st(e) {
 			closed: !1
 		}), e.points;
 	};
-	for (let [s, ...c] of at(e)) {
+	for (let [s, ...c] of it(e)) {
 		let e = s.toUpperCase(), l = s === e ? {
 			x: 0,
 			y: 0
@@ -1031,7 +1032,7 @@ function st(e) {
 			y: 2 * n.y - i.y
 		} : n, f = (e, t) => {
 			let r = o();
-			for (let e = 1; e <= K; e++) r.push(t(e / K, 1 - e / K));
+			for (let e = 1; e <= ot; e++) r.push(t(e / ot, 1 - e / ot));
 			n = e;
 		}, p = (e, t, r) => {
 			let a = n;
@@ -1082,11 +1083,11 @@ function st(e) {
 				break;
 			case "A": {
 				let e = u(5);
-				o().push(...ot(n, [
+				o().push(...at(n, [
 					...c.slice(0, 5),
 					e.x,
 					e.y
-				], K)), n = e;
+				], ot)), n = e;
 				break;
 			}
 			case "Z": {
@@ -1098,7 +1099,7 @@ function st(e) {
 	}
 	return t.filter((e) => e.points.length > 1);
 }
-function q(e, t, n) {
+function ct(e, t, n) {
 	let r = [0];
 	for (let t = 1; t < e.length; t++) r.push(r[t - 1] + Math.hypot(e[t].x - e[t - 1].x, e[t].y - e[t - 1].y));
 	let i = r.at(-1), a = 1;
@@ -1112,11 +1113,11 @@ function q(e, t, n) {
 		};
 	});
 }
-var J = (e) => ({
+var lt = (e) => ({
 	x: e.reduce((e, t) => e + t.x, 0) / e.length,
 	y: e.reduce((e, t) => e + t.y, 0) / e.length
-}), Y = (e) => e < .001 ? 1 : e, X = (e, t) => Math.sqrt(e.reduce((e, n) => e + (n.x - t.x) ** 2 + (n.y - t.y) ** 2, 0) / e.length);
-function ct({ from: e, to: t, start: n, end: r, startSize: i, endSize: a, angle: o }, s) {
+}), ut = (e) => e < .001 ? 1 : e, dt = (e, t) => Math.sqrt(e.reduce((e, n) => e + (n.x - t.x) ** 2 + (n.y - t.y) ** 2, 0) / e.length);
+function ft({ from: e, to: t, start: n, end: r, startSize: i, endSize: a, angle: o }, s) {
 	let c = o * s, l = i + (a - i) * s, u = {
 		x: n.x + (r.x - n.x) * s,
 		y: n.y + (r.y - n.y) * s
@@ -1129,15 +1130,15 @@ function ct({ from: e, to: t, start: n, end: r, startSize: i, endSize: a, angle:
 		};
 	});
 }
-var lt = (e, t) => `M${e.map((e) => `${+e.x.toFixed(3)} ${+e.y.toFixed(3)}`).join("L")}${t ? "Z" : ""}`;
-function ut(e, t, n = 96) {
+var pt = (e, t) => `M${e.map((e) => `${+e.x.toFixed(3)} ${+e.y.toFixed(3)}`).join("L")}${t ? "Z" : ""}`;
+function mt(e, t, n = 96) {
 	let r = st(e), i = st(t);
 	if (!r.length || !i.length) return {
 		from: e,
 		to: t,
 		tracks: []
 	};
-	let a = (e) => J(q(e.points, 24, e.closed)), o = [], [s, c, l] = r.length <= i.length ? [
+	let a = (e) => lt(ct(e.points, 24, e.closed)), o = [], [s, c, l] = r.length <= i.length ? [
 		r,
 		i,
 		!1
@@ -1157,7 +1158,7 @@ function ut(e, t, n = 96) {
 		u.delete(n), d(e, n);
 	}
 	for (let e of u) {
-		let t = a(e), n = s.flatMap((e) => q(e.points, 24, e.closed)).sort((e, n) => Math.hypot(e.x - t.x, e.y - t.y) - Math.hypot(n.x - t.x, n.y - t.y))[0];
+		let t = a(e), n = s.flatMap((e) => ct(e.points, 24, e.closed)).sort((e, n) => Math.hypot(e.x - t.x, e.y - t.y) - Math.hypot(n.x - t.x, n.y - t.y))[0];
 		d({
 			points: [n, { ...n }],
 			closed: e.closed
@@ -1167,15 +1168,15 @@ function ut(e, t, n = 96) {
 		from: e,
 		to: t,
 		tracks: o.map(({ a: e, b: t }) => {
-			let r = e.closed && t.closed, i = q(e.points, n, r);
+			let r = e.closed && t.closed, i = ct(e.points, n, r);
 			return function(e, t, n) {
-				let r = J(e), i = J(t), a = X(e, r), o = X(t, i), s = 0, c = 0;
+				let r = lt(e), i = lt(t), a = dt(e, r), o = dt(t, i), s = 0, c = 0;
 				e.forEach((e, n) => {
 					let a = t[n];
 					s += (e.x - r.x) * (a.x - i.x) + (e.y - r.y) * (a.y - i.y), c += (e.x - r.x) * (a.y - i.y) - (e.y - r.y) * (a.x - i.x);
 				});
 				let l = a < .001 || o < .001 ? 0 : Math.atan2(c, s), u = (e, t, n, r) => {
-					let i = (e.x - t.x) / Y(n), a = (e.y - t.y) / Y(n);
+					let i = (e.x - t.x) / ut(n), a = (e.y - t.y) / ut(n);
 					return {
 						x: i * Math.cos(r) - a * Math.sin(r),
 						y: i * Math.sin(r) + a * Math.cos(r)
@@ -1192,7 +1193,7 @@ function ut(e, t, n = 96) {
 					angle: l
 				};
 			}(i, function(e, t, n) {
-				let r = J(e), i = J(t), a = Y(X(e, r)) * Y(X(t, i)) * e.length, o = (t, n) => {
+				let r = lt(e), i = lt(t), a = ut(dt(e, r)) * ut(dt(t, i)) * e.length, o = (t, n) => {
 					let o = 0, s = 0;
 					for (let a = 0; a < e.length; a++) {
 						let c = t[(a + n) % t.length], [l, u, d, f] = [
@@ -1218,61 +1219,61 @@ function ut(e, t, n = 96) {
 					});
 				}
 				return e.map((e, n) => s.list[(n + s.shift) % t.length]);
-			}(i, q(t.points, n, r), r), r);
+			}(i, ct(t.points, n, r), r), r);
 		})
 	};
 }
-function dt({ from: e, to: t, tracks: n }, r) {
-	return r === 0 || r === 1 || !n.length ? r < .5 ? e : t : n.map((e) => lt(ct(e, r), e.closed)).join("");
+function ht({ from: e, to: t, tracks: n }, r) {
+	return r === 0 || r === 1 || !n.length ? r < .5 ? e : t : n.map((e) => pt(ft(e, r), e.closed)).join("");
 }
-function en(e, t, n) {
-	let r = ut(e, t, n);
-	return (e) => dt(r, e);
+function gt(e, t, n) {
+	let r = mt(e, t, n);
+	return (e) => ht(r, e);
 }
 // src/components/aapm/motion/words/morph-path.ts
-var tn = /* @__PURE__ */ new WeakMap();
-function nn(e, t, n = {}) {
-	tn.get(e)?.();
+var _t = /* @__PURE__ */ new WeakMap();
+function en(e, t, n = {}) {
+	_t.get(e)?.();
 	let r = e.getAttribute("d") ?? "";
 	if (r === t || !r || m() || typeof requestAnimationFrame > "u") return e.setAttribute("d", t), Promise.resolve();
-	let o = en(r, t, n.points), s = S[n.spring ?? "settle"], c = a(s);
+	let o = gt(r, t, n.points), s = S[n.spring ?? "settle"], c = a(s);
 	return new Promise((n) => {
 		let r = 0, a = 0, l = () => {
-			cancelAnimationFrame(a), tn.delete(e), n();
+			cancelAnimationFrame(a), _t.delete(e), n();
 		}, u = (n) => {
 			r ||= n;
 			let d = n - r;
 			d >= c ? (e.setAttribute("d", t), l()) : (e.setAttribute("d", o(i(s, d / 1e3))), a = requestAnimationFrame(u));
 		};
-		tn.set(e, l), a = requestAnimationFrame(u);
+		_t.set(e, l), a = requestAnimationFrame(u);
 	});
 }
 // src/components/aapm/motion/words/reorder.ts
-var rn = {
+var tn = {
 	lifted: (e, t) => `Diangkat, posisi ${e} dari ${t}. Panah atas atau bawah memindahkan, Spasi meletakkan, Escape membatalkan.`,
 	moved: (e, t) => `Posisi ${e} dari ${t}.`,
 	dropped: (e, t) => `Diletakkan di posisi ${e} dari ${t}.`,
 	cancelled: (e, t) => `Dibatalkan, kembali ke posisi ${e} dari ${t}.`
 };
-function an(e, t, n) {
+function nn(e, t, n) {
 	let r = e.children[t];
 	r && t !== n && e.insertBefore(r, e.children[n > t ? n + 1 : n] ?? null);
 }
-var on = () => new Promise((e) => requestAnimationFrame(e));
-function sn(e, t = {}) {
-	let n = t.handle ?? "[data-mw-handle]", r = W("", !0);
+var rn = () => new Promise((e) => requestAnimationFrame(e));
+function an(e, t = {}) {
+	let n = t.handle ?? "[data-mw-handle]", r = B("", !0);
 	e.after(r);
-	let i = () => [...e.children], a = (e, n) => r.textContent = (t.say ?? ((e, t, n) => rn[e](t, n)))(e, n + 1, i().length), o = (e) => e.querySelector(n) ?? e, s;
+	let i = () => [...e.children], a = (e, n) => r.textContent = (t.say ?? ((e, t, n) => tn[e](t, n)))(e, n + 1, i().length), o = (e) => e.querySelector(n) ?? e, s;
 	async function c(n, r) {
 		let a = i(), o = new Map(a.map((e) => [e, e.getBoundingClientRect()]));
 		if (n !== r) {
-			let o = (t.onMove ?? ((t, n) => an(e, t, n)))(n, r);
+			let o = (t.onMove ?? ((t, n) => nn(e, t, n)))(n, r);
 			i().some((e, t) => e !== a[t]) || await new Promise((t) => {
 				let n = new MutationObserver(r);
 				function r() {
 					n.disconnect(), t();
 				}
-				n.observe(e, { childList: !0 }), Promise.resolve(o).then(on, on).then(on).then(r);
+				n.observe(e, { childList: !0 }), Promise.resolve(o).then(rn, rn).then(rn).then(r);
 			});
 		}
 		delete e.dataset.mwSorting;
@@ -1308,7 +1309,7 @@ function sn(e, t = {}) {
 			let [t, i] = l.boxes;
 			l.step = l.boxes[l.from].height + (i ? Math.max(0, i.top - t.bottom) : 0), l.item.dataset.mwDragging = "", e.dataset.mwSorting = "", e.setPointerCapture?.(l.id);
 		}
-		let { boxes: a, from: o, item: s, step: c } = l, u = a[o], d = a[0].top - u.top, f = a.at(-1).bottom - u.bottom, p = n < d ? d + F(n - d, 96) : n > f ? f + F(n - f, 96) : n, m = u.top + u.height / 2 + p, h = o;
+		let { boxes: a, from: o, item: s, step: c } = l, u = a[o], d = a[0].top - u.top, f = a.at(-1).bottom - u.bottom, p = n < d ? d + P(n - d, 96) : n > f ? f + P(n - f, 96) : n, m = u.top + u.height / 2 + p, h = o;
 		a.forEach((e, t) => {
 			let n = e.top + e.height / 2;
 			t < o && m < n ? h = Math.min(h, t) : t > o && m > n && (h = Math.max(h, t));
@@ -1375,12 +1376,12 @@ function sn(e, t = {}) {
 	};
 }
 // src/components/aapm/motion/words/scroll.ts
-var cn = () => typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("animation-timeline: scroll()");
-function Z(e) {
+var on = () => typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("animation-timeline: scroll()");
+function sn(e) {
 	for (let t = e.parentElement; t && t !== document.body; t = t.parentElement) if (/auto|scroll/.test(getComputedStyle(t).overflowY)) return t;
 	return document.scrollingElement ?? document.documentElement;
 }
-function Q(e, t) {
+function cn(e, t) {
 	let n = e === document.scrollingElement || e === document.documentElement ? window : e, r = 0, i = () => {
 		r ||= requestAnimationFrame(() => {
 			r = 0, t();
@@ -1390,27 +1391,27 @@ function Q(e, t) {
 		cancelAnimationFrame(r), n.removeEventListener("scroll", i), removeEventListener("resize", i);
 	};
 }
-function ln(e, t = Z(e)) {
-	return e.style.transformOrigin = "0 50%", Q(t, () => {
+function ln(e, t = sn(e)) {
+	return e.style.transformOrigin = "0 50%", cn(t, () => {
 		let n = t.scrollHeight - t.clientHeight;
 		e.style.transform = `scaleX(${n > 0 ? Math.min(1, t.scrollTop / n) : 0})`;
 	});
 }
-function un(e, t = Z(e)) {
+function un(e, t = sn(e)) {
 	if (m()) return () => {};
 	let n = [...e.querySelectorAll("[data-depth]")];
-	if (cn()) {
+	if (on()) {
 		e.dataset.mwParallax = "";
 		for (let e of n) e.style.setProperty("--mw-depth", e.dataset.depth);
 		return () => delete e.dataset.mwParallax;
 	}
-	return Q(t, () => {
+	return cn(t, () => {
 		let r = t.getBoundingClientRect(), i = e.getBoundingClientRect(), a = (i.top + i.height / 2 - (t === document.documentElement ? innerHeight / 2 : r.top + r.height / 2)) / i.height;
 		for (let e of n) e.style.transform = `translateY(${-a * Number(e.dataset.depth) * 60}px)`;
 	});
 }
-function dn(e, t = Z(e)) {
-	let n = t.scrollTop, r = Q(t, () => {
+function dn(e, t = sn(e)) {
+	let n = t.scrollTop, r = cn(t, () => {
 		let r = Math.max(0, t.scrollTop);
 		Math.abs(r - n) < 6 || (e.toggleAttribute("data-mw-away", r > n && r > 48 && !e.contains(document.activeElement)), n = r);
 	});
@@ -1418,8 +1419,8 @@ function dn(e, t = Z(e)) {
 		r(), e.removeAttribute("data-mw-away");
 	};
 }
-function er(e, t) {
-	let n = () => [...e.querySelectorAll("a[href*=\"#\"]")].filter((e) => e.hash.length > 1 && document.getElementById(decodeURIComponent(e.hash.slice(1)))), r = (e) => document.getElementById(decodeURIComponent(e.hash.slice(1))), i = n()[0], a = t ?? (i ? Z(r(i)) : document.documentElement), o = a === document.documentElement || a === document.scrollingElement, s, c = Q(a, () => {
+function fn(e, t) {
+	let n = () => [...e.querySelectorAll("a[href*=\"#\"]")].filter((e) => e.hash.length > 1 && document.getElementById(decodeURIComponent(e.hash.slice(1)))), r = (e) => document.getElementById(decodeURIComponent(e.hash.slice(1))), i = n()[0], a = t ?? (i ? sn(r(i)) : document.documentElement), o = a === document.documentElement || a === document.scrollingElement, s, c = cn(a, () => {
 		let t = o ? {
 			top: 0,
 			height: innerHeight
@@ -1434,7 +1435,7 @@ function er(e, t) {
 		c(), s?.removeAttribute("aria-current"), e.style.removeProperty("--mw-spy-y"), e.style.removeProperty("--mw-spy-h");
 	};
 }
-function tr(e) {
+function pn(e) {
 	let t = 0, n = () => {
 		t = 0;
 		let n = e.dataset.axis === "y", r = n ? e.scrollTop : Math.abs(e.scrollLeft), i = n ? e.scrollHeight - e.clientHeight : e.scrollWidth - e.clientWidth;
@@ -1448,14 +1449,14 @@ function tr(e) {
 		cancelAnimationFrame(t), e.removeEventListener("scroll", r), i?.disconnect(), e.removeAttribute("data-mw-start"), e.removeAttribute("data-mw-end");
 	};
 }
-function nr(e, t = Z(e)) {
-	let n = Q(t, () => e.toggleAttribute("data-mw-raised", t.scrollTop > 4));
+function mn(e, t = sn(e)) {
+	let n = cn(t, () => e.toggleAttribute("data-mw-raised", t.scrollTop > 4));
 	return () => {
 		n(), e.removeAttribute("data-mw-raised");
 	};
 }
 // src/components/aapm/motion/words/spark.ts
-function rr(e, t = 100, n = 32, r = 3) {
+function hn(e, t = 100, n = 32, r = 3) {
 	if (!e.length) return {
 		d: "",
 		end: [0, 0]
@@ -1467,7 +1468,7 @@ function rr(e, t = 100, n = 32, r = 3) {
 	};
 }
 // src/components/aapm/motion/words/text.ts
-async function ir(e, { by: t = "lines", delay: n = 0 } = {}) {
+async function gn(e, { by: t = "lines", delay: n = 0 } = {}) {
 	if (m()) return g(e, {}, { calm: "in" }), () => {};
 	e.style.visibility = "hidden";
 	let { splitText: r } = await y().catch((t) => {
@@ -1490,29 +1491,29 @@ async function ir(e, { by: t = "lines", delay: n = 0 } = {}) {
 	};
 	return Promise.all(o.map((e) => e.finished)).then(c), c;
 }
-async function ar(e, t) {
+async function _n(e, t) {
 	if (m()) {
 		e.textContent = t;
 		return;
 	}
 	let { animate: n, scrambleText: r } = await y(), i = document.createElement("span");
-	i.setAttribute("aria-hidden", "true"), i.textContent = e.textContent, e.replaceChildren(i, W(t)), await n(i, { innerHTML: r({
+	i.setAttribute("aria-hidden", "true"), i.textContent = e.textContent, e.replaceChildren(i, B(t)), await n(i, { innerHTML: r({
 		text: t,
 		chars: "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ",
 		duration: 640
 	}) }), e.contains(i) && (e.textContent = t);
 }
-function or(e) {
+function er(e) {
 	return typeof Intl < "u" && "Segmenter" in Intl ? Array.from(new Intl.Segmenter("id", { granularity: "grapheme" }).segment(e), (e) => e.segment) : Array.from(e);
 }
-async function sr(e, t) {
+async function tr(e, t) {
 	let n = e.dataset.aapmText ?? e.textContent ?? "";
 	if (n === t) return;
 	if (e.dataset.aapmText = t, m() || !e.isConnected) {
 		e.textContent = t, g(e, {}, { calm: "in" });
 		return;
 	}
-	let r = (e) => or(e).map((e) => {
+	let r = (e) => er(e).map((e) => {
 		let t = document.createElement("span");
 		return t.textContent = e, t.style.cssText = "display:inline-block;white-space:pre", t;
 	}), i = r(n);
@@ -1553,7 +1554,7 @@ async function sr(e, t) {
 	];
 	await Promise.all(y.map((e) => e.finished)), e.dataset.aapmText === t && (e.textContent = t, v === "static" && (e.style.position = ""), delete e.dataset.aapmText);
 }
-function cr(e, { perSecond: t = 90 } = {}) {
+function nr(e, { perSecond: t = 90 } = {}) {
 	let n = [], r = 0, i = 0, a = 0, o;
 	e.dataset.aapmStreaming = "";
 	let s = () => {
@@ -1565,7 +1566,7 @@ function cr(e, { perSecond: t = 90 } = {}) {
 	};
 	return {
 		push(t) {
-			m() ? e.append(t) : (n.push(...or(t)), r ||= (i = 0, requestAnimationFrame(c)));
+			m() ? e.append(t) : (n.push(...er(t)), r ||= (i = 0, requestAnimationFrame(c)));
 		},
 		end: () => new Promise((e) => {
 			o = e, r || s();
@@ -1576,7 +1577,7 @@ function cr(e, { perSecond: t = 90 } = {}) {
 	};
 }
 // src/components/aapm/motion/words/time.ts
-function lr(e, t, n) {
+function rr(e, t, n) {
 	let r = e.querySelector("[data-mw-ring]"), i = e.querySelector("[data-mw-seconds]") ?? (r ? null : e), a = t, o = 0, s, c;
 	e.hasAttribute("role") || e.setAttribute("role", "timer");
 	function l() {
@@ -1599,7 +1600,7 @@ function lr(e, t, n) {
 		}
 	};
 }
-function ur(e, t) {
+function ir(e, t) {
 	let n = e.matches(".mw-timer") ? e : e.querySelector(".mw-timer"), r = n && getComputedStyle(n), i, a = (e) => e.target === n && e.animationName.startsWith("mw-timer") && t(), o = r ? Number.parseFloat(r.animationDuration) * (r.animationDuration.endsWith("ms") ? 1 : 1e3) : 0;
 	if (n && r?.animationName && r.animationName !== "none" && o >= 100) n.addEventListener("animationend", a);
 	else {
@@ -1610,12 +1611,12 @@ function ur(e, t) {
 		clearTimeout(i), n?.removeEventListener("animationend", a);
 	};
 }
-function dr(e, t, { every: n = 2600, rounds: r = 2 } = {}) {
+function ar(e, t, { every: n = 2600, rounds: r = 2 } = {}) {
 	if (t.length < 2) return () => {};
 	let i = [...e.childNodes], a = document.createElement("span");
 	a.setAttribute("aria-hidden", "true"), a.style.cssText = "position:relative;display:inline-block;white-space:nowrap;vertical-align:bottom";
 	let o = document.createElement("span");
-	o.style.display = "inline-block", o.textContent = t[0], a.append(o), e.replaceChildren(a, W(t.join(", ")));
+	o.style.display = "inline-block", o.textContent = t[0], a.append(o), e.replaceChildren(a, B(t.join(", ")));
 	let s = 0, c = 0, l, u = !1, f = !0, h = () => u || !f || document.hidden || c >= r;
 	function _() {
 		l === void 0 && !h() && (l = setTimeout(v, n));
@@ -1666,7 +1667,7 @@ function dr(e, t, { every: n = 2600, rounds: r = 2 } = {}) {
 		document.removeEventListener("visibilitychange", _), e.replaceChildren(...i);
 	};
 }
-function ei(e, { delay: t = 150 } = {}) {
+function or(e, { delay: t = 150 } = {}) {
 	let n, r, i = !1, a = (e) => ({
 		transform: `scaleX(${e})`,
 		opacity: 1
@@ -1716,7 +1717,7 @@ function ei(e, { delay: t = 150 } = {}) {
 	};
 }
 // src/components/aapm/motion/words/zoom.ts
-function ti(e, { margin: t = 24, close: n = "Tutup" } = {}) {
+function sr(e, { margin: t = 24, close: n = "Tutup" } = {}) {
 	if (typeof HTMLDialogElement > "u" || typeof HTMLDialogElement.prototype.showModal != "function") return () => {};
 	let r = !e.closest("a, button");
 	r && (e.tabIndex = 0, e.setAttribute("role", "button"), e.setAttribute("aria-haspopup", "dialog")), e.classList.add("mw-zoomable");
@@ -1776,7 +1777,7 @@ function ti(e, { margin: t = 24, close: n = "Tutup" } = {}) {
 		let l = new Image();
 		l.src = e.currentSrc || e.src, l.alt = e.alt, l.style.cssText = `left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px`;
 		let m = document.createElement("button");
-		m.type = "button", m.className = "mw-zoom-close", m.setAttribute("aria-label", n), m.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${U.close}"/></svg>`, i.append(a, l, m), document.body.append(i), i.showModal(), u(!0), g(a, { opacity: [0, 1] }, {
+		m.type = "button", m.className = "mw-zoom-close", m.setAttribute("aria-label", n), m.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="${se.close}"/></svg>`, i.append(a, l, m), document.body.append(i), i.showModal(), u(!0), g(a, { opacity: [0, 1] }, {
 			duration: d.base,
 			calm: "in"
 		}), g(l, [s(r, f()), c], {
@@ -1803,7 +1804,7 @@ function ti(e, { margin: t = 24, close: n = "Tutup" } = {}) {
 	};
 }
 // src/components/aapm/shell/ribbon.ts
-var ni = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nuniform float t, aspect; uniform vec2 lean;\nvarying vec2 at; varying float turn;\nvec2 path(float u, float w) {\n  vec2 p0 = vec2(-1.3 * w, -.62), p1 = vec2(-.45 * w, -1.5), p2 = vec2(.2 * w, 1.35), p3 = vec2(1.35 * w, .5);\n  float k = 1. - u;\n  vec2 p = k*k*k*p0 + 3.*k*k*u*p1 + 3.*k*u*u*p2 + u*u*u*p3;\n  return p + vec2(0., .05 * sin(u * 5. + t * .32)) + lean * (.35 + .65 * sin(u * 3.1416)) * .07;\n}\nvoid main() {\n  float u = a.x, v = a.y;\n  // Both cut ends stay outside the frame. A narrow screen fits the whole curve instead of bending it tighter.\n  float w = max(aspect, 1.5);\n  vec2 p = path(u, w), d = normalize(path(u + .004, w) - path(u - .004, w)), n = vec2(-d.y, d.x);\n  turn = -.75 + 3.5 * u + .34 * sin(u * 4.2 - t * .26) + .3 * v * sin(u * 3.4 + t * .19);\n  float width = (.50 + .16 * sin(u * 3.6 + .7 + t * .15)) * mix(.72, 1., smoothstep(.5, 1.6, aspect));\n  p += n * v * width * cos(turn);\n  p += d * v * width * .32 * sin(turn);\n  p += n * .035 * sin(v * 2.6 + u * 7. + t * .4);\n  at = vec2(u, v);\n  gl_Position = vec4(p.x / w, p.y, 0., 1.);\n}\n", ri = "\nprecision highp float;\nvarying vec2 at; varying float turn;\nuniform float t, shown, dark, own, rush, head; uniform vec3 tone;\nfloat hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\nfloat noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);\n  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }\nvec3 brand(float s) {\n  vec3 mist = vec3(.80,.94,.82), leaf = vec3(.36,.73,.42), pine = vec3(.12,.46,.22), lime = vec3(.62,.80,.36), gold = vec3(.98,.79,.36), sun = vec3(.93,.52,.27);\n  vec3 c = mix(mist, leaf, smoothstep(.02, .3, s));\n  c = mix(c, pine, smoothstep(.28, .52, s));\n  c = mix(c, lime, smoothstep(.55, .74, s));\n  c = mix(c, gold, smoothstep(.72, .87, s));\n  return mix(c, sun, smoothstep(.88, 1.02, s));\n}\n// Light to deep to light, like the brand ramp, from the colour of one app.\nvec3 single(float s) {\n  vec3 c = mix(mix(tone, vec3(1.), .72), tone, smoothstep(.02, .36, s));\n  c = mix(c, tone * .56, smoothstep(.3, .56, s));\n  c = mix(c, tone, smoothstep(.58, .78, s));\n  return mix(c, mix(tone, vec3(1.), .5), smoothstep(.8, 1.02, s));\n}\nvoid main() {\n  float u = at.x, v = at.y;\n  float s = v * .5 + .5 + .13 * sin(u * 5.2 + t * .21) - .06;\n  // Silk: fibres along the length, in two sizes.\n  float fibre = noise(vec2(v * 26. + u * 3., u * 2.2)) * .6 + noise(vec2(v * 95. + u * 6., u * 4.)) * .4;\n  float where = s + (fibre - .5) * .10;\n  vec3 c = mix(brand(where), single(where), own);\n  float light = cos(turn + v * .55);\n  c = mix(c * .80, c, smoothstep(-.35, .45, abs(light)));\n  c = mix(c, vec3(1.), pow(max(0., cos(turn - .55 + v * .8)), 18.) * .34);\n  // The wait: light with a clear front and a long tail, carried by the fibres.\n  float ahead = u - head + (fibre - .5) * .05;\n  c = mix(c, vec3(1.), exp(-ahead * ahead * (ahead > 0. ? 420. : 26.)) * rush * (.34 + .3 * fibre));\n  c += (fibre - .5) * .07;\n  c += (hash(gl_FragCoord.xy) - .5) * .035;\n  c = mix(c, c * vec3(.62,.74,.66), dark);\n  float alpha = smoothstep(-1., -.35, v) * smoothstep(1., .965, v);\n  alpha *= smoothstep(shown, shown - .22, u) * mix(.96, .82, dark);\n  gl_FragColor = vec4(clamp(c, 0., 1.) * alpha, alpha);\n}\n", ii = [
+var cr = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nuniform float t, aspect; uniform vec2 lean;\nvarying vec2 at; varying float turn;\nvec2 path(float u, float w) {\n  vec2 p0 = vec2(-1.3 * w, -.62), p1 = vec2(-.45 * w, -1.5), p2 = vec2(.2 * w, 1.35), p3 = vec2(1.35 * w, .5);\n  float k = 1. - u;\n  vec2 p = k*k*k*p0 + 3.*k*k*u*p1 + 3.*k*u*u*p2 + u*u*u*p3;\n  return p + vec2(0., .05 * sin(u * 5. + t * .32)) + lean * (.35 + .65 * sin(u * 3.1416)) * .07;\n}\nvoid main() {\n  float u = a.x, v = a.y;\n  // Both cut ends stay outside the frame. A narrow screen fits the whole curve instead of bending it tighter.\n  float w = max(aspect, 1.5);\n  vec2 p = path(u, w), d = normalize(path(u + .004, w) - path(u - .004, w)), n = vec2(-d.y, d.x);\n  turn = -.75 + 3.5 * u + .34 * sin(u * 4.2 - t * .26) + .3 * v * sin(u * 3.4 + t * .19);\n  float width = (.50 + .16 * sin(u * 3.6 + .7 + t * .15)) * mix(.72, 1., smoothstep(.5, 1.6, aspect));\n  p += n * v * width * cos(turn);\n  p += d * v * width * .32 * sin(turn);\n  p += n * .035 * sin(v * 2.6 + u * 7. + t * .4);\n  at = vec2(u, v);\n  gl_Position = vec4(p.x / w, p.y, 0., 1.);\n}\n", lr = "\nprecision highp float;\nvarying vec2 at; varying float turn;\nuniform float t, shown, dark, own, rush, head; uniform vec3 tone;\nfloat hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }\nfloat noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);\n  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }\nvec3 brand(float s) {\n  vec3 mist = vec3(.80,.94,.82), leaf = vec3(.36,.73,.42), pine = vec3(.12,.46,.22), lime = vec3(.62,.80,.36), gold = vec3(.98,.79,.36), sun = vec3(.93,.52,.27);\n  vec3 c = mix(mist, leaf, smoothstep(.02, .3, s));\n  c = mix(c, pine, smoothstep(.28, .52, s));\n  c = mix(c, lime, smoothstep(.55, .74, s));\n  c = mix(c, gold, smoothstep(.72, .87, s));\n  return mix(c, sun, smoothstep(.88, 1.02, s));\n}\n// Light to deep to light, like the brand ramp, from the colour of one app.\nvec3 single(float s) {\n  vec3 c = mix(mix(tone, vec3(1.), .72), tone, smoothstep(.02, .36, s));\n  c = mix(c, tone * .56, smoothstep(.3, .56, s));\n  c = mix(c, tone, smoothstep(.58, .78, s));\n  return mix(c, mix(tone, vec3(1.), .5), smoothstep(.8, 1.02, s));\n}\nvoid main() {\n  float u = at.x, v = at.y;\n  float s = v * .5 + .5 + .13 * sin(u * 5.2 + t * .21) - .06;\n  // Silk: fibres along the length, in two sizes.\n  float fibre = noise(vec2(v * 26. + u * 3., u * 2.2)) * .6 + noise(vec2(v * 95. + u * 6., u * 4.)) * .4;\n  float where = s + (fibre - .5) * .10;\n  vec3 c = mix(brand(where), single(where), own);\n  float light = cos(turn + v * .55);\n  c = mix(c * .80, c, smoothstep(-.35, .45, abs(light)));\n  c = mix(c, vec3(1.), pow(max(0., cos(turn - .55 + v * .8)), 18.) * .34);\n  // The wait: light with a clear front and a long tail, carried by the fibres.\n  float ahead = u - head + (fibre - .5) * .05;\n  c = mix(c, vec3(1.), exp(-ahead * ahead * (ahead > 0. ? 420. : 26.)) * rush * (.34 + .3 * fibre));\n  c += (fibre - .5) * .07;\n  c += (hash(gl_FragCoord.xy) - .5) * .035;\n  c = mix(c, c * vec3(.62,.74,.66), dark);\n  float alpha = smoothstep(-1., -.35, v) * smoothstep(1., .965, v);\n  alpha *= smoothstep(shown, shown - .22, u) * mix(.96, .82, dark);\n  gl_FragColor = vec4(clamp(c, 0., 1.) * alpha, alpha);\n}\n", ur = [
 	"t",
 	"aspect",
 	"lean",
@@ -1813,13 +1814,13 @@ var ni = "\nattribute vec2 a; // x: along the ribbon 0..1, y: across it -1..1\nu
 	"tone",
 	"rush",
 	"head"
-], ai = 1.7, oi = -.15, si = 1.65, ci = 3.4, li = {
+], dr = 1.7, fr = -.15, pr = 1.65, mr = 3.4, hr = {
 	pause() {},
 	busy() {},
 	wear() {},
 	stop() {}
 };
-function ui(e, t) {
+function gr(e, t) {
 	let n = [];
 	for (let r = 0; r < e; r++) {
 		for (let i = 0; i <= t; i++) {
@@ -1830,16 +1831,16 @@ function ui(e, t) {
 	}
 	return new Float32Array(n);
 }
-var di = "aapm-ribbon";
-function ea(e) {
+var _r = "aapm-ribbon";
+function ei(e) {
 	try {
-		sessionStorage.setItem(di, JSON.stringify({
+		sessionStorage.setItem(_r, JSON.stringify({
 			clock: e,
 			at: Date.now()
 		}));
 	} catch {}
 }
-function ta(e, t = {}) {
+function ti(e, t = {}) {
 	let n, r = (r) => {
 		r !== n && (n = e.dataset.ribbon = r, t.onState?.(r));
 	}, i = e.getContext("webgl", {
@@ -1847,87 +1848,87 @@ function ta(e, t = {}) {
 		antialias: !0,
 		premultipliedAlpha: !0,
 		powerPreference: "low-power"
-	}), a = (navigator.hardwareConcurrency || 8) <= 4, o = a ? ui(96, 16) : ui(150, 24), s = i && function(e, t) {
+	}), a = (navigator.hardwareConcurrency || 8) <= 4, o = a ? gr(96, 16) : gr(150, 24), s = i && function(e, t) {
 		let n = e.createProgram();
-		for (let [t, r] of [[e.VERTEX_SHADER, ni], [e.FRAGMENT_SHADER, ri]]) {
+		for (let [t, r] of [[e.VERTEX_SHADER, cr], [e.FRAGMENT_SHADER, lr]]) {
 			let i = e.createShader(t);
 			e.shaderSource(i, r), e.compileShader(i), e.attachShader(n, i);
 		}
 		if (e.linkProgram(n), !e.getProgramParameter(n, e.LINK_STATUS)) return null;
 		e.useProgram(n), e.bindBuffer(e.ARRAY_BUFFER, e.createBuffer()), e.bufferData(e.ARRAY_BUFFER, t, e.STATIC_DRAW);
 		let r = e.getAttribLocation(n, "a");
-		return e.enableVertexAttribArray(r), e.vertexAttribPointer(r, 2, e.FLOAT, !1, 0, 0), e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA), Object.fromEntries(ii.map((t) => [t, e.getUniformLocation(n, t)]));
+		return e.enableVertexAttribArray(r), e.vertexAttribPointer(r, 2, e.FLOAT, !1, 0, 0), e.enable(e.BLEND), e.blendFunc(e.ONE, e.ONE_MINUS_SRC_ALPHA), Object.fromEntries(ur.map((t) => [t, e.getUniformLocation(n, t)]));
 	}(i, o);
-	if (!i || !s) return r("none"), li;
+	if (!i || !s) return r("none"), hr;
 	let c = a ? 7e3 : 15e3, l = a ? 6e5 : 12e5, u = matchMedia("(prefers-reduced-motion: reduce)"), d = document.documentElement, f = function() {
 		try {
-			let e = JSON.parse(sessionStorage.getItem(di) ?? "null");
+			let e = JSON.parse(sessionStorage.getItem(_r) ?? "null");
 			return e && Date.now() - e.at < 6e4 && Number.isFinite(e.clock) ? e.clock : null;
 		} catch {
 			return null;
 		}
-	}(), p = f ?? 6, m = f === null ? 0 : 1, h = 1, g = 0, _ = oi, v = 0, y = [
+	}(), p = f ?? 6, m = f === null ? 0 : 1, h = 1, g = 0, _ = fr, v = 0, y = [
 		.36,
 		.73,
 		.42
-	], b = y, x = [0, 0], S = [0, 0], C = !1, w = !1, T = !1, E = !0, D = !1, O = 1, k = performance.now(), A = 0, j = 0, M = 0, N = 0, P = 0;
-	function F() {
+	], b = y, x = [0, 0], S = [0, 0], C = !1, w = !1, T = !1, E = !0, D = !1, O = 1, k = performance.now(), A = 0, j = 0, M = 0, N = 0, ee = 0;
+	function P() {
 		let [t, n] = [e.clientWidth, e.clientHeight], r = Math.min(1, Math.sqrt(l / Math.max(1, t * n))) * O, [a, c] = [Math.round(t * r), Math.round(n * r)];
 		a && c && ((e.width !== a || e.height !== c) && Object.assign(e, {
 			width: a,
 			height: c
 		}), i.viewport(0, 0, a, c), i.clear(i.COLOR_BUFFER_BIT), i.uniform1f(s.t, p), i.uniform1f(s.aspect, a / c), i.uniform2f(s.lean, ...x), i.uniform1f(s.shown, (1 - (1 - m) ** 3) * 1.25), i.uniform1f(s.dark, +!!getComputedStyle(e).colorScheme.includes("dark")), i.uniform1f(s.own, v), i.uniform3f(s.tone, ...y), i.uniform1f(s.rush, g), i.uniform1f(s.head, _), i.drawArrays(i.TRIANGLE_STRIP, 0, o.length / 2));
 	}
-	let I = () => A !== 0 || j !== 0, L = () => !C && !D && E && !document.hidden && !u.matches && d.dataset.aapmAnimation !== "off";
-	function ee(e) {
+	let F = () => A !== 0 || j !== 0, I = () => !C && !D && E && !document.hidden && !u.matches && d.dataset.aapmAnimation !== "off";
+	function te(e) {
 		j = 0;
 		let t = M ? e - M : 0;
 		if (M = e, !function(e) {
-			if (!e || ++N <= 10 || (e > (a ? 84 : 62) && P++, N < 40)) return !0;
-			let t = P > 10;
-			return N = 10, P = 0, t && O < 1 ? !1 : (t && (O = .55), !0);
+			if (!e || ++N <= 10 || (e > (a ? 84 : 62) && ee++, N < 40)) return !0;
+			let t = ee > 10;
+			return N = 10, ee = 0, t && O < 1 ? !1 : (t && (O = .55), !0);
 		}(t)) {
-			D = !0, z();
+			D = !0, L();
 			return;
 		}
 		let n = Math.min(t / 1e3, .1), i = (e) => Math.min(1, n * e);
 		w && (k = e);
-		let o = w ? ci : +(e - k < c);
-		h += (o - h) * i(w ? 4 : 1.5), p += n * h, m = Math.min(1, m + n / 1.8), (g += (+!!w - g) * i(5)) > .01 && (_ += n * 1.7999999999999998 / ai) > si && (_ = oi), x.forEach((e, t) => x[t] = e + (S[t] - e) * i(2.2)), v += (+!!T - v) * i(5), y = y.map((e, t) => e + (b[t] - e) * i(5)), F(), h < .01 ? r("resting") : te();
+		let o = w ? mr : +(e - k < c);
+		h += (o - h) * i(w ? 4 : 1.5), p += n * h, m = Math.min(1, m + n / 1.8), (g += (+!!w - g) * i(5)) > .01 && (_ += n * 1.7999999999999998 / dr) > pr && (_ = fr), x.forEach((e, t) => x[t] = e + (S[t] - e) * i(2.2)), v += (+!!T - v) * i(5), y = y.map((e, t) => e + (b[t] - e) * i(5)), P(), h < .01 ? r("resting") : ne();
 	}
-	function te() {
+	function ne() {
 		A = window.setTimeout(() => {
-			A = 0, j = requestAnimationFrame(ee);
+			A = 0, j = requestAnimationFrame(te);
 		}, a ? 42 : 24);
 	}
-	function R() {
+	function re() {
 		clearTimeout(A), cancelAnimationFrame(j), A = j = 0;
 	}
-	function z() {
-		L() ? (r("moving"), I() || (M = 0, te())) : (R(), m = 1, g = 0, v = +!!T, y = b, F(), r("still"));
+	function L() {
+		I() ? (r("moving"), F() || (M = 0, ne())) : (re(), m = 1, g = 0, v = +!!T, y = b, P(), r("still"));
 	}
-	function B() {
-		k = performance.now(), n === "resting" && L() && (h = Math.max(h, .02), z());
+	function R() {
+		k = performance.now(), n === "resting" && I() && (h = Math.max(h, .02), L());
 	}
-	let V = new AbortController(), H = (e, t, n) => e.addEventListener(t, n, {
+	let ie = new AbortController(), z = (e, t, n) => e.addEventListener(t, n, {
 		passive: !0,
-		signal: V.signal
+		signal: ie.signal
 	});
-	H(window, "keydown", B), H(window, "pointerdown", B), H(window, "pointermove", (e) => {
-		B(), e.pointerType === "mouse" && (S = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]);
-	}), H(window, "pagehide", () => ea(p)), H(document, "visibilitychange", z), H(u, "change", z), H(e, "webglcontextlost", () => {
-		R(), D = !0, r("none");
+	z(window, "keydown", R), z(window, "pointerdown", R), z(window, "pointermove", (e) => {
+		R(), e.pointerType === "mouse" && (S = [e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2]);
+	}), z(window, "pagehide", () => ei(p)), z(document, "visibilitychange", L), z(u, "change", L), z(e, "webglcontextlost", () => {
+		re(), D = !0, r("none");
 	});
-	let ne = new ResizeObserver(() => F());
-	ne.observe(e);
-	let re = new IntersectionObserver(([e]) => {
-		E = e.isIntersecting, z();
+	let ae = new ResizeObserver(() => P());
+	ae.observe(e);
+	let oe = new IntersectionObserver(([e]) => {
+		E = e.isIntersecting, L();
 	});
-	re.observe(e);
-	let U = new MutationObserver(() => {
-		z(), I() || F();
+	oe.observe(e);
+	let se = new MutationObserver(() => {
+		L(), F() || P();
 	});
-	function ie(t) {
+	function ce(t) {
 		let r = t ? function(e, t) {
 			let n = t.startsWith("--") ? getComputedStyle(e).getPropertyValue(t).trim() : t, r = Object.assign(document.createElement("canvas"), {
 				width: 1,
@@ -1942,9 +1943,9 @@ function ta(e, t = {}) {
 				o / 255
 			];
 		}(e, t) : null;
-		T = !!r, r && (b = r, v < .02 && (y = r)), n === "resting" ? B() : n === "still" && z();
+		T = !!r, r && (b = r, v < .02 && (y = r)), n === "resting" ? R() : n === "still" && L();
 	}
-	return U.observe(d, {
+	return se.observe(d, {
 		attributes: !0,
 		attributeFilter: [
 			"class",
@@ -1952,34 +1953,43 @@ function ta(e, t = {}) {
 			"data-bs-theme",
 			"data-aapm-animation"
 		]
-	}), t.tone && (ie(t.tone), v = +!!T), z(), {
+	}), t.tone && (ce(t.tone), v = +!!T), L(), {
 		pause(e) {
-			C = e, z();
+			C = e, L();
 		},
 		busy(e) {
-			e && !w && g < .01 && (_ = oi), w = e, e && B();
+			e && !w && g < .01 && (_ = fr), w = e, e && R();
 		},
-		wear: ie,
+		wear: ce,
 		stop() {
-			ea(p), R(), V.abort(), ne.disconnect(), re.disconnect(), U.disconnect(), setTimeout(() => e.isConnected || i.getExtension("WEBGL_lose_context")?.loseContext());
+			ei(p), re(), ie.abort(), ae.disconnect(), oe.disconnect(), se.disconnect(), setTimeout(() => e.isConnected || i.getExtension("WEBGL_lose_context")?.loseContext());
 		}
 	};
 }
 // packages/aapm-theme/src/runtime/web-messages.ts
-var na = 2e4, ra = "[data-aapm-no-wait]";
-function ia(e) {
+var ni = 2e4, ri = "[data-aapm-no-wait]";
+function ii(e) {
 	let t = e.target;
-	return !e.defaultPrevented && !t.closest(ra) && t.method !== "dialog" && (!t.target || t.target === "_self");
+	return !e.defaultPrevented && !t.closest(ri) && t.method !== "dialog" && (!t.target || t.target === "_self");
+}
+// packages/aapm-theme/src/runtime/word-event.ts
+function ai(e, t, n) {
+	return e.dispatchEvent(new CustomEvent(t, {
+		bubbles: !0,
+		cancelable: !0,
+		composed: !0,
+		detail: n
+	}));
 }
 // packages/aapm-theme/src/runtime/word-attributes.ts
-var aa = "canvas[data-aapm-ribbon]", oa = `${aa}, [data-aapm-word]`, sa = "button[data-aapm-ribbon-pause]", ca = "button[data-aapm-word~=\"morph-button\"]", la = {
+var oi = "canvas[data-aapm-ribbon]", si = `${oi}, [data-aapm-word]`, ci = "button[data-aapm-ribbon-pause]", li = "button[data-aapm-word~=\"morph-button\"]", ui = {
 	ripple: O,
-	magnetic: (e) => V(e),
-	tilt: (e) => H(e),
-	spotlight: ne,
-	dock: (e) => re(e),
-	"reveal-lines": (e) => ua(e, "lines"),
-	"reveal-words": (e) => ua(e, "words"),
+	magnetic: (e) => ie(e),
+	tilt: (e) => z(e),
+	spotlight: ae,
+	dock: (e) => oe(e),
+	"reveal-lines": (e) => di(e, "lines"),
+	"reveal-words": (e) => di(e, "words"),
 	parallax: (e) => un(e),
 	"scroll-progress": (e) => ln(e),
 	"auto-hide": (e) => dn(e),
@@ -1989,11 +1999,11 @@ var aa = "canvas[data-aapm-ribbon]", oa = `${aa}, [data-aapm-word]`, sa = "butto
 		};
 		return e.addEventListener("click", t, { capture: !0 }), () => e.removeEventListener("click", t, { capture: !0 });
 	},
-	"live-list": (e) => le(e),
-	flash: (e) => ue(e, e.dataset.tone).cancel,
+	"live-list": (e) => pe(e),
+	flash: (e) => me(e, e.dataset.tone).cancel,
 	bump: function(e) {
 		let t = e.textContent, n = new MutationObserver(() => {
-			e.textContent !== t && (t = e.textContent, t?.trim() && et(e));
+			e.textContent !== t && (t = e.textContent, t?.trim() && ge(e));
 		});
 		return n.observe(e, {
 			childList: !0,
@@ -2001,22 +2011,22 @@ var aa = "canvas[data-aapm-ribbon]", oa = `${aa}, [data-aapm-word]`, sa = "butto
 			subtree: !0
 		}), () => n.disconnect();
 	},
-	zoom: (e) => e instanceof HTMLImageElement ? ti(e) : () => {},
+	zoom: (e) => e instanceof HTMLImageElement ? sr(e) : () => {},
 	highlight: (e) => function(e, t) {
 		let n = new IntersectionObserver((e) => {
 			e.some((e) => e.isIntersecting) && (n.disconnect(), t());
 		}, { threshold: .6 });
 		return n.observe(e), () => n.disconnect();
 	}(e, () => e.dataset.mwOn = ""),
-	"scroll-spy": (e) => er(e),
-	"scroll-edges": tr,
-	"raise-bar": (e) => nr(e),
-	"rotate-words": (e) => dr(e, (e.dataset.words ?? "").split("|").map((e) => e.trim()).filter(Boolean)),
-	countdown: (e) => lr(e, Number(e.dataset.seconds) || 30, () => $(e, "aapm-done")).stop,
-	timed: (e) => ur(e, () => $(e, "aapm-timeout") && (e.hidden = !0)),
-	hold: (e) => oe(e, () => $(e, "aapm-confirm") && e.form?.requestSubmit(e), { ms: Number(e.dataset.ms) || void 0 }),
-	reorder: (e) => sn(e, { onMove: (t, n) => {
-		an(e, t, n), $(e, "aapm-reorder", {
+	"scroll-spy": (e) => fn(e),
+	"scroll-edges": pn,
+	"raise-bar": (e) => mn(e),
+	"rotate-words": (e) => ar(e, (e.dataset.words ?? "").split("|").map((e) => e.trim()).filter(Boolean)),
+	countdown: (e) => rr(e, Number(e.dataset.seconds) || 30, () => ai(e, "aapm-done")).stop,
+	timed: (e) => ir(e, () => ai(e, "aapm-timeout") && (e.hidden = !0)),
+	hold: (e) => ue(e, () => ai(e, "aapm-confirm") && e.form?.requestSubmit(e), { ms: Number(e.dataset.ms) || void 0 }),
+	reorder: (e) => an(e, { onMove: (t, n) => {
+		nn(e, t, n), ai(e, "aapm-reorder", {
 			from: t,
 			to: n
 		});
@@ -2028,38 +2038,30 @@ var aa = "canvas[data-aapm-ribbon]", oa = `${aa}, [data-aapm-word]`, sa = "butto
 				let e = new DataTransfer();
 				n.forEach((t) => e.items.add(t)), t.files = e.files;
 			}
-			$(e, "aapm-files", { files: n });
+			ai(e, "aapm-files", { files: n });
 		});
 	},
-	"pull-refresh": (e) => se(e, () => {
+	"pull-refresh": (e) => de(e, () => {
 		let t;
-		return $(e, "aapm-refresh", { wait: (e) => t = e }) && location.reload(), t;
+		return ai(e, "aapm-refresh", { wait: (e) => t = e }) && location.reload(), t;
 	}),
 	"route-progress": function(e) {
-		let t = ei(e), n = new AbortController(), r, i = (e) => {
-			e && (t.start(), clearTimeout(r), r = setTimeout(t.stop, na));
+		let t = or(e), n = new AbortController(), r, i = (e) => {
+			e && (t.start(), clearTimeout(r), r = setTimeout(t.stop, ni));
 		}, { signal: a } = n;
 		return addEventListener("click", (e) => i(function(e) {
 			let t = e.target instanceof Element ? e.target.closest("a") : null;
-			if (!t?.href || t.closest(ra) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return !1;
+			if (!t?.href || t.closest(ri) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return !1;
 			let n = new URL(t.href, location.href), r = n.pathname === location.pathname && n.search === location.search && n.hash;
 			return n.origin === location.origin && !r && !t.hasAttribute("download") && (!t.target || t.target === "_self");
-		}(e)), { signal: a }), addEventListener("submit", (e) => i(ia(e)), { signal: a }), addEventListener("pageshow", (e) => e.persisted && t.stop(), { signal: a }), () => {
+		}(e)), { signal: a }), addEventListener("submit", (e) => i(ii(e)), { signal: a }), addEventListener("pageshow", (e) => e.persisted && t.stop(), { signal: a }), () => {
 			n.abort(), clearTimeout(r), t.stop();
 		};
 	}
 };
-function $(e, t, n) {
-	return e.dispatchEvent(new CustomEvent(t, {
-		bubbles: !0,
-		cancelable: !0,
-		composed: !0,
-		detail: n
-	}));
-}
-function ua(e, t) {
+function di(e, t) {
 	let n = !1, r = () => {}, i = new IntersectionObserver((a) => {
-		a.some((e) => e.isIntersecting) && (i.disconnect(), ir(e, { by: t }).then((e) => {
+		a.some((e) => e.isIntersecting) && (i.disconnect(), gn(e, { by: t }).then((e) => {
 			r = e, n && e();
 		}, () => {}));
 	});
@@ -2067,24 +2069,24 @@ function ua(e, t) {
 		n = !0, i.disconnect(), r();
 	};
 }
-var da = Symbol.for("aapm.words");
-function eo() {
+var fi = "blur-in empty-state shine-text annotate live-time back-to-top large-title jump-to scroll-steps carousel recording sort-rows row-expand col-resize legend-toggle tree tab-bar tab-overflow hover-pill details sheet-stack nudge resize-panels snap-corner flip-card fab-menu compare lens long-press wheel-picker drag-select kanban favorite rating tag-input placeholder-type char-limit auto-grow clearable scrub-number peek-password conditional check-mixed first-error".split(" "), pi = () => import("./aapm-words-more.mjs"), mi = Symbol.for("aapm.words");
+function hi() {
 	if (typeof document > "u") return () => {};
 	let e = document;
-	if (e[da]) return e[da];
-	let t = /* @__PURE__ */ new Map(), n = new AbortController(), r = () => {}, i, a = (e) => [...t.keys()].filter((t) => t.matches(aa) && t.parentElement?.contains(e));
+	if (e[mi]) return e[mi];
+	let t = /* @__PURE__ */ new Map(), n = new AbortController(), r = () => {}, i, a = (e) => [...t.keys()].filter((t) => t.matches(oi) && t.parentElement?.contains(e));
 	function o(e) {
-		if (t.has(e) || !e.isConnected || !e.matches(oa)) return;
-		if (e instanceof HTMLCanvasElement && e.matches(aa)) {
+		if (t.has(e) || !e.isConnected || !e.matches(si)) return;
+		if (e instanceof HTMLCanvasElement && e.matches(oi)) {
 			t.set(e, function(e) {
 				let t = "none", n = () => e.hasAttribute("data-paused"), r = () => {
 					let r = t !== "moving" && t !== "resting" && !n();
-					for (let t of e.parentElement?.querySelectorAll(sa) ?? []) {
+					for (let t of e.parentElement?.querySelectorAll(ci) ?? []) {
 						t.hidden !== r && (t.hidden = r), t.setAttribute("aria-pressed", String(n()));
 						let e = t.querySelector("path");
-						e && nn(e, U[n() ? "play" : "pause"]);
+						e && en(e, se[n() ? "play" : "pause"]);
 					}
-				}, i = ta(e, {
+				}, i = ti(e, {
 					tone: e.dataset.tone,
 					onState: (e) => {
 						t = e, r();
@@ -2099,19 +2101,26 @@ function eo() {
 			}(e));
 			return;
 		}
-		let n = (e.dataset.aapmWord ?? "").split(/\s+/).flatMap((t) => la[t]?.(e) ?? []);
+		let n = (e.dataset.aapmWord ?? "").split(/\s+/).flatMap((t) => ui[t]?.(e) ?? (fi.includes(t) ? function(e, t) {
+			let n = () => {}, r = !1;
+			return pi().then(({ ATTRIBUTES: i }) => {
+				!r && e.isConnected && (n = i[t](e));
+			}, () => {}), () => {
+				r = !0, n();
+			};
+		}(e, t) : []));
 		t.set(e, { stop: () => n.forEach((e) => e()) });
 	}
 	function s(e) {
 		t.get(e)?.stop(), t.delete(e);
 	}
 	function c(e) {
-		o(e), e.querySelectorAll(oa).forEach(o);
+		o(e), e.querySelectorAll(si).forEach(o);
 	}
 	let l = new MutationObserver((e) => {
 		for (let e of t.keys()) e.isConnected || s(e);
 		for (let { attributeName: n, target: r, addedNodes: i } of e) {
-			n === "hidden" ? r instanceof Element && r.matches(sa) && a(r).forEach((e) => t.get(e)?.sync?.()) : n?.startsWith("data-aapm-") ? (s(r), o(r)) : n && t.get(r)?.sync?.();
+			n === "hidden" ? r instanceof Element && r.matches(ci) && a(r).forEach((e) => t.get(e)?.sync?.()) : n?.startsWith("data-aapm-") ? (s(r), o(r)) : n && t.get(r)?.sync?.();
 			for (let e of i) e instanceof HTMLElement && c(e);
 		}
 	});
@@ -2130,25 +2139,5827 @@ function eo() {
 		});
 	}
 	let { signal: d } = n;
-	return document.addEventListener("submit", (e) => ia(e) && function(e, t) {
+	return document.addEventListener("submit", (e) => ii(e) && function(e, t) {
 		r();
-		let n = a(e), o = t?.matches(ca) ? t : null, s = (e) => {
+		let n = a(e), o = t?.matches(li) ? t : null, s = (e) => {
 			n.forEach((t) => t.toggleAttribute("data-busy", e)), o && (D(o, e ? "busy" : "idle"), function(e) {
 				if (navigator.vendor.startsWith("Apple")) for (let t of e.getAnimations({ subtree: !0 })) t.effect?.getComputedTiming().endTime !== 1e400 && t.finish();
 			}(o));
 		};
 		r = () => {
 			clearTimeout(i), s(!1), r = () => {};
-		}, i = setTimeout(r, na), s(!0);
+		}, i = setTimeout(r, ni), s(!0);
 	}(e.target, e.submitter), { signal: d }), document.addEventListener("click", (e) => {
-		let t = e.target instanceof Element && e.target.closest(sa);
+		let t = e.target instanceof Element && e.target.closest(ci);
 		t && a(t).forEach((e) => e.toggleAttribute("data-paused"));
 	}, { signal: d }), addEventListener("pageshow", (e) => e.persisted && r(), { signal: d }), document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", u, {
 		once: !0,
 		signal: d
-	}) : u(), e[da] = () => {
-		delete e[da], n.abort(), l.disconnect(), r();
+	}) : u(), e[mi] = () => {
+		delete e[mi], n.abort(), l.disconnect(), r();
 		for (let e of t.keys()) s(e);
 	};
 }
-export { d as DURATION, p as EASE, U as GLYPHS, ie as SHAPES, S as SPRINGS, dn as autoHide, et as bump, k as celebrate, N as connectorPath, lr as countdown, nt as delta, re as dock, L as drag, t as drawLines, j as dropZone, ue as flash, r as flip, P as flowLines, de as flyTo, C as growFrom, oe as holdToConfirm, m as isCalm, A as layoutDeck, le as liveList, y as loadAnime, V as magnetic, en as morph, nn as morphPath, sr as morphText, ta as mountRibbon, an as moveChild, un as parallax, g as play, se as pullToRefresh, nr as raiseBar, I as release, sn as reorder, E as resize, T as revealFrom, ir as revealText, tt as ring, O as ripple, dr as rotateWords, ei as routeProgress, F as rubberband, ar as scramble, tr as scrollEdges, ln as scrollProgress, er as scrollSpy, D as setActionState, w as shareElement, rr as sparkPath, ne as spotlight, i as springAt, u as springEase, s as springLinear, v as staggerDelay, eo as startAapmWords, cr as streamText, te as swipeDismiss, ee as swipeRow, H as tilt, n as travel, ur as whenTimed, ti as zoom };
+// src/components/aapm/motion/words/backdrop/tone.ts
+var gi = /* @__PURE__ */ new WeakMap();
+function _i(e) {
+	e.getAttribute("style") === "" && e.removeAttribute("style");
+}
+var V;
+function ea(e) {
+	try {
+		let t = document.createElement("canvas");
+		return t.width = t.height = e, t.getContext("2d", { willReadFrequently: !0 });
+	} catch {
+		return null;
+	}
+}
+function ta(e) {
+	let t = e.match(/^rgba?\(\s*(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)/);
+	if (t) return [
+		Number(t[1]),
+		Number(t[2]),
+		Number(t[3])
+	];
+	let n = e.match(/^#([\da-f]{6})/i)?.[1] ?? e.match(/^#([\da-f]{3})$/i)?.[1].replace(/./g, "$&$&");
+	if (n) return [
+		0,
+		2,
+		4
+	].map((e) => Number.parseInt(n.slice(e, e + 2), 16));
+	if (!e || e.includes("var(") || !(V = V === void 0 ? ea(1) : V)) return;
+	V.clearRect(0, 0, 1, 1), V.fillStyle = "#000", V.fillStyle = e;
+	let r = V.fillStyle;
+	if (V.fillStyle = "#fff", V.fillStyle = e, r !== V.fillStyle) return;
+	V.fillRect(0, 0, 1, 1);
+	let [i, a, o, s] = V.getImageData(0, 0, 1, 1).data;
+	return s ? [
+		i,
+		a,
+		o
+	] : void 0;
+}
+function na([e, t, n]) {
+	let [r, i, a] = [
+		e,
+		t,
+		n
+	].map((e) => {
+		let t = e / 255;
+		return t <= .04045 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
+	});
+	return .2126 * r + .7152 * i + .0722 * a;
+}
+function ra(e, t, n) {
+	try {
+		return getComputedStyle(e, t)[n];
+	} catch {
+		return "";
+	}
+}
+function ia(e, t, n) {
+	let r = gi.get(e) ?? {
+		to: "",
+		from: ""
+	};
+	if (r.to === t && !r.run) return Promise.resolve();
+	let i = r.to || "transparent";
+	if (r.run) {
+		let t = Number.parseFloat(ra(e, "::after", "opacity")), n = Number.isFinite(t) ? Math.min(1, Math.max(0, t)) : 1;
+		n < 1 && (i = `color-mix(in srgb, ${r.to || "transparent"} ${(n * 100).toFixed(1)}%, ${r.from || "transparent"})`), r.run.cancel(), r.settle?.();
+	}
+	e.style.setProperty("--mw-tone-from", i);
+	let a = i.startsWith("color-mix") ? ra(e, "::before", "backgroundColor") : "";
+	if (a && !a.includes("var(") && (i = a, e.style.setProperty("--mw-tone-from", i)), e.style.setProperty("--mw-tone-to", t || "transparent"), n) {
+		let n = t ? ta(ra(e, "::after", "backgroundColor")) ?? ta(t) : void 0;
+		n ? e.dataset.mwInk = function(e) {
+			let t = na(e);
+			return 1.05 / (t + .05) >= (t + .05) / .05 ? "light" : "dark";
+		}(n) : delete e.dataset.mwInk;
+	}
+	let o = {
+		to: t,
+		from: i
+	};
+	gi.set(e, o);
+	let s = () => {
+		gi.get(e) === o && (o.run = void 0, t ? (o.from = t, e.style.setProperty("--mw-tone-from", t)) : (gi.delete(e), e.style.removeProperty("--mw-tone-from"), e.style.removeProperty("--mw-tone-to"), _i(e)));
+	}, c = m();
+	return o.run = _(e, { opacity: [0, 1] }, {
+		duration: c ? d.reduced : d.base,
+		easing: c ? "linear" : p.out,
+		pseudoElement: "::after"
+	}), o.run ? new Promise((e) => {
+		o.settle = e, o.run.finished.then(() => {
+			s(), e();
+		}, () => {});
+	}) : (s(), Promise.resolve());
+}
+function aa(e, t) {
+	let n = t.trim();
+	return ia(e, n.startsWith("--") ? `var(${n})` : n, !0);
+}
+function oa(e, t = 16) {
+	let n = ea(t);
+	if (!n || !e.naturalWidth) return;
+	n.drawImage(e, 0, 0, t, t);
+	let { data: r } = n.getImageData(0, 0, t, t), [i, a, o, s] = [
+		0,
+		0,
+		0,
+		0
+	];
+	for (let e = 0; e < r.length; e += 4) {
+		let t = r[e + 3] / 255;
+		i += r[e] * t, a += r[e + 1] * t, o += r[e + 2] * t, s += t;
+	}
+	return s ? [
+		Math.round(i / s),
+		Math.round(a / s),
+		Math.round(o / s)
+	] : void 0;
+}
+function sa(e, t, { share: n = 18, onSample: r } = {}) {
+	let i = "";
+	function a() {
+		let a;
+		try {
+			a = oa(e);
+		} catch {
+			a = void 0;
+		}
+		let o = a ? `rgb(${a.join(" ")})` : "";
+		o !== i && (i = o, o ? t.style.setProperty("--mw-ambient", o) : t.style.removeProperty("--mw-ambient"), ia(t, o && `color-mix(in oklab, ${o} ${Math.min(100, Math.max(0, n))}%, var(--card))`, !1)), r?.(o || null);
+	}
+	return e.addEventListener("load", a), e.complete && e.naturalWidth && a(), () => {
+		e.removeEventListener("load", a), t.style.removeProperty("--mw-ambient"), function(e) {
+			let t = gi.get(e);
+			t?.run?.cancel(), t?.settle?.(), gi.delete(e), e.style.removeProperty("--mw-tone-from"), e.style.removeProperty("--mw-tone-to"), delete e.dataset.mwInk, _i(e);
+		}(t);
+	};
+}
+// src/components/aapm/motion/words/backdrop/dots.ts
+function ca(e) {
+	let t = 0, n = !1, r, i, a = () => {
+		if (t = 0, !n || !r) return;
+		let i = e.getBoundingClientRect();
+		e.style.setProperty("--mw-x", `${Math.round(r.clientX - i.left)}px`), e.style.setProperty("--mw-y", `${Math.round(r.clientY - i.top)}px`);
+	}, o = () => {
+		e.style.removeProperty("--mw-x"), e.style.removeProperty("--mw-y"), _i(e);
+	}, s = (o) => {
+		o.pointerType === "touch" || m() || (r = o, n ? t ||= requestAnimationFrame(a) : (n = !0, clearTimeout(i), a(), e.dataset.mwNear = ""));
+	}, c = () => {
+		n && (n = !1, cancelAnimationFrame(t), t = 0, delete e.dataset.mwNear, clearTimeout(i), i = setTimeout(o, 260));
+	};
+	return e.addEventListener("pointerenter", s), e.addEventListener("pointermove", s, { passive: !0 }), e.addEventListener("pointerleave", c), e.addEventListener("pointercancel", c), () => {
+		e.removeEventListener("pointerenter", s), e.removeEventListener("pointermove", s), e.removeEventListener("pointerleave", c), e.removeEventListener("pointercancel", c), cancelAnimationFrame(t), clearTimeout(i), n = !1, delete e.dataset.mwNear, o();
+	};
+}
+// src/components/aapm/motion/words/backdrop/env.ts
+function la(e, { tone: t = "warning", at: n = "top" } = {}) {
+	let r = document.createElement("div");
+	r.className = "mw-env", r.dataset.tone = t, r.dataset.at = n;
+	let i = document.createElement("span");
+	i.className = "mw-env-tab", i.setAttribute("role", "status"), r.append(i), document.body.append(r);
+	let a = !1, o = () => !a && (i.textContent = e);
+	return typeof requestAnimationFrame == "function" ? requestAnimationFrame(o) : o(), g(r, { opacity: [0, 1] }, {
+		duration: 200,
+		calm: "in"
+	}), () => {
+		a || (a = !0, g(r, { opacity: [1, 0] }, {
+			duration: Math.round(d.base * .6),
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		}).finished.then(() => r.remove()));
+	};
+}
+// src/components/aapm/motion/words/backdrop/marks.ts
+var ua = /* @__PURE__ */ new WeakMap();
+function da(e) {
+	let t = ua.get(e);
+	t?.run.cancel(), t?.ring.remove();
+	let n = document.createElement("span");
+	n.className = "mw-stamp-ring", n.setAttribute("aria-hidden", "true");
+	let r = g(e, [
+		{
+			opacity: 0,
+			transform: "scale(1.6)"
+		},
+		{
+			opacity: 1,
+			offset: .5
+		},
+		{
+			opacity: 1,
+			transform: "none"
+		}
+	], {
+		duration: 240,
+		calm: "in"
+	});
+	return e.append(n), ua.set(e, {
+		run: r,
+		ring: n
+	}), g(n, {
+		opacity: [.55, 0],
+		transform: ["none", "scale(1.14, 1.3)"]
+	}, {
+		duration: 150,
+		delay: 90,
+		fill: "forwards"
+	}).finished.then(() => {
+		n.remove(), ua.get(e)?.ring === n && ua.delete(e);
+	}), r;
+}
+var fa = /* @__PURE__ */ new WeakMap();
+function pa(e) {
+	fa.get(e)?.cancel();
+	let t = e.getBoundingClientRect().height, n = g(e, {
+		transform: ["translateY(-100%)", "none"],
+		clipPath: ["inset(100% -2rem -2rem -2rem)", "inset(0% -2rem -2rem -2rem)"]
+	}, {
+		duration: Math.round(Math.min(420, Math.max(220, 160 + t * 1.2))),
+		ease: "linear",
+		calm: "in"
+	});
+	return fa.set(e, n), n.finished.then(() => fa.get(e) === n && fa.delete(e)), n;
+}
+// src/components/aapm/motion/words/backdrop/spot.ts
+function ma(e, t, n) {
+	let r = Math.round(e.left - t), i = Math.round(e.top - t), a = Math.max(0, Math.round(e.width + t * 2)), o = Math.max(0, Math.round(e.height + t * 2)), s = Math.max(0, Math.min(n, a / 2, o / 2)), c = (e, t) => `a${s} ${s} 0 0 1 ${e} ${t}`;
+	return `path(evenodd, "M-9 -9H99999V99999H-9Z M${r + s} ${i}h${a - s * 2}${c(s, s)}v${o - s * 2}${c(-s, s)}h${s * 2 - a}${c(-s, -s)}v${s * 2 - o}${c(s, -s)}Z")`;
+}
+var ha;
+function ga(e, { hold: t = 2400, pad: n = 6, label: r, onRelease: i } = {}) {
+	ha?.();
+	let a = m(), o = document.createElement("div");
+	o.className = "mw-spot", o.setAttribute("aria-hidden", "true");
+	let s = r ? B("", !0) : void 0, c = !e.hasAttribute("data-mw-spot"), l = 0, u = !1, f = e.getBoundingClientRect(), p = Number.parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, h = () => {
+		if (l = 0, u) return;
+		if (!e.isConnected) {
+			b();
+			return;
+		}
+		let t = e.getBoundingClientRect();
+		Math.abs(t.top - f.top) > innerHeight || Math.abs(t.left - f.left) > innerWidth ? x() : o.style.clipPath = ma(t, n, p + n);
+	}, _ = () => l ||= requestAnimationFrame(h), v = typeof ResizeObserver == "function" ? new ResizeObserver(_) : void 0, y = setTimeout(x, t);
+	function b() {
+		u || (u = !0, clearTimeout(y), cancelAnimationFrame(l), v?.disconnect(), removeEventListener("scroll", _, !0), removeEventListener("resize", _), removeEventListener("keydown", x, !0), removeEventListener("pointerdown", x, !0), o.remove(), s?.remove(), c && e.removeAttribute("data-mw-spot"), ha === b && (ha = void 0), i?.());
+	}
+	function x() {
+		u || o.dataset.mwLeaving !== void 0 || (o.dataset.mwLeaving = "", g(o, { opacity: [1, 0] }, {
+			duration: Math.round(d.base * .6),
+			ease: "exit",
+			fill: "forwards"
+		}).finished.then(b));
+	}
+	return c && e.setAttribute("data-mw-spot", ""), s && (document.body.append(s), requestAnimationFrame(() => !u && (s.textContent = r))), a || (o.style.clipPath = ma(f, n, p + n), document.body.append(o), g(o, { opacity: [0, 1] }, { duration: 200 }), v?.observe(e)), addEventListener("scroll", _, {
+		capture: !0,
+		passive: !0
+	}), addEventListener("resize", _), addEventListener("keydown", x, !0), addEventListener("pointerdown", x, !0), requestAnimationFrame(() => {
+		u || (f = e.getBoundingClientRect(), p = Number.parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, h());
+	}), ha = b, b;
+}
+var _a = /* @__PURE__ */ new WeakMap(), eo = (e) => e.hasAttribute("data-mw-scrim-mark");
+function to(e, t, { delay: n = 300 } = {}) {
+	let r = _a.get(e);
+	if (t) {
+		if (r) return;
+		let t = document.activeElement, i = {
+			held: /* @__PURE__ */ new Set(),
+			focus: t instanceof HTMLElement && t !== e && e.contains(t) ? t : null,
+			busy: e.getAttribute("aria-busy"),
+			tabbed: !1,
+			timer: setTimeout(() => e.dataset.mwScrim = "wait", n)
+		};
+		_a.set(e, i), i.focus && (i.tabbed = !e.hasAttribute("tabindex"), i.tabbed && (e.tabIndex = -1), e.focus({ preventScroll: !0 }));
+		let a = (e) => {
+			!(e instanceof HTMLElement) || eo(e) || e.hasAttribute("inert") || (e.setAttribute("inert", ""), i.held.add(e));
+		};
+		Array.from(e.children).forEach(a), typeof MutationObserver == "function" && (i.watch = new MutationObserver((e) => e.forEach((e) => e.addedNodes.forEach((e) => e instanceof Element && a(e)))), i.watch.observe(e, { childList: !0 })), e.dataset.mwScrim = "", e.setAttribute("aria-busy", "true");
+		return;
+	}
+	if (!r) return;
+	_a.delete(e), clearTimeout(r.timer), r.watch?.disconnect(), r.held.forEach((e) => e.removeAttribute("inert")), delete e.dataset.mwScrim, r.busy === null ? e.removeAttribute("aria-busy") : e.setAttribute("aria-busy", r.busy);
+	let i = document.activeElement === e, a = r.focus?.isConnected ? r.focus : r.focus?.id ? document.getElementById(r.focus.id) : null;
+	i && a && e.contains(a) && a.focus({ preventScroll: !0 }), r.tabbed && (document.activeElement === e ? e.addEventListener("blur", () => !_a.has(e) && e.removeAttribute("tabindex"), { once: !0 }) : e.removeAttribute("tabindex"));
+}
+// src/components/aapm/motion/words/data/util.ts
+var no = "http://www.w3.org/2000/svg", ro = {
+	finished: Promise.resolve(),
+	cancel() {},
+	finish() {}
+}, io = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 }), ao = (e) => io.format(e);
+function oo(e) {
+	let t = e.replace(/[^\d,.\-\u2212]/g, "").replace(/\u2212/g, "-").replace(/\./g, "").replace(",", ".");
+	return /\d/.test(t) ? Number.parseFloat(t) : NaN;
+}
+function H(e, t = {}) {
+	let n = document.createElementNS(no, e);
+	for (let [e, r] of Object.entries(t)) n.setAttribute(e, String(r));
+	return n;
+}
+var so = 0, U = (e) => `${e}-${(++so).toString(36)}${Math.random().toString(36).slice(2, 6)}`, W = /* @__PURE__ */ new WeakMap();
+function co(e, t, n, r, i = ao) {
+	if (cancelAnimationFrame(W.get(e) ?? 0), W.delete(e), m() || t === n || !Number.isFinite(t) || typeof requestAnimationFrame != "function") {
+		e.textContent = i(n);
+		return;
+	}
+	let a = Number.isInteger(t) && Number.isInteger(n) ? Math.round : (e) => Math.round(e * 10) / 10, o = performance.now(), s = (c) => {
+		let l = Math.min(1, (c - o) / r);
+		e.textContent = i(l < 1 ? a(t + (n - t) * (1 - (1 - l) ** 3)) : n), l < 1 && e.isConnected ? W.set(e, requestAnimationFrame(s)) : W.delete(e);
+	};
+	W.set(e, requestAnimationFrame(s));
+}
+function lo(e) {
+	cancelAnimationFrame(W.get(e) ?? 0), W.delete(e);
+}
+function uo(e, t) {
+	let n = document.activeElement, r = n instanceof HTMLElement && t.some((e) => e.contains(n)) ? n : void 0, i = !1, a = null;
+	for (let n = t.length - 1; n >= 0; n--) {
+		let r = t[n];
+		(r.nextElementSibling !== a || r.parentNode !== e) && (e.insertBefore(r, a), i = !0), a = r;
+	}
+	return i && r && document.activeElement !== r && r.focus({ preventScroll: !0 }), i;
+}
+var fo = () => new Promise((e) => typeof requestAnimationFrame == "function" ? requestAnimationFrame(() => e()) : setTimeout(e));
+function po(e, t) {
+	return new Promise((n) => {
+		let r = new MutationObserver(i);
+		function i() {
+			r.disconnect(), n();
+		}
+		r.observe(e, { childList: !0 }), Promise.resolve(t).then(fo, fo).then(fo).then(i);
+	});
+}
+function mo(e) {
+	let t = getComputedStyle(e).transform?.match(/matrix\(([^)]+)\)/)?.[1]?.split(",").map(Number);
+	return t?.length === 6 ? {
+		a: t[0],
+		b: t[1],
+		d: t[3],
+		e: t[4],
+		f: t[5]
+	} : {
+		a: 1,
+		b: 0,
+		d: 1,
+		e: 0,
+		f: 0
+	};
+}
+// src/components/aapm/motion/words/data/donut.ts
+var ho = new Intl.NumberFormat("id-ID", {
+	style: "percent",
+	maximumFractionDigits: 1
+}), go = [
+	"--chart-1",
+	"--chart-2",
+	"--chart-3",
+	"--chart-4",
+	"--chart-5"
+], _o = (e) => `${+e.toFixed(3)} ${+(100 - e).toFixed(3)}`;
+function es(e, t, n = {}) {
+	let r = n.thickness ?? 12, i = n.gap ?? 1, a = n.format ?? ao, o = 50 - r / 2 - 4, s = {
+		role: e.getAttribute("role"),
+		label: e.getAttribute("aria-label"),
+		box: e.getAttribute("viewBox")
+	};
+	e.setAttribute("viewBox", "0 0 100 100"), s.role || e.setAttribute("role", "group"), !s.label && n.label && e.setAttribute("aria-label", n.label);
+	let c = H("g", { "data-mw-donut": "" }), l = H("g", { transform: "rotate(-90 50 50)" }), u = H("circle", {
+		cx: 50,
+		cy: 50,
+		r: o,
+		"stroke-width": r,
+		"data-mw-track": "",
+		"aria-hidden": "true"
+	}), f = H("text", {
+		x: 50,
+		y: 46,
+		"text-anchor": "middle",
+		"data-mw-caption": "",
+		"aria-hidden": "true"
+	}), p = H("text", {
+		x: 50,
+		y: 59,
+		"text-anchor": "middle",
+		"data-mw-figure": "",
+		"aria-hidden": "true"
+	});
+	l.append(u), c.append(l, f, p);
+	let h = document.createElement("ul");
+	h.style.cssText = B().style.cssText, e.append(c), e.after(h);
+	let _ = [], v = [], y = [], b = /* @__PURE__ */ new Map(), x = 0, S = -1, C, w = () => _.reduce((e, t) => e + Math.max(0, t.value), 0), T = (e) => w() ? Math.max(0, e.value) / w() : 0;
+	function E() {
+		let e = _[S];
+		f.textContent = e ? e.label : n.total ?? "Total", p.textContent = e ? ho.format(T(e)) : a(w()), c.toggleAttribute("data-mw-reading", !!e), v.forEach((e, t) => e.toggleAttribute("data-mw-active", t === S));
+	}
+	function D(e) {
+		e !== S && (S = e, E());
+	}
+	function O(e, t) {
+		let n = y[t] ?? [0, 0];
+		if (!b.has(e)) return n;
+		let r = getComputedStyle(e), i = Number.parseFloat(r.strokeDasharray), a = -Number.parseFloat(r.strokeDashoffset);
+		return Number.isFinite(i) && Number.isFinite(a) ? [i, a] : n;
+	}
+	function k(e, t) {
+		for (_ = e; v.length > _.length;) {
+			let e = v.pop();
+			b.get(e)?.cancel(), b.delete(e), e.remove();
+		}
+		x = Math.min(x, Math.max(0, _.length - 1)), S >= _.length && (S = -1);
+		let n = 0, s = _.filter((e) => e.value > 0).length > 1, c = v.map(O);
+		h.replaceChildren(), _.forEach((e, u) => {
+			let f = T(e) * 100, p = Math.max(0, f - (s ? i : 0)), m = v[u];
+			m || (m = H("circle", {
+				cx: 50,
+				cy: 50,
+				r: o,
+				pathLength: 100,
+				"stroke-width": r,
+				role: "img",
+				"data-mw-segment": ""
+			}), v.push(m), l.append(m), c[u] = [0, n]);
+			let _ = e.tone ?? go[u % go.length];
+			m.style.stroke = _.startsWith("--") ? `var(${_})` : _;
+			let S = `${e.label}, ${a(e.value)}, ${ho.format(T(e))}`;
+			m.setAttribute("aria-label", S), m.setAttribute("tabindex", u === x ? "0" : "-1"), m.setAttribute("stroke-dasharray", _o(p)), m.setAttribute("stroke-dashoffset", String(+(-n).toFixed(3))), h.append(Object.assign(document.createElement("li"), { textContent: S })), b.get(m)?.cancel(), b.delete(m);
+			let [C, w] = c[u];
+			if (t && (Math.abs(C - p) > .05 || Math.abs(w - n) > .05)) {
+				let e = g(m, {
+					strokeDasharray: [_o(C), _o(p)],
+					strokeDashoffset: [-w, -n]
+				}, {
+					duration: d.travel,
+					ease: "emphasis"
+				});
+				b.set(m, e), e.finished.then(() => b.get(m) === e && b.delete(m));
+			}
+			y[u] = [p, n], n += f;
+		}), y = y.slice(0, _.length), E();
+	}
+	let A = (e) => v.indexOf(e), j = (e) => A(e.target) >= 0 && D(A(e.target)), M = () => D(A(document.activeElement));
+	if (c.addEventListener("pointerover", j), c.addEventListener("pointerout", M), c.addEventListener("click", j), c.addEventListener("focusin", (e) => {
+		let t = A(e.target);
+		t < 0 || (v[x]?.setAttribute("tabindex", "-1"), x = t, v[x].setAttribute("tabindex", "0"), D(t));
+	}), c.addEventListener("focusout", M), c.addEventListener("keydown", (e) => {
+		let t = A(e.target), n = v.length;
+		if (t < 0 || !n) return;
+		let r = /^Arrow(?:Right|Down)$/.test(e.key) ? (t + 1) % n : /^Arrow(?:Left|Up)$/.test(e.key) ? (t - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+		r < 0 || (e.preventDefault(), v[r].focus());
+	}), k(t, !1), m()) C = g(c, {}, { calm: "in" });
+	else if (typeof e.animate == "function") {
+		let e = H("mask", {
+			id: U("mw-donut"),
+			maskUnits: "userSpaceOnUse",
+			x: 0,
+			y: 0,
+			width: 100,
+			height: 100
+		}), t = H("circle", {
+			cx: 50,
+			cy: 50,
+			r: o,
+			pathLength: 1,
+			fill: "none",
+			stroke: "white",
+			"stroke-width": r + 8,
+			"stroke-dasharray": "1 1"
+		});
+		e.append(t), c.prepend(e), l.setAttribute("mask", `url(#${e.id})`), (C = g(t, { strokeDashoffset: [1, 0] }, {
+			duration: 400,
+			ease: "out",
+			fill: "both"
+		})).finished.then(() => {
+			l.removeAttribute("mask"), e.remove();
+		});
+	}
+	return {
+		update: (e) => k(e, !0),
+		stop() {
+			C?.cancel();
+			for (let e of b.values()) e.cancel();
+			b.clear(), c.remove(), h.remove();
+			for (let [t, n] of [
+				["role", s.role],
+				["aria-label", s.label],
+				["viewBox", s.box]
+			]) n === null ? e.removeAttribute(t) : e.setAttribute(t, n);
+		}
+	};
+}
+// src/components/aapm/motion/words/data/gauge.ts
+var ts = 60, ns = 60, rs = 420, is = (e) => e.startsWith("--") ? `var(${e})` : e, as = (e, t = 0, n = 1) => Math.max(t, Math.min(n, e));
+function os(e, t, n) {
+	let r = (t) => `${+(ts - e * Math.cos(Math.PI * t)).toFixed(2)} ${+(ns - e * Math.sin(Math.PI * t)).toFixed(2)}`;
+	return `M${r(t)}A${e} ${e} 0 0 1 ${r(n)}`;
+}
+var ss = /* @__PURE__ */ new WeakMap();
+function cs(e, t, n = {}) {
+	let r = n.min ?? 0, i = n.max ?? 100, a = (e) => `${(n.format ?? ao)(e)}${n.unit ?? ""}`, o = (e) => as((e - r) / (i - r || 1)), s = e.querySelector(":scope > svg[data-mw-gauge]");
+	if (!s) {
+		s = H("svg", {
+			"data-mw-gauge": "",
+			viewBox: "0 0 120 68",
+			"aria-hidden": "true"
+		});
+		let t = H("g", { "data-mw-needle": "" });
+		t.append(H("path", { d: `M24 ${ns}L${ts} 57L65 ${ns}L${ts} 63Z` }), H("circle", {
+			cx: ts,
+			cy: ns,
+			r: 4.5
+		})), s.append(H("path", {
+			"data-mw-track": "",
+			d: os(42, 0, 1)
+		}), H("path", {
+			"data-mw-fill": "",
+			d: os(42, 0, 1),
+			pathLength: 1,
+			"stroke-dasharray": "1 1",
+			"stroke-dashoffset": 1
+		}), t), e.prepend(s);
+	}
+	let c = s.querySelector("[data-mw-needle]"), l = s.querySelector("[data-mw-fill]"), u = e.querySelector("[data-mw-figure]");
+	u || ((u = document.createElement("span")).setAttribute("data-mw-figure", ""), u.setAttribute("aria-hidden", "true"), e.append(u));
+	let d = n.zones;
+	if (d) {
+		for (let e of s.querySelectorAll("[data-mw-zone]")) e.remove();
+		let e = 0;
+		for (let t of d) {
+			let n = o(t.to), r = H("path", {
+				"data-mw-zone": "",
+				d: os(52, Math.min(n, e + (e ? .012 : 0)), n)
+			});
+			r.style.stroke = is(t.tone), c.before(r), e = n;
+		}
+	}
+	let f = d?.find((e) => t <= e.to) ?? d?.at(-1), m = ss.get(e), h = o(t), _ = m?.t ?? 0, v = _;
+	if (m?.runs.length) {
+		let { a: e, b: t } = mo(c), n = Math.atan2(t, e) * 180 / Math.PI;
+		_ = (n < -90 ? n + 360 : n) / 180;
+		let r = Number.parseFloat(getComputedStyle(l).strokeDashoffset);
+		v = Number.isFinite(r) ? 1 - r : _;
+		for (let e of m.runs) e.cancel();
+	}
+	c.style.transform = `rotate(${+(h * 180).toFixed(2)}deg)`, l.setAttribute("stroke-dashoffset", String(+(1 - h).toFixed(4))), l.style.stroke = f ? is(f.tone) : "", e.hasAttribute("role") || e.setAttribute("role", "meter"), e.setAttribute("aria-valuemin", String(r)), e.setAttribute("aria-valuemax", String(i)), e.setAttribute("aria-valuenow", String(t)), e.setAttribute("aria-valuetext", f?.label ? `${a(t)}, ${f.label}` : a(t));
+	let y = [];
+	if (Math.abs(_ - h) > .002) {
+		let e = h + (h - _) * .07, t = (e) => `rotate(${+(e * 180).toFixed(2)}deg)`;
+		y.push(g(c, [
+			{
+				transform: t(_),
+				easing: p.out
+			},
+			{
+				transform: t(as(e, -.02, 1.02)),
+				offset: .6,
+				easing: "ease-in-out"
+			},
+			{ transform: t(h) }
+		], {
+			duration: rs,
+			ease: "linear",
+			calm: "in"
+		}), g(l, [
+			{
+				strokeDashoffset: 1 - v,
+				easing: p.out
+			},
+			{
+				strokeDashoffset: 1 - as(e),
+				offset: .6,
+				easing: "ease-in-out"
+			},
+			{ strokeDashoffset: 1 - h }
+		], {
+			duration: rs,
+			ease: "linear"
+		}));
+	}
+	let b = {
+		t: h,
+		value: t,
+		runs: y
+	};
+	ss.set(e, b), Promise.all(y.map((e) => e.finished)).then(() => b.runs === y && (b.runs = [])), co(u, m?.value ?? r, t, rs, a);
+}
+var ls = new Intl.NumberFormat("id-ID", {
+	style: "percent",
+	maximumFractionDigits: 1
+});
+function us(e, t, n, r = (e, t) => `${e} dari target ${t}`) {
+	e.style.setProperty("--mw-value", String(+as(t).toFixed(4))), e.style.setProperty("--mw-target", String(+as(n).toFixed(4))), e.toggleAttribute("data-mw-met", t >= n), e.hasAttribute("role") || e.setAttribute("role", "meter"), e.setAttribute("aria-valuemin", "0"), e.setAttribute("aria-valuemax", "100"), e.setAttribute("aria-valuenow", String(Math.round(t * 1e3) / 10)), e.setAttribute("aria-valuetext", r(ls.format(t), ls.format(n)));
+}
+// src/components/aapm/motion/words/data/lines.ts
+var ds = /* @__PURE__ */ new WeakMap();
+function fs({ xs: e, ys: t }, n) {
+	let r = 1;
+	for (; r < e.length - 1 && e[r] < n;) r++;
+	let i = e[r] - e[r - 1];
+	return i > 0 ? t[r - 1] + (t[r] - t[r - 1]) * Math.min(1, Math.max(0, (n - e[r - 1]) / i)) : t[r];
+}
+function ps(e, t, n = {}) {
+	let r = e.ownerSVGElement?.viewBox?.baseVal, i = n.width ?? (r?.width || 100), a = n.height ?? (r?.height || 40), o = n.pad ?? 4, s = n.min ?? Math.min(...t), c = n.max ?? Math.max(...t), l = t.length > 1 ? t : [t[0] ?? s, t[0] ?? s], u = {
+		xs: l.map((e, t) => t / (l.length - 1)),
+		ys: l.map((e) => c > s ? o + (1 - (e - s) / (c - s)) * (a - 2 * o) : a / 2)
+	}, d = ({ xs: t, ys: r }) => {
+		let o = t.map((e, t) => `${t ? "L" : "M"}${+(e * i).toFixed(2)} ${+r[t].toFixed(2)}`).join("");
+		e.setAttribute("d", o), n.area?.setAttribute("d", `${o}L${i} ${a}L0 ${a}Z`);
+	}, f = ds.get(e);
+	f?.cancel?.();
+	let h = { shape: u };
+	if (ds.set(e, h), !f || m() || typeof requestAnimationFrame != "function") return d(u), f ? (n.area && g(n.area, {}, { calm: "in" }), g(e, {}, { calm: "in" })) : ro;
+	let _ = f.shape, v = [...new Set([..._.xs, ...u.xs].map((e) => +e.toFixed(5)))].sort((e, t) => e - t), y = v.map((e) => fs(_, e)), b = v.map((e) => fs(u, e)), x = function(e) {
+		let [t = 0, n = 0, r = 1, i = 1] = (e.match(/-?[\d.]+/g) ?? []).map(Number), a = (e, t, n) => 3 * e * n * (1 - n) ** 2 + 3 * t * n * n * (1 - n) + n ** 3;
+		return (e) => {
+			if (e <= 0 || e >= 1) return Math.min(1, Math.max(0, e));
+			let o = 0, s = 1;
+			for (let n = 0; n < 24; n++) {
+				let n = (o + s) / 2;
+				a(t, r, n) < e ? o = n : s = n;
+			}
+			return a(n, i, (o + s) / 2);
+		};
+	}(p.emphasis), S = n.duration ?? 320, C = 0, w = 0, T, E = new Promise((e) => T = e), D = (e) => {
+		cancelAnimationFrame(C), h.cancel = void 0, e && (h.shape = e, d(e)), T();
+	}, O = (t) => {
+		w ||= t;
+		let n = (t - w) / S;
+		if (n >= 1 || !e.isConnected) {
+			D(u);
+			return;
+		}
+		let r = x(n);
+		h.shape = {
+			xs: v,
+			ys: y.map((e, t) => e + (b[t] - e) * r)
+		}, d(h.shape), C = requestAnimationFrame(O);
+	};
+	return h.shape = {
+		xs: v,
+		ys: y
+	}, h.cancel = () => D(), C = requestAnimationFrame(O), {
+		finished: E,
+		cancel: () => h.cancel?.(),
+		finish: () => h.cancel && D(u)
+	};
+}
+function ms(e, t = {}) {
+	let n = e.viewBox?.baseVal, r = t.width ?? (n?.width || 240), i = t.height ?? (n?.height || 80), a = Math.max(2, t.points ?? 30), o = t.pad ?? 8, s = r - 7, c = s / (a - 1), l = H("g", { "data-mw-live": "" }), u = H("clipPath", { id: U("mw-live") });
+	u.append(H("rect", {
+		x: 0,
+		y: 0,
+		width: s,
+		height: i
+	}));
+	let f = H("g", { "clip-path": `url(#${u.id})` }), p = H("g"), h = H("g"), _ = H("g"), v = H("path", { "data-mw-line": "" }), y = H("path", { "data-mw-dot": "" });
+	_.append(v), p.append(_), f.append(p), h.append(y), l.append(u, f, h), e.append(l);
+	let b = [], x, S = Math.max(80, t.interval ?? 1e3), C = 0, w = !1, T = !0, E = [], D = [], O = () => !T || document.hidden, k = ([e, t]) => {
+		let n = -(i - 2 * o) / (t - e);
+		return `matrix(1, 0, 0, ${+n.toFixed(5)}, 0, ${+(o - n * t).toFixed(3)})`;
+	};
+	function A(e) {
+		let n = Math.min(...b), r = Math.max(...b), i = r - n;
+		if (x && n >= x[0] && r <= x[1] && (i >= (x[1] - x[0]) * .35 || t.min !== void 0 || t.max !== void 0)) return;
+		let a = (i || Math.abs(r) * .05 || 1) * .2;
+		if (n = t.min ?? n - a, (r = t.max ?? r + a) <= n && (r = n + 1), x && x[0] === n && x[1] === r) return;
+		let o = k([n, r]), s = x ? k(x) : o;
+		if (D.length) {
+			let { d: e, f: t } = mo(p);
+			e !== 1 && (s = `matrix(1, 0, 0, ${e}, 0, ${t})`);
+			for (let e of D) e.cancel();
+		}
+		x = [n, r], p.style.transform = o, h.style.transform = o;
+		let c = D = e && s !== o ? [p, h].map((e) => g(e, { transform: [s, o] }, { duration: d.travel })) : [];
+		Promise.all(c.map((e) => e.finished)).then(() => D === c && (D = []));
+	}
+	function j() {
+		let e = b.length - 1;
+		v.setAttribute("d", b.map((t, n) => `${n ? "L" : "M"}${+(s - (e - n) * c).toFixed(2)} ${t}`).join("")), y.setAttribute("d", e < 0 ? "" : `M${s} ${b[e]}h0.01`);
+	}
+	function M() {
+		for (let e of E) e.cancel();
+		E = [];
+	}
+	function N() {
+		if (O()) M();
+		else if (w) {
+			w = !1;
+			for (let e of D) e.cancel();
+			D = [], A(!1), j();
+		}
+	}
+	let ee = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => {
+		T = e.at(-1)?.isIntersecting ?? !0, N();
+	}) : void 0;
+	return ee?.observe(e), document.addEventListener("visibilitychange", N), {
+		push: function(e) {
+			if (!Number.isFinite(e)) return;
+			let t = performance.now();
+			C && (S = Math.max(80, Math.min(1e4, S * .5 + (t - C) * .5))), C = t;
+			let n = b.at(-1);
+			for (b.push(e); b.length > a + 2;) b.shift();
+			if (O()) {
+				w = !0;
+				return;
+			}
+			let r = c, i = n === void 0 ? 0 : n - e;
+			if (E.length && (r += Math.max(0, mo(_).e), i += mo(y).f, M()), A(!0), j(), n === void 0 || m()) return;
+			let o = E = [g(_, { transform: [`translateX(${+Math.min(r, c * 2).toFixed(2)}px)`, "none"] }, {
+				duration: S,
+				ease: "linear"
+			}), g(y, { transform: [`translateY(${i}px)`, "none"] }, {
+				duration: S,
+				ease: "linear"
+			})];
+			Promise.all(o.map((e) => e.finished)).then(() => E === o && (E = []));
+		},
+		stop() {
+			ee?.disconnect(), document.removeEventListener("visibilitychange", N), M();
+			for (let e of D) e.cancel();
+			l.remove();
+		}
+	};
+}
+// src/components/aapm/motion/words/data/rank.ts
+function hs(e, t = {}) {
+	let n = B("", !0);
+	e.after(n);
+	let r = () => [...e.querySelectorAll("[data-mw-for]")], i = (t) => [...e.querySelectorAll("[data-mw-series]")].filter((e) => e.dataset.mwSeries === t), a = (e) => e.getAttribute("aria-pressed") !== "false", o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new WeakSet(), c = /* @__PURE__ */ new Map();
+	function l(e, t, n) {
+		e.setAttribute("aria-pressed", String(t));
+		for (let r of i(e.dataset.mwFor)) {
+			let e = t ? {
+				opacity: 0,
+				transform: "scaleY(0)"
+			} : {
+				opacity: 1,
+				transform: "none"
+			}, i = c.get(r);
+			if (i) {
+				let t = getComputedStyle(r);
+				t.transform && Number.isFinite(Number(t.opacity)) && (e = {
+					opacity: Number(t.opacity),
+					transform: t.transform
+				}), i.cancel(), c.delete(r);
+			}
+			if (r.toggleAttribute("data-mw-off", !t), !t && !r.hasAttribute("aria-hidden") ? (r.setAttribute("aria-hidden", "true"), s.add(r)) : t && s.has(r) && (r.removeAttribute("aria-hidden"), s.delete(r)), !n) continue;
+			let a = t ? g(r, [e, {
+				opacity: 1,
+				transform: "none"
+			}], {
+				duration: d.base,
+				calm: "in"
+			}) : g(r, [e, {
+				opacity: 0,
+				transform: "scaleY(0)"
+			}], {
+				duration: d.exit,
+				ease: "exit",
+				calm: "out"
+			});
+			c.set(r, a), a.finished.then(() => c.get(r) === a && c.delete(r));
+		}
+	}
+	let u = (i) => {
+		let o = i.target.closest?.("[data-mw-for]");
+		if (!o || !e.contains(o)) return;
+		let s = a(o);
+		s && r().filter(a).length <= 1 ? (g(o, { transform: [
+			0,
+			-4,
+			4,
+			-3,
+			2,
+			0
+		].map((e) => `translateX(${e}px)`) }, {
+			duration: 300,
+			ease: "linear",
+			calm: "in"
+		}), n.textContent = "", n.textContent = t.refused ?? "Minimal satu seri tetap tampil.") : (l(o, !s, !0), t.onChange?.(r().filter(a).map((e) => e.dataset.mwFor)));
+	};
+	for (let e of r()) o.set(e, e.getAttribute("aria-pressed")), l(e, a(e), !1);
+	return e.addEventListener("click", u), () => {
+		e.removeEventListener("click", u);
+		for (let e of c.values()) e.cancel();
+		c.clear(), n.remove();
+		for (let [e, t] of o) t === null ? e.removeAttribute("aria-pressed") : e.setAttribute("aria-pressed", t);
+		for (let t of e.querySelectorAll("[data-mw-series]")) t.removeAttribute("data-mw-off"), s.has(t) && t.removeAttribute("aria-hidden");
+	};
+}
+function gs(e, t = {}) {
+	let n = t.format ?? ao, r = () => [...e.children].filter((e) => e.dataset.mwId !== void 0), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map(), o = 0, s = (e, t) => {
+		a.set(e, t), t.finished.then(() => a.get(e) === t && a.delete(e));
+	}, c = (e) => {
+		a.get(e)?.cancel(), a.delete(e);
+	};
+	async function l(l) {
+		let u = ++o, f = r(), p = t.max ?? (Math.max(0, ...Object.values(l)) || 1), m = new Map(f.map((e) => [e, e.getBoundingClientRect()]));
+		for (let e of f) {
+			let t = e.dataset.mwId, r = l[t];
+			if (r === void 0) continue;
+			let o = e.querySelector("[data-mw-bar]");
+			if (o) {
+				let e = +Math.max(0, Math.min(1, r / p)).toFixed(4), t = a.has(o) ? mo(o).a : Number(o.style.getPropertyValue("--mw-value")) || 0;
+				c(o), o.style.setProperty("--mw-value", String(e)), Math.abs(t - e) > .001 && s(o, g(o, { transform: [`scaleX(${t})`, `scaleX(${e})`] }, {
+					duration: d.travel,
+					ease: "emphasis"
+				}));
+			}
+			let u = e.querySelector("[data-mw-figure]");
+			u && co(u, i.get(t) ?? oo(u.textContent ?? ""), r, d.travel, n), i.set(t, r);
+		}
+		let h = f.map((e, t) => ({
+			row: e,
+			i: t,
+			value: i.get(e.dataset.mwId) ?? -1e400
+		})).sort((e, t) => t.value - e.value || e.i - t.i).map((e) => e.row);
+		if (h.some((e, t) => e !== f[t])) {
+			if (t.onOrder) {
+				if (await po(e, t.onOrder(h.map((e) => e.dataset.mwId))), u !== o) return;
+			} else uo(e, h);
+		}
+		r().forEach((e, t) => {
+			let n = e.querySelector("[data-mw-rank]");
+			n && n.textContent !== String(t + 1) && (n.textContent = String(t + 1)), c(e);
+			let r = m.get(e);
+			if (!r) return;
+			let i = e.getBoundingClientRect(), a = r.left - i.left, o = r.top - i.top;
+			(Math.abs(a) >= .5 || Math.abs(o) >= .5) && s(e, g(e, { transform: [`translate(${a}px, ${o}px)`, "none"] }, {
+				spring: "settle",
+				calm: "in"
+			}));
+		});
+	}
+	return {
+		update: (e) => void l(e),
+		stop() {
+			o++;
+			for (let e of a.values()) e.cancel();
+			a.clear();
+			for (let t of e.querySelectorAll("[data-mw-figure]")) lo(t);
+		}
+	};
+}
+var _s = /* @__PURE__ */ new WeakMap();
+function ec(e, t = 0, n = t + 1) {
+	_s.get(e)?.cancel();
+	let r = e.firstElementChild;
+	if (m() || !r || typeof r.animate != "function") return g(e, {}, { calm: "in" });
+	let i = v(t, n);
+	e.style.setProperty("--mw-delay", `${i}ms`), e.removeAttribute("data-mw-drop"), e.offsetWidth, e.setAttribute("data-mw-drop", "");
+	let a = g(r, [
+		{
+			transform: "translateY(-40px)",
+			opacity: 0,
+			easing: p.exit
+		},
+		{
+			opacity: 1,
+			offset: .15
+		},
+		{
+			transform: "translateY(0) scale(1, 1)",
+			offset: .5,
+			easing: p.out
+		},
+		{
+			transform: "translateY(0) scale(1.14, 0.82)",
+			offset: .68,
+			easing: p.out
+		},
+		{ transform: "translateY(0) scale(1, 1)" }
+	], {
+		duration: 420,
+		ease: "linear",
+		delay: i
+	}), o = !1, s = () => {
+		o || (o = !0, _s.delete(e), e.removeAttribute("data-mw-drop"), e.style.removeProperty("--mw-delay"), e.getAttribute("style") || e.removeAttribute("style"));
+	}, c = {
+		finished: a.finished.then(s),
+		cancel() {
+			a.cancel(), s();
+		},
+		finish() {
+			a.finish(), s();
+		}
+	};
+	return _s.set(e, c), c;
+}
+// src/components/aapm/motion/words/data/read.ts
+function tc(e, t, n = []) {
+	let r = /* @__PURE__ */ new Map();
+	for (let [i, a] of Object.entries(t)) a === void 0 || e.hasAttribute(i) && !n.includes(i) || (r.set(i, e.getAttribute(i)), e.setAttribute(i, a));
+	return () => {
+		for (let [t, n] of r) n === null ? e.removeAttribute(t) : e.setAttribute(t, n);
+	};
+}
+function nc(e, t, n = {}) {
+	let r = n.format ?? ao, i = n.hint ?? "Pilih satu hari", a = t.map((e) => e.value).filter(Number.isFinite), o = Math.min(...a), s = Math.max(...a), c = tc(e, {
+		role: "group",
+		"aria-label": n.label
+	}), l = n.tone ? n.tone.startsWith("--") ? `var(${n.tone})` : n.tone : void 0, u = t.map((e, n) => {
+		let r = document.createElement("span");
+		return r.setAttribute("data-mw-cell", ""), r.setAttribute("role", "img"), r.setAttribute("aria-label", e.label), r.setAttribute("tabindex", n === t.length - 1 ? "0" : "-1"), r.style.setProperty("--mw-v", String(+(s > o ? (e.value - o) / (s - o) : 1).toFixed(3))), r;
+	});
+	e.append(...u), l && e.style.setProperty("--mw-tone", l);
+	let d, f;
+	if (n.legend !== !1) {
+		f = document.createElement("div"), f.className = "mw-heat-foot", l && f.style.setProperty("--mw-tone", l), (d = document.createElement("span")).setAttribute("data-mw-readout", ""), d.setAttribute("aria-hidden", "true"), d.textContent = i;
+		let t = document.createElement("span");
+		t.setAttribute("data-mw-scale", ""), t.setAttribute("role", "img"), t.setAttribute("aria-label", `Skala warna dari ${r(o)} sampai ${r(s)}`);
+		let n = (e) => Object.assign(document.createElement("span"), { textContent: e });
+		t.append(n(r(o)), ...[
+			0,
+			.25,
+			.5,
+			.75,
+			1
+		].map((e) => {
+			let t = document.createElement("i");
+			return t.style.setProperty("--mw-v", String(e)), t;
+		}), n(r(s))), f.append(d, t), e.after(f);
+	}
+	let p = u.length - 1, h = (e) => u.indexOf(e);
+	function _(e) {
+		u.forEach((t, n) => t.toggleAttribute("data-mw-active", n === e)), d && (d.textContent = t[e]?.label ?? i);
+	}
+	let y = (e) => h(e.target) >= 0 && _(h(e.target)), b = () => _(h(document.activeElement)), x = (e) => {
+		let t = h(e.target);
+		t < 0 || (u[p]?.setAttribute("tabindex", "-1"), p = t, u[p].setAttribute("tabindex", "0"), _(t));
+	}, S = (e) => {
+		let t = h(e.target);
+		if (t < 0) return;
+		let n = {
+			ArrowDown: 1,
+			ArrowUp: -1,
+			ArrowRight: 7,
+			ArrowLeft: -7,
+			Home: -t,
+			End: u.length - 1 - t
+		}[e.key];
+		n !== void 0 && (e.preventDefault(), u[Math.max(0, Math.min(u.length - 1, t + n))].focus());
+	};
+	e.addEventListener("pointerover", y), e.addEventListener("pointerout", b), e.addEventListener("click", y), e.addEventListener("focusin", x), e.addEventListener("focusout", b), e.addEventListener("keydown", S);
+	let C = Math.ceil(u.length / 7), w = m() ? [g(e, {}, { calm: "in" })] : u.map((e, t) => g(e, {
+		opacity: [0, 1],
+		transform: ["scale(0.5)", "none"]
+	}, {
+		duration: 120,
+		delay: v(Math.floor(t / 7) + t % 7, C + 6) / 2
+	}));
+	return () => {
+		for (let e of w) e.cancel();
+		e.removeEventListener("pointerover", y), e.removeEventListener("pointerout", b), e.removeEventListener("click", y), e.removeEventListener("focusin", x), e.removeEventListener("focusout", b), e.removeEventListener("keydown", S);
+		for (let e of u) e.remove();
+		f?.remove(), e.style.removeProperty("--mw-tone"), e.getAttribute("style") || e.removeAttribute("style"), c();
+	};
+}
+function rc(e, t, n = {}) {
+	let r = n.width ?? 1, i = n.height ?? 1, a = t.length, o = Math.max(0, a - 1), s = !1, c = (e) => {
+		let t = document.createElement("span");
+		return t.setAttribute(e, ""), t;
+	}, l = c("data-mw-cross");
+	l.setAttribute("aria-hidden", "true");
+	let u = c("data-mw-cross-line"), d = c("data-mw-cross-dot"), f = c("data-mw-cross-tip");
+	l.append(u, d, f), e.append(l);
+	let p = tc(e, {
+		tabindex: "0",
+		role: "slider",
+		"aria-label": n.label,
+		"aria-valuemin": "1",
+		"aria-valuemax": String(Math.max(1, a)),
+		"aria-valuenow": String(o + 1),
+		"aria-valuetext": t[o]?.label ?? ""
+	}, [
+		"aria-valuemin",
+		"aria-valuemax",
+		"aria-valuenow",
+		"aria-valuetext"
+	]);
+	function m(a) {
+		let c = t[a];
+		if (!c) return;
+		let p = a !== o || !s;
+		o = a;
+		let m = e.clientWidth, h = e.clientHeight, g = c.x / r * m, _ = c.y / i * h;
+		f.textContent = c.label;
+		let v = f.offsetWidth, y = f.offsetHeight, b = g + 10 + v > m ? g - 10 - v : g + 10, x = Math.max(0, Math.min(m - v, b)), S = Math.max(0, Math.min(h - y, _ - y / 2));
+		u.style.transform = `translateX(${+g.toFixed(1)}px)`, d.style.transform = `translate(${+g.toFixed(1)}px, ${+_.toFixed(1)}px)`, f.style.transform = `translate(${+x.toFixed(1)}px, ${+S.toFixed(1)}px)`, s ||= (l.offsetWidth, l.setAttribute("data-mw-on", ""), !0), p && (e.setAttribute("aria-valuenow", String(o + 1)), e.setAttribute("aria-valuetext", c.label), n.onPoint?.(o));
+	}
+	function h() {
+		s && (s = !1, l.removeAttribute("data-mw-on"), n.onPoint?.(-1));
+	}
+	let g = () => {
+		try {
+			return e.matches(":focus-visible");
+		} catch {
+			return document.activeElement === e;
+		}
+	}, _ = (n) => a && m(function(n) {
+		let i = e.getBoundingClientRect(), o = (n - i.left) / (i.width || 1) * r, s = 0;
+		for (let e = 1; e < a; e++) Math.abs(t[e].x - o) < Math.abs(t[s].x - o) && (s = e);
+		return s;
+	}(n.clientX)), v = () => !g() && h(), y = () => g() && m(o), b = (t) => {
+		if (t.target !== e || !a) return;
+		if (t.key === "Escape") {
+			h();
+			return;
+		}
+		let n = s ? o : o - Number(/^Arrow(?:Right|Up)$/.test(t.key)) + Number(/^Arrow(?:Left|Down)$/.test(t.key)), r = /^Arrow(?:Right|Up)$/.test(t.key) ? n + 1 : /^Arrow(?:Left|Down)$/.test(t.key) ? n - 1 : t.key === "Home" ? 0 : t.key === "End" ? a - 1 : void 0;
+		r !== void 0 && (t.preventDefault(), m(Math.max(0, Math.min(a - 1, r))));
+	};
+	return e.addEventListener("pointermove", _), e.addEventListener("pointerdown", _), e.addEventListener("pointerleave", v), e.addEventListener("pointercancel", h), e.addEventListener("focus", y), e.addEventListener("blur", h), e.addEventListener("keydown", b), () => {
+		e.removeEventListener("pointermove", _), e.removeEventListener("pointerdown", _), e.removeEventListener("pointerleave", v), e.removeEventListener("pointercancel", h), e.removeEventListener("focus", y), e.removeEventListener("blur", h), e.removeEventListener("keydown", b), l.remove(), p();
+	};
+}
+// src/components/aapm/motion/words/data/table.ts
+var ic = [
+	"jan",
+	"feb",
+	"mar",
+	"apr",
+	"mei",
+	"jun",
+	"jul",
+	"agu",
+	"sep",
+	"okt",
+	"nov",
+	"des"
+], ac = new Intl.Collator("id", {
+	numeric: !0,
+	sensitivity: "base"
+}), oc = {
+	number: (e) => {
+		let t = e?.dataset.mwValue;
+		return t !== void 0 && t.trim() !== "" && Number.isFinite(Number(t)) ? Number(t) : oo(t ?? e?.textContent ?? "");
+	},
+	date: (e) => function(e) {
+		let t = e.trim(), n = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/);
+		if (n) return Date.UTC(Number(n[3]) + (n[3].length === 2 ? 2e3 : 0), Number(n[2]) - 1, Number(n[1]));
+		let r = t.match(/^(\d{1,2})\s+([a-z]{3})[a-z]*\.?(?:\s+(\d{4}))?/i);
+		if (r) {
+			let e = ic.indexOf(r[2].toLowerCase().replace("agt", "agu").replace("may", "mei").replace("aug", "agu").replace("oct", "okt").replace("dec", "des"));
+			if (e >= 0) return Date.UTC(Number(r[3] ?? (/* @__PURE__ */ new Date()).getFullYear()), e, Number(r[1]));
+		}
+		return Date.parse(t);
+	}(e?.dataset.mwValue ?? e?.querySelector("time")?.dateTime ?? e?.textContent ?? ""),
+	text: (e) => (e?.dataset.mwValue ?? e?.textContent ?? "").trim()
+}, sc = (e) => typeof e == "number" ? Number.isNaN(e) : e === "";
+function cc(e, t = {}) {
+	let n = t.limit ?? 40, r = B("", !0);
+	e.after(r);
+	let i = /* @__PURE__ */ new Map(), a = 0;
+	async function o(o, s) {
+		let c = e.tBodies[0];
+		if (!c) return;
+		let l = o.getAttribute("aria-sort"), u = l === "ascending" ? "descending" : l === "descending" ? "ascending" : o.dataset.mwSort === "desc" ? "descending" : "ascending", d = [...e.querySelectorAll("th[aria-sort]")].filter((e) => e !== o).map((e) => [e, e.getAttribute("aria-sort")]);
+		for (let [e] of d) e.removeAttribute("aria-sort");
+		o.setAttribute("aria-sort", u);
+		let f = ++a, p = /* @__PURE__ */ new Map();
+		if (c.rows.length <= 400) for (let e of c.rows) p.set(e, e.getBoundingClientRect());
+		if (t.onSort) {
+			e.setAttribute("aria-busy", "true");
+			let n = !1;
+			if (await po(c, Promise.resolve().then(() => t.onSort(o.cellIndex, u)).catch(() => n = !0)), f !== a) return;
+			if (e.removeAttribute("aria-busy"), n) {
+				l ? o.setAttribute("aria-sort", l) : o.removeAttribute("aria-sort");
+				for (let [e, t] of d) e.setAttribute("aria-sort", t);
+				return;
+			}
+		} else uo(c, function(e, t, n, r) {
+			let i = [], a = oc[n] ?? oc.text;
+			for (let n of e.rows) n.hasAttribute("data-mw-detail") && i.length ? i.at(-1).rows.push(n) : i.push({
+				rows: [n],
+				value: a(n.cells[t])
+			});
+			let o = r === "ascending" ? 1 : -1;
+			return i.sort((e, t) => sc(e.value) || sc(t.value) ? Number(sc(e.value)) - Number(sc(t.value)) : o * (typeof e.value == "number" ? e.value - t.value : ac.compare(e.value, t.value))), i.flatMap((e) => e.rows);
+		}(c, o.cellIndex, o.dataset.mwType ?? "text", u));
+		(function(e, t) {
+			for (let e of i.values()) e.cancel();
+			if (i.clear(), !t.size) return;
+			let r = typeof innerHeight == "number" ? innerHeight : 800, a = [];
+			for (let i of e.rows) {
+				let e = t.get(i);
+				if (!e) continue;
+				let o = i.getBoundingClientRect();
+				if (!(!o.height || o.bottom < 0 || o.top > r) && (a.push([i, Math.max(-r, Math.min(r, e.top - o.top))]), a.length > n)) return;
+			}
+			for (let [e, t] of a) {
+				if (Math.abs(t) < .5) continue;
+				let n = g(e, { transform: [`translateY(${t}px)`, "none"] }, { spring: "settle" });
+				i.set(e, n), n.finished.then(() => i.get(e) === n && i.delete(e));
+			}
+		})(e.tBodies[0] ?? c, p), r.textContent = (t.say ?? ((e, t) => `Diurutkan menurut ${e}, ${t === "ascending" ? "naik" : "turun"}.`))(s, u);
+	}
+	let s = (t) => {
+		let n = t.target.closest?.("th[data-mw-sort] > button"), r = n?.parentElement;
+		n && r && r.closest("table") === e && o(r, n.textContent?.trim() ?? "");
+	};
+	return e.addEventListener("click", s), () => {
+		a++, e.removeEventListener("click", s);
+		for (let e of i.values()) e.cancel();
+		i.clear(), r.remove();
+	};
+}
+function lc(e) {
+	let t = /* @__PURE__ */ new WeakSet(), n = /* @__PURE__ */ new WeakMap(), r = /* @__PURE__ */ new Map(), i = () => [...e.querySelectorAll("[data-mw-expand]")], a = (e) => {
+		let t = e.closest("tr")?.nextElementSibling;
+		return t instanceof HTMLElement && t.hasAttribute("data-mw-detail") ? t : void 0;
+	}, o = (e) => e.querySelector(":scope > td > *, :scope > th > *"), s = (e, t, r) => {
+		e.getAttribute(t) !== r && (e.hasAttribute(t) || n.set(e, (n.get(e) ?? /* @__PURE__ */ new Set()).add(t)), e.setAttribute(t, r));
+	};
+	function c() {
+		for (let e of i()) {
+			let n = a(e);
+			n && (n.id || (n.id = U("mw-detail"), t.add(n)), s(e, "aria-controls", n.id), s(e, "aria-expanded", String(!n.hidden && !r.has(n))));
+		}
+	}
+	function l(e, t) {
+		if (e && s(e, "aria-expanded", "false"), t.hidden || r.has(t)) return;
+		let n = o(t);
+		if (t.contains(document.activeElement) && e?.focus({ preventScroll: !0 }), !n) {
+			t.hidden = !0;
+			return;
+		}
+		t.setAttribute("data-mw-folded", "");
+		let i = Number.parseFloat(getComputedStyle(n).transitionDuration) * 1e3 || 0, a = (e) => {
+			(!e || e.target === n && e.propertyName === "grid-template-rows") && (l(), t.hidden = !0, t.removeAttribute("data-mw-folded"));
+		}, c = setTimeout(a, i + 80);
+		function l() {
+			clearTimeout(c), n.removeEventListener("transitionend", a), r.delete(t);
+		}
+		n.addEventListener("transitionend", a), r.set(t, l);
+	}
+	let u = (t) => {
+		let n = t.target.closest?.("[data-mw-expand]"), c = n && e.contains(n) ? a(n) : void 0;
+		if (n && c) {
+			if (!c.hidden && !r.has(c)) l(n, c);
+			else {
+				if (e.hasAttribute("data-mw-single")) for (let e of i()) {
+					let t = a(e);
+					t && t !== c && l(e, t);
+				}
+				r.get(c)?.(), s(n, "aria-expanded", "true"), c.hidden && (c.setAttribute("data-mw-folded", ""), c.hidden = !1, o(c)?.offsetHeight), c.removeAttribute("data-mw-folded");
+			}
+		}
+	};
+	c();
+	let d = new MutationObserver(c);
+	return d.observe(e, {
+		childList: !0,
+		subtree: !0
+	}), e.addEventListener("click", u), () => {
+		d.disconnect(), e.removeEventListener("click", u);
+		for (let [e, t] of [...r]) t(), e.hidden = !0, e.removeAttribute("data-mw-folded");
+		for (let e of i()) {
+			for (let t of n.get(e) ?? []) e.removeAttribute(t);
+			n.delete(e);
+		}
+		for (let n of e.querySelectorAll("[data-mw-detail]")) t.has(n) && n.removeAttribute("id");
+	};
+}
+function uc(e, t, n = {}) {
+	let r = n.label ?? ((e) => `${e} dipilih`), i = B("", !0);
+	e.after(i);
+	let a = () => e.querySelector("[data-mw-count]"), o = {
+		inert: e.inert,
+		open: e.hasAttribute("data-mw-open"),
+		text: a()?.textContent
+	}, s = () => [...t.querySelectorAll("input[data-mw-select]")], c = () => t.querySelector("input[data-mw-select-all]"), l = (e) => e.closest("tr, li, [data-mw-row]"), u, f = -1, p, m = !1, h = (t, n) => {
+		if (!p) return {
+			opacity: t,
+			transform: n
+		};
+		let r = getComputedStyle(e), i = {
+			opacity: Number(r.opacity),
+			transform: r.transform && r.transform !== "none" ? r.transform : "none"
+		};
+		return p.cancel(), p = void 0, Number.isFinite(i.opacity) ? i : {
+			opacity: t,
+			transform: n
+		};
+	};
+	function _(t) {
+		let o = s(), m = o.filter((e) => !e.disabled), _ = m.filter((e) => e.checked);
+		for (let e of o) l(e)?.toggleAttribute("data-selected", e.checked);
+		let v = c();
+		if (v && (v.checked = _.length > 0 && _.length === m.length, v.indeterminate = _.length > 0 && _.length < m.length), _.length === f) return;
+		let y = f;
+		f = _.length;
+		let b = a();
+		f && b && (b.textContent = r(f)), f && y <= 0 ? function() {
+			let t = h(0, "translateY(12px)");
+			e.inert = !1, e.setAttribute("data-mw-open", "");
+			let n = p = g(e, [t, {
+				opacity: 1,
+				transform: "none"
+			}], {
+				duration: d.base,
+				calm: "in"
+			});
+			n.finished.then(() => p === n && (p = void 0));
+		}() : f || function(t) {
+			if (e.contains(document.activeElement) && (c() ?? (u?.isConnected ? u : s()[0]))?.focus({ preventScroll: !0 }), e.inert = !0, !t) {
+				e.removeAttribute("data-mw-open");
+				return;
+			}
+			let n = p = g(e, [h(1, "none"), {
+				opacity: 0,
+				transform: "translateY(8px)"
+			}], {
+				duration: d.exit,
+				ease: "exit",
+				calm: "out",
+				fill: "forwards"
+			});
+			n.finished.then(() => {
+				p === n && (e.removeAttribute("data-mw-open"), n.cancel(), p = void 0);
+			});
+		}(y > 0), t && (i.textContent = f ? r(f) : n.cleared ?? "Pilihan dikosongkan.", n.onChange?.(_));
+	}
+	function v(e, t) {
+		m = !0;
+		for (let n of e) n.disabled || n.checked === t || (n.checked = t, n.dispatchEvent(new Event("change", { bubbles: !0 })));
+		m = !1;
+	}
+	let y = (e) => {
+		let t = e.target;
+		if (t.matches?.("input[data-mw-select]")) {
+			if (e.shiftKey && u?.isConnected && u !== t) {
+				let e = s(), [n, r] = [e.indexOf(u), e.indexOf(t)].sort((e, t) => e - t);
+				n >= 0 && v(e.slice(n, r + 1), t.checked);
+			}
+			u = t;
+		}
+	}, b = (e) => {
+		let t = e.target;
+		!m && t.matches?.("input[data-mw-select], input[data-mw-select-all]") && (t.matches("[data-mw-select-all]") && v(s(), t.checked), _(!0));
+	}, x = (e) => {
+		e.key !== "Escape" || f <= 0 || (v(s(), !1), _(!0));
+	}, S = new MutationObserver(() => _(!1));
+	return S.observe(t, {
+		childList: !0,
+		subtree: !0
+	}), t.addEventListener("click", y), t.addEventListener("change", b), t.addEventListener("keydown", x), e.addEventListener("keydown", x), _(!1), () => {
+		S.disconnect(), t.removeEventListener("click", y), t.removeEventListener("change", b), t.removeEventListener("keydown", x), e.removeEventListener("keydown", x), p?.cancel(), i.remove(), e.inert = o.inert, e.toggleAttribute("data-mw-open", o.open);
+		let n = a();
+		n && o.text != null && (n.textContent = o.text);
+		for (let e of s()) l(e)?.removeAttribute("data-selected");
+	};
+}
+function dc(e, t = {}) {
+	let n = t.min ?? 64, r = t.max ?? 960, i = t.label ?? ((e) => `Lebar kolom ${e}`), a = {
+		layout: e.style.tableLayout,
+		width: e.style.width,
+		styled: e.hasAttribute("style")
+	}, o = () => [...e.querySelectorAll("[data-mw-grip]")], s = (e) => Math.round(Math.max(n, Math.min(r, e))), c, l = [], u;
+	function d() {
+		if (t.onResize?.([...l]), t.storageKey) try {
+			localStorage.setItem(t.storageKey, JSON.stringify(l));
+		} catch {}
+	}
+	function f() {
+		if (c) {
+			l.forEach((e, t) => c.children[t]?.style.setProperty("width", `${e}px`)), e.style.width = `${l.reduce((e, t) => e + t, 0)}px`;
+			for (let e of o()) {
+				let t = l[e.parentElement.cellIndex];
+				t !== void 0 && e.getAttribute("aria-valuenow") !== String(t) && e.setAttribute("aria-valuenow", String(t));
+			}
+		}
+	}
+	function p() {
+		let a = [...e.querySelector("thead > tr")?.children ?? []];
+		if (a.length) {
+			if (!c?.isConnected || c.children.length !== a.length) {
+				c?.remove(), l.length !== a.length && (l = function(e) {
+					if (t.storageKey) try {
+						let n = JSON.parse(localStorage.getItem(t.storageKey) ?? "null");
+						return Array.isArray(n) && n.length === e && n.every((e) => typeof e == "number" && e > 0) ? n.map(s) : void 0;
+					} catch {}
+				}(a.length) ?? a.map((e) => s(e.getBoundingClientRect().width))), c = document.createElement("colgroup"), c.setAttribute("data-mw-cols", ""), c.append(...a.map(() => document.createElement("col")));
+				let n = e.querySelector(":scope > caption");
+				n ? n.after(c) : e.prepend(c), e.style.tableLayout = "fixed";
+			}
+			for (let e of a) {
+				if (e.querySelector(":scope > [data-mw-grip]")) continue;
+				let t = e.textContent?.trim() ?? "", a = document.createElement("span");
+				for (let [e, o] of Object.entries({
+					"data-mw-grip": "",
+					role: "separator",
+					"aria-orientation": "vertical",
+					tabindex: "0",
+					"aria-label": i(t),
+					"aria-valuemin": String(n),
+					"aria-valuemax": String(r)
+				})) a.setAttribute(e, o);
+				e.append(a);
+			}
+			f();
+		}
+	}
+	function m(e, t) {
+		let n = s(t);
+		return l[e] === void 0 || l[e] === n ? !1 : (l[e] = n, f(), !0);
+	}
+	function h(t) {
+		let n = c?.children[t];
+		if (!n) return;
+		let r = l.reduce((e, n, r) => e + (r === t ? 0 : n), 0);
+		n.style.width = "0px", e.style.width = `${r}px`;
+		let i = 0;
+		for (let n of [...e.rows].slice(0, 200)) i = Math.max(i, n.cells[t]?.scrollWidth ?? 0);
+		l[t] = s(i ? i + 2 : l[t]), f(), d();
+	}
+	let g = (t) => {
+		let n = t.target.closest?.("[data-mw-grip]");
+		return n && n.closest("table") === e ? n : void 0;
+	}, _ = (e) => e.parentElement.cellIndex, v = (t) => {
+		if (!u || t.pointerId !== u.id) return;
+		let n = getComputedStyle(e).direction === "rtl" ? -1 : 1;
+		m(u.index, u.from + (t.clientX - u.x) * n);
+	};
+	function y(t) {
+		if (!u) return;
+		let { grip: n, id: r, index: i, from: a } = u;
+		u = void 0, n.removeEventListener("pointermove", v), n.removeEventListener("pointerup", b), n.removeEventListener("pointercancel", x), n.hasPointerCapture?.(r) && n.releasePointerCapture(r), e.removeAttribute("data-mw-resizing"), t ? l[i] !== a && d() : m(i, a);
+	}
+	function b() {
+		y(!0);
+	}
+	function x() {
+		y(!1);
+	}
+	let S = (t) => {
+		let r = g(t);
+		if (!r || t.button > 0 || u) return;
+		t.preventDefault();
+		let i = _(r);
+		u = {
+			index: i,
+			x: t.clientX,
+			from: l[i] ?? n,
+			grip: r,
+			id: t.pointerId
+		}, r.setPointerCapture?.(t.pointerId), r.addEventListener("pointermove", v), r.addEventListener("pointerup", b), r.addEventListener("pointercancel", x), e.setAttribute("data-mw-resizing", ""), r.focus({ preventScroll: !0 });
+	}, C = (t) => {
+		let i = g(t);
+		if (!i) return;
+		if (u) {
+			t.key === "Escape" && y(!1);
+			return;
+		}
+		let a = _(i), o = getComputedStyle(e).direction === "rtl" ? -1 : 1, s = (t.shiftKey ? 64 : 16) * o, c = l[a] ?? n;
+		if (t.key === "Enter") h(a);
+		else if (m(a, t.key === "ArrowRight" ? c + s : t.key === "ArrowLeft" ? c - s : t.key === "Home" ? n : t.key === "End" ? r : c)) d();
+		else if (!/^(?:Arrow(?:Left|Right)|Home|End)$/.test(t.key)) return;
+		t.preventDefault();
+	}, w = (e) => {
+		let t = g(e);
+		t && h(_(t));
+	};
+	p();
+	let T = new MutationObserver(p);
+	return T.observe(e, {
+		childList: !0,
+		subtree: !0
+	}), e.addEventListener("pointerdown", S), e.addEventListener("keydown", C), e.addEventListener("dblclick", w), () => {
+		T.disconnect(), y(!1), e.removeEventListener("pointerdown", S), e.removeEventListener("keydown", C), e.removeEventListener("dblclick", w);
+		for (let e of o()) e.remove();
+		c?.remove(), e.style.tableLayout = a.layout, e.style.width = a.width, !a.styled && !e.getAttribute("style") && e.removeAttribute("style");
+	};
+}
+// src/components/aapm/motion/words/wayfinding/shared.ts
+var G = (e) => e === document.scrollingElement || e === document.documentElement || e === document.body;
+function K(e) {
+	for (let t = e.parentElement; t && t !== document.body && t !== document.documentElement; t = t.parentElement) if (/auto|scroll/.test(getComputedStyle(t).overflowY)) return t;
+	return document.scrollingElement ?? document.documentElement;
+}
+function fc(e) {
+	return G(e) ? {
+		top: 0,
+		height: window.innerHeight
+	} : {
+		top: e.getBoundingClientRect().top + e.clientTop,
+		height: e.clientHeight
+	};
+}
+function pc(e, t) {
+	let n = G(e) ? window : e, r = 0, i = () => {
+		r ||= requestAnimationFrame(() => {
+			r = 0, t();
+		});
+	};
+	return n.addEventListener("scroll", i, { passive: !0 }), window.addEventListener("resize", i), t(), () => {
+		cancelAnimationFrame(r), n.removeEventListener("scroll", i), window.removeEventListener("resize", i);
+	};
+}
+function mc(e, t) {
+	let n = Math.max(0, t);
+	typeof e.scrollTo == "function" ? e.scrollTo({
+		top: n,
+		behavior: m() ? "auto" : "smooth"
+	}) : e.scrollTop = n;
+}
+function q() {
+	let e = /* @__PURE__ */ new Map();
+	return {
+		set(t, n, r) {
+			let i = e.get(t);
+			i || e.set(t, i = /* @__PURE__ */ new Map()), i.has(n) || i.set(n, t.getAttribute(n)), r === null ? t.removeAttribute(n) : t.getAttribute(n) !== r && t.setAttribute(n, r);
+		},
+		restore() {
+			for (let [t, n] of e) for (let [e, r] of n) r === null ? t.removeAttribute(e) : t.setAttribute(e, r);
+			e.clear();
+		}
+	};
+}
+function hc(e, t, n) {
+	let r, i = !1, a = () => {
+		let t = getComputedStyle(e);
+		return {
+			opacity: t.opacity || "1",
+			transform: t.transform && t.transform !== "none" ? t.transform : "none"
+		};
+	};
+	return {
+		get shown() {
+			return i;
+		},
+		show(o = !1) {
+			let s = r ? a() : {
+				opacity: "0",
+				transform: n
+			};
+			if (r?.cancel(), r = void 0, i = !0, t.set(e, "data-mw-hidden", null), t.set(e, "inert", null), o) return;
+			let c = r = g(e, {
+				opacity: [s.opacity, "1"],
+				transform: [s.transform, "none"]
+			}, {
+				duration: d.base,
+				calm: "in"
+			});
+			c.finished.then(() => r === c && (r = void 0));
+		},
+		hide(o = !1) {
+			let s = r ? a() : {
+				opacity: "1",
+				transform: "none"
+			};
+			if (r?.cancel(), r = void 0, i = !1, t.set(e, "inert", ""), o) {
+				t.set(e, "data-mw-hidden", "");
+				return;
+			}
+			let c = r = g(e, {
+				opacity: [s.opacity, "0"],
+				transform: [s.transform, n]
+			}, {
+				duration: d.exit,
+				ease: "exit",
+				calm: "out",
+				fill: "forwards"
+			});
+			c.finished.then(() => {
+				r === c && (t.set(e, "data-mw-hidden", ""), c.cancel(), r = void 0);
+			});
+		},
+		stop() {
+			r?.cancel(), r = void 0;
+		}
+	};
+}
+function gc(e) {
+	if (e.tabIndex >= 0 || e.hasAttribute("tabindex")) return e.focus({ preventScroll: !0 }), () => {};
+	let t = () => {
+		e.removeEventListener("blur", t), e.removeAttribute("tabindex");
+	};
+	return e.setAttribute("tabindex", "-1"), e.addEventListener("blur", t), e.focus({ preventScroll: !0 }), t;
+}
+// src/components/aapm/motion/words/entrances/carousel.ts
+function _c(e, t = {}) {
+	let n = t.go ?? ((e) => `Ke gambar ${e}`), r = t.position ?? ((e, t) => `${e} dari ${t}`), i = e.querySelector("[data-mw-track]");
+	if (!i) return () => {};
+	let a = q(), o = document.createElement("div");
+	o.className = "mw-carousel-dots";
+	let s = -1, c = 0, l = () => [...i.children], u = (t) => e.querySelector(`[data-mw-${t}]`);
+	function d(e) {
+		let t = l()[Math.max(0, Math.min(e, l().length - 1))];
+		t && i.scrollTo({
+			left: t.offsetLeft - l()[0].offsetLeft,
+			behavior: m() ? "auto" : "smooth"
+		});
+	}
+	function f() {
+		c = 0;
+		let e = l(), n = e[0]?.offsetLeft ?? 0, r = 0;
+		if (e.forEach((t, a) => {
+			Math.abs(t.offsetLeft - n - i.scrollLeft) < Math.abs(e[r].offsetLeft - n - i.scrollLeft) && (r = a);
+		}), i.scrollLeft > 0 && i.scrollLeft >= i.scrollWidth - i.clientWidth - 1 && (r = e.length - 1), r === s) return;
+		let d = s;
+		s = r, [...o.children].forEach((e, t) => t === s ? e.setAttribute("aria-current", "true") : e.removeAttribute("aria-current"));
+		for (let [t, n] of [["prev", s === 0], ["next", s === e.length - 1]]) {
+			let e = u(t);
+			e && a.set(e, "aria-disabled", n ? "true" : null);
+		}
+		d >= 0 && t.onChange?.(s);
+	}
+	function p() {
+		let e = l();
+		e.forEach((t, n) => {
+			a.set(t, "role", "group"), a.set(t, "aria-roledescription", "slide"), a.set(t, "aria-label", r(n + 1, e.length));
+		}), o.replaceChildren(...e.map((e, t) => {
+			let r = document.createElement("button");
+			return r.type = "button", r.setAttribute("aria-label", n(t + 1)), r.addEventListener("click", () => d(t)), r;
+		})), s = -1, f();
+	}
+	let h = () => {
+		c ||= requestAnimationFrame(f);
+	}, g = (e) => {
+		let t = e.target.closest("[data-mw-prev], [data-mw-next]");
+		t && d(s + (t.hasAttribute("data-mw-next") ? 1 : -1));
+	}, _ = (e) => {
+		let t = {
+			ArrowRight: 1,
+			ArrowLeft: -1
+		}[e.key];
+		t && !e.target.closest("input, textarea, select") && (e.preventDefault(), d(s + t));
+	};
+	a.set(e, "role", "group"), a.set(e, "aria-roledescription", "carousel"), a.set(i, "tabindex", "0"), i.after(o), p();
+	let v = new MutationObserver(p);
+	return v.observe(i, { childList: !0 }), i.addEventListener("scroll", h, { passive: !0 }), e.addEventListener("click", g), e.addEventListener("keydown", _), () => {
+		cancelAnimationFrame(c), v.disconnect(), i.removeEventListener("scroll", h), e.removeEventListener("click", g), e.removeEventListener("keydown", _), o.remove(), a.restore();
+	};
+}
+// src/components/aapm/motion/words/entrances/coach.ts
+function el(e, t = {}) {
+	let n = {
+		back: "Kembali",
+		next: "Lanjut",
+		done: "Selesai",
+		close: "Tutup panduan",
+		...t.labels
+	}, r = t.count ?? ((e, t) => `Langkah ${e} dari ${t}`), i = t.pad ?? 6, a, o = [], s = 0, c = null, l = [], u = (e) => typeof e.target == "string" ? document.querySelector(e.target) : e.target.isConnected ? e.target : null, d = (e) => a.querySelector(`[data-mw-coach="${e}"]`);
+	function f() {
+		let e = a && u(o[s]);
+		if (!e) return;
+		let t = e.getBoundingClientRect(), n = d("hole");
+		Object.assign(n.style, {
+			left: `${t.left - i}px`,
+			top: `${t.top - i}px`,
+			width: `${t.width + i * 2}px`,
+			height: `${t.height + i * 2}px`
+		});
+		let r = d("card"), c = r.getBoundingClientRect(), l = t.bottom + i + 12 + c.height <= window.innerHeight - 8, f = t.top - i - 12 - c.height;
+		r.style.left = `${Math.max(12, Math.min(t.left - i, window.innerWidth - c.width - 12))}px`, r.style.top = `${l ? t.bottom + i + 12 : f >= 8 ? f : window.innerHeight - c.height - 12}px`;
+	}
+	function p(e, t = !1) {
+		let i = d("hole"), c = d("card"), p = i.getBoundingClientRect();
+		l.forEach((e) => e.cancel()), s = e, u(o[s]).scrollIntoView?.({
+			block: "center",
+			behavior: "instant"
+		}), d("title").textContent = o[s].title, d("text").textContent = o[s].text, d("count").textContent = r(s + 1, o.length), d("back").hidden = s === 0, d("next").textContent = s === o.length - 1 ? n.done : n.next, f();
+		let h = i.getBoundingClientRect();
+		l = [g(c, {
+			opacity: [0, 1],
+			transform: ["translateY(6px)", "none"]
+		}, {
+			duration: 200,
+			calm: "in"
+		})], t ? l.push(g(a, { opacity: [0, 1] }, {
+			duration: 200,
+			calm: "in"
+		})) : !m() && h.width && h.height && l.push(g(i, { transform: [`translate(${p.left - h.left}px, ${p.top - h.top}px) scale(${p.width / h.width}, ${p.height / h.height})`, "none"] }, { spring: "settle" })), d("next").focus({ preventScroll: !0 });
+	}
+	function h(e) {
+		let n = a;
+		n && (a = void 0, removeEventListener("resize", f), removeEventListener("scroll", f, !0), l.forEach((e) => e.cancel()), g(n, { opacity: [1, 0] }, {
+			duration: 140,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		}).finished.then(() => {
+			n.close?.(), n.remove(), c instanceof HTMLElement && c.isConnected && c.focus({ preventScroll: !0 });
+		}), t.onEnd?.(e));
+	}
+	return {
+		start: function() {
+			a || (o = e.filter(u), o.length && (c = document.activeElement, a = document.createElement("dialog"), a.className = "mw-coach", a.setAttribute("aria-labelledby", "mw-coach-title"), a.innerHTML = "<div data-mw-coach=\"hole\"></div><div data-mw-coach=\"card\"><p data-mw-coach=\"count\"></p><h2 id=\"mw-coach-title\" data-mw-coach=\"title\"></h2><p data-mw-coach=\"text\" aria-live=\"polite\"></p><div data-mw-coach=\"actions\"><button type=\"button\" data-mw-coach=\"close\"></button><button type=\"button\" data-mw-coach=\"back\"></button><button type=\"button\" data-mw-coach=\"next\"></button></div></div>", document.body.append(a), d("close").textContent = n.close, d("back").textContent = n.back, d("close").addEventListener("click", () => h(!1)), d("back").addEventListener("click", () => p(s - 1)), d("next").addEventListener("click", () => s < o.length - 1 ? p(s + 1) : h(!0)), a.addEventListener("cancel", (e) => {
+				e.preventDefault(), h(!1);
+			}), a.showModal?.(), addEventListener("resize", f), addEventListener("scroll", f, !0), p(0, !0)));
+		},
+		stop: () => h(!1)
+	};
+}
+// src/components/aapm/motion/words/entrances/hover-card.ts
+var tl = 0;
+function nl(e, t, n = {}) {
+	let { open: r = 400, close: i = 150, gap: a = 8 } = n, o = q(), s = typeof t.showPopover == "function", c = t.getAttribute("style"), l, u, f = !1;
+	t.id || o.set(t, "id", `mw-hover-card-${++tl}`), s && o.set(t, "popover", "manual"), o.set(t, "hidden", ""), o.set(e, "aria-controls", t.id), o.set(e, "aria-expanded", "false");
+	function p() {
+		if (clearTimeout(l), f) return;
+		f = !0;
+		let n = u && !t.hidden ? Number(getComputedStyle(t).opacity) : 0;
+		u?.cancel(), t.hidden = !1, s && !t.matches(":popover-open") && t.showPopover(), function() {
+			let n = e.getBoundingClientRect(), r = t.getBoundingClientRect(), i = n.bottom + a + r.height <= window.innerHeight - 8 || n.top - a - r.height < 8, o = Math.max(8, Math.min(n.left + n.width / 2 - r.width / 2, window.innerWidth - r.width - 8));
+			Object.assign(t.style, {
+				position: "fixed",
+				margin: "0",
+				inset: "auto",
+				left: `${o}px`,
+				top: `${i ? n.bottom + a : n.top - a - r.height}px`,
+				transformOrigin: `${n.left + n.width / 2 - o}px ${i ? "0" : "100%"}`
+			});
+		}(), e.setAttribute("aria-expanded", "true"), u = g(t, {
+			opacity: [n, 1],
+			transform: [`scale(${.96 + n * .04})`, "none"]
+		}, {
+			duration: 180,
+			calm: "in"
+		}), addEventListener("scroll", m, {
+			capture: !0,
+			passive: !0
+		}), document.addEventListener("keydown", _, !0);
+	}
+	function m() {
+		if (clearTimeout(l), !f) return;
+		f = !1, e.setAttribute("aria-expanded", "false"), removeEventListener("scroll", m, { capture: !0 }), document.removeEventListener("keydown", _, !0), t.contains(document.activeElement) && e.focus(), u?.cancel();
+		let n = u = g(t, {
+			opacity: [1, 0],
+			transform: ["none", "scale(0.98)"]
+		}, {
+			duration: d.press,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		n.finished.then(() => {
+			u === n && h();
+		});
+	}
+	function h() {
+		s && t.matches(":popover-open") && t.hidePopover(), t.hidden = !0, u?.cancel(), u = void 0;
+	}
+	function _(e) {
+		e.key === "Escape" && (e.stopPropagation(), m());
+	}
+	let v = (e) => {
+		e.pointerType !== "touch" && (clearTimeout(l), l = setTimeout(p, f ? 0 : r));
+	}, y = () => {
+		clearTimeout(l), l = setTimeout(m, i);
+	}, b = () => e.matches(":focus-visible") && p(), x = (n) => {
+		let r = n.relatedTarget;
+		r instanceof Node && (t.contains(r) || e.contains(r)) || m();
+	};
+	for (let n of [e, t]) n.addEventListener("pointerenter", v), n.addEventListener("pointerleave", y), n.addEventListener("focusout", x);
+	return e.addEventListener("focusin", b), () => {
+		clearTimeout(l);
+		for (let n of [e, t]) n.removeEventListener("pointerenter", v), n.removeEventListener("pointerleave", y), n.removeEventListener("focusout", x);
+		e.removeEventListener("focusin", b), removeEventListener("scroll", m, { capture: !0 }), document.removeEventListener("keydown", _, !0), h(), c === null ? t.removeAttribute("style") : t.setAttribute("style", c), o.restore();
+	};
+}
+// src/components/aapm/motion/words/surfaces/shared.ts
+var rl = /* @__PURE__ */ new WeakMap();
+function J(e, t) {
+	rl.get(e)?.get(t)?.();
+}
+function Y(e, t, n) {
+	let r = rl.get(e) ?? /* @__PURE__ */ new Map();
+	rl.set(e, r);
+	let i = () => {
+		r.get(t) === i && (r.delete(t), n());
+	};
+	return r.set(t, i), i;
+}
+function il(e, t = !1) {
+	let n = getComputedStyle(e), r = {
+		transform: n.transform && n.transform !== "none" ? n.transform : "none",
+		opacity: n.opacity || "1"
+	};
+	return t && n.clipPath && n.clipPath !== "none" && (r.clipPath = n.clipPath), r;
+}
+function al(e, t) {
+	let n = e.getBoundingClientRect(), r = Number.parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, i = [
+		t.top - n.top,
+		n.right - t.right,
+		n.bottom - t.bottom,
+		t.left - n.left
+	].map((e) => `${Math.max(0, e)}px`).join(" "), a = Math.min(0, t.left - n.left) + Math.max(0, t.right - n.right), o = Math.min(0, t.top - n.top) + Math.max(0, t.bottom - n.bottom);
+	return {
+		small: {
+			clipPath: `inset(${i} round ${r}px)`,
+			transform: `translate(${a}px, ${o}px)`
+		},
+		full: {
+			clipPath: `inset(0px round ${r}px)`,
+			transform: "none"
+		}
+	};
+}
+function X(e, t = 24) {
+	let n = [], r = (r) => {
+		r instanceof HTMLElement && r !== e && !/^(?:SCRIPT|STYLE|TEMPLATE)$/.test(r.tagName) && n.length < t && n.push(r);
+	};
+	for (let t of e.parentElement?.children ?? []) r(t);
+	for (let i = e.parentElement; i && i !== document.body && n.length < t; i = i.parentElement) for (let e = i.nextElementSibling; e && n.length < t; e = e.nextElementSibling) r(e);
+	return n;
+}
+var Z = (e) => new Map(e.map((e) => [e, e.getBoundingClientRect()]));
+function Q(e, t = { spring: "settle" }) {
+	let n = [];
+	for (let [r, i] of e) {
+		if (!r.isConnected) continue;
+		let e = r.getBoundingClientRect(), a = i.left - e.left, o = i.top - e.top;
+		(Math.abs(a) >= .5 || Math.abs(o) >= .5) && (i.width || i.height) && n.push(g(r, { transform: [`translate(${a}px, ${o}px)`, "none"] }, t));
+	}
+	return n;
+}
+// src/components/aapm/motion/words/entrances/layers.ts
+function ol(e) {
+	let t = q(), n = [];
+	function r() {
+		let r = [...e.children].filter((e) => e.matches("[open], [data-state=\"open\"]"));
+		n = [...n.filter((e) => r.includes(e)), ...r.filter((e) => !n.includes(e))];
+		for (let r of e.children) {
+			let e = n.includes(r) ? Math.min(3, n.length - 1 - n.indexOf(r)) : 0;
+			t.set(r, "data-mw-depth", e ? String(e) : null), t.set(r, "inert", e ? "" : null);
+		}
+	}
+	let i = new MutationObserver(r);
+	return i.observe(e, {
+		subtree: !0,
+		childList: !0,
+		attributes: !0,
+		attributeFilter: ["open", "data-state"]
+	}), r(), () => {
+		i.disconnect(), t.restore();
+	};
+}
+function sl(e) {
+	let t, n;
+	function r() {
+		t?.cancel(), t = g(e, { transform: [
+			"none",
+			"scale(1.02)",
+			"none"
+		] }, {
+			duration: 180,
+			ease: "through"
+		}), e.setAttribute("data-mw-refused", ""), clearTimeout(n), n = setTimeout(() => e.removeAttribute("data-mw-refused"), 480), (e.querySelector("[data-mw-primary]") ?? [...e.querySelectorAll("button")].at(-1))?.focus();
+	}
+	let i = (e) => {
+		e.key !== "Escape" || e.defaultPrevented || (e.preventDefault(), r());
+	}, a = (t) => t.target === e && t.preventDefault(), o = (t) => {
+		if (t.target !== e) return;
+		let n = e.getBoundingClientRect();
+		(t.clientX < n.left || t.clientX > n.right || t.clientY < n.top || t.clientY > n.bottom) && r();
+	};
+	return e.addEventListener("keydown", i), e.addEventListener("cancel", a), e.addEventListener("click", o), () => {
+		e.removeEventListener("keydown", i), e.removeEventListener("cancel", a), e.removeEventListener("click", o), clearTimeout(n), e.removeAttribute("data-mw-refused"), t?.cancel();
+	};
+}
+function cl(e) {
+	J(e, "details");
+	let t = [], n = !1, r = () => [...e.children].filter((e) => e.tagName !== "SUMMARY"), i = () => {
+		t.forEach((e) => e.cancel()), t = [];
+	}, a = (a) => {
+		let o = e.querySelector(":scope > summary");
+		if (a.defaultPrevented || !o?.contains(a.target) || a.target.closest("a, input, select, textarea")) return;
+		a.preventDefault();
+		let s = Z(X(e));
+		if (i(), e.open && !n) {
+			n = !0, e.setAttribute("data-mw-closing", "");
+			let a = t = r().map((e) => g(e, {
+				opacity: [1, 0],
+				clipPath: ["inset(0)", "inset(0 0 100% 0)"]
+			}, {
+				duration: d.exit,
+				ease: "exit",
+				calm: "out",
+				fill: "forwards"
+			}));
+			Promise.all(a.map((e) => e.finished)).then(() => {
+				if (t !== a) return;
+				let r = Z([...s.keys()]);
+				n = !1, e.open = !1, e.removeAttribute("data-mw-closing"), i(), t = Q(r, { duration: d.base });
+			});
+		} else n = !1, e.removeAttribute("data-mw-closing"), e.open = !0, t = [...r().map((e) => g(e, {
+			opacity: [0, 1],
+			clipPath: ["inset(0 0 100% 0)", "inset(0)"]
+		}, { calm: "in" })), ...Q(s, { duration: d.enter })];
+	};
+	return e.addEventListener("click", a), Y(e, "details", () => {
+		e.removeEventListener("click", a), i(), n && (e.open = !1), e.removeAttribute("data-mw-closing");
+	});
+}
+// src/components/aapm/motion/words/seen.ts
+function ll(e, t, n = .35) {
+	if (typeof IntersectionObserver != "function") return t(), () => {};
+	let r = new IntersectionObserver((e) => {
+		e.some((e) => e.isIntersecting) && (r.disconnect(), t());
+	}, { threshold: n });
+	return r.observe(e), () => r.disconnect();
+}
+function ul(e, t) {
+	let n = typeof IntersectionObserver != "function", r, i = () => {
+		let e = n && document.visibilityState !== "hidden";
+		e !== r && t(r = e);
+	}, a = n ? void 0 : new IntersectionObserver((e) => {
+		n = e.at(-1).isIntersecting, i();
+	});
+	return a?.observe(e), document.addEventListener("visibilitychange", i), i(), () => {
+		a?.disconnect(), document.removeEventListener("visibilitychange", i);
+	};
+}
+// src/components/aapm/motion/words/entrances/reveal.ts
+function dl(e, t) {
+	let n = [];
+	e.setAttribute("data-mw-wait", "");
+	let r = ll(e, () => {
+		e.removeAttribute("data-mw-wait"), n = t();
+	});
+	return () => {
+		r(), e.removeAttribute("data-mw-wait"), n.forEach((e) => e.cancel());
+	};
+}
+function fl(e) {
+	return dl(e, () => [g(e, {
+		opacity: [0, 1],
+		filter: ["blur(8px)", "blur(0px)"],
+		transform: ["translateY(6px)", "none"]
+	}, { calm: "in" })]);
+}
+var pl = {
+	left: "inset(0 100% 0 0)",
+	right: "inset(0 0 0 100%)",
+	top: "inset(0 0 100% 0)",
+	bottom: "inset(100% 0 0 0)",
+	center: "inset(50%)"
+};
+function ml(e, t = {}) {
+	return g(e, { clipPath: [pl[t.from ?? "left"], "inset(0)"] }, {
+		duration: 320,
+		ease: "emphasis",
+		calm: "in"
+	});
+}
+async function hl(e, t, n = {}) {
+	let r = (e) => {
+		let t = e.getBoundingClientRect();
+		return {
+			x: t.left + t.width / 2,
+			y: t.top + t.height / 2
+		};
+	}, i = t instanceof Element ? r(t) : t, a = e.map((e) => {
+		let t = r(e);
+		return Math.hypot(t.x - i.x, t.y - i.y);
+	}), o = Math.max(...a, 1), s = v(e.length - 1, e.length), c = n.rise ?? 8;
+	await Promise.all(e.map((e, t) => g(e, {
+		opacity: [0, 1],
+		transform: [`translateY(${c}px) scale(0.94)`, "none"]
+	}, {
+		delay: a[t] / o * s,
+		calm: "in"
+	}).finished));
+}
+function gl(e) {
+	if (e.hasAttribute("data-mw-seen")) return () => {};
+	let t = dl(e, () => {
+		if (e.setAttribute("data-mw-seen", ""), m()) return [g(e, {}, { calm: "in" })];
+		let t = [...e.querySelectorAll("[pathLength=\"1\"]")], n = [...e.children].filter((e) => !e.matches("svg") && !e.querySelector("[pathLength=\"1\"]"));
+		return [...t.map((e, n) => g(e, {
+			strokeDasharray: ["1", "1"],
+			strokeDashoffset: ["1", "0"]
+		}, {
+			duration: 360,
+			ease: "through",
+			delay: v(n, t.length)
+		})), ...n.map((e, t) => g(e, {
+			opacity: [0, 1],
+			transform: ["translateY(8px)", "none"]
+		}, { delay: 160 + v(t, n.length) }))];
+	});
+	return () => {
+		t(), e.removeAttribute("data-mw-seen");
+	};
+}
+async function _l(e, t) {
+	e.hidden = !0;
+	let n = setTimeout(() => e.hidden = !1, 200);
+	try {
+		await t;
+	} finally {
+		clearTimeout(n), e.hidden || await g(e, { clipPath: ["inset(0)", "inset(0 0 100% 0)"] }, {
+			duration: 380,
+			ease: "emphasis",
+			calm: "out",
+			fill: "forwards"
+		}).finished;
+		let t = document.querySelector("main, [role=\"main\"]"), r = !document.activeElement || document.activeElement === document.body || e.contains(document.activeElement);
+		e.remove(), t && r && (t.hasAttribute("tabindex") || (t.setAttribute("tabindex", "-1"), t.addEventListener("blur", () => t.removeAttribute("tabindex"), { once: !0 })), t.focus({ preventScroll: !0 }));
+	}
+}
+// src/components/aapm/motion/words/refuse.ts
+function eu(e, t = 4) {
+	return g(e, { transform: [
+		"none",
+		`translateX(${-t}px)`,
+		`translateX(${t * .75}px)`,
+		`translateX(${-t * .5}px)`,
+		"none"
+	] }, {
+		duration: 260,
+		ease: "linear",
+		calm: "in"
+	});
+}
+// src/components/aapm/motion/words/fields/choose.ts
+function tu(e, t = {}) {
+	J(e, "rating");
+	let n = t.say ?? ((e, t) => e ? `${e} dari ${t}` : "Belum dinilai"), r = q(), i = e.querySelector("[data-mw-rating-text]"), a = i?.textContent ?? "", o = () => [...e.querySelectorAll("label")].filter((e) => e.querySelector("input[type=\"radio\"]")), s = () => o().findIndex((e) => e.querySelector("input").checked) + 1, c = s();
+	function l(t) {
+		let a = o();
+		r.set(e, "data-mw-value", String(t)), a.forEach((e, n) => r.set(e, "data-mw-on", n < t ? "" : null)), i && (i.textContent = n(t, a.length));
+	}
+	let u = () => {
+		let e = s();
+		l(e), o().slice(0, e).forEach((t, n) => {
+			let r = t.querySelector("svg") ?? t;
+			n === e - 1 ? g(r, { transform: ["scale(0.7)", "none"] }, {
+				spring: "pop",
+				delay: Math.min(120, n * 30)
+			}) : n >= c && g(r, { opacity: [.35, 1] }, {
+				duration: d.exit,
+				delay: Math.min(120, n * 30)
+			});
+		}), c = e;
+	}, f = (e) => {
+		let t = o().findIndex((t) => t.contains(e.target));
+		e.pointerType !== "touch" && t >= 0 && l(t + 1);
+	}, p = () => l(s()), m = () => setTimeout(() => {
+		c = s(), l(c);
+	}), h = e.closest("form");
+	return e.addEventListener("change", u), e.addEventListener("pointerover", f), e.addEventListener("pointerleave", p), h?.addEventListener("reset", m), l(c), Y(e, "rating", () => {
+		e.removeEventListener("change", u), e.removeEventListener("pointerover", f), e.removeEventListener("pointerleave", p), h?.removeEventListener("reset", m), i && (i.textContent = a), r.restore();
+	});
+}
+function nu(e, t) {
+	J(e, "check-mixed");
+	let n = () => (typeof t == "function" ? t() : t).filter((e) => !e.disabled), r = !1, i = () => {
+		if (r) return;
+		let t = n(), i = t.filter((e) => e.checked).length;
+		e.checked = i > 0 && i === t.length, e.indeterminate = i > 0 && i < t.length;
+	}, a = () => {
+		let t = n(), a = e.checked;
+		r = !0, t.forEach((e, n) => {
+			e.checked !== a && (e.style.setProperty("--mw-check-delay", `${Math.round(v(n, t.length))}ms`), e.checked = a, e.dispatchEvent(new Event("input", { bubbles: !0 })), e.dispatchEvent(new Event("change", { bubbles: !0 })));
+		}), r = !1, i(), setTimeout(() => t.forEach((e) => e.style.removeProperty("--mw-check-delay")), 500);
+	}, o = (t) => t.target !== e && n().includes(t.target) && i();
+	return e.addEventListener("change", a), document.addEventListener("change", o), i(), Y(e, "check-mixed", () => {
+		e.removeEventListener("change", a), document.removeEventListener("change", o), e.indeterminate = !1;
+	});
+}
+var ru = {
+	added: (e) => `${e} ditambahkan`,
+	removed: (e) => `${e} dihapus`,
+	double: (e) => `${e} sudah ada`,
+	marked: (e) => `Tekan Backspace lagi untuk menghapus ${e}`
+};
+function iu(e, t = {}) {
+	J(e, "tag-input");
+	let n = e.querySelector("input:not([type=\"hidden\"])");
+	if (!n) return () => {};
+	let r = t.say ?? ((e, t) => ru[e](t)), i = B("", !0);
+	e.append(i);
+	let a = /* @__PURE__ */ new Map(), o, s = () => t.onChange?.([...a.keys()]), c = () => Z([...a.values(), n]);
+	function l(e) {
+		o && a.get(o)?.removeAttribute("data-mw-marked"), o = e, e && (a.get(e).setAttribute("data-mw-marked", ""), i.textContent = r("marked", e));
+	}
+	function u(o, l = !1) {
+		let u = o.trim().replace(/\s+/g, " ");
+		if (!u) return;
+		let d = [...a.keys()].find((e) => e.toLowerCase() === u.toLowerCase());
+		if (d) {
+			eu(a.get(d)), i.textContent = r("double", d);
+			return;
+		}
+		let p = c(), m = document.createElement("span");
+		m.className = "mw-tag";
+		let h = document.createElement("span");
+		h.textContent = u;
+		let _ = document.createElement("button");
+		if (_.type = "button", _.setAttribute("aria-label", t.remove?.(u) ?? `Hapus ${u}`), _.innerHTML = "<svg viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M3 3l6 6M9 3l-6 6\"/></svg>", _.addEventListener("click", () => f(u, !0)), m.append(h, _), e.dataset.name) {
+			let t = document.createElement("input");
+			t.type = "hidden", t.name = e.dataset.name, t.value = u, m.append(t);
+		}
+		n.before(m), a.set(u, m), l || (Q(p), g(m, {
+			opacity: [0, 1],
+			transform: ["scale(0.8)", "none"]
+		}, {
+			spring: "snap",
+			calm: "in"
+		}), i.textContent = r("added", u), s());
+	}
+	function f(e, t = !1) {
+		let l = a.get(e);
+		if (!l) return;
+		o === e && (o = void 0);
+		let u = [...a.keys()][[...a.keys()].indexOf(e) + 1];
+		a.delete(e), t && (u ? a.get(u).querySelector("button") : n).focus(), l.inert = !0, l.querySelector("input")?.remove(), g(l, {
+			opacity: [1, 0],
+			transform: ["none", "scale(0.85)"]
+		}, {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		}).finished.then(() => {
+			let e = c();
+			l.remove(), Q(e);
+		}), i.textContent = r("removed", e), s();
+	}
+	let p = (e) => {
+		if (!e.isComposing) {
+			if (e.key === "Enter" && n.value.trim() || e.key === ",") e.preventDefault(), u(n.value), n.value = "";
+			else if (e.key === "Backspace" && !n.value && a.size) {
+				if (e.preventDefault(), e.repeat) return;
+				let t = [...a.keys()].at(-1);
+				o === t ? f(t) : l(t);
+				return;
+			}
+			o && l();
+		}
+	}, m = () => {
+		if (!/[,\n]/.test(n.value)) return;
+		let e = n.value.split(/[,\n]/);
+		n.value = e.pop().trimStart(), e.forEach((e) => u(e));
+	}, h = () => l(), _ = (t) => t.target === e && n.focus();
+	return n.addEventListener("keydown", p), n.addEventListener("input", m), n.addEventListener("blur", h), e.addEventListener("click", _), t.tags?.forEach((e) => u(e, !0)), Y(e, "tag-input", () => {
+		n.removeEventListener("keydown", p), n.removeEventListener("input", m), n.removeEventListener("blur", h), e.removeEventListener("click", _), a.forEach((e) => e.remove()), a.clear(), i.remove();
+	});
+}
+// src/components/aapm/motion/words/fields/text.ts
+function au(e, t, n = {}) {
+	J(e, "peek-password");
+	let { show: r = "Tampilkan sandi", hide: i = "Sembunyikan sandi" } = n.labels ?? {}, a = q(), o, s, c = t.hasAttribute("class");
+	t.classList.add("mw-peek"), t.querySelector("svg") || ((s = H("svg", {
+		viewBox: "0 0 24 24",
+		"aria-hidden": "true"
+	})).append(H("path", { d: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" }), H("circle", {
+		cx: 12,
+		cy: 12,
+		r: 2.75
+	}), H("path", {
+		"data-mw-slash": "",
+		d: "M4 4L20 20",
+		pathLength: 1
+	})), t.append(s));
+	function l(s) {
+		clearTimeout(o);
+		let { selectionStart: c, selectionEnd: u } = e;
+		e.type = s ? "text" : "password", document.activeElement === e && c !== null && e.setSelectionRange(c, u), a.set(t, "data-mw-open", s ? "" : null), a.set(t, "aria-label", s ? i : r), s && (o = setTimeout(l, n.hideAfter ?? 3e4, !1));
+	}
+	let u = () => l(e.type === "password"), d = (t) => document.activeElement === e && t.preventDefault(), f = (n) => {
+		n.relatedTarget !== e && n.relatedTarget !== t && e.type === "text" && l(!1);
+	}, p = () => l(!1), { form: m } = e;
+	return t.addEventListener("click", u), t.addEventListener("mousedown", d), t.addEventListener("focusout", f), e.addEventListener("focusout", f), m?.addEventListener("submit", p, !0), l(!1), Y(e, "peek-password", () => {
+		l(!1), t.removeEventListener("click", u), t.removeEventListener("mousedown", d), t.removeEventListener("focusout", f), e.removeEventListener("focusout", f), m?.removeEventListener("submit", p, !0), t.classList.remove("mw-peek"), !c && !t.classList.length && t.removeAttribute("class"), s?.remove(), a.restore();
+	});
+}
+var ou = /* @__PURE__ */ new WeakMap();
+function su(e, t, n = "") {
+	let r = e.querySelector("input, select, textarea"), i = e.querySelector("[data-mw-slot]");
+	if (!r || !i) return;
+	let a = ou.get(e) ?? {
+		marks: q(),
+		runs: []
+	};
+	ou.set(e, a), clearTimeout(a.timer), a.runs.forEach((e) => e.finish()), a.runs = [], a.mark?.remove(), a.mark = void 0;
+	let { marks: o } = a;
+	if (e.setAttribute("data-mw-state", t), e.removeAttribute("data-mw-late"), o.set(r, "aria-busy", t === "checking" ? "true" : null), o.set(r, "aria-invalid", t === "invalid" ? "true" : null), t === "checking" && (a.timer = setTimeout(() => e.setAttribute("data-mw-late", ""), 300)), t === "valid" || t === "invalid") {
+		let e = a.mark = H("svg", {
+			viewBox: "0 0 20 20",
+			"aria-hidden": "true",
+			"data-mw-mark": t
+		}), n = (t === "valid" ? ["M4.5 10.5L8.5 14.5L15.5 6"] : ["M6 6L14 14", "M14 6L6 14"]).map((e) => H("path", {
+			d: e,
+			pathLength: 1
+		}));
+		e.append(...n), i.append(e), a.runs = n.map((e, t) => g(e, {
+			strokeDasharray: ["1 1", "1 1"],
+			strokeDashoffset: [1, 0]
+		}, {
+			duration: d.enter,
+			delay: t * 60,
+			calm: "in"
+		}));
+	}
+	let s = t === "checking" ? "" : n;
+	if (s && a.note?.textContent === s) {
+		a.note.setAttribute("data-mw-tone", t);
+		return;
+	}
+	let c = Z(X(e));
+	if (s) {
+		let { note: n } = a;
+		if (!n) {
+			n = a.note = document.createElement("p"), n.id = U("mw-note"), n.className = "mw-field-note", n.setAttribute("role", "status"), e.append(n);
+			let t = r.getAttribute("aria-describedby");
+			o.set(r, "aria-describedby", t ? `${t} ${n.id}` : n.id);
+		}
+		n.textContent = s, n.setAttribute("data-mw-tone", t), a.runs.push(g(n, {
+			opacity: [0, 1],
+			transform: ["translateY(-4px)", "none"]
+		}, { calm: "in" }));
+	} else a.note && (a.note.remove(), a.note = void 0, o.set(r, "aria-describedby", r.getAttribute("aria-describedby")?.replace(/\s*mw-note-\S+/, "") || null));
+	a.runs.push(...Q(c)), t === "idle" && (e.removeAttribute("data-mw-state"), o.restore(), ou.delete(e));
+}
+function cu(e, t, n = {}) {
+	J(e, "char-limit");
+	let r = e.maxLength;
+	if (r <= 0) return () => {};
+	let { from: i = 20, say: a = (e) => e ? `Sisa ${e} huruf` : "Batas tercapai" } = n, o = t ? [...t.childNodes] : [], s = t ?? document.createElement("span"), c = s.classList.contains("mw-limit");
+	s.classList.add("mw-limit"), t || e.after(s);
+	let l = H("svg", {
+		viewBox: "0 0 20 20",
+		"aria-hidden": "true"
+	}), u = H("circle", {
+		cx: 10,
+		cy: 10,
+		r: 8,
+		pathLength: 1
+	});
+	l.append(H("circle", {
+		cx: 10,
+		cy: 10,
+		r: 8
+	}), u);
+	let d = document.createElement("span");
+	d.setAttribute("aria-hidden", "true");
+	let f = B("", !0);
+	s.replaceChildren(d, l, f);
+	let p = "", m = () => {
+		let t = e.value.length, n = r - t;
+		u.style.strokeDashoffset = String(1 - Math.min(1, t / r)), d.textContent = n <= i ? String(n) : "", s.dataset.mwTone = n <= 0 ? "full" : t / r >= .9 ? "near" : "calm";
+		let o = n <= 0 ? "full" : n <= i ? "near" : "";
+		o !== p && (p = o, f.textContent = o ? a(n) : "");
+	}, h = (t) => {
+		let n = (e.selectionEnd ?? 0) - (e.selectionStart ?? 0), i = (t.data ?? t.dataTransfer?.getData("text/plain") ?? "").length || +(t.inputType === "insertLineBreak");
+		t.inputType.startsWith("insert") && i && e.value.length - n + i > r && eu(s);
+	};
+	return e.addEventListener("beforeinput", h), e.addEventListener("input", m), e.addEventListener("change", m), m(), Y(e, "char-limit", () => {
+		e.removeEventListener("beforeinput", h), e.removeEventListener("input", m), e.removeEventListener("change", m), delete s.dataset.mwTone, c || s.classList.remove("mw-limit"), t ? s.replaceChildren(...o) : s.remove();
+	});
+}
+function lu(e, t = {}) {
+	J(e, "auto-grow");
+	let { minRows: n = 2, maxRows: r = 8 } = t, i = e.getAttribute("style"), a = typeof CSS < "u" && CSS.supports?.("field-sizing", "content"), o = getComputedStyle(e), s = (e) => Number.parseFloat(e) || 0, c = s(o.lineHeight) || s(o.fontSize) * 1.5 || 24, l = s(o.paddingTop) + s(o.paddingBottom) + s(o.borderTopWidth) + s(o.borderBottomWidth);
+	Object.assign(e.style, {
+		minHeight: `${c * n + l}px`,
+		maxHeight: `${c * r + l}px`,
+		resize: "none",
+		overflowY: "auto"
+	}), a && e.style.setProperty("field-sizing", "content");
+	let u, d = [];
+	function f() {
+		a || (e.style.height = "auto", e.style.height = `${e.scrollHeight + s(o.borderTopWidth) + s(o.borderBottomWidth)}px`);
+	}
+	let p = () => {
+		u = Z(X(e));
+	}, m = () => {
+		if (f(), u) {
+			let e = Q(u);
+			e.length && (d.forEach((e) => e.cancel()), d = e);
+		}
+		u = void 0;
+	};
+	e.addEventListener("beforeinput", p), e.addEventListener("input", m);
+	let h = 0, g = !a && typeof ResizeObserver == "function" ? new ResizeObserver(([e]) => {
+		e.contentRect.width !== h && (h = e.contentRect.width, f());
+	}) : void 0;
+	return g?.observe(e), f(), Y(e, "auto-grow", () => {
+		e.removeEventListener("beforeinput", p), e.removeEventListener("input", m), g?.disconnect(), d.forEach((e) => e.cancel()), i === null ? e.removeAttribute("style") : e.setAttribute("style", i);
+	});
+}
+function uu(e, t = {}) {
+	J(e, "clearable");
+	let n = e.parentElement, r = e.getAttribute("style"), i = document.createElement("button");
+	i.type = "button", i.className = "mw-clear", i.setAttribute("aria-label", t.label ?? "Kosongkan"), i.innerHTML = "<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4.5 4.5l7 7M11.5 4.5l-7 7\"/></svg>";
+	let a = getComputedStyle(n).position === "static";
+	a && (n.style.position = "relative"), e.style.paddingInlineEnd = "2.5rem";
+	let o, s = !1, c = () => {
+		let t = e.value !== "" && !e.disabled && !e.readOnly;
+		if (t === s) return;
+		if (s = t, o?.cancel(), t) {
+			e.after(i), o = g(i, {
+				opacity: [0, 1],
+				scale: ["0.6", "1"]
+			}, {
+				spring: "snap",
+				calm: "in"
+			});
+			return;
+		}
+		let n = o = g(i, {
+			opacity: [1, 0],
+			scale: ["1", "0.7"]
+		}, {
+			duration: 110,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		n.finished.then(() => o === n && !s && i.remove());
+	}, l = () => {
+		(function(e, t) {
+			let n = e instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, r = Object.getOwnPropertyDescriptor(n, "value")?.set;
+			r ? r.call(e, t) : e.value = t, e.dispatchEvent(new Event("input", { bubbles: !0 })), e.dispatchEvent(new Event("change", { bubbles: !0 }));
+		})(e, ""), e.focus(), t.onClear?.();
+	}, u = (t) => {
+		t.key === "Escape" && e.value && (t.preventDefault(), t.stopPropagation(), l());
+	}, d = () => setTimeout(c), { form: f } = e;
+	return i.addEventListener("click", l), e.addEventListener("input", c), e.addEventListener("change", c), e.addEventListener("focus", c), e.addEventListener("keydown", u), f?.addEventListener("reset", d), c(), Y(e, "clearable", () => {
+		e.removeEventListener("input", c), e.removeEventListener("change", c), e.removeEventListener("focus", c), e.removeEventListener("keydown", u), f?.removeEventListener("reset", d), o?.cancel(), i.remove(), a && (n.style.position = "", n.getAttribute("style") || n.removeAttribute("style")), r === null ? e.removeAttribute("style") : e.setAttribute("style", r);
+	});
+}
+// src/components/aapm/motion/words/forms/edit.ts
+function du(e, t, n = {}) {
+	J(e, "inline-edit");
+	let r = q(), i = B("", !0);
+	e.after(i);
+	let a = n.label ?? e.getAttribute("aria-label") ?? "Nilai", o, s, c = "", l = !1, u = !1;
+	function d() {
+		r.set(e, "role", "button"), r.set(e, "tabindex", "0"), r.set(e, "aria-label", `${a}: ${e.textContent}. Ubah`), r.set(e, "data-mw-editing", null);
+	}
+	function f(t, n) {
+		o = void 0, s?.remove(), s = void 0, e.textContent = t, d(), n && e.focus({ preventScroll: !0 });
+	}
+	function p() {
+		if (o) return;
+		let d = c = e.textContent ?? "", p = e.getBoundingClientRect().width, m = o = document.createElement("input");
+		m.value = d, m.setAttribute("aria-label", a);
+		for (let [e, t] of Object.entries(n.attributes ?? {})) m.setAttribute(e, t);
+		m.style.minWidth = `${Math.ceil(p) + 2}px`;
+		for (let t of [
+			"role",
+			"tabindex",
+			"aria-label"
+		]) r.set(e, t, null);
+		async function h(r) {
+			if (l || o !== m) return;
+			let a = m.value.trim();
+			if (a === d.trim()) f(d, r);
+			else if (!m.checkValidity()) _(m.validationMessage);
+			else {
+				l = !0, m.readOnly = !0, m.setAttribute("aria-busy", "true");
+				try {
+					if (await t(a), u) return;
+					f(a, r), i.textContent = n.saved ?? "Disimpan", g(e, { backgroundColor: ["color-mix(in oklab, var(--success-fill) 38%, transparent)", "transparent"] }, {
+						duration: 700,
+						ease: "linear",
+						calm: "in"
+					});
+				} catch (e) {
+					if (u) return;
+					m.readOnly = !1, m.removeAttribute("aria-busy"), _(e instanceof Error && e.message || n.failed || "Belum tersimpan, coba lagi");
+				} finally {
+					l = !1;
+				}
+			}
+		}
+		function _(t) {
+			s || (s = document.createElement("span"), s.className = "mw-edit-note", s.id = U("mw-edit"), s.setAttribute("role", "alert"), e.append(s), m.setAttribute("aria-describedby", s.id)), s.textContent = t, m.setAttribute("aria-invalid", "true"), m.focus({ preventScroll: !0 }), eu(m);
+		}
+		r.set(e, "data-mw-editing", ""), e.replaceChildren(m), m.focus({ preventScroll: !0 }), m.select(), m.addEventListener("blur", () => void h(!1)), m.addEventListener("keydown", (e) => {
+			e.stopPropagation(), e.isComposing || (e.key === "Enter" ? (e.preventDefault(), h(!0)) : e.key === "Escape" && !l && (e.preventDefault(), f(d, !0)));
+		});
+	}
+	let m = (e) => !o && !e.target.closest("a") && p(), h = (t) => {
+		!o && t.target === e && [
+			"Enter",
+			"F2",
+			" "
+		].includes(t.key) && (t.preventDefault(), p());
+	}, _ = e.hasAttribute("class");
+	return e.classList.add("mw-edit"), e.addEventListener("click", m), e.addEventListener("keydown", h), d(), Y(e, "inline-edit", () => {
+		u = !0, o && f(c, !1), e.removeEventListener("click", m), e.removeEventListener("keydown", h), e.classList.remove("mw-edit"), !_ && !e.classList.length && e.removeAttribute("class"), i.remove(), r.restore();
+	});
+}
+function fu(e, t, n = {}) {
+	J(t, "conditional");
+	let r = q(), i = t.dataset.mwWhen?.split(",").map((e) => e.trim()), a = e instanceof HTMLInputElement && e.type === "radio", o = [], s, c, l = () => e instanceof HTMLInputElement && /^(?:checkbox|radio)$/.test(e.type) ? e.checked : i ? i.includes(e.value) : e.value !== "";
+	function u(e) {
+		e ? (o.forEach((e) => e.disabled = !1), o = []) : (o = [...t.querySelectorAll("input, select, textarea, button, fieldset")].filter((e) => !e.disabled), o.forEach((e) => e.disabled = !0));
+	}
+	function d(i, a = !1) {
+		if (i === s) return;
+		if (s = i, r.set(e, "aria-expanded", String(i)), c?.cancel(), u(i), a) {
+			t.hidden = !i;
+			return;
+		}
+		if (n.onChange?.(i), i) {
+			let e = Z(X(t));
+			t.hidden = !1, c = g(t, {
+				opacity: [0, 1],
+				clipPath: ["inset(0 0 100% 0)", "inset(0 0 -8px 0)"]
+			}, { calm: "in" }), Q(e, { duration: 220 });
+			return;
+		}
+		let o = c = g(t, { opacity: [1, 0] }, {
+			duration: 130,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		o.finished.then(() => {
+			if (c !== o) return;
+			let e = Z(X(t));
+			t.hidden = !0, o.cancel(), Q(e, { duration: 200 });
+		});
+	}
+	let f = (t) => {
+		let { target: n } = t;
+		(n === e || a && n instanceof HTMLInputElement && n.type === "radio" && n.name === e.name && n.form === e.form) && d(l());
+	}, p = (t) => t.target === e.form && setTimeout(() => d(l()));
+	return t.id || r.set(t, "id", U("mw-region")), r.set(e, "aria-controls", t.id), document.addEventListener("change", f), document.addEventListener("reset", p), d(l(), !0), Y(t, "conditional", () => {
+		document.removeEventListener("change", f), document.removeEventListener("reset", p), c?.cancel(), u(!0), t.hidden = !1, r.restore();
+	});
+}
+// src/components/aapm/motion/words/forms/send.ts
+function pu(e, t = {}) {
+	J(e, "upload-row");
+	let n = e.querySelector("[data-mw-name]")?.textContent?.trim() ?? "", r = document.createElement("span");
+	r.className = "mw-upload-state";
+	let i = document.createElement("span");
+	i.className = "mw-upload-track";
+	let a = document.createElement("span");
+	i.append(a);
+	for (let [e, t] of Object.entries({
+		role: "progressbar",
+		"aria-valuemin": "0",
+		"aria-valuemax": "100",
+		"aria-label": n
+	})) i.setAttribute(e, t);
+	let o = document.createElement("span");
+	o.className = "mw-upload-note", o.setAttribute("role", "status"), e.append(r, i, o);
+	let s = 0;
+	function c(e) {
+		s = e;
+		let t = Math.round(s * 100);
+		a.style.transform = `scaleX(${s})`, i.setAttribute("aria-valuenow", String(t)), r.textContent = `${t}%`;
+	}
+	function l(t) {
+		e.dataset.mwUpload = t;
+	}
+	function u() {
+		o.replaceChildren(), i.hidden = !1, c(0), l("busy"), t.onRetry?.();
+	}
+	return c(0), l("busy"), {
+		progress(t) {
+			e.dataset.mwUpload === "busy" && t > s && c(Math.min(1, t));
+		},
+		done() {
+			if (e.dataset.mwUpload !== "busy") return;
+			c(1), l("done");
+			let n = H("svg", {
+				viewBox: "0 0 20 20",
+				"aria-hidden": "true"
+			}), a = H("path", {
+				d: "M4.5 10.5L8.5 14.5L15.5 6",
+				pathLength: 1
+			});
+			n.append(a), r.replaceChildren(n), g(a, {
+				strokeDasharray: ["1 1", "1 1"],
+				strokeDashoffset: [1, 0]
+			}, {
+				duration: 260,
+				calm: "in"
+			}), o.textContent = t.labels?.done ?? "Terunggah", g(i, { opacity: [1, 0] }, {
+				duration: d.exit,
+				ease: "linear",
+				delay: m() ? 0 : 160,
+				calm: "out"
+			}).finished.then(() => e.dataset.mwUpload === "done" && (i.hidden = !0));
+		},
+		fail(a) {
+			if (e.dataset.mwUpload === "busy") {
+				if (l("failed"), r.textContent = "", i.hidden = !0, o.textContent = a, t.onRetry) {
+					let e = document.createElement("button");
+					e.type = "button", e.textContent = t.labels?.retry ?? "Coba lagi", e.setAttribute("aria-label", `${e.textContent} ${n}`.trim()), e.addEventListener("click", u), o.append(" ", e);
+				}
+				g(o, {
+					opacity: [0, 1],
+					transform: ["translateY(-3px)", "none"]
+				}, { calm: "in" });
+			}
+		},
+		stop: Y(e, "upload-row", () => {
+			r.remove(), i.remove(), o.remove(), delete e.dataset.mwUpload;
+		})
+	};
+}
+function mu(e, t = {}) {
+	J(e, "first-error");
+	let { offset: n = 0, title: r = (e) => `${e} kolom perlu diperbaiki` } = t, i = q(), a = /* @__PURE__ */ new Map(), o = e.querySelector("[data-mw-errors]"), s, c = (e) => e.labels?.[0]?.textContent?.trim() || e.getAttribute("aria-label") || e.name, l = (e) => e.dataset.error ?? e.validationMessage;
+	function u(e) {
+		let t = a.get(e);
+		if (!t) {
+			t = document.createElement("p"), t.className = "mw-error-note", t.id = U("mw-error"), (e.type === "radio" || e.type === "checkbox" ? e.closest("fieldset, label") ?? e : e).after(t), a.set(e, t);
+			let n = e.getAttribute("aria-describedby");
+			i.set(e, "aria-describedby", n ? `${n} ${t.id}` : t.id), i.set(e, "aria-invalid", "true"), g(t, {
+				opacity: [0, 1],
+				transform: ["translateY(-4px)", "none"]
+			}, { calm: "in" });
+		}
+		t.textContent = l(e);
+	}
+	function d(e) {
+		let t = a.get(e);
+		if (!t) return;
+		a.delete(e), i.set(e, "aria-invalid", null), i.set(e, "aria-describedby", e.getAttribute("aria-describedby")?.replace(t.id, "").trim() || null);
+		let n = Z(X(t));
+		t.remove(), Q(n);
+	}
+	function f(e) {
+		let t = e.getBoundingClientRect();
+		if (t.top < n + 8 || t.bottom > window.innerHeight - 8) {
+			let r = e.style.scrollMarginTop;
+			e.style.scrollMarginTop = `${n + 48}px`, e.scrollIntoView?.({
+				block: t.top < n + 8 ? "start" : "center",
+				behavior: m() ? "auto" : "smooth"
+			}), e.style.scrollMarginTop = r;
+		}
+		e.focus({ preventScroll: !0 }), s?.cancel(), s = g(e, { boxShadow: ["0 0 0 0 color-mix(in oklab, var(--danger) 55%, transparent)", "0 0 0 9px transparent"] }, {
+			duration: 420,
+			delay: 120
+		});
+	}
+	function p() {
+		if (!o) return;
+		if (!a.size) {
+			o.hidden = !0, o.replaceChildren();
+			return;
+		}
+		let e = document.createElement("p");
+		e.textContent = r(a.size);
+		let t = document.createElement("ul");
+		for (let e of a.keys()) {
+			let n = document.createElement("li"), r = document.createElement("a");
+			e.id || i.set(e, "id", U("mw-field")), r.href = `#${e.id}`, r.textContent = `${c(e)}: ${l(e)}`, r.addEventListener("click", (t) => {
+				t.preventDefault(), f(e);
+			}), n.append(r), t.append(n);
+		}
+		if (o.replaceChildren(e, t), o.hidden) {
+			let e = Z(X(o));
+			o.hidden = !1, g(o, {
+				opacity: [0, 1],
+				clipPath: ["inset(0 0 100% 0)", "inset(0)"]
+			}, { calm: "in" }), Q(e);
+		}
+	}
+	let h = (t) => {
+		if (t.submitter?.formNoValidate) return;
+		let n = [...e.elements].filter((e, t, n) => e.willValidate && !e.validity.valid && (e.type !== "radio" || n.findIndex((t) => t.name === e.name) === t));
+		for (let e of [...a.keys()]) n.includes(e) || d(e);
+		n.length ? (t.preventDefault(), t.stopImmediatePropagation(), n.forEach(u), p(), f(n[0])) : p();
+	}, _ = () => {
+		let e = a.size;
+		for (let e of [...a.keys()]) e.validity.valid ? d(e) : a.get(e).textContent = l(e);
+		a.size !== e && p();
+	}, v = () => {
+		[...a.keys()].forEach(d), p();
+	}, { noValidate: y } = e, b = o?.hidden ?? !0;
+	return e.noValidate = !0, o && (i.set(o, "role", "group"), o.hidden = !0), e.addEventListener("submit", h, !0), e.addEventListener("input", _), e.addEventListener("change", _), e.addEventListener("reset", v), Y(e, "first-error", () => {
+		e.removeEventListener("submit", h, !0), e.removeEventListener("input", _), e.removeEventListener("change", _), e.removeEventListener("reset", v), e.noValidate = y, s?.cancel(), a.forEach((e) => e.remove()), a.clear(), o?.replaceChildren(), o && (o.hidden = b), i.restore();
+	});
+}
+function hu(e, t, n = {}) {
+	J(e, "autosave");
+	let { wait: r = 800, locale: i = "id-ID" } = n, a = {
+		saving: "Menyimpan…",
+		saved: (e) => `Tersimpan ${e}`,
+		failed: "Gagal menyimpan",
+		retry: "Coba lagi",
+		...n.labels
+	}, o = e.querySelector("[data-mw-autosave]"), s = q(), c = o ? [...o.childNodes] : [], l, u, f = !1, p = !1;
+	function m(e) {
+		if (!o || p) return;
+		let t = o.dataset.mwState !== e;
+		if (o.dataset.mwState = e, o.textContent = e === "saved" ? a.saved(new Intl.DateTimeFormat(i, {
+			hour: "2-digit",
+			minute: "2-digit"
+		}).format(/* @__PURE__ */ new Date())) : a[e], e === "failed") {
+			let e = document.createElement("button");
+			e.type = "button", e.textContent = a.retry, e.addEventListener("click", () => void _()), o.append(" ", e);
+		}
+		t && g(o, { opacity: [0, 1] }, {
+			duration: d.exit,
+			calm: "in"
+		});
+	}
+	async function h() {
+		let n;
+		try {
+			for (; f;) {
+				if (p) return;
+				f = !1, n ??= setTimeout(m, 200, "saving"), await t(new FormData(e));
+			}
+			clearTimeout(n), m("saved");
+		} catch {
+			clearTimeout(n), f = !0, m("failed");
+		}
+	}
+	function _() {
+		return clearTimeout(l), !u && f && (u = h().finally(() => u = void 0)), u ?? Promise.resolve();
+	}
+	let v = () => {
+		f = !0, clearTimeout(l), l = setTimeout(() => void _(), r);
+	}, y = (t) => !(t.relatedTarget instanceof Node && e.contains(t.relatedTarget)) && void _(), b = () => document.visibilityState === "hidden" && void _(), x = (e) => (f || u) && e.preventDefault();
+	return o && s.set(o, "role", "status"), e.addEventListener("input", v), e.addEventListener("change", v), e.addEventListener("focusout", y), document.addEventListener("visibilitychange", b), window.addEventListener("beforeunload", x), {
+		flush: _,
+		stop: Y(e, "autosave", () => {
+			p = !0, clearTimeout(l), e.removeEventListener("input", v), e.removeEventListener("change", v), e.removeEventListener("focusout", y), document.removeEventListener("visibilitychange", b), window.removeEventListener("beforeunload", x), o && (delete o.dataset.mwState, o.replaceChildren(...c)), s.restore();
+		})
+	};
+}
+function gu(e, t, n = {}) {
+	J(e, "unsaved-bar");
+	let r = q(), i = [], a = !1, o, s = () => [...e.elements].filter((e) => "value" in e && !/^(?:BUTTON|OUTPUT|FIELDSET|OBJECT)$/.test(e.tagName) && !/^(?:file|submit|button|reset|image)$/.test(e.type)), c = () => s().map((e) => ({
+		field: e,
+		value: e.value,
+		checked: e instanceof HTMLInputElement && e.checked,
+		picked: e instanceof HTMLSelectElement ? [...e.options].map((e) => e.selected) : []
+	})), l = (e) => JSON.stringify(e.map(({ field: e, value: t, checked: n, picked: r }) => [
+		e.name,
+		t,
+		n,
+		r
+	]));
+	function u(e) {
+		if (e === a) return;
+		if (a = e, n.onChange?.(e), o?.cancel(), r.set(t, "inert", e ? null : ""), e) {
+			r.set(t, "data-mw-away", null), o = g(t, {
+				opacity: [0, 1],
+				transform: ["translateY(100%)", "none"]
+			}, {
+				spring: "settle",
+				calm: "in"
+			});
+			return;
+		}
+		let i = o = g(t, {
+			opacity: [1, 0],
+			transform: ["none", "translateY(60%)"]
+		}, {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		i.finished.then(() => {
+			o === i && (r.set(t, "data-mw-away", ""), i.cancel());
+		});
+	}
+	let f = () => u(l(c()) !== l(i)), p = () => {
+		for (let { field: e, value: t, checked: n, picked: r } of i) if (e.isConnected) {
+			if (e instanceof HTMLSelectElement) [...e.options].forEach((e, t) => e.selected = r[t] ?? !1);
+			else if (e instanceof HTMLInputElement && /^(?:checkbox|radio)$/.test(e.type)) e.checked = n;
+			else if (e.value !== t) e.value = t;
+			else continue;
+			e.dispatchEvent(new Event("input", { bubbles: !0 })), e.dispatchEvent(new Event("change", { bubbles: !0 }));
+		}
+		f(), s()[0]?.focus({ preventScroll: !0 });
+	}, m = (e) => e.target.closest("[data-mw-undo]") && p(), h = () => setTimeout(f);
+	return i = c(), r.set(t, "inert", ""), r.set(t, "data-mw-away", ""), r.set(t, "role", "region"), t.hasAttribute("aria-label") || r.set(t, "aria-label", "Perubahan belum disimpan"), e.addEventListener("input", f), e.addEventListener("change", f), e.addEventListener("reset", h), t.addEventListener("click", m), {
+		markSaved() {
+			i = c(), u(!1);
+		},
+		guard() {
+			return a && (o?.finish(), eu(t, 6)), !a;
+		},
+		stop: Y(e, "unsaved-bar", () => {
+			e.removeEventListener("input", f), e.removeEventListener("change", f), e.removeEventListener("reset", h), t.removeEventListener("click", m), o?.cancel(), o = void 0, r.restore();
+		})
+	};
+}
+// src/components/aapm/motion/words/forms/wizard.ts
+function _u(e, t = {}) {
+	J(e, "wizard");
+	let n = q(), r = [...e.querySelectorAll("[data-mw-step]")], i = [...e.querySelectorAll("[data-mw-steps] > *")], a = Math.max(0, Math.min(r.length - 1, t.start ?? 0)), o = [], s = () => {};
+	function c() {
+		r.forEach((e, t) => {
+			e.hidden = t !== a, n.set(e, "inert", t === a ? null : "");
+		}), i.forEach((e, t) => {
+			n.set(e, "aria-current", t === a ? "step" : null), n.set(e, "data-mw-done", t < a ? "" : null);
+		});
+	}
+	let l = (e) => {
+		for (let t of e.querySelectorAll("input, select, textarea")) if (!t.reportValidity()) return !1;
+		return !0;
+	};
+	function u(e) {
+		if (e === a || !r[e] || e > a && !l(r[a])) return !1;
+		if (e > a + 1) {
+			for (let t = a + 1; t < e; t++) if ([...r[t].querySelectorAll("input, select, textarea")].some((e) => !e.checkValidity())) return u(t), l(r[t]), !1;
+		}
+		s();
+		let n = r[a], i = e > a ? 1 : -1, f = Z(X(n).filter((e) => !r.includes(e))), p = {
+			top: n.offsetTop,
+			left: n.offsetLeft,
+			width: n.offsetWidth
+		};
+		a = e, c();
+		let m = r[a];
+		n.hidden = !1;
+		let h = n.getAttribute("style");
+		Object.assign(n.style, {
+			position: "absolute",
+			top: `${p.top}px`,
+			left: `${p.left}px`,
+			width: `${p.width}px`,
+			margin: "0"
+		}), s = () => {
+			s = () => {}, o.forEach((e) => e.cancel()), o = [], h === null ? n.removeAttribute("style") : n.setAttribute("style", h), n.hidden = n !== r[a];
+		};
+		let _ = s;
+		return o = [
+			g(n, {
+				opacity: [1, 0],
+				transform: ["none", `translateX(${-24 * i}px)`]
+			}, {
+				duration: d.exit,
+				ease: "exit",
+				calm: "out",
+				fill: "forwards"
+			}),
+			g(m, {
+				opacity: [0, 1],
+				transform: [`translateX(${32 * i}px)`, "none"]
+			}, {
+				duration: d.enter,
+				delay: 60,
+				calm: "in"
+			}),
+			...Q(f)
+		], Promise.all(o.map((e) => e.finished)).then(() => s === _ && _()), gc(m.querySelector("h1, h2, h3, h4, legend, [data-mw-title]") ?? m), t.onChange?.(a), !0;
+	}
+	return c(), {
+		go: u,
+		next: () => u(a + 1),
+		back: () => u(a - 1),
+		stop: Y(e, "wizard", () => {
+			s(), r.forEach((e) => e.hidden = !1), n.restore();
+		})
+	};
+}
+// src/components/aapm/motion/words/manipulate/items.ts
+function ed(e, t = {}) {
+	J(e, "drag-select");
+	let n = q(), r = () => [...e.querySelectorAll("[data-mw-item]")], i = /* @__PURE__ */ new Set(), a = document.createElement("span");
+	a.className = "mw-marquee-box", a.setAttribute("aria-hidden", "true");
+	let o = !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position), s = e.hasAttribute("style");
+	o && (e.style.position = "relative");
+	let c, l = 0, u = "";
+	function d(e = !0) {
+		let a = r();
+		for (let e of i) a.includes(e) || i.delete(e);
+		a.forEach((e) => n.set(e, "aria-selected", String(i.has(e))));
+		let o = a.map((e) => +!!i.has(e)).join("");
+		e && o !== u && t.onChange?.(a.filter((e) => i.has(e))), u = o;
+	}
+	function f(e, t = !0) {
+		e && (r().forEach((t) => n.set(t, "tabindex", t === e ? "0" : "-1")), t && e.focus());
+	}
+	n.set(e, "role", "listbox"), n.set(e, "aria-multiselectable", "true"), r().forEach((e, t) => {
+		n.set(e, "role", "option"), n.set(e, "tabindex", t ? "-1" : "0"), e.getAttribute("aria-selected") === "true" && i.add(e);
+	}), d(!1);
+	let p = (t, n) => {
+		let r = e.getBoundingClientRect();
+		return {
+			x: t - r.left - e.clientLeft + e.scrollLeft,
+			y: n - r.top - e.clientTop + e.scrollTop
+		};
+	};
+	function m() {
+		if (!c) return;
+		let t = p(c.cx, c.cy), n = Math.max(0, Math.min(c.x, t.x)), o = Math.max(0, Math.min(c.y, t.y)), s = Math.min(e.scrollWidth, Math.max(c.x, t.x)), l = Math.min(e.scrollHeight, Math.max(c.y, t.y));
+		Object.assign(a.style, {
+			left: `${n}px`,
+			top: `${o}px`,
+			width: `${s - n}px`,
+			height: `${l - o}px`
+		}), i.clear(), c.base.forEach((e) => i.add(e));
+		for (let e of r()) {
+			let t = e.getBoundingClientRect(), r = p(t.left, t.top);
+			r.x < s && r.x + t.width > n && r.y < l && r.y + t.height > o && (c.swap && c.base.has(e) ? i.delete(e) : i.add(e));
+		}
+		d();
+	}
+	function h() {
+		if (l = 0, !c?.started) return;
+		let t = e.getBoundingClientRect(), n = c.cy > t.bottom - 24 ? 8 : c.cy < t.top + 24 ? -8 : 0, r = e.scrollTop;
+		e.scrollTop += n, e.scrollTop !== r && (m(), l = requestAnimationFrame(h));
+	}
+	let _ = (e) => {
+		if (e.button > 0 || e.pointerType === "touch" || !(e.target instanceof Element) || e.target.closest("a, button, input, select, textarea, label")) return;
+		let t = e.target.closest("[data-mw-item]"), n = e.shiftKey || e.ctrlKey || e.metaKey;
+		if (t) {
+			n || i.clear(), (e.ctrlKey || e.metaKey) && i.has(t) ? i.delete(t) : i.add(t), f(t), d();
+			return;
+		}
+		let r = p(e.clientX, e.clientY);
+		c = {
+			id: e.pointerId,
+			...r,
+			cx: e.clientX,
+			cy: e.clientY,
+			base: new Set(n ? i : []),
+			swap: e.ctrlKey || e.metaKey,
+			started: !1
+		};
+	}, v = (t) => {
+		if (c?.id === t.pointerId) {
+			if (c.cx = t.clientX, c.cy = t.clientY, !c.started) {
+				let n = p(t.clientX, t.clientY);
+				if (Math.hypot(n.x - c.x, n.y - c.y) < 4) return;
+				c.started = !0, e.setPointerCapture?.(t.pointerId), e.append(a);
+			}
+			m(), l ||= requestAnimationFrame(h);
+		}
+	}, y = (e) => {
+		if (c?.id !== e.pointerId) return;
+		let { started: t, base: n } = c;
+		c = void 0, cancelAnimationFrame(l), l = 0, t ? g(a, { opacity: [1, 0] }, {
+			duration: 110,
+			ease: "linear",
+			calm: "out"
+		}).finished.then(() => !c && a.remove()) : n.size || (i.clear(), d());
+	}, b = {
+		pointerdown: _,
+		pointermove: v,
+		pointerup: y,
+		pointercancel: y,
+		keydown: (e) => {
+			let t = r(), n = t.indexOf(e.target);
+			if (n < 0) return;
+			let a = t[n], o = {
+				ArrowRight: n + 1,
+				ArrowDown: n + 1,
+				ArrowLeft: n - 1,
+				ArrowUp: n - 1,
+				Home: 0,
+				End: t.length - 1
+			}[e.key];
+			if (o !== void 0) {
+				let n = t[Math.max(0, Math.min(t.length - 1, o))];
+				e.shiftKey && (i.add(a), i.add(n)), f(n);
+			} else if (e.key === " ") i.delete(a) || i.add(a);
+			else if (e.key.toLowerCase() === "a" && (e.ctrlKey || e.metaKey)) t.forEach((e) => i.add(e));
+			else if (e.key === "Escape" && i.size) i.clear();
+			else return;
+			e.preventDefault(), d();
+		}
+	};
+	for (let [t, n] of Object.entries(b)) e.addEventListener(t, n);
+	return Y(e, "drag-select", () => {
+		cancelAnimationFrame(l), c = void 0;
+		for (let [t, n] of Object.entries(b)) e.removeEventListener(t, n);
+		a.remove(), o && (e.style.position = ""), !s && !e.getAttribute("style") && e.removeAttribute("style"), n.restore();
+	});
+}
+var td = {
+	lifted: (e, t, n) => `Diangkat dari ${e}, posisi ${t} dari ${n}. Panah memindahkan, Spasi meletakkan, Escape membatalkan.`,
+	moved: (e, t, n) => `${e}, posisi ${t} dari ${n}.`,
+	dropped: (e, t, n) => `Diletakkan di ${e}, posisi ${t} dari ${n}.`,
+	cancelled: (e, t, n) => `Dibatalkan, kembali ke ${e}, posisi ${t} dari ${n}.`
+};
+function nd(e, t = {}) {
+	J(e, "kanban");
+	let n = q(), r = B("", !0);
+	e.after(r);
+	let i = () => [...e.querySelectorAll("[data-mw-list]")], a = (e) => [...e.querySelectorAll("[data-mw-card]")], o = (e, n, o) => r.textContent = (t.say ?? ((e, t, n, r) => td[e](t, n, r)))(e, n.getAttribute("aria-label") ?? `kolom ${i().indexOf(n) + 1}`, o + 1, a(n).length), s = document.createElement("div");
+	s.setAttribute("aria-hidden", "true"), s.className = "mw-card-gap";
+	let c = !1;
+	function l() {
+		for (let t of a(e)) n.set(t, "tabindex", "0"), n.set(t, "aria-roledescription", "kartu yang bisa dipindah");
+	}
+	l();
+	async function u(e, n) {
+		let { card: r, to: i, index: o } = e, s = [e.from, i].map((e) => a(e).length);
+		if (t.onMove) {
+			let n = t.onMove(e);
+			a(i).length === s[1] && a(i)[o] !== r && await Promise.race([po(i, n), po(e.from, n)]);
+		} else {
+			let e = a(i).filter((e) => e !== r);
+			e[o] ? e[o].before(r) : e.length ? e.at(-1).after(r) : i.append(r);
+		}
+		l();
+		let c = a(i)[o];
+		return c && c !== r && !r.isConnected && n.set(c, n.get(r)), Q(n), c ?? r;
+	}
+	let d, f = (e) => {
+		if (d || c || e.button > 0 || !(e.target instanceof Element) || e.target.closest("a, button, input, select, textarea")) return;
+		let t = e.target.closest("[data-mw-card]"), n = t?.closest("[data-mw-list]");
+		if (!t || !n) return;
+		let r = a(n).indexOf(t);
+		d = {
+			card: t,
+			id: e.pointerId,
+			x: e.clientX,
+			y: e.clientY,
+			from: n,
+			fromIndex: r,
+			list: n,
+			index: r,
+			style: t.getAttribute("style")
+		};
+	};
+	function p(e, t) {
+		let n = a(e).filter((e) => e !== d.card), r = Z(i().flatMap(a).filter((e) => e !== d.card));
+		n[t] ? n[t].before(s) : n.length ? n.at(-1).after(s) : e.append(s), Q(r, { spring: "snap" });
+	}
+	let m = (t) => {
+		if (d?.id !== t.pointerId) return;
+		let n = t.clientX - d.x, r = t.clientY - d.y;
+		if (!d.box) {
+			if (Math.hypot(n, r) < 5) return;
+			let i = d.box = d.card.getBoundingClientRect();
+			s.style.height = `${i.height}px`, e.setPointerCapture?.(t.pointerId), e.setAttribute("data-mw-sorting", ""), p(d.from, d.fromIndex), d.card.setAttribute("data-mw-dragging", ""), Object.assign(d.card.style, {
+				position: "fixed",
+				left: `${i.left}px`,
+				top: `${i.top}px`,
+				width: `${i.width}px`,
+				margin: "0",
+				zIndex: "50",
+				pointerEvents: "none"
+			});
+			let a = d.card.getBoundingClientRect();
+			d.card.style.left = `${i.left * 2 - a.left}px`, d.card.style.top = `${i.top * 2 - a.top}px`;
+		}
+		d.card.style.transform = `translate(${n}px, ${r}px)`;
+		let o = d.box.left + d.box.width / 2 + n, c = d.box.top + d.box.height / 2 + r, l = i().map((e) => ({
+			one: e,
+			box: e.getBoundingClientRect()
+		})).sort((e, t) => Math.abs(e.box.left + e.box.width / 2 - o) - Math.abs(t.box.left + t.box.width / 2 - o))[0].one, u = a(l).filter((e) => e !== d.card), f = u.findIndex((e) => {
+			let t = e.getBoundingClientRect();
+			return c < t.top + t.height / 2;
+		});
+		f < 0 && (f = u.length), (l !== d.list || f !== d.index) && (d.list = l, d.index = f, p(l, f));
+	}, h = (t) => {
+		if (d?.id !== t.pointerId) return;
+		let { card: n, from: r, fromIndex: o, box: l, style: f } = d, p = t.type === "pointercancel", m = p ? r : d.list, h = p ? o : d.index;
+		if (d = void 0, !l) return;
+		let g = Z(i().flatMap(a));
+		s.remove(), e.removeAttribute("data-mw-sorting"), n.removeAttribute("data-mw-dragging"), f === null ? n.removeAttribute("style") : n.setAttribute("style", f), m === r && h === o ? Q(g) : (c = !0, u({
+			card: n,
+			from: r,
+			to: m,
+			fromIndex: o,
+			index: h
+		}, g).finally(() => c = !1));
+	}, g;
+	async function _(e, t) {
+		if (!g || c) return;
+		let n = i(), r = n[g.list], o = n[e], s = a(r)[g.at];
+		if (!o || !s) return;
+		let l = a(o).length - +(o === r), d = Math.max(0, Math.min(l, t));
+		if (o === r && d === g.at) return;
+		c = !0, s.removeAttribute("data-mw-dragging");
+		let f = await u({
+			card: s,
+			from: r,
+			to: o,
+			fromIndex: g.at,
+			index: d
+		}, Z(n.flatMap(a)));
+		c = !1, g = {
+			...g,
+			list: e,
+			at: d
+		}, f.setAttribute("data-mw-dragging", ""), f.focus({ preventScroll: !0 }), f.scrollIntoView?.({
+			block: "nearest",
+			inline: "nearest"
+		});
+	}
+	function v(e) {
+		if (!g) return;
+		let t = i()[g.list];
+		a(t)[g.at]?.removeAttribute("data-mw-dragging"), o(e, t, g.at), g = void 0;
+	}
+	let y = async (e) => {
+		let t = e.target;
+		if (!t.matches?.("[data-mw-card]") || c) return;
+		let n = i().findIndex((e) => e.contains(t)), r = e.key === " " || e.key === "Enter";
+		if (!g) {
+			if (!r) return;
+			e.preventDefault();
+			let s = a(i()[n]).indexOf(t);
+			g = {
+				list: n,
+				at: s,
+				home: [n, s]
+			}, t.setAttribute("data-mw-dragging", ""), o("lifted", i()[n], s);
+			return;
+		}
+		let s = {
+			ArrowUp: [g.list, g.at - 1],
+			ArrowDown: [g.list, g.at + 1],
+			ArrowLeft: [g.list - 1, g.at],
+			ArrowRight: [g.list + 1, g.at]
+		}[e.key];
+		(r || s || e.key === "Escape") && (e.preventDefault(), e.stopPropagation(), r ? v("dropped") : e.key === "Escape" ? (await _(...g.home), v("cancelled")) : (await _(...s), g && o("moved", i()[g.list], g.at)));
+	}, b = {
+		pointerdown: f,
+		pointermove: m,
+		pointerup: h,
+		pointercancel: h,
+		keydown: (e) => void y(e),
+		focusout: (t) => {
+			g && !c && !(t.relatedTarget instanceof Node && e.contains(t.relatedTarget)) && v("dropped");
+		}
+	};
+	for (let [t, n] of Object.entries(b)) e.addEventListener(t, n);
+	return Y(e, "kanban", () => {
+		d && (d.card.removeAttribute("data-mw-dragging"), d.style === null ? d.card.removeAttribute("style") : d.card.setAttribute("style", d.style)), d = void 0, v("dropped");
+		for (let [t, n] of Object.entries(b)) e.removeEventListener(t, n);
+		s.remove(), r.remove(), e.removeAttribute("data-mw-sorting"), n.restore();
+	});
+}
+// src/components/aapm/motion/words/manipulate/panes.ts
+function rd(e, t = {}) {
+	J(e, "wheel-picker");
+	let n = q(), r = () => [...e.children], i = -1, a = t.start ?? 0, o = 0, s, c = "", l, u = `mw-wheel-${Math.random().toString(36).slice(2, 7)}`;
+	n.set(e, "role", "listbox"), n.set(e, "tabindex", "0"), t.label && !e.hasAttribute("aria-label") && n.set(e, "aria-label", t.label), r().forEach((e, t) => {
+		n.set(e, "role", "option"), e.id || n.set(e, "id", `${u}-${t}`);
+	});
+	let d = (t) => t.offsetTop + t.offsetHeight / 2 - e.clientHeight / 2;
+	function f(t, n = !0) {
+		let i = r()[Math.max(0, Math.min(r().length - 1, t))];
+		i && e.scrollTo({
+			top: d(i),
+			behavior: n && !m() ? "smooth" : "instant"
+		});
+	}
+	function p() {
+		o = 0;
+		let t = r(), a = t[0]?.offsetHeight || 1, s = 0, c = 1e400, l = m();
+		t.forEach((t, n) => {
+			let r = Math.abs(d(t) - e.scrollTop) / a;
+			r < c && (c = r, s = n), l ? t.style.removeProperty("--mw-far") : t.style.setProperty("--mw-far", String(+Math.min(2.5, r).toFixed(3)));
+		}), s !== i && (i = s, t.forEach((e, t) => n.set(e, "aria-selected", String(t === i))), n.set(e, "aria-activedescendant", t[i].id));
+	}
+	function h() {
+		if (clearTimeout(s), i === a || i < 0) return;
+		a = i;
+		let e = r()[i];
+		t.onChange?.(e.dataset.value ?? e.textContent.trim(), i);
+	}
+	let g = () => {
+		o ||= requestAnimationFrame(p), clearTimeout(s), s = setTimeout(h, 140);
+	}, _ = (e) => {
+		let t = r().findIndex((t) => t.contains(e.target));
+		t >= 0 && f(t);
+	}, v = (e) => {
+		let t = {
+			ArrowDown: i + 1,
+			ArrowUp: i - 1,
+			Home: 0,
+			End: r().length - 1,
+			PageDown: i + 3,
+			PageUp: i - 3
+		}[e.key];
+		if (t !== void 0) {
+			e.preventDefault(), f(t);
+			return;
+		}
+		if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+		clearTimeout(l), c += e.key.toLowerCase(), l = setTimeout(() => c = "", 600);
+		let n = r().findIndex((e) => e.textContent.trim().toLowerCase().startsWith(c));
+		n >= 0 && (e.preventDefault(), f(n));
+	};
+	return e.addEventListener("scroll", g, { passive: !0 }), e.addEventListener("click", _), e.addEventListener("keydown", v), f(a, !1), p(), Y(e, "wheel-picker", () => {
+		cancelAnimationFrame(o), clearTimeout(s), clearTimeout(l), e.removeEventListener("scroll", g), e.removeEventListener("click", _), e.removeEventListener("keydown", v);
+		for (let e of r()) e.style.removeProperty("--mw-far"), e.getAttribute("style") || e.removeAttribute("style");
+		n.restore();
+	});
+}
+function id(e, t = {}) {
+	J(e, "swipe-tabs");
+	let n = e.parentElement, r = q(), i = [e.hasAttribute("style"), n.hasAttribute("style")], a = t.start ?? 0, o = 0, s, c = () => e.children.length, l = () => n.clientWidth || 1;
+	function u(t) {
+		o = t, e.style.transform = t ? `translateX(${t}px)` : "", n.style.setProperty("--mw-pane", String(+(-t / l()).toFixed(4)));
+	}
+	function d() {
+		e.style.transform = a ? `translateX(${-a * 100}%)` : "", n.style.setProperty("--mw-pane", String(a)), o = -a * l();
+	}
+	function f() {
+		[...e.children].forEach((e, t) => r.set(e, "inert", t === a ? null : ""));
+	}
+	function p(e, n = 0) {
+		let r = Math.max(0, Math.min(c() - 1, e));
+		s?.stop();
+		let i = r !== a;
+		a = r, f();
+		let p = s = F(o, -a * l(), n, u);
+		p.finished.then(() => s === p && d()), i && t.onChange?.(a);
+	}
+	let m = 0, h = I(e, {
+		axis: "x",
+		onStart: () => {
+			s?.stop(), s = void 0, m = o;
+		},
+		onMove: (e) => {
+			let t = -(c() - 1) * l(), n = m + e;
+			u(n > 0 ? P(n, l()) : n < t ? t + P(n - t, l()) : n);
+		},
+		onEnd: (e, t) => {
+			let n = Math.abs(e) > l() * .35 || Math.abs(t) > 450;
+			p(a + (n ? -Math.sign(e) : 0), t);
+		}
+	});
+	return f(), d(), {
+		goTo: (e) => p(e),
+		stop: Y(e, "swipe-tabs", () => {
+			h(), s?.stop(), s = void 0, e.style.transform = "", n.style.removeProperty("--mw-pane"), [e, n].forEach((e, t) => !i[t] && !e.getAttribute("style") && e.removeAttribute("style")), r.restore();
+		})
+	};
+}
+function ad(e, t, n = {}) {
+	J(e, "swipe-back");
+	let { under: r, edge: i = 24 } = n, a = document.createElement("span");
+	a.className = "mw-back-edge", a.setAttribute("aria-hidden", "true"), a.style.width = `${i}px`, e.append(a);
+	let o, s = 0;
+	function c(t) {
+		s = Math.max(0, t);
+		let n = e.offsetWidth || 1;
+		e.style.transform = s ? `translateX(${s}px)` : "", r && (r.style.transform = s ? `translateX(${-(1 - Math.min(1, s / n)) * n * .3}px)` : "");
+	}
+	let l = I(e, {
+		axis: "x",
+		handle: a,
+		onStart: () => {
+			o?.stop(), e.setAttribute("data-mw-dragging", "");
+		},
+		onMove: c,
+		onEnd: (n, r) => {
+			let i = e.offsetWidth, a = r > -100 && (n > i * .4 || r > 500), l = o = F(s, a ? i : 0, r, c);
+			l.finished.then(() => {
+				o === l && (o = void 0, e.removeAttribute("data-mw-dragging"), a && t(), c(0));
+			});
+		}
+	});
+	return Y(e, "swipe-back", () => {
+		l();
+		let t = o;
+		o = void 0, t?.stop(), a.remove(), c(0), e.removeAttribute("data-mw-dragging");
+		for (let t of [e, r]) t && !t.getAttribute("style") && t.removeAttribute("style");
+	});
+}
+// src/components/aapm/motion/words/manipulate/space.ts
+function od(e, t, n = {}) {
+	J(e, "pan-zoom");
+	let r = n.max ?? 4, i = q(), a = {
+		transform: t.style.transform,
+		origin: t.style.transformOrigin,
+		touch: e.style.touchAction
+	}, o = 0, s = 0, c = 1, l, u = /* @__PURE__ */ new Map(), d, f = 0;
+	i.set(e, "tabindex", "0"), i.set(e, "role", "group"), e.hasAttribute("aria-label") || i.set(e, "aria-label", n.label ?? "Denah, perbesar dengan tombol tambah dan kurang"), t.style.transformOrigin = "0 0";
+	let p = () => {
+		let t = e.getBoundingClientRect();
+		return {
+			left: t.left + e.clientLeft,
+			top: t.top + e.clientTop,
+			width: e.clientWidth,
+			height: e.clientHeight
+		};
+	};
+	function m(i, l, u) {
+		let d = c;
+		c = Math.max(1, Math.min(r, u));
+		let { width: f, height: m } = p();
+		o = Math.max(Math.min(0, f - t.offsetWidth * c), Math.min(0, i)), s = Math.max(Math.min(0, m - t.offsetHeight * c), Math.min(0, l)), t.style.transform = c === 1 && !o && !s ? a.transform : `translate(${o}px, ${s}px) scale(${c})`, e.style.touchAction = c > 1 ? "none" : "pan-y", e.toggleAttribute("data-mw-zoomed", c > 1), d !== c && n.onChange?.(c);
+	}
+	function h(e, t, n) {
+		let i = Math.max(1, Math.min(r, n));
+		m(e - (e - o) / c * i, t - (t - s) / c * i, i);
+	}
+	function g(e, t = p().width / 2, n = p().height / 2) {
+		l?.stop();
+		let i = {
+			x: o,
+			y: s,
+			scale: c
+		}, a = Math.max(1, Math.min(r, e)), u = {
+			x: t - (t - o) / c * a,
+			y: n - (n - s) / c * a
+		};
+		a === 1 && (u.x = u.y = 0), l = F(0, 1e3, 0, (e) => m(i.x + (u.x - i.x) * e / 1e3, i.y + (u.y - i.y) * e / 1e3, i.scale + (a - i.scale) * e / 1e3), "settle");
+	}
+	let _ = (e) => {
+		if (!e.ctrlKey && !e.metaKey) return;
+		e.preventDefault(), l?.stop();
+		let { left: t, top: n } = p();
+		h(e.clientX - t, e.clientY - n, c * Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0025)));
+	}, v = (t) => {
+		t.button > 0 || (l?.stop(), f = u.size ? 99 : 0, u.set(t.pointerId, {
+			x: t.clientX,
+			y: t.clientY
+		}), e.setPointerCapture?.(t.pointerId));
+	}, y = (e) => {
+		let t = u.get(e.pointerId);
+		if (!t) return;
+		let n = {
+			x: e.clientX,
+			y: e.clientY
+		}, r = [...u].find(([t]) => t !== e.pointerId)?.[1];
+		if (u.set(e.pointerId, n), f += Math.hypot(n.x - t.x, n.y - t.y), !r) {
+			c > 1 && m(o + n.x - t.x, s + n.y - t.y, c);
+			return;
+		}
+		let { left: i, top: a } = p(), l = Math.hypot(t.x - r.x, t.y - r.y) || 1;
+		m(o + (n.x - t.x) / 2, s + (n.y - t.y) / 2, c), h((n.x + r.x) / 2 - i, (n.y + r.y) / 2 - a, c * Math.hypot(n.x - r.x, n.y - r.y) / l);
+	}, b = (e) => {
+		if (!u.delete(e.pointerId) || e.type === "pointercancel" || f > 8) return;
+		let t = d && e.timeStamp - d.at < 320 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 24;
+		if (d = t ? void 0 : {
+			at: e.timeStamp,
+			x: e.clientX,
+			y: e.clientY
+		}, t) {
+			let { left: t, top: n } = p();
+			g(c > 1 ? 1 : 2, e.clientX - t, e.clientY - n);
+		}
+	}, x = {
+		pointerdown: v,
+		pointermove: y,
+		pointerup: b,
+		pointercancel: b,
+		keydown: (t) => {
+			if (t.target !== e || t.ctrlKey || t.metaKey) return;
+			let n = {
+				ArrowLeft: [48, 0],
+				ArrowRight: [-48, 0],
+				ArrowUp: [0, 48],
+				ArrowDown: [0, -48]
+			}[t.key];
+			if (n && c > 1) m(o + n[0], s + n[1], c);
+			else if (t.key === "+" || t.key === "=") g(c * 1.5);
+			else if (t.key === "-") g(c / 1.5);
+			else if (t.key === "0") g(1);
+			else return;
+			t.preventDefault();
+		}
+	};
+	for (let [t, n] of Object.entries(x)) e.addEventListener(t, n);
+	e.addEventListener("wheel", _, { passive: !1 });
+	let S = typeof ResizeObserver == "function" ? new ResizeObserver(() => m(o, s, c)) : void 0;
+	return S?.observe(e), m(0, 0, 1), {
+		reset: () => g(1),
+		zoomTo: (e) => g(e),
+		stop: Y(e, "pan-zoom", () => {
+			l?.stop(), S?.disconnect();
+			for (let [t, n] of Object.entries(x)) e.removeEventListener(t, n);
+			e.removeEventListener("wheel", _), e.removeAttribute("data-mw-zoomed"), t.style.transform = a.transform, t.style.transformOrigin = a.origin, e.style.touchAction = a.touch;
+			for (let n of [e, t]) n.getAttribute("style") || n.removeAttribute("style");
+			i.restore();
+		})
+	};
+}
+function sd(e, t = {}) {
+	J(e, "snap-corner");
+	let { margin: n = 16, storageKey: r } = t, i = e.getAttribute("style"), a = getComputedStyle(e).position === "fixed", o = t.corner ?? "bottom-right";
+	try {
+		let e = r && localStorage.getItem(r);
+		e && /^(?:top|bottom)-(?:left|right)$/.test(e) && (o = e);
+	} catch {}
+	let s = 0, c = 0, l = [], u, d = !1, f = () => e.style.transform = s || c ? `translate(${s}px, ${c}px)` : "";
+	function p() {
+		let [t, r] = o.split("-");
+		Object.assign(e.style, {
+			top: t === "top" ? `${n}px` : "auto",
+			bottom: t === "bottom" ? `${n}px` : "auto",
+			left: r === "left" ? `${n}px` : "auto",
+			right: r === "right" ? `${n}px` : "auto"
+		}), e.setAttribute("data-mw-corner", o);
+	}
+	function m(n, i = 0, a = 0) {
+		let u = e.getBoundingClientRect();
+		l.forEach((e) => e.stop());
+		let d = n !== o;
+		o = n, s = c = 0, f(), p();
+		let m = e.getBoundingClientRect();
+		if (s = u.left - m.left, c = u.top - m.top, f(), l = [F(s, 0, i, (e) => {
+			s = e, f();
+		}, "settle"), F(c, 0, a, (e) => {
+			c = e, f();
+		}, "settle")], d) {
+			t.onChange?.(o);
+			try {
+				r && localStorage.setItem(r, o);
+			} catch {}
+		}
+	}
+	let h = (t) => {
+		t.button > 0 || u || (l.forEach((e) => e.stop()), e.setPointerCapture?.(t.pointerId), u = {
+			id: t.pointerId,
+			x: t.clientX,
+			y: t.clientY,
+			fromX: s,
+			fromY: c,
+			moved: !1,
+			trail: []
+		});
+	}, g = (t) => {
+		if (u?.id !== t.pointerId) return;
+		let n = t.clientX - u.x, r = t.clientY - u.y;
+		if (!u.moved) {
+			if (Math.hypot(n, r) < 4) return;
+			u.moved = !0, e.setAttribute("data-mw-dragging", "");
+		}
+		u.trail.push({
+			t: t.timeStamp,
+			x: t.clientX,
+			y: t.clientY
+		}), u.trail = u.trail.filter((e) => t.timeStamp - e.t < 100), s = u.fromX + n, c = u.fromY + r, f();
+	}, _ = (t) => {
+		if (u?.id !== t.pointerId) return;
+		let { moved: n, trail: r } = u;
+		if (u = void 0, e.removeAttribute("data-mw-dragging"), !n) return;
+		d = !0, setTimeout(() => d = !1);
+		let i = r[0], o = r.at(-1), s = i && o && o.t > i.t ? (o.t - i.t) / 1e3 : 0, c = s ? (o.x - i.x) / s : 0, l = s ? (o.y - i.y) / s : 0, f = e.getBoundingClientRect(), p = function() {
+			let t = a ? null : e.offsetParent;
+			return t ? t.getBoundingClientRect() : {
+				left: 0,
+				top: 0,
+				width: window.innerWidth,
+				height: window.innerHeight
+			};
+		}(), h = f.left + f.width / 2 + c * .18 - p.left;
+		m(`${f.top + f.height / 2 + l * .18 - p.top < p.height / 2 ? "top" : "bottom"}-${h < p.width / 2 ? "left" : "right"}`, c, l);
+	}, v = (e) => {
+		d && (e.preventDefault(), e.stopImmediatePropagation());
+	}, y = (e) => {
+		if (!e.altKey) return;
+		let [t, n] = o.split("-"), r = {
+			ArrowUp: `top-${n}`,
+			ArrowDown: `bottom-${n}`,
+			ArrowLeft: `${t}-left`,
+			ArrowRight: `${t}-right`
+		}[e.key];
+		r && (e.preventDefault(), m(r));
+	};
+	return p(), e.style.touchAction = "none", e.addEventListener("pointerdown", h), e.addEventListener("pointermove", g), e.addEventListener("pointerup", _), e.addEventListener("pointercancel", _), e.addEventListener("click", v, !0), e.addEventListener("keydown", y), Y(e, "snap-corner", () => {
+		l.forEach((e) => e.stop()), e.removeEventListener("pointerdown", h), e.removeEventListener("pointermove", g), e.removeEventListener("pointerup", _), e.removeEventListener("pointercancel", _), e.removeEventListener("click", v, !0), e.removeEventListener("keydown", y), e.removeAttribute("data-mw-corner"), e.removeAttribute("data-mw-dragging"), i === null ? e.removeAttribute("style") : e.setAttribute("style", i);
+	});
+}
+// src/components/aapm/motion/words/pointer/compare.ts
+function cd(e, t = {}) {
+	J(e, "compare");
+	let n = t.say ?? ((e) => `${e}% sesudah`), r = e.querySelector("[data-mw-handle]");
+	if (!r) return () => {};
+	let i = q(), a = e.hasAttribute("style"), o = t.at ?? 50, s, c;
+	function l(a, s = !0) {
+		o = Math.max(0, Math.min(100, a)), e.style.setProperty("--mw-at", String(+o.toFixed(2)));
+		let c = Math.round(o);
+		i.set(r, "aria-valuenow", String(c)), i.set(r, "aria-valuetext", n(c)), s && t.onChange?.(c);
+	}
+	for (let [e, t] of Object.entries({
+		role: "slider",
+		tabindex: "0",
+		"aria-valuemin": "0",
+		"aria-valuemax": "100",
+		"aria-orientation": "horizontal"
+	})) i.set(r, e, t);
+	r.hasAttribute("aria-label") || i.set(r, "aria-label", t.label ?? "Geser untuk membandingkan"), l(o, !1);
+	let u = (t) => {
+		let n = e.getBoundingClientRect();
+		l((t.clientX - n.left) / n.width * 100);
+	}, d = () => {
+		c !== void 0 && cancelAnimationFrame(c), c = void 0;
+	}, f = (t) => {
+		t.button > 0 || s !== void 0 || (d(), s = t.pointerId, e.setPointerCapture?.(s), e.setAttribute("data-mw-dragging", ""), t.pointerType !== "touch" && u(t));
+	}, p = (e) => e.pointerId === s && u(e), h = (t) => {
+		t.pointerId === s && (s = void 0, e.removeAttribute("data-mw-dragging"));
+	}, g = (e) => {
+		let t = e.shiftKey ? 10 : 2, n = {
+			ArrowLeft: o - t,
+			ArrowDown: o - t,
+			ArrowRight: o + t,
+			ArrowUp: o + t,
+			Home: 0,
+			End: 100
+		}[e.key];
+		n !== void 0 && (e.preventDefault(), d(), l(n));
+	}, _ = () => {
+		if (d(), m()) {
+			l(50);
+			return;
+		}
+		let e = o, t = performance.now(), n = (r) => {
+			let i = Math.min(1, (r - t) / 320);
+			l(e + (50 - e) * (1 - (1 - i) ** 4)), c = i < 1 ? requestAnimationFrame(n) : void 0;
+		};
+		c = requestAnimationFrame(n);
+	};
+	return e.addEventListener("pointerdown", f), e.addEventListener("pointermove", p), e.addEventListener("pointerup", h), e.addEventListener("pointercancel", h), e.addEventListener("dblclick", _), r.addEventListener("keydown", g), Y(e, "compare", () => {
+		d(), e.removeEventListener("pointerdown", f), e.removeEventListener("pointermove", p), e.removeEventListener("pointerup", h), e.removeEventListener("pointercancel", h), e.removeEventListener("dblclick", _), r.removeEventListener("keydown", g), e.removeAttribute("data-mw-dragging"), e.style.removeProperty("--mw-at"), !a && !e.getAttribute("style") && e.removeAttribute("style"), i.restore();
+	});
+}
+function ld(e, t = {}) {
+	J(e, "lens");
+	let { zoom: n = 2, size: r = 128 } = t, i = q(), a = document.createElement("span");
+	a.className = "mw-lens", a.setAttribute("aria-hidden", "true"), a.style.width = a.style.height = `${r}px`;
+	let o = document.createElement("span");
+	a.append(o);
+	let s, c = .5, l = .5;
+	i.set(e, "tabindex", "0");
+	function u(t = 0) {
+		let i = e.getBoundingClientRect();
+		a.style.translate = `${i.left + c * i.width - r / 2}px ${i.top + l * i.height - r / 2 - t}px`, Object.assign(o.style, {
+			width: `${i.width}px`,
+			height: `${i.height}px`,
+			backgroundImage: `url("${(e.dataset.zoomSrc ?? (e.currentSrc || e.src)).replace(/["\\\n]/g, encodeURIComponent)}")`,
+			transform: `translate(${r / 2 - c * i.width * n}px, ${r / 2 - l * i.height * n}px) scale(${n})`
+		});
+	}
+	function d(e = 0) {
+		a.isConnected || (document.body.append(a), u(e), s?.cancel(), s = g(a, {
+			opacity: [0, 1],
+			scale: ["0.7", "1"]
+		}, {
+			duration: 180,
+			calm: "in"
+		})), u(e);
+	}
+	function f() {
+		if (!a.isConnected) return;
+		s?.cancel();
+		let e = s = g(a, {
+			opacity: [1, 0],
+			scale: ["1", "0.8"]
+		}, {
+			duration: 110,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		e.finished.then(() => {
+			s === e && (a.remove(), e.cancel());
+		});
+	}
+	let p = (t) => {
+		let n = e.getBoundingClientRect();
+		c = Math.max(0, Math.min(1, (t.clientX - n.left) / n.width)), l = Math.max(0, Math.min(1, (t.clientY - n.top) / n.height));
+	}, m = [
+		["pointermove", (t) => {
+			(t.pointerType !== "touch" || e.hasPointerCapture?.(t.pointerId)) && (p(t), d(t.pointerType === "touch" ? r * .75 : 0));
+		}],
+		["pointerdown", (t) => {
+			t.pointerType === "touch" && (e.setPointerCapture?.(t.pointerId), p(t), d(r * .75));
+		}],
+		["pointerup", (e) => e.pointerType === "touch" && f()],
+		["pointerleave", f],
+		["pointercancel", f],
+		["keydown", (e) => {
+			if (e.key === "Escape") {
+				f();
+				return;
+			}
+			let t = {
+				ArrowLeft: [-.05, 0],
+				ArrowRight: [.05, 0],
+				ArrowUp: [0, -.05],
+				ArrowDown: [0, .05]
+			}[e.key];
+			t && (e.preventDefault(), c = Math.max(0, Math.min(1, c + t[0])), l = Math.max(0, Math.min(1, l + t[1])), d());
+		}],
+		["blur", f]
+	];
+	for (let [t, n] of m) e.addEventListener(t, n);
+	return addEventListener("scroll", f, {
+		capture: !0,
+		passive: !0
+	}), Y(e, "lens", () => {
+		for (let [t, n] of m) e.removeEventListener(t, n);
+		removeEventListener("scroll", f, { capture: !0 }), s?.cancel(), a.remove(), i.restore();
+	});
+}
+// src/components/aapm/motion/words/pointer/follow.ts
+function ud(e, t = {}) {
+	J(e, "hover-pill");
+	let n = document.createElement("span");
+	n.className = "mw-hover-pill", n.setAttribute("aria-hidden", "true");
+	let r = e.hasAttribute("style"), i = !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position);
+	i && (e.style.position = "relative");
+	let a = e.style.isolation;
+	e.style.isolation = "isolate";
+	let o, s, c = (r) => {
+		if (!(r instanceof Element)) return;
+		let i = t.items ?? (e.querySelector("[data-mw-item]") ? "[data-mw-item]" : void 0), a = i ? r.closest(i) : [...e.children].find((e) => e !== n && e.contains(r));
+		return a && e.contains(a) && a !== e ? a : void 0;
+	};
+	function l(t) {
+		let r = function(t) {
+			let n = e.getBoundingClientRect(), r = t.getBoundingClientRect();
+			return {
+				left: r.left - n.left - e.clientLeft + e.scrollLeft,
+				top: r.top - n.top - e.clientTop + e.scrollTop,
+				width: r.width,
+				height: r.height
+			};
+		}(t);
+		Object.assign(n.style, {
+			left: `${r.left}px`,
+			top: `${r.top}px`,
+			width: `${r.width}px`,
+			height: `${r.height}px`,
+			borderRadius: getComputedStyle(t).borderRadius
+		});
+	}
+	function u(t) {
+		if (t === s) return;
+		let r = s && n.isConnected ? n.getBoundingClientRect() : void 0;
+		if (s = t, o?.cancel(), !t) {
+			let e = o = g(n, { opacity: [1, 0] }, {
+				duration: d.exit,
+				ease: "linear",
+				calm: "out",
+				fill: "forwards"
+			});
+			e.finished.then(() => {
+				o === e && !s && (n.remove(), e.cancel());
+			});
+			return;
+		}
+		e.firstElementChild !== n && e.prepend(n), l(t);
+		let i = n.getBoundingClientRect();
+		o = r?.width && i.width ? g(n, { transform: [`translate(${r.left - i.left}px, ${r.top - i.top}px) scale(${r.width / i.width}, ${r.height / i.height})`, "none"] }, { spring: "snap" }) : g(n, { opacity: [0, 1] }, {
+			duration: d.exit,
+			calm: "in"
+		});
+	}
+	let f = (e) => {
+		e.pointerType !== "touch" && u(c(e.target) ?? s);
+	}, p = () => {
+		let t = document.activeElement;
+		return t && e.contains(t) && t.matches(":focus-visible") ? c(t) : void 0;
+	}, m = () => u(p()), h = () => u(p() ?? s), _ = () => queueMicrotask(() => !e.matches(":hover") && u(p()));
+	e.addEventListener("pointerover", f), e.addEventListener("pointerleave", m), e.addEventListener("focusin", h), e.addEventListener("focusout", _);
+	let v = typeof ResizeObserver == "function" ? new ResizeObserver(() => s && l(s)) : void 0;
+	return v?.observe(e), Y(e, "hover-pill", () => {
+		e.removeEventListener("pointerover", f), e.removeEventListener("pointerleave", m), e.removeEventListener("focusin", h), e.removeEventListener("focusout", _), v?.disconnect(), o?.cancel(), n.remove(), i && (e.style.position = ""), e.style.isolation = a, !r && !e.getAttribute("style") && e.removeAttribute("style");
+	});
+}
+function dd(e = document.body) {
+	J(e, "focus-glide");
+	let t = document.createElement("div");
+	t.className = "mw-focus-ring", t.setAttribute("aria-hidden", "true");
+	let n, r, i = 0;
+	function a() {
+		if (!r) return;
+		let e = r.getBoundingClientRect();
+		Object.assign(t.style, {
+			left: `${e.left - 3}px`,
+			top: `${e.top - 3}px`,
+			width: `${e.width + 6}px`,
+			height: `${e.height + 6}px`,
+			borderRadius: `calc(${getComputedStyle(r).borderTopLeftRadius} + 3px)`
+		});
+	}
+	function o() {
+		n?.cancel(), n = void 0, r?.removeAttribute("data-mw-focus"), r = void 0, t.remove();
+	}
+	let s = (e) => {
+		let i = e.target;
+		if (!(i instanceof HTMLElement) || !i.matches(":focus-visible") || i.closest("dialog, [popover]")) {
+			o();
+			return;
+		}
+		let s = r && t.isConnected ? t.getBoundingClientRect() : void 0;
+		r?.removeAttribute("data-mw-focus"), r = i, r.setAttribute("data-mw-focus", ""), t.isConnected || document.body.append(t), n?.cancel(), a();
+		let c = t.getBoundingClientRect();
+		s?.width && c.width && !m() && (n = g(t, { transform: [`translate(${s.left - c.left}px, ${s.top - c.top}px) scale(${s.width / c.width}, ${s.height / c.height})`, "none"] }, { spring: "snap" }));
+	}, c = () => queueMicrotask(() => (!document.activeElement || document.activeElement === document.body || !e.contains(document.activeElement)) && o()), l = () => {
+		r && (i ||= requestAnimationFrame(() => {
+			i = 0, r?.isConnected ? a() : o();
+		}));
+	};
+	return e.addEventListener("focusin", s), e.addEventListener("focusout", c), e.addEventListener("pointerdown", o, !0), addEventListener("scroll", l, {
+		capture: !0,
+		passive: !0
+	}), addEventListener("resize", l), Y(e, "focus-glide", () => {
+		cancelAnimationFrame(i), e.removeEventListener("focusin", s), e.removeEventListener("focusout", c), e.removeEventListener("pointerdown", o, !0), removeEventListener("scroll", l, { capture: !0 }), removeEventListener("resize", l), o();
+	});
+}
+// src/components/aapm/motion/words/pointer/press.ts
+function fd(e, t = {}) {
+	J(e, "splitter");
+	let n = e.parentElement, r = e.previousElementSibling, { min: i = 120, max: a = 480, storageKey: o } = t, s = q(), c = n.hasAttribute("style"), l = t.start ?? Math.round(r?.getBoundingClientRect().width ?? i), u = l, d, f = 0;
+	try {
+		u = Number(o && localStorage.getItem(o)) || l;
+	} catch {}
+	let p = () => {
+		f = 0, n.style.setProperty("--mw-split", `${u}px`), s.set(e, "aria-valuenow", String(u));
+	};
+	function m(e, t = !1) {
+		u = Math.round(Math.max(i, Math.min(a, e))), t ? f ||= requestAnimationFrame(p) : p();
+	}
+	function h() {
+		t.onChange?.(u);
+		try {
+			o && localStorage.setItem(o, String(u));
+		} catch {}
+	}
+	for (let [n, r] of Object.entries({
+		role: "separator",
+		tabindex: "0",
+		"aria-orientation": "vertical",
+		"aria-valuemin": String(i),
+		"aria-valuemax": String(a),
+		"aria-label": e.getAttribute("aria-label") ?? t.label ?? "Geser batas panel"
+	})) s.set(e, n, r);
+	m(u);
+	let g = () => getComputedStyle(n).direction === "rtl" ? -1 : 1, _ = (t) => {
+		t.button > 0 || d || (t.preventDefault(), e.focus({ preventScroll: !0 }), e.setPointerCapture?.(t.pointerId), e.setAttribute("data-mw-dragging", ""), d = {
+			id: t.pointerId,
+			x: t.clientX,
+			from: u
+		});
+	}, v = (e) => d?.id === e.pointerId && m(d.from + (e.clientX - d.x) * g(), !0), y = (t) => {
+		if (d?.id !== t.pointerId) return;
+		let n = d.from !== u;
+		d = void 0, e.removeAttribute("data-mw-dragging"), n && h();
+	}, b = () => {
+		m(l), h();
+	}, x = (e) => {
+		let t = (e.shiftKey ? 64 : 16) * g(), n = {
+			ArrowLeft: u - t,
+			ArrowRight: u + t,
+			Home: i,
+			End: a,
+			Enter: l
+		}[e.key];
+		n !== void 0 && (e.preventDefault(), m(n), h());
+	};
+	return e.addEventListener("pointerdown", _), e.addEventListener("pointermove", v), e.addEventListener("pointerup", y), e.addEventListener("pointercancel", y), e.addEventListener("dblclick", b), e.addEventListener("keydown", x), Y(e, "splitter", () => {
+		cancelAnimationFrame(f), e.removeEventListener("pointerdown", _), e.removeEventListener("pointermove", v), e.removeEventListener("pointerup", y), e.removeEventListener("pointercancel", y), e.removeEventListener("dblclick", b), e.removeEventListener("keydown", x), e.removeAttribute("data-mw-dragging"), n.style.removeProperty("--mw-split"), !c && !n.getAttribute("style") && n.removeAttribute("style"), s.restore();
+	});
+}
+function pd(e, t) {
+	J(e, "scrub-number");
+	let n, r = !1, i = (e) => t.dispatchEvent(new Event(e, { bubbles: !0 })), a = (r) => {
+		r.button > 0 || n || t.disabled || t.readOnly || (n = {
+			id: r.pointerId,
+			x: r.clientX,
+			from: Number(t.value) || 0,
+			moved: !1
+		}, e.setPointerCapture?.(r.pointerId));
+	}, o = (r) => {
+		if (n?.id !== r.pointerId) return;
+		let a = r.clientX - n.x;
+		if (!n.moved && Math.abs(a) < 4) return;
+		n.moved = !0, e.setAttribute("data-mw-dragging", "");
+		let o = Number(t.step) || 1, s = o * (r.shiftKey ? 10 : r.altKey ? .1 : 1), c = Math.max(0, ...[s, o].map((e) => (String(+e.toFixed(6)).split(".")[1] ?? "").length)), l = n.from + Math.trunc(a / 4) * s, u = String(Number(Math.max(t.min === "" ? -1e400 : Number(t.min), Math.min(t.max === "" ? 1e400 : Number(t.max), l)).toFixed(c)));
+		u !== t.value && (t.value = u, i("input"));
+	}, s = (a) => {
+		if (n?.id !== a.pointerId) return;
+		let { moved: o, from: s } = n;
+		n = void 0, e.removeAttribute("data-mw-dragging"), r = o, setTimeout(() => r = !1), o && Number(t.value) !== s && i("change");
+	}, c = (e) => r && e.preventDefault();
+	return e.addEventListener("pointerdown", a), e.addEventListener("pointermove", o), e.addEventListener("pointerup", s), e.addEventListener("pointercancel", s), e.addEventListener("click", c), e.setAttribute("data-mw-scrub", ""), Y(e, "scrub-number", () => {
+		e.removeEventListener("pointerdown", a), e.removeEventListener("pointermove", o), e.removeEventListener("pointerup", s), e.removeEventListener("pointercancel", s), e.removeEventListener("click", c), e.removeAttribute("data-mw-scrub"), e.removeAttribute("data-mw-dragging");
+	});
+}
+function md(e, t, n = {}) {
+	J(e, "long-press");
+	let { ms: r = 500, slip: i = 10 } = n, a, o, s, c = 0;
+	function l() {
+		clearTimeout(o), a = void 0, s?.remove(), s = void 0;
+	}
+	let u = (e) => {
+		if (e.pointerType === "mouse" || !e.isPrimary) return;
+		l();
+		let n = a = {
+			id: e.pointerId,
+			x: e.clientX,
+			y: e.clientY
+		};
+		s = document.createElement("span"), s.className = "mw-press-ring", s.setAttribute("aria-hidden", "true"), s.style.left = `${n.x}px`, s.style.top = `${n.y}px`, s.innerHTML = "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"29\" pathLength=\"1\"/></svg>", document.body.append(s), _(s.querySelector("circle"), { strokeDashoffset: [1, 0] }, {
+			duration: r,
+			easing: "linear",
+			fill: "forwards"
+		}), o = setTimeout(() => {
+			l(), c = performance.now(), navigator.vibrate?.(10), t({
+				x: n.x,
+				y: n.y
+			});
+		}, r);
+	}, d = (e) => a?.id === e.pointerId && Math.hypot(e.clientX - a.x, e.clientY - a.y) > i && l(), f = () => c > 0 && performance.now() - c < 800, p = (e) => {
+		f() && (c = 0, e.preventDefault(), e.stopImmediatePropagation());
+	}, m = (n) => {
+		if (n.preventDefault(), a || f()) return;
+		let r = e.getBoundingClientRect();
+		t(n.clientX === 0 && n.clientY === 0 ? {
+			x: r.left + r.width / 2,
+			y: r.top + r.height / 2
+		} : {
+			x: n.clientX,
+			y: n.clientY
+		});
+	};
+	return e.setAttribute("data-mw-long-press", ""), e.addEventListener("pointerdown", u), e.addEventListener("pointermove", d), e.addEventListener("pointerup", l), e.addEventListener("pointercancel", l), e.addEventListener("click", p, !0), e.addEventListener("contextmenu", m), Y(e, "long-press", () => {
+		l(), e.removeAttribute("data-mw-long-press"), e.removeEventListener("pointerdown", u), e.removeEventListener("pointermove", d), e.removeEventListener("pointerup", l), e.removeEventListener("pointercancel", l), e.removeEventListener("click", p, !0), e.removeEventListener("contextmenu", m);
+	});
+}
+// src/components/aapm/motion/words/progress/offline.ts
+function hd(e, t = {}) {
+	let { offline: n = "Tidak ada koneksi. Perubahan disimpan di perangkat ini.", back: r = "Tersambung lagi", hold: i = 2400, probe: a, every: o = 5e3, onChange: s } = t, c = {
+		state: e.getAttribute("data-state"),
+		text: e.querySelector("[data-mw-text]")?.textContent
+	}, l = /* @__PURE__ */ new Set(), u = B("", !0), d = !0, f = !1, p = !1, m, h;
+	function g(t) {
+		(function() {
+			let t = e.querySelector("[data-mw-text]");
+			if (t) return t;
+			let n = document.createElement("div"), r = document.createElement("p");
+			return r.dataset.mwText = "", n.append(r), e.prepend(n), l.add(n), r;
+		})().textContent = t, u.isConnected || e.append(u), u.textContent = t;
+	}
+	function _() {
+		clearTimeout(m), d && (d = !1, e.dataset.state = "offline", g(n), s?.(!1)), clearTimeout(h), a && !p && !document.hidden && (h = setTimeout(y, o));
+	}
+	function v() {
+		clearTimeout(h), d || (d = !0, e.dataset.state = "back", g(r), s?.(!0), m = setTimeout(() => delete e.dataset.state, i));
+	}
+	async function y() {
+		if (f || p) return;
+		if (navigator.onLine === !1) return _();
+		if (!a) return v();
+		f = !0;
+		let e = await Promise.resolve().then(a).catch(() => !1);
+		f = !1, p || (e ? v() : _());
+	}
+	let b = () => !document.hidden && !d && void y();
+	return window.addEventListener("online", y), window.addEventListener("offline", _), e.addEventListener("mw-check", y), document.addEventListener("visibilitychange", b), e.append(u), navigator.onLine === !1 ? _() : a && y(), () => {
+		p = !0, clearTimeout(m), clearTimeout(h), window.removeEventListener("online", y), window.removeEventListener("offline", _), e.removeEventListener("mw-check", y), document.removeEventListener("visibilitychange", b), u.remove(), l.forEach((e) => e.remove());
+		let t = e.querySelector("[data-mw-text]");
+		t && c.text !== void 0 && (t.textContent = c.text), c.state === null ? e.removeAttribute("data-state") : e.setAttribute("data-state", c.state);
+	};
+}
+// src/components/aapm/motion/words/progress/retry.ts
+var gd = {
+	trying: "Mencoba lagi",
+	waiting: (e) => `Mencoba lagi dalam ${e} detik`,
+	failed: "Belum berhasil",
+	gaveUp: "Belum berhasil. Coba lagi nanti.",
+	cancelled: "Percobaan otomatis dihentikan",
+	success: "Berhasil"
+}, _d = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
+function ef(e, t, n = {}) {
+	let { delays: r = [
+		2,
+		5,
+		15
+	], returnTo: i, onSuccess: a } = n, o = {
+		...gd,
+		...n.text
+	}, s = (t) => e.querySelector(t), c = {
+		state: e.getAttribute("data-state"),
+		hidden: e.hidden,
+		busy: e.getAttribute("aria-busy"),
+		note: s("[data-mw-countdown]")?.textContent,
+		cancel: s("[data-mw-cancel]")?.hidden
+	}, l = /* @__PURE__ */ new Set(), u = B("", !0), f = n.auto ?? !0, p = 0, m = !1, h = !1, _ = !1, v = 0, y = 0, b, x = () => s("[data-mw-retry]") ?? s("button");
+	function S(t) {
+		let n = s("[data-mw-countdown]");
+		n || (n = document.createElement("p"), n.dataset.mwCountdown = "", e.append(n), l.add(n)), n.textContent = t;
+	}
+	function C(t) {
+		u.isConnected || e.append(u), u.textContent = t;
+	}
+	function w(t) {
+		e.dataset.state = t;
+		let n = s("[data-mw-cancel]");
+		n && (t !== "waiting" && n.contains(document.activeElement) && x()?.focus(), n.hidden = t !== "waiting");
+	}
+	function T() {
+		clearTimeout(b);
+		let e = v - performance.now();
+		e <= 0 ? (_ = !1, k()) : (S(o.waiting(Math.ceil(e / 1e3 - 1e-6))), b = setTimeout(T, (e % 1e3 || 1e3) + 4));
+	}
+	function E(e) {
+		_ = !0, y = e * 1e3, w("waiting"), S(o.waiting(e)), document.hidden || D();
+	}
+	function D() {
+		v = performance.now() + y, T();
+	}
+	function O() {
+		_ && (document.hidden ? (clearTimeout(b), y = Math.max(0, v - performance.now())) : D());
+	}
+	async function k() {
+		if (m || h) return;
+		m = !0, _ = !1, clearTimeout(b), w("trying"), e.setAttribute("aria-busy", "true"), x()?.setAttribute("aria-disabled", "true"), S(o.trying), C(o.trying);
+		let n = s("[data-mw-retry-icon]");
+		n && g(n, { transform: ["rotate(0deg)", "rotate(360deg)"] }, {
+			duration: 400,
+			ease: "emphasis"
+		});
+		let c = await Promise.resolve().then(t).then(() => !0, () => !1);
+		if (m = !1, h) return;
+		if (e.removeAttribute("aria-busy"), x()?.removeAttribute("aria-disabled"), !c) {
+			p++;
+			let e = f ? r[p] : void 0;
+			e === void 0 ? (w("failed"), S(f ? o.gaveUp : o.failed), C(f ? o.gaveUp : o.failed)) : (C(`${o.failed}. ${o.waiting(e)}`), E(e));
+			return;
+		}
+		C(o.success), S("");
+		let l = g(e, { opacity: [1, 0] }, {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		if (await l.finished, !h) {
+			if (e.contains(document.activeElement)) {
+				let t = [...document.querySelectorAll(_d)].filter((t) => !e.contains(t) && t.getClientRects().length);
+				(i ?? t.find((t) => e.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) ?? t.at(-1))?.focus();
+			}
+			e.hidden = !0, l.cancel(), e.after(u), a?.();
+		}
+	}
+	function A(t) {
+		let n = t.target instanceof Element ? t.target.closest("[data-mw-retry], [data-mw-cancel], button") : null;
+		if (n && e.contains(n)) {
+			if (n.matches("[data-mw-cancel]")) {
+				if (!_) return;
+				_ = !1, f = !1, clearTimeout(b), w("idle"), S(o.cancelled), C(o.cancelled);
+			} else n === x() && k();
+		}
+	}
+	return e.addEventListener("click", A), document.addEventListener("visibilitychange", O), e.append(u), f && r[0] !== void 0 ? E(r[0]) : w("idle"), {
+		now: () => void k(),
+		stop() {
+			h = !0, clearTimeout(b), e.removeEventListener("click", A), document.removeEventListener("visibilitychange", O), u.remove(), l.forEach((e) => e.remove());
+			let t = s("[data-mw-countdown]");
+			t && c.note !== void 0 && (t.textContent = c.note);
+			let n = s("[data-mw-cancel]");
+			n && c.cancel !== void 0 && (n.hidden = c.cancel), x()?.removeAttribute("aria-disabled"), e.hidden = c.hidden;
+			for (let [t, n] of [["data-state", c.state], ["aria-busy", c.busy]]) n === null ? e.removeAttribute(t) : e.setAttribute(t, n);
+		}
+	};
+}
+// src/components/aapm/motion/words/progress/shared.ts
+function tf(e) {
+	let t = [];
+	for (let n = e.nextElementSibling; n; n = n.nextElementSibling) n instanceof HTMLElement && t.push(n);
+	return t;
+}
+var nf = (e) => e.map((e) => e.getBoundingClientRect().top);
+function rf(e, t) {
+	return e.flatMap((e, n) => {
+		let r = t[n] - e.getBoundingClientRect().top;
+		return Math.abs(r) >= .5 ? [g(e, { transform: [`translateY(${r}px)`, "none"] }, { duration: d.enter })] : [];
+	});
+}
+function af(e) {
+	let t = !0, n = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => {
+		t = !!e.at(-1)?.isIntersecting, i();
+	}) : void 0;
+	function r() {
+		n?.disconnect(), document.removeEventListener("visibilitychange", i), e.removeAttribute("data-mw-paused");
+	}
+	function i() {
+		e.isConnected ? e.toggleAttribute("data-mw-paused", document.hidden || !t) : r();
+	}
+	return n?.observe(e), document.addEventListener("visibilitychange", i), r;
+}
+// src/components/aapm/motion/words/progress/skeleton.ts
+var of = /* @__PURE__ */ new WeakMap();
+function sf(e, t, { follow: n } = {}) {
+	let r = of.get(e);
+	if (r) return r;
+	let i = e.parentElement;
+	if (e.setAttribute("aria-hidden", "true"), e.hidden && !t.hidden) return i?.removeAttribute("aria-busy"), Promise.resolve();
+	i?.setAttribute("aria-busy", "true");
+	let a = n ?? (i ? tf(i) : []), o = nf(a);
+	e.dataset.mwLeaving = "", t.hidden = !1;
+	let s = g(e, { opacity: [1, 0] }, {
+		duration: d.exit,
+		ease: "exit",
+		calm: "out",
+		fill: "forwards"
+	}), c = [
+		s,
+		g(t, { opacity: [0, 1] }, {
+			duration: d.base,
+			calm: "in"
+		}),
+		...rf(a, o)
+	], l = Promise.all(c.map((e) => e.finished)).then(() => {
+		of.delete(e), delete e.dataset.mwLeaving, t.hidden || (e.hidden = !0, i?.removeAttribute("aria-busy")), s.cancel();
+	});
+	return of.set(e, l), l;
+}
+// src/components/aapm/motion/words/progress/stages.ts
+var cf = [
+	"role",
+	"aria-valuemin",
+	"aria-valuemax",
+	"aria-valuenow",
+	"aria-valuetext"
+];
+function lf(e, { doneText: t = "Selesai" } = {}) {
+	let n = cf.map((t) => e.getAttribute(t)), r = /* @__PURE__ */ new Map();
+	return n[0] || e.setAttribute("role", "progressbar"), e.setAttribute("aria-valuemin", "0"), e.setAttribute("aria-valuemax", "100"), {
+		set: function(n, i) {
+			let a = [...e.children].filter((e) => e instanceof HTMLElement);
+			if (!a.length) return;
+			let o = Math.min(a.length - 1, Math.max(0, Math.trunc(n) || 0)), s = Math.min(1, Math.max(0, i || 0)), c = o === a.length - 1 && s >= 1, l = [];
+			a.forEach((e, t) => {
+				r.has(e) || r.set(e, {
+					state: e.getAttribute("data-state"),
+					style: e.getAttribute("style")
+				});
+				let n = t < o ? 1 : t === o ? s : 0, i = Number.parseFloat(e.style.getPropertyValue("--mw-share")) || 0;
+				n > i ? l.push(e) : n < i && l.unshift(e), e.style.setProperty("--mw-share", String(n)), e.style.removeProperty("--mw-delay"), t < o || c ? e.dataset.state = "done" : t === o ? e.dataset.state = "current" : delete e.dataset.state;
+			}), l.forEach((e, t) => t && e.style.setProperty("--mw-delay", `${v(t, l.length)}ms`));
+			let u = (a[o].dataset.mwLabel ?? a[o].textContent ?? "").replace(/\s+/g, " ").trim();
+			e.setAttribute("aria-valuenow", String(Math.round((o + s) / a.length * 100))), e.setAttribute("aria-valuetext", c ? t : `${u}, ${Math.round(s * 100)}%`);
+		},
+		stop() {
+			for (let [e, t] of r) for (let [n, r] of [["data-state", t.state], ["style", t.style]]) r === null ? e.removeAttribute(n) : e.setAttribute(n, r);
+			r.clear(), cf.forEach((t, r) => n[r] === null ? e.removeAttribute(t) : e.setAttribute(t, n[r]));
+		}
+	};
+}
+// src/components/aapm/motion/words/progress/status.ts
+var uf = /* @__PURE__ */ new WeakMap();
+function df(e, t, n) {
+	let { dot: r, text: i } = function(e) {
+		let t = e.querySelector(":scope > i"), n = e.querySelector(":scope > [data-mw-label]");
+		return n || (n = document.createElement("span"), n.dataset.mwLabel = "", n.append(...[...e.childNodes].filter((e) => e !== t)), e.append(n)), t || ((t = document.createElement("i")).setAttribute("aria-hidden", "true"), e.prepend(t)), {
+			dot: t,
+			text: n
+		};
+	}(e), a = i.textContent ?? "", o = e.dataset.tone !== t;
+	if (!o && a === n) return Promise.resolve();
+	let s = uf.get(e), c = s?.seen() ?? e.getBoundingClientRect();
+	s?.stop(), e.dataset.tone = t, i.textContent = n;
+	let l = e.getBoundingClientRect();
+	if (!l.width) return Promise.resolve();
+	let u = [], f = [], p = (e) => {
+		let t = document.createElement("span");
+		return t.setAttribute("aria-hidden", "true"), t.setAttribute(e, ""), f.push(t), t;
+	};
+	if (a !== n) {
+		let t = i.getBoundingClientRect(), n = p("data-mw-ghost");
+		n.textContent = a, n.style.cssText = `position:absolute;left:${t.left - l.left - e.clientLeft}px;top:${t.top - l.top - e.clientTop}px;white-space:nowrap;pointer-events:none`, e.append(n), u.push(g(n, { opacity: [1, 0] }, {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		}), g(i, { opacity: [0, 1] }, {
+			duration: d.base,
+			delay: 40,
+			calm: "in"
+		}));
+	}
+	let h;
+	if (!m() && (Math.abs(c.left - l.left) >= .5 || Math.abs(c.right - l.right) >= .5)) {
+		let t = Math.min(c.left, l.left), n = Math.max(c.right, l.right), r = getComputedStyle(e).borderRadius || "0px", i = (e) => `inset(0px ${n - e.right}px 0px ${e.left - t}px round ${r})`;
+		h = p("data-mw-surface"), h.style.cssText = `position:absolute;top:0;bottom:0;left:${t - l.left - e.clientLeft}px;width:${n - t}px;pointer-events:none`, e.dataset.mwResizing = "", e.prepend(h), u.push(g(h, { clipPath: [i(c), i(l)] }, {
+			duration: d.base,
+			fill: "forwards"
+		}));
+	}
+	o && u.push(g(r, { transform: [
+		"scale(1)",
+		"scale(1.7)",
+		"scale(1)"
+	] }, { duration: 320 }));
+	let _ = {
+		seen: () => h?.isConnected ? function(e) {
+			let t = e.getBoundingClientRect(), n = getComputedStyle(e).clipPath.match(/^inset\(([^)]*?)(?: round|\))/)?.[1]?.split(/\s+/).map(Number.parseFloat) ?? [], [, r = n[0] ?? 0, , i = r] = n;
+			return {
+				left: t.left + (i || 0),
+				right: t.right - (r || 0)
+			};
+		}(h) : void 0,
+		stop() {
+			u.forEach((e) => e.cancel()), f.forEach((e) => e.remove()), delete e.dataset.mwResizing, uf.get(e) === _ && uf.delete(e);
+		}
+	};
+	return uf.set(e, _), Promise.all(u.map((e) => e.finished)).then(() => {
+		uf.get(e) === _ && _.stop();
+	});
+}
+// src/components/aapm/motion/words/progress/sync.ts
+var ff = {
+	idle: "Tersinkron",
+	syncing: "Menyinkronkan",
+	done: "Tersinkron",
+	offline: "Luring, menunggu koneksi",
+	error: "Gagal menyinkronkan"
+}, pf = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g data-mw-glyph=\"arrows\"><g data-mw-turn><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/></g></g><g data-mw-glyph=\"done\"><path pathLength=\"1\" d=\"M5 12.5l4.5 4.5L19 7.5\"/></g><g data-mw-glyph=\"offline\"><path d=\"M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.19\"/><path d=\"M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5.07\"/><path d=\"m2 2 20 20\"/></g><g data-mw-glyph=\"error\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></g></svg>", mf = /* @__PURE__ */ new WeakMap();
+function hf(e, t, n) {
+	let r = mf.get(e) ?? {};
+	mf.set(e, r), clearTimeout(r.timer), r.timer = void 0;
+	let { icon: i, text: a } = function(e) {
+		let t = e.querySelector("[data-mw-sync-icon]");
+		t || (t = document.createElement("span"), t.dataset.mwSyncIcon = "", t.setAttribute("aria-hidden", "true"), t.innerHTML = pf, e.prepend(t));
+		let n = e.querySelector("[data-mw-sync-label]");
+		return n || (n = document.createElement("span"), n.dataset.mwSyncLabel = "", e.append(n)), {
+			icon: t,
+			text: n
+		};
+	}(e);
+	e.hasAttribute("role") || e.setAttribute("role", "status"), t === "idle" && n !== void 0 && (r.idle = n);
+	let o = n ?? (t === "idle" ? r.idle : void 0) ?? ff[t], s = e.dataset.state ?? "idle", c = i.querySelector("[data-mw-turn]"), l = s === "syncing" && t === "idle" ? c?.getAnimations?.()[0]?.effect?.getComputedTiming().progress : void 0;
+	if (t !== "syncing" && (r.unwatch?.(), r.unwatch = void 0), e.dataset.state = t, t === "syncing" && (r.unwatch ??= af(e)), a.textContent !== o && (a.textContent = o, g(a, { opacity: [0, 1] }, {
+		duration: d.base,
+		calm: "in"
+	})), c && typeof l == "number" && l > .02 && g(c, { transform: [`rotate(${Math.round(l * 360)}deg)`, "rotate(360deg)"] }, { duration: 160 + (1 - l) * 240 }), t === "done") {
+		let t = i.querySelector("[data-mw-glyph=\"done\"] path");
+		t && s !== "done" && g(t, { strokeDashoffset: [1, 0] }, {
+			duration: 320,
+			ease: "emphasis",
+			delay: 60,
+			calm: "in"
+		}), r.timer = setTimeout(() => e.isConnected && hf(e, "idle"), 2e3);
+	}
+}
+// src/components/aapm/motion/words/progress/tasks.ts
+var gf = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle data-mw-glyph="ring" cx="10" cy="10" r="6.5"/><path data-mw-glyph="check" pathLength="1" d="M4.5 10.5l3.5 3.5 7.5-8"/><path data-mw-glyph="cross" pathLength="1" d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg><svg data-mw-glyph="wait" data-slot="wait-ring" data-kind="pure" viewBox="-3 -3 44 46.5" fill="none" fill-rule="evenodd">${Object.entries({
+	outer: "M18.62.06C8.14.81,0,9.57,0,20.1c0,5.9,2.45,11.2,7.08,15.31.44.39,1.73,1.34,2.14,1.58.2.12.48.29.62.38,1.59,1.08,4.82,2.22,7.46,2.63.59.09,2.92.23,3.05.17.05-.02-.38-.5-.99-1.12-.6-.6-1.25-1.31-1.44-1.57-.19-.26-.4-.54-.46-.61-2.02-2.46-3.63-7.87-3.3-11.06.16-1.54.57-3.58.82-4.03.04-.07.17-.39.3-.72.91-2.33,2.82-4.69,4.71-5.78.86-.5-.49-.1-1.86.56-1.95.93-4.16,2.76-5.18,4.29-.2.31-.42.62-.49.7-.33.39-1.03,1.82-1.44,2.93-1.1,2.96-1.3,6.46-.55,9.62.08.34.15.63.15.65,0,.02-.1-.04-.22-.14-.12-.1-.38-.29-.57-.43-.19-.14-.39-.29-.43-.33-.04-.04-.26-.23-.49-.42-3.21-2.7-5.44-6.76-6.05-11.04-.24-1.7-.23-2.93.05-4.85.47-3.2,1.98-6.41,4.17-8.9.29-.33.56-.64.6-.69.08-.09,1.22-1.14,1.68-1.53C13.33,2.31,19.85.57,25.17,1.48c1.23.21,2.88.59,3.26.76.12.05.61.23,1.08.41.47.17.93.36,1.02.42.09.06.26.14.37.18l.2.07-.2-.18c-1.08-.97-4.99-2.48-7.4-2.86C21.82,0,20.28-.06,18.62.06",
+	inner: "M23.99,14.39c-3.24.51-5.78,2.54-7.39,5.9-2.06,4.28-1.63,9.72,1.1,14.14.51.83.53.86,1.13,1.63,1.28,1.65,4.07,3.96,4.67,3.86,2.62-.46,5.43-1.53,7.38-2.82l.51-.34-.36-.04c-2.04-.25-3.18-.56-4.74-1.3-1.68-.8-3.27-2.03-4.42-3.42-.18-.22-.35-.41-.37-.43-.15-.12-1.04-1.56-1.35-2.19-3.06-6.17-.88-13.22,4.6-14.87.29-.09.54-.17.54-.19,0-.06-.71-.01-1.3.08",
+	head: "M19.83,5.83c-.49.21-.7.82-.7,2.05s-.2,1.3-2.15,1.15c-2.17-.17-2.63-.17-3.03-.04-.98.33-.93.96.14,1.81,1.6,1.28,1.59,1.4-.16,1.68-2.44.39-3.92,1.17-4.6,2.43-1.1,2.02.94,4.19,2.96,3.14.85-.45,1.11-.62,2.26-1.55,2.88-2.35,7.66-3.49,11.36-2.73,4.86,1,6.48,3.64,3.95,6.44-2.62,2.89-3.3,5.06-2.24,7.15,1.33,2.63,4.82,2.93,6.04.52.35-.7.39-2.21.07-2.83-.03-.07-.15-.32-.27-.56s-.34-.64-.51-.89c-.82-1.2-1.06-1.99-.78-2.66.44-1.1,1.69-1.59,3.53-1.39.93.1.93.1.71-.35-.59-1.23-1.86-2.48-3.25-3.22-.32-.17-.59-.31-.6-.32,0,0,.08-.24.21-.51.89-1.96.04-4.65-2.15-6.87-1.55-1.57-2.44-1.65-3.7-.36-.83.84-1.27,1-2.14.78-.79-.2-.99-.34-2.76-1.89-1.05-.92-1.68-1.2-2.19-.98",
+	eye: "M25.85,15.95c-.53.19-.79.57-.79,1.16,0,1.01,1.1,1.55,1.92.95,1.14-.83.2-2.59-1.13-2.11"
+}).map(([e, t]) => `<path data-part="${e}" d="${t}"/>`).join("")}</svg>`;
+function _f(e, t = {}) {
+	let n = {
+		running: t.running ?? "sedang berjalan",
+		done: t.done ?? "selesai",
+		failed: t.failed ?? "gagal"
+	}, r = /* @__PURE__ */ new Map(), i = /* @__PURE__ */ new Set(), a = B("", !0), o = [], s;
+	e.after(a);
+	function c(e) {
+		if (r.has(e) || r.set(e, {
+			state: e.getAttribute("data-state"),
+			current: e.getAttribute("aria-current")
+		}), e.querySelector("[data-mw-mark]")) return;
+		let t = document.createElement("span");
+		t.dataset.mwMark = "", t.setAttribute("aria-hidden", "true"), t.innerHTML = gf, e.prepend(t), i.add(t);
+	}
+	function l(t, r, l) {
+		let u = e.children[t];
+		if (!(u instanceof HTMLElement)) return;
+		c(u);
+		let d = u.dataset.state, f = u.querySelector("[data-mw-task-error]");
+		if (d === r && (f?.textContent ?? "") === (r === "failed" ? l ?? "" : "")) return;
+		let p = [...tf(u), ...tf(e)].filter((e) => e !== a), m = nf(p);
+		f?.remove(), u.dataset.state = r;
+		for (let t of e.children) t !== u && t.getAttribute("aria-current") === "step" && t instanceof HTMLElement && (c(t), t.removeAttribute("aria-current"));
+		if (r === "running" ? u.setAttribute("aria-current", "step") : u.removeAttribute("aria-current"), r === "failed" && l) {
+			let e = document.createElement("span");
+			e.dataset.mwTaskError = "", e.textContent = l, u.append(e), i.add(e), g(e, {
+				opacity: [0, 1],
+				transform: ["translateY(-4px)", "none"]
+			}, { calm: "in" });
+		}
+		rf(p, m);
+		let h = r !== "running" && d !== r && u.querySelector(`[data-mw-glyph="${r === "done" ? "check" : "cross"}"]`);
+		h && g(h, { strokeDashoffset: [1, 0] }, {
+			duration: 320,
+			ease: "emphasis",
+			calm: "in"
+		}), function(t) {
+			o.length || queueMicrotask(() => {
+				o.length && (a.isConnected || e.after(a), a.textContent = o.join(". "), o = []);
+			}), o.push(t);
+		}(`${((e) => [...e.childNodes].filter((e) => !(e instanceof Element && e.matches("[data-mw-mark], [data-mw-task-error]"))).map((e) => e.textContent).join("").replace(/\s+/g, " ").trim())(u)}: ${n[r]}${r === "failed" && l ? `. ${l}` : ""}`), [...e.children].some((e) => e.getAttribute("data-state") === "running") ? s ??= af(e) : s = void s?.();
+	}
+	for (let t of e.children) t instanceof HTMLElement && c(t);
+	return {
+		start: (e) => l(e, "running"),
+		done: (e) => l(e, "done"),
+		fail: (e, t) => l(e, "failed", t),
+		stop() {
+			s = void s?.(), o = [], a.remove(), i.forEach((e) => e.remove());
+			for (let [e, t] of r) for (let [n, r] of [["data-state", t.state], ["aria-current", t.current]]) r === null ? e.removeAttribute(n) : e.setAttribute(n, r);
+			r.clear();
+		}
+	};
+}
+// src/components/aapm/motion/words/progress/threshold.ts
+var ep = /* @__PURE__ */ new WeakSet();
+function tp(e, t, n, r = {}) {
+	let { unit: i, format: a = (e) => e.toLocaleString("id-ID"), above: o = (e) => `Di atas ${e}`, below: s = (e) => `Di bawah ${e}` } = r, c = n.max !== void 0 && t > n.max ? "max" : n.min !== void 0 && t < n.min ? "min" : void 0, l = e.querySelector("[data-mw-reason]");
+	l || (l = document.createElement("p"), l.dataset.mwReason = "", e.append(l)), l.hasAttribute("role") || l.setAttribute("role", "status");
+	let u = !ep.has(e);
+	ep.add(e);
+	let f = (e) => `${a(e)}${i ? ` ${i}` : ""}`, p = c === "max" ? o(f(n.max)) : c === "min" ? s(f(n.min)) : "";
+	if (e.dataset.mwBreach === c && l.textContent === p) return;
+	let m = !u && !!c && e.dataset.mwBreach !== c;
+	l.textContent = p, c ? e.dataset.mwBreach = c : delete e.dataset.mwBreach, m && (g(e, { transform: [
+		"scale(1)",
+		"scale(1.03)",
+		"scale(1)"
+	] }, { duration: 320 }), g(l, { opacity: [0, 1] }, {
+		duration: d.base,
+		calm: "in"
+	}));
+}
+// src/components/aapm/motion/words/sensors/levels.ts
+var np = (e) => Math.max(0, Math.min(1, Number.isFinite(e) ? e : 0));
+function rp(e, t, n) {
+	let r = e.querySelector(`[data-mw-part="${t}"]`);
+	if (r) return r;
+	let i = n();
+	return i.setAttribute("data-mw-part", t), i.setAttribute("aria-hidden", "true"), e.append(i), i;
+}
+function ip(e, t, n) {
+	let r = String(Math.round(t * 100));
+	for (let [t, i] of Object.entries({
+		role: "meter",
+		"aria-valuemin": "0",
+		"aria-valuemax": "100",
+		"aria-valuenow": r,
+		"aria-valuetext": n
+	})) e.setAttribute(t, i);
+}
+var ap = /* @__PURE__ */ new WeakMap();
+function op(e, t, n = {}) {
+	let { detail: r = "", low: i = .2 } = n, a = np(t), o = Number(e.dataset.mwLevel ?? 0);
+	rp(e, "fill", () => {
+		let e = document.createElement("span"), t = H("svg", {
+			viewBox: "0 0 240 12",
+			preserveAspectRatio: "none"
+		});
+		return t.append(H("path", { d: "M0 6Q15 0 30 6T60 6T90 6T120 6T150 6T180 6T210 6T240 6V12H0Z" })), e.append(t), e;
+	});
+	let s = e.querySelector("[data-mw-figure]"), c = Math.round(a * 100);
+	e.dataset.mwLevel = String(a), e.style.setProperty("--mw-level", String(a)), e.toggleAttribute("data-low", a < i), ip(e, a, `${c}%${r ? `, ${r}` : ""}`), s && co(s, Math.round(o * 100), c, 700, (e) => `${ao(Math.round(e))}%`), o === a || m() || (clearTimeout(ap.get(e)), e.setAttribute("data-mw-moving", ""), ap.set(e, setTimeout(() => e.removeAttribute("data-mw-moving"), 1900)));
+}
+function sp(e, t, n = {}) {
+	let r = Math.max(0, Math.min(4, Math.round(t) || 0)), i = n.say ?? ((e) => e ? `Sinyal ${e} dari 4` : "Tidak ada sinyal"), a = Number(e.dataset.level ?? 0), o = rp(e, "bars", () => {
+		let e = document.createElement("span");
+		return e.append(...Array.from({ length: 4 }, () => document.createElement("i"))), e;
+	});
+	rp(e, "none", () => {
+		let e = H("svg", { viewBox: "0 0 10 10" });
+		return e.append(H("path", { d: "M2 2l6 6M8 2l-6 6" })), e;
+	}), [...o.children].forEach((e, t) => e.style.setProperty("--mw-wait", `${t < r ? Math.max(0, t - a) * 50 : 0}ms`)), [...o.children].forEach((e, t) => e.toggleAttribute("data-mw-on", t < r)), e.dataset.level = String(r), e.setAttribute("role", "img"), e.setAttribute("aria-label", i(r));
+}
+function cp(e, t, n = !1) {
+	let r = np(t), i = Number(e.style.getPropertyValue("--mw-level") || -1);
+	rp(e, "body", () => {
+		let e = document.createElement("span");
+		return e.append(document.createElement("i")), e;
+	}), rp(e, "bolt", () => {
+		let e = H("svg", { viewBox: "0 0 12 16" });
+		return e.append(H("path", { d: "M7 1L2 9h3.5L5 15l5-8H6.5z" })), e;
+	});
+	let a = rp(e, "body", () => document.createElement("span"));
+	if (e.style.setProperty("--mw-level", String(r)), e.toggleAttribute("data-charging", n), e.toggleAttribute("data-low", r < .2 && !n), ip(e, r, `${Math.round(r * 100)}%${n ? ", sedang diisi" : ""}`), !n || r <= i || m()) return;
+	let o = document.createElement("b");
+	a.append(o), g(o, { transform: ["translateX(-100%)", "translateX(100%)"] }, {
+		duration: 420,
+		ease: "through"
+	}).finished.then(() => o.remove());
+}
+var lp = "M7 11V8a5 5 0 0 1 10 0v3";
+function up(e, t, n = {}) {
+	let r = t ? n.labels?.locked ?? "Terkunci" : n.labels?.open ?? "Terbuka", i = !e.dataset.mwLock;
+	if (i && !e.querySelector("svg")) {
+		let t = H("svg", {
+			viewBox: "0 0 24 24",
+			"aria-hidden": "true"
+		});
+		t.append(H("path", {
+			"data-mw-shackle": "",
+			d: lp
+		}), H("rect", {
+			x: 5,
+			y: 11,
+			width: 14,
+			height: 9.5,
+			rx: 2.5
+		}), H("path", { d: "M12 14.75v2" })), e.prepend(t);
+	}
+	let a = e.querySelector("[data-mw-label]");
+	a ? a.textContent = r : e.setAttribute("aria-label", r);
+	let o = !i && e.dataset.mwLock === "locked" !== t;
+	e.dataset.mwLock = t ? "locked" : "open";
+	let s = e.querySelector("svg");
+	o && t && s && g(s, { transform: [
+		"none",
+		"translateY(1.5px)",
+		"none"
+	] }, {
+		duration: 160,
+		ease: "linear",
+		delay: 130
+	});
+}
+function dp(e) {
+	eu(e.querySelector("svg") ?? e, 3);
+}
+// src/components/aapm/motion/words/sensors/live.ts
+function fp(e) {
+	J(e, "recording");
+	let t = q(), n = e.dataset.since, r = n ? /^\d+$/.test(n) ? Number(n) : Date.parse(n) : Date.now(), i = e.querySelector("[data-mw-time]"), a = i ?? document.createElement("span"), o = a.textContent;
+	i || e.append(a);
+	let s, c = (e) => String(e).padStart(2, "0");
+	function l() {
+		let e = Math.max(0, Date.now() - r), t = Math.floor(e / 1e3), n = Math.floor(t / 3600);
+		a.textContent = `${n ? `${n}:` : ""}${c(Math.floor(t / 60) % 60)}:${c(t % 60)}`, s = setTimeout(l, 1e3 - e % 1e3 + 5);
+	}
+	t.set(a, "role", "timer");
+	let u = ul(e, (n) => {
+		clearTimeout(s), t.set(e, "data-mw-rest", n ? null : ""), n && l();
+	});
+	return l(), Y(e, "recording", () => {
+		clearTimeout(s), u(), t.restore(), i ? i.textContent = o : a.remove();
+	});
+}
+function pp(e, t) {
+	J(e, "voice-level");
+	let n = Array.from({ length: Math.max(0, 5 - e.children.length) }, () => document.createElement("i"));
+	e.append(...n);
+	let r = [...e.children], i = [
+		.55,
+		.85,
+		1,
+		.8,
+		.5
+	], a = q();
+	e.hasAttribute("role") || a.set(e, "aria-hidden", "true");
+	let o, s = () => {
+		if (typeof t == "function") return t();
+		o ??= new Uint8Array(t.fftSize), t.getByteTimeDomainData(o);
+		let e = 0;
+		for (let t of o) e += ((t - 128) / 128) ** 2;
+		return Math.sqrt(e / o.length) * 3;
+	}, c = 0, l = 0, u = -1;
+	function d(e) {
+		c = requestAnimationFrame(d);
+		let t = Math.max(0, Math.min(1, s() || 0));
+		if ((l += (t - l) * (t > l ? .45 : .14)) < .012 && (l = 0), l === 0 && u === 0) return;
+		u = l;
+		let n = m();
+		r.forEach((t, r) => {
+			let a = i[r % 5] * (.82 + .18 * Math.sin(e / 130 + r * 1.9));
+			t.style.transform = `scaleY(${(n ? .45 : .12 + l * a * .88).toFixed(3)})`, t.style.opacity = n ? (.3 + l * .7).toFixed(2) : "";
+		});
+	}
+	let f = ul(e, (e) => {
+		cancelAnimationFrame(c), e && (c = requestAnimationFrame(d));
+	});
+	return Y(e, "voice-level", () => {
+		f(), cancelAnimationFrame(c), r.forEach((e) => {
+			e.style.transform = "", e.style.opacity = "";
+		}), n.forEach((e) => e.remove()), a.restore();
+	});
+}
+var mp = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z";
+function hp(e, t, n = {}) {
+	J(e, "favorite");
+	let r = q(), i = e.querySelector("svg"), a = !i;
+	i || ((i = H("svg", {
+		viewBox: "0 0 24 24",
+		"aria-hidden": "true"
+	})).append(H("path", { d: mp })), e.prepend(i));
+	let o = e.querySelector("[data-mw-label]"), s = o?.textContent ?? "", c = [], l, u = () => e.getAttribute("aria-pressed") === "true";
+	function f() {
+		o && (o.textContent = u() ? n.labels?.on ?? "Favorit" : n.labels?.off ?? "Tandai");
+	}
+	let p = () => {
+		let n = !u();
+		if (r.set(e, "aria-pressed", String(n)), f(), c.forEach((e) => e.cancel()), l?.remove(), n) {
+			if (c = [g(i, { transform: ["scale(0.6)", "none"] }, { spring: "pop" })], !m()) {
+				let e = l = H("svg", {
+					viewBox: "-20 -20 40 40",
+					"aria-hidden": "true",
+					class: "mw-fav-rays"
+				}), t = Array.from({ length: 6 }, (e, t) => {
+					let n = t * 60 * Math.PI / 180;
+					return H("path", {
+						d: `M${(Math.sin(n) * 11).toFixed(1)} ${(-Math.cos(n) * 11).toFixed(1)}L${(Math.sin(n) * 18).toFixed(1)} ${(-Math.cos(n) * 18).toFixed(1)}`,
+						pathLength: 1
+					});
+				});
+				e.append(...t), i.after(e);
+				let n = t.map((e) => g(e, [
+					{
+						strokeDasharray: "0 1",
+						strokeDashoffset: 0,
+						opacity: 1
+					},
+					{
+						strokeDasharray: "0.7 1",
+						strokeDashoffset: -.2,
+						opacity: 1,
+						offset: .45
+					},
+					{
+						strokeDasharray: "0 1",
+						strokeDashoffset: -1,
+						opacity: 0
+					}
+				], {
+					duration: 400,
+					delay: 60
+				}));
+				c.push(...n), Promise.all(n.map((e) => e.finished)).then(() => e.remove());
+			}
+		} else c = [g(i, { opacity: [.5, 1] }, {
+			duration: d.exit,
+			ease: "linear"
+		})];
+		t?.(n);
+	};
+	return e.hasAttribute("aria-pressed") || r.set(e, "aria-pressed", "false"), o || e.hasAttribute("aria-label") || e.textContent?.trim() || r.set(e, "aria-label", n.labels?.on ?? "Favorit"), f(), e.addEventListener("click", p), Y(e, "favorite", () => {
+		e.removeEventListener("click", p), c.forEach((e) => e.cancel()), l?.remove(), a && i.remove(), o && (o.textContent = s), r.restore();
+	});
+}
+function gp(e, t = {}) {
+	J(e, "heartbeat");
+	let { staleAfter: n = 3e5, locale: r = "id-ID" } = t, { live: i = "Aktif", stale: a = (e) => `Terakhir ${e}` } = t.labels ?? {}, o = e.querySelector("[data-mw-beat-text]"), s = o?.textContent ?? "", c = new Intl.RelativeTimeFormat(r), l = Date.now(), u, d, f;
+	function p() {
+		let t = Date.now() - l;
+		clearTimeout(u);
+		let r = t >= n;
+		if (e.dataset.mwBeat = r ? "stale" : "live", o) {
+			let e = Math.round(t / 1e3), n = e < 60 ? c.format(-e, "second") : e < 3600 ? c.format(-Math.floor(e / 60), "minute") : c.format(-Math.floor(e / 3600), "hour"), s = r ? a(n.replace(" yang lalu", " lalu")) : i;
+			o.textContent !== s && (o.textContent = s);
+		}
+		u = setTimeout(p, r ? 6e4 : n - t + 20);
+	}
+	return p(), {
+		beat() {
+			if (l = Date.now(), p(), f) return;
+			let t = e.querySelector("[data-mw-dot]") ?? e;
+			(d ??= Object.assign(document.createElement("span"), { className: "mw-beat-ring" })).setAttribute("aria-hidden", "true"), t.append(d), (f = g(d, {
+				opacity: [.7, 0],
+				transform: ["scale(1)", "scale(3.2)"]
+			}, {
+				duration: 400,
+				calm: "out"
+			})).finished.then(() => {
+				f = void 0, d?.remove();
+			});
+		},
+		stop: Y(e, "heartbeat", () => {
+			clearTimeout(u), f?.cancel(), d?.remove(), delete e.dataset.mwBeat, o && (o.textContent = s);
+		})
+	};
+}
+// src/components/aapm/motion/words/surfaces/confirm.ts
+function _p(e, t, n = {}) {
+	let { question: r = "Yakin hapus?", yes: i = "Ya", no: a = "Batal", timeout: o = 4e3, yesClass: s = "mw-confirm-yes", noClass: c = "mw-confirm-no" } = n;
+	J(e, "confirm-inline");
+	let l = B("", !0), u, f, p = [], m = 0, h = () => {
+		p.forEach((e) => e.cancel()), p = [];
+	}, _, v = !1, y = () => v = !0;
+	function b() {
+		if (_?.(), u || !e.isConnected || e.matches(":disabled, [aria-disabled=\"true\"]")) return;
+		let t = ++m;
+		h();
+		let n = e.getBoundingClientRect(), b = Z(X(e).filter((e) => e !== l)), T = u = document.createElement("span");
+		T.className = "mw-confirm", T.setAttribute("role", "group"), T.setAttribute("aria-label", r);
+		let E = document.createElement("span");
+		E.textContent = r;
+		let D = document.createElement("button");
+		D.type = "button", D.className = s, D.dataset.mwYes = "", D.textContent = i;
+		let O = document.createElement("button");
+		O.type = "button", O.className = c, O.dataset.mwNo = "", O.textContent = a, T.append(E, D, O), T.addEventListener("click", S), T.addEventListener("keydown", C), T.addEventListener("focusout", w), T.addEventListener("pointerdown", y), v = !1, e.setAttribute("data-mw-confirming", ""), e.after(T), l.isConnected || T.after(l), l.textContent = r;
+		let { small: k, full: A } = al(T, n);
+		p = [
+			g(T, [k, A], {
+				spring: "settle",
+				calm: "in"
+			}),
+			...[...T.children].map((e) => g(e, { opacity: [0, 1] }, {
+				duration: d.base,
+				delay: 60
+			})),
+			...Q(b)
+		], Promise.all(p.map((e) => e.finished)).then(() => t === m && (p = [])), O.focus({ preventScroll: !0 }), f = setTimeout(x, o);
+	}
+	function x(t = !1, n = !1) {
+		let r = u;
+		if (!r) return;
+		clearTimeout(f), u = void 0;
+		let i = ++m;
+		h(), l.textContent = "", r.removeEventListener("focusout", w);
+		let a = () => {
+			_ = void 0;
+			let n = r.contains(document.activeElement), i = Z(X(r).filter((t) => t !== e && t !== l));
+			r.remove(), e.removeAttribute("data-mw-confirming"), e.isConnected && ((t || n) && e.focus({ preventScroll: !0 }), p = [g(e, { opacity: [0, 1] }, {
+				duration: d.exit,
+				calm: "in"
+			}), ...Q(i)]);
+		};
+		if (n || !e.isConnected || !r.isConnected) {
+			a();
+			return;
+		}
+		r.style.display = "none", e.removeAttribute("data-mw-confirming");
+		let o = e.getBoundingClientRect();
+		e.setAttribute("data-mw-confirming", ""), r.style.display = "";
+		let { small: s, full: c } = al(r, o);
+		r.dataset.mwLeaving = "";
+		let v = g(r, [c, {
+			...s,
+			opacity: 0
+		}], {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		_ = () => {
+			a(), v.cancel();
+		}, v.finished.then(() => i === m && _?.());
+	}
+	function S(e) {
+		let n = e.target;
+		v = !1, u && (n.closest("[data-mw-yes]") ? (x(!0, !0), t()) : n.closest("[data-mw-no]") && x(!0));
+	}
+	function C(e) {
+		e.key === "Escape" && u && (e.preventDefault(), e.stopPropagation(), x(!0));
+	}
+	function w(e) {
+		let t = e.relatedTarget;
+		(t ? !u?.contains(t) : (typeof document.hasFocus != "function" || document.hasFocus()) && !v) && x();
+	}
+	return e.addEventListener("click", b), Y(e, "confirm-inline", () => {
+		e.removeEventListener("click", b), clearTimeout(f), m++, _?.(), u?.remove(), u = void 0, h(), l.remove(), e.removeAttribute("data-mw-confirming");
+	});
+}
+// src/components/aapm/motion/words/surfaces/dial.ts
+function em(e) {
+	let t = e.getBoundingClientRect();
+	return {
+		x: t.left + t.width / 2,
+		y: t.top + t.height / 2
+	};
+}
+var tm = {
+	ArrowUp: "ArrowDown",
+	ArrowDown: "ArrowUp",
+	ArrowLeft: "ArrowRight",
+	ArrowRight: "ArrowLeft"
+};
+function nm(e) {
+	J(e, "fab-menu");
+	let t = () => e.querySelector("[data-mw-dial]"), n = () => {
+		let n = [...e.querySelectorAll("[data-mw-dial-item]")], r = t();
+		if (!r) return n;
+		let i = em(r), a = new Map(n.map((e) => {
+			let t = em(e);
+			return [e, Math.hypot(t.x - i.x, t.y - i.y)];
+		}));
+		return n.sort((e, t) => a.get(e) - a.get(t));
+	}, r = t()?.getAttribute("aria-expanded") ?? null, i = /* @__PURE__ */ new Map(), a = !1, o = 0, s = () => {
+		t()?.setAttribute("aria-expanded", String(a));
+		for (let e of n()) e.toggleAttribute("inert", !a);
+	};
+	function c(e) {
+		let r = e ? n() : n().reverse(), a = new Map(r.map((e) => [e, i.has(e) ? il(e) : void 0]));
+		return i.forEach((e) => e.cancel()), i.clear(), r.forEach((n, o) => {
+			let s = {
+				transform: "none",
+				opacity: 1
+			}, c = function(e) {
+				let n = t();
+				if (!n) return {
+					transform: "scale(0.6)",
+					opacity: 0
+				};
+				let r = em(n), i = em(e);
+				return {
+					transform: `translate(${r.x - i.x}px, ${r.y - i.y}px) scale(0.6)`,
+					opacity: 0
+				};
+			}(n), l = a.get(n) ?? (e ? c : s), u = e ? g(n, [l, s], {
+				duration: d.base,
+				delay: v(o, r.length),
+				calm: "in"
+			}) : g(n, [l, c], {
+				duration: d.exit,
+				ease: "exit",
+				delay: v(o, r.length),
+				calm: "out",
+				fill: "both"
+			});
+			i.set(n, u);
+		}), Promise.all([...i.values()].map((e) => e.finished));
+	}
+	function l() {
+		if (a || !t()) return;
+		a = !0, o++, e.dataset.mwOpen = "", s();
+		let n = o;
+		c(!0).then(() => n === o && i.clear()), document.addEventListener("pointerdown", f, !0);
+	}
+	function u(n) {
+		if (!a) return;
+		a = !1;
+		let r = ++o;
+		document.removeEventListener("pointerdown", f, !0);
+		let l = e.contains(document.activeElement) && document.activeElement !== t();
+		s(), n && l && t()?.focus({ preventScroll: !0 }), c(!1).then(() => {
+			r === o && (delete e.dataset.mwOpen, i.forEach((e) => e.cancel()), i.clear());
+		});
+	}
+	function f(n) {
+		if (e.contains(n.target)) return;
+		let r = e.contains(document.activeElement);
+		u(!1), r && setTimeout(() => (document.activeElement === document.body || !document.activeElement) && t()?.focus({ preventScroll: !0 }));
+	}
+	let p = (e) => {
+		let n = e.target;
+		if (t()?.contains(n)) return a ? u(!1) : l();
+		a && n.closest("[data-mw-dial-item]") && u(!0);
+	}, m = (e) => {
+		let r = t();
+		if (!r) return;
+		if (e.key === "Escape" && a) {
+			e.preventDefault(), e.stopPropagation(), u(!1), r.focus({ preventScroll: !0 });
+			return;
+		}
+		let i = function() {
+			let e = t(), r = n().at(-1);
+			if (!e || !r) return "ArrowUp";
+			let i = em(e), a = em(r);
+			return Math.abs(a.y - i.y) >= Math.abs(a.x - i.x) ? a.y <= i.y ? "ArrowUp" : "ArrowDown" : a.x < i.x ? "ArrowLeft" : "ArrowRight";
+		}(), o = n(), s = o.indexOf(document.activeElement), c = document.activeElement === r, d;
+		s < 0 && !c || (e.key === i ? d = c ? o[0] : o[Math.min(s + 1, o.length - 1)] : e.key === tm[i] && !c ? d = s === 0 ? r : o[s - 1] : e.key === "Home" && !c ? d = o[0] : e.key === "End" && !c && (d = o.at(-1)), d && (e.preventDefault(), l(), d.focus({ preventScroll: !0 })));
+	}, h = (t) => {
+		let n = t.relatedTarget;
+		a && n && !e.contains(n) && u(!1);
+	};
+	return s(), e.addEventListener("click", p), e.addEventListener("keydown", m), e.addEventListener("focusout", h), Y(e, "fab-menu", () => {
+		e.removeEventListener("click", p), e.removeEventListener("keydown", m), e.removeEventListener("focusout", h), document.removeEventListener("pointerdown", f, !0), o++, i.forEach((e) => e.cancel()), i.clear(), delete e.dataset.mwOpen;
+		for (let t of e.querySelectorAll("[data-mw-dial-item]")) t.removeAttribute("inert");
+		let n = t();
+		r === null ? n?.removeAttribute("aria-expanded") : n?.setAttribute("aria-expanded", r);
+	});
+}
+// src/components/aapm/motion/words/surfaces/dialog.ts
+var rm = /* @__PURE__ */ new WeakMap(), im = 240, am = {
+	transform: "none",
+	clipPath: "inset(-48px round 0px)",
+	opacity: 1
+};
+function om(e, t) {
+	let n = e.getBoundingClientRect(), r = t?.isConnected ? t.getBoundingClientRect() : void 0;
+	if (!r?.width || !r.height || !n.width || !n.height) return {
+		transform: "scale(0.96)",
+		clipPath: am.clipPath,
+		opacity: 0
+	};
+	let i = Math.min(1, Math.max(.1, r.width / n.width, r.height / n.height)), a = Math.max(0, (n.width - r.width / i) / 2), o = Math.max(0, (n.height - r.height / i) / 2), s = (Number.parseFloat(getComputedStyle(t).borderTopLeftRadius) || 0) / i;
+	return {
+		transform: `translate(${r.left + r.width / 2 - (n.left + n.width / 2)}px, ${r.top + r.height / 2 - (n.top + n.height / 2)}px) scale(${i})`,
+		clipPath: `inset(${o}px ${a}px round ${s}px)`,
+		opacity: 0
+	};
+}
+function sm(e) {
+	let t = {
+		turn: 0,
+		off: () => {}
+	}, n = (t) => {
+		t.preventDefault(), lm(e);
+	}, r = (t) => {
+		let n = t.target, r = e.getBoundingClientRect();
+		(n === e && (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) || n.closest("[data-mw-close]")) && lm(e);
+	}, i = (t) => {
+		t.target.getAttribute("method")?.toLowerCase() === "dialog" && (t.preventDefault(), e.returnValue = t.submitter?.value ?? "", lm(e));
+	}, a = () => {
+		t.turn++, t.run?.cancel(), t.off();
+	};
+	return t.off = () => {
+		e.removeEventListener("cancel", n), e.removeEventListener("click", r), e.removeEventListener("submit", i), e.removeEventListener("close", a), e.removeAttribute("data-mw-closing"), rm.get(e) === t && rm.delete(e);
+	}, e.addEventListener("cancel", n), e.addEventListener("click", r), e.addEventListener("submit", i), e.addEventListener("close", a), rm.set(e, t), t;
+}
+async function cm(e, t) {
+	if (typeof e.showModal != "function" || !e.isConnected) return;
+	let n = rm.get(e) ?? sm(e), r = n.run ? il(e, !0) : void 0;
+	n.run?.cancel(), n.trigger = t, e.removeAttribute("data-mw-closing");
+	let i = ++n.turn;
+	e.open || e.showModal(), await (n.run = g(e, r ? [r, am] : [
+		om(e, t),
+		{
+			opacity: 1,
+			offset: .25
+		},
+		am
+	], {
+		spring: "settle",
+		calm: "in"
+	})).finished, n.turn === i && (n.run = void 0);
+}
+async function lm(e, t) {
+	if (!e.open) return;
+	let n = rm.get(e) ?? sm(e);
+	if (e.hasAttribute("data-mw-closing") && n.run) {
+		await n.run.finished;
+		return;
+	}
+	let r = t ?? n.trigger, i = n.run ? il(e, !0) : void 0;
+	n.run?.cancel();
+	let a = ++n.turn;
+	e.setAttribute("data-mw-closing", "");
+	let o = n.run = g(e, [
+		i ?? am,
+		{
+			opacity: 1,
+			offset: .5
+		},
+		om(e, r)
+	], {
+		duration: im,
+		ease: "exit",
+		calm: "out",
+		fill: "forwards"
+	});
+	await o.finished, n.turn === a && (n.off(), e.close(), o.cancel(), r instanceof HTMLElement && r.isConnected && r.focus({ preventScroll: !0 }));
+}
+// src/components/aapm/motion/words/surfaces/fade-through.ts
+var um = /* @__PURE__ */ new WeakMap(), dm = 90, fm = 210, pm = (e) => [...e.children];
+function mm(e, t) {
+	let n = um.get(e);
+	if (n && n.phase !== "in") return n.updates.push(t), n.done;
+	let r = new Map(n ? pm(e).map((e) => [e, getComputedStyle(e).opacity || "1"]) : []), i = Z(X(e));
+	n?.runs.forEach((e) => e.cancel());
+	let a = {
+		phase: "out",
+		updates: [t],
+		runs: [],
+		done: Promise.resolve()
+	};
+	return um.set(e, a), a.done = (async () => {
+		let t = m() ? [] : pm(e).map((e) => g(e, { opacity: [r.get(e) ?? "1", "0"] }, {
+			duration: dm,
+			ease: "exit",
+			fill: "forwards"
+		}));
+		a.runs = t, await Promise.all(t.map((e) => e.finished)), a.phase = "update";
+		try {
+			for (; a.updates.length;) await a.updates.shift()();
+		} catch (n) {
+			throw t.forEach((e) => e.cancel()), um.delete(e), n;
+		}
+		e.isConnected ? (a.phase = "in", a.runs = [...pm(e).map((e) => g(e, {
+			opacity: [0, 1],
+			transform: ["scale(0.96)", "none"]
+		}, {
+			duration: fm,
+			calm: "in"
+		})), ...Q(i, { duration: fm })], t.forEach((e) => e.cancel()), await Promise.all(a.runs.map((e) => e.finished)), um.get(e) === a && um.delete(e)) : (t.forEach((e) => e.cancel()), um.delete(e));
+	})(), a.done;
+}
+// src/components/aapm/motion/words/surfaces/flip-card.ts
+function hm(e) {
+	J(e, "flip-card");
+	let t = (t) => e.querySelector(`[data-mw-face="${t}"]`);
+	function n() {
+		let n = t(e.hasAttribute("data-mw-flipped") ? "front" : "back"), r = t(e.hasAttribute("data-mw-flipped") ? "back" : "front"), i = !!n && n.contains(document.activeElement);
+		n?.toggleAttribute("inert", !0), n?.setAttribute("aria-hidden", "true"), r?.removeAttribute("inert"), r?.removeAttribute("aria-hidden"), i && (r?.querySelector("[data-mw-flip]") ?? r?.querySelector("a[href], button, input, select, textarea, [tabindex]"))?.focus({ preventScroll: !0 });
+	}
+	let r = (t) => {
+		let r = t.target.closest("[data-mw-flip]");
+		r && e.contains(r) && (e.toggleAttribute("data-mw-flipped"), n());
+	}, i = new MutationObserver(n);
+	return n(), e.addEventListener("click", r), i.observe(e, {
+		attributes: !0,
+		attributeFilter: ["data-mw-flipped"]
+	}), Y(e, "flip-card", () => {
+		i.disconnect(), e.removeEventListener("click", r);
+		for (let t of e.querySelectorAll("[data-mw-face]")) t.removeAttribute("inert"), t.removeAttribute("aria-hidden");
+	});
+}
+// src/components/aapm/motion/words/surfaces/island.ts
+var gm = [
+	"t",
+	"r",
+	"b",
+	"l"
+], _m = /* @__PURE__ */ new WeakMap(), eh = /* @__PURE__ */ new WeakMap();
+async function th(e, t) {
+	e.hasAttribute("role") || e.setAttribute("role", "status");
+	let n = (eh.get(e) ?? 0) + 1;
+	eh.set(e, n);
+	let r = function(e, t) {
+		let { left: n, top: r, right: i, bottom: a } = e.getBoundingClientRect();
+		if (!t?.out) return {
+			left: n,
+			top: r,
+			right: i,
+			bottom: a
+		};
+		let o = getComputedStyle(e), s = (e) => Number.parseFloat(o.getPropertyValue(`--mw-island-${e}`)) || 0, { out: c } = t;
+		return {
+			left: n - c.l + s("l"),
+			top: r - c.t + s("t"),
+			right: i + c.r - s("r"),
+			bottom: a + c.b - s("b")
+		};
+	}(e, _m.get(e));
+	_m.get(e)?.end();
+	let i = e.isConnected && r.right > r.left ? fe(e) : void 0;
+	if (await t(), eh.get(e) !== n || !e.isConnected) return;
+	let a = e.getBoundingClientRect(), o = [...e.children], s = [], c = {
+		runs: s,
+		end() {
+			_m.get(e) === c && (_m.delete(e), c.ghost?.remove(), e.style.removeProperty("--mw-island-out"), delete e.dataset.mwMorphing, s.forEach((e) => e.cancel()));
+		}
+	};
+	_m.set(e, c), i && (i.className = `${e.className} mw-island-ghost`, i.removeAttribute("role"), i.style.cssText += `;left:${r.left - a.left - e.clientLeft}px;top:${r.top - a.top - e.clientTop}px;width:${r.right - r.left}px;height:${r.bottom - r.top}px`, c.ghost = i, e.append(i), s.push(g(i, { opacity: [1, 0] }, {
+		duration: d.press,
+		ease: "exit",
+		calm: "out",
+		fill: "forwards"
+	}))), o.forEach((e) => s.push(g(e, { opacity: [0, 1] }, {
+		duration: d.base,
+		delay: 60,
+		calm: "in"
+	})));
+	let l = {
+		t: Math.max(0, a.top - r.top),
+		r: Math.max(0, r.right - a.right),
+		b: Math.max(0, r.bottom - a.bottom),
+		l: Math.max(0, a.left - r.left)
+	}, u = {
+		t: Math.max(0, r.top - a.top),
+		r: Math.max(0, a.right - r.right),
+		b: Math.max(0, a.bottom - r.bottom),
+		l: Math.max(0, r.left - a.left)
+	};
+	if (!m() && gm.some((e) => Math.abs(l[e] - u[e]) >= .5)) {
+		c.out = l, e.dataset.mwMorphing = "", e.style.setProperty("--mw-island-out", gm.map((e) => `${-l[e]}px`).join(" "));
+		let t = Object.fromEntries(gm.map((e) => [`--mw-island-${e}`, [`${u[e]}px`, `${l[e]}px`]]));
+		s.push(g(e, t, {
+			spring: "settle",
+			fill: "both"
+		}));
+	}
+	await Promise.all(s.map((e) => e.finished)), c.end();
+}
+// src/components/aapm/motion/words/surfaces/panes.ts
+function nh(e, { distance: t = 24, limit: n = 400 } = {}) {
+	J(e, "tabs-slide");
+	let r = /* @__PURE__ */ new Set(), i = () => [...e.children].filter((e) => !r.has(e)), a = () => i().find((e) => !e.hidden && e.dataset.state !== "inactive"), o = (t) => [...e.childNodes].filter((e) => e.nodeType !== Node.TEXT_NODE && !r.has(e)).indexOf(t), s = (t) => {
+		let n = t.getBoundingClientRect(), r = e.getBoundingClientRect();
+		return {
+			x: n.left - r.left + e.scrollLeft,
+			y: n.top - r.top + e.scrollTop,
+			w: n.width,
+			h: n.height
+		};
+	}, c = a(), l = c ? o(c) : -1, u = c ? s(c) : void 0, f, p = !1, h = typeof ResizeObserver == "function" ? new ResizeObserver(() => c && !f && (u = s(c))) : void 0, _ = new MutationObserver((i) => {
+		i.some((e) => e.type === "childList") && v(), function() {
+			let i = a();
+			if (i === c) {
+				c && !f && (u = s(c));
+				return;
+			}
+			let h = c, _ = l, v = u;
+			if (c = i, l = i ? o(i) : -1, f?.cancel(), f = void 0, r.forEach((e) => e.remove()), r.clear(), !i) {
+				u = void 0;
+				return;
+			}
+			u = s(i);
+			let y = getComputedStyle(e).direction === "rtl" ? -1 : 1, b = (l < _ ? -1 : 1) * y;
+			h && v && v.w && !m() && h.querySelectorAll("*").length <= n && function(n, i, a) {
+				!p && !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position) && (e.style.position = "relative", p = !0);
+				let o = fe(n);
+				o.hidden = !1, o.dataset.state && (o.dataset.state = "active");
+				let s = e.clientHeight ? Math.max(0, e.clientHeight - (i.y - e.scrollTop)) : i.h;
+				o.style.cssText += `;position:absolute;left:${i.x - e.clientLeft}px;top:${i.y - e.clientTop}px;width:${i.w}px;height:${Math.min(i.h, s)}px;margin:0;box-sizing:border-box;overflow:hidden;pointer-events:none`, r.add(o), e.append(o), g(o, {
+					opacity: [1, 0],
+					transform: ["none", `translateX(${-a * t}px)`]
+				}, {
+					duration: d.exit,
+					ease: "exit",
+					fill: "forwards"
+				}).finished.then(() => {
+					r.delete(o), o.remove();
+				});
+			}(h, v, b);
+			let x = f = g(i, {
+				opacity: [0, 1],
+				transform: [`translateX(${b * t}px)`, "none"]
+			}, {
+				duration: d.base,
+				calm: "in"
+			});
+			x.finished.then(() => f === x && (f = void 0));
+		}();
+	});
+	function v() {
+		_.disconnect(), _.observe(e, { childList: !0 }), h?.disconnect(), h?.observe(e);
+		for (let e of i()) _.observe(e, {
+			attributes: !0,
+			attributeFilter: ["hidden", "data-state"]
+		}), h?.observe(e);
+	}
+	return v(), Y(e, "tabs-slide", () => {
+		_.disconnect(), h?.disconnect(), f?.cancel(), r.forEach((e) => e.remove()), r.clear(), p && (e.style.position = "");
+	});
+}
+// src/components/aapm/motion/words/surfaces/read-more.ts
+var rh = 0, ih = ".mw-read-more, [data-aapm-word~=\"read-more\"]", ah = (e) => `inset(0px 0px ${e}px 0px)`;
+function oh(e, t, n = {}) {
+	let { lines: r = 3, more: i = "Selengkapnya", less: a = "Ringkas" } = n;
+	J(e, "read-more");
+	let o = () => t.querySelector("[data-mw-label]") ?? t, s = {
+		text: o().textContent,
+		expanded: t.getAttribute("aria-expanded"),
+		controls: t.getAttribute("aria-controls"),
+		id: e.id,
+		lines: e.style.getPropertyValue("--mw-lines"),
+		classed: e.matches(ih),
+		open: e.hasAttribute("data-mw-open")
+	};
+	s.classed || e.classList.add("mw-read-more"), e.id ||= `mw-read-more-${++rh}`, e.style.setProperty("--mw-lines", String(r)), t.setAttribute("aria-controls", e.id);
+	let c = e.hasAttribute("data-mw-open"), l = 0, u = [], f = 0, p = () => {
+		t.setAttribute("aria-expanded", String(c)), o().textContent = c ? a : i;
+	}, h = (n) => {
+		e.toggleAttribute("data-mw-fits", !n), t.toggleAttribute("data-mw-unneeded", !n);
+	};
+	function _() {
+		if (!u.length) {
+			if (c) l && e.scrollHeight <= l + 1 && (c = !1, e.removeAttribute("data-mw-open"), p(), h(!1));
+			else {
+				let t = e.scrollHeight - e.clientHeight > 1;
+				t && (l = e.clientHeight), h(t);
+			}
+		}
+	}
+	function v() {
+		let t = !c, n = ++f, r = X(e), i = Z(r);
+		u.forEach((e) => e.cancel()), u = [], e.removeAttribute("data-mw-open");
+		let a = e.getBoundingClientRect().height, o = Z(r);
+		e.setAttribute("data-mw-open", "");
+		let s = e.getBoundingClientRect().height - a, l = Z(r), h = r.find((e) => Math.abs(l.get(e).top - o.get(e).top) >= .5), _ = h ? Math.min(s, Math.max(0, l.get(h).top - i.get(h).top)) : c ? 0 : s;
+		if (c = t, p(), m() || s < 1) {
+			e.toggleAttribute("data-mw-open", t), u = [g(e, {}, { calm: "in" })], u[0].finished.then(() => n === f && (u = []));
+			return;
+		}
+		let v = (e, t) => `translate(${t.left - l.get(e).left}px, ${t.top - l.get(e).top}px)`, y = r.filter((e) => v(e, i.get(e)) !== v(e, t ? l.get(e) : o.get(e)));
+		if (t) {
+			u = [g(e, { clipPath: [ah(_), ah(0)] }, { spring: "settle" }), ...y.map((e) => g(e, { transform: [v(e, i.get(e)), "none"] }, { spring: "settle" }))], Promise.all(u.map((e) => e.finished)).then(() => n === f && (u = []));
+			return;
+		}
+		let b = {
+			duration: d.enter,
+			ease: "exit",
+			fill: "forwards"
+		};
+		u = [g(e, { clipPath: [ah(_), ah(s)] }, b), ...y.map((e) => g(e, { transform: [v(e, i.get(e)), v(e, o.get(e))] }, b))];
+		let x = u;
+		Promise.all(x.map((e) => e.finished)).then(() => {
+			n === f && (e.removeAttribute("data-mw-open"), x.forEach((e) => e.cancel()), u = []);
+		});
+	}
+	let y = typeof ResizeObserver == "function" ? new ResizeObserver(_) : void 0;
+	return p(), _(), y?.observe(e), t.addEventListener("click", v), Y(e, "read-more", () => {
+		t.removeEventListener("click", v), y?.disconnect(), f++, u.forEach((e) => e.cancel()), u = [], o().textContent = s.text;
+		for (let [e, n] of [["aria-expanded", s.expanded], ["aria-controls", s.controls]]) n === null ? t.removeAttribute(e) : t.setAttribute(e, n);
+		t.removeAttribute("data-mw-unneeded"), e.removeAttribute("data-mw-fits"), e.toggleAttribute("data-mw-open", s.open), s.classed || e.classList.remove("mw-read-more"), s.id || e.removeAttribute("id"), s.lines ? e.style.setProperty("--mw-lines", s.lines) : e.style.removeProperty("--mw-lines");
+	});
+}
+// src/components/aapm/motion/words/surfaces/search.ts
+function sh(e, t) {
+	J(e, "search-expand");
+	let n = () => t.matches("input, textarea") ? t : t.querySelector("input, textarea"), r = {
+		expanded: e.getAttribute("aria-expanded"),
+		hidden: t.hidden
+	}, i = !1, a, o = 0;
+	function s(t) {
+		i = t, e.setAttribute("aria-expanded", String(t)), e.toggleAttribute("data-mw-search-open", t);
+	}
+	let c = () => a ? il(t, !0) : void 0;
+	function l() {
+		if (i) {
+			n()?.focus({ preventScroll: !0 });
+			return;
+		}
+		let r = c(), l = ++o;
+		a?.cancel();
+		let u = e.getBoundingClientRect();
+		t.hidden = !1, s(!0);
+		let { small: d, full: f } = al(t, u);
+		a = g(t, [r ?? d, f], {
+			spring: "settle",
+			calm: "in"
+		}), a.finished.then(() => l === o && (a = void 0)), n()?.focus({ preventScroll: !0 });
+	}
+	function u(n) {
+		if (!i) return;
+		let r = c(), l = ++o;
+		a?.cancel(), s(!1);
+		let { small: u, full: f } = al(t, e.getBoundingClientRect()), p = a = g(t, [r ?? f, {
+			...u,
+			opacity: 0
+		}], {
+			duration: d.exit,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		n && e.focus({ preventScroll: !0 }), p.finished.then(() => {
+			l === o && (t.hidden = !0, p.cancel(), a = void 0);
+		});
+	}
+	function f() {
+		let e = n();
+		e?.value && (e.value = "", e.dispatchEvent(new Event("input", { bubbles: !0 })));
+	}
+	let p = (e) => {
+		e.key === "Escape" && i && (e.preventDefault(), e.stopPropagation(), n()?.value ? f() : u(!0));
+	}, m = (r) => {
+		let a = r.relatedTarget;
+		!i || a && t.contains(a) || n()?.value || (a || typeof document.hasFocus != "function" || document.hasFocus()) && (u(!1), a || setTimeout(() => !i && (document.activeElement === document.body || !document.activeElement) && e.focus({ preventScroll: !0 })));
+	}, h = (e) => {
+		e.target.closest("[data-mw-search-close]") && (f(), u(!0));
+	};
+	return n()?.value ? (t.hidden = !1, s(!0)) : (t.hidden = !0, s(!1)), e.addEventListener("click", l), t.addEventListener("keydown", p), t.addEventListener("focusout", m), t.addEventListener("click", h), Y(e, "search-expand", () => {
+		e.removeEventListener("click", l), t.removeEventListener("keydown", p), t.removeEventListener("focusout", m), t.removeEventListener("click", h), o++, a?.cancel(), a = void 0, t.hidden = r.hidden, e.removeAttribute("data-mw-search-open"), r.expanded === null ? e.removeAttribute("aria-expanded") : e.setAttribute("aria-expanded", r.expanded);
+	});
+}
+// src/components/aapm/motion/words/surfaces/swap-icon.ts
+function ch(e, t) {
+	let n = e.matches(".mw-swap-icon, [data-aapm-word~=\"swap-icon\"]") ? e : e.querySelector(".mw-swap-icon, [data-aapm-word~=\"swap-icon\"]") ?? e, r = t ?? !n.hasAttribute("data-mw-on");
+	return n.toggleAttribute("data-mw-on", r), n.closest("button, [role=\"button\"]")?.setAttribute("aria-pressed", String(r)), r;
+}
+// src/components/aapm/motion/words/typography/change.ts
+var $ = /* @__PURE__ */ new WeakMap();
+function lh(e, t) {
+	$.get(e)?.(), $.set(e, t);
+}
+var uh = (e, t) => $.get(e) === t && $.delete(e), dh = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+async function fh(e, t) {
+	let n = $.has(e) ? e.dataset.mwFlap ?? "" : e.textContent ?? "", r = [], i = !0, a = () => {
+		i = !1, r.forEach((e) => e.cancel()), r = [], e.removeAttribute("data-mw-flap"), e.textContent = t;
+	};
+	if (lh(e, a), m()) {
+		a(), uh(e, a), await g(e, {}, { calm: "in" }).finished;
+		return;
+	}
+	let o = document.createElement("span");
+	o.setAttribute("aria-hidden", "true");
+	let s = Math.max(n.length, t.length), c = Array.from({ length: s }, (e, t) => {
+		let r = document.createElement("span");
+		return r.style.cssText = "display:inline-block;white-space:pre", r.textContent = n[t] ?? " ", r;
+	});
+	o.append(...c), e.dataset.mwFlap = t, e.replaceChildren(B(t), o);
+	let l = c.map((e, t) => ({
+		cell: e,
+		i: t
+	})).filter(({ i: e }) => (n[e] ?? " ") !== (t[e] ?? " "));
+	await Promise.all(l.map(async ({ cell: e, i: n }, a) => {
+		let o = v(a, l.length), s = [dh[(n * 7 + t.length) % 34], t[n] ?? " "];
+		for (let [t, n] of s.entries()) {
+			let a = g(e, { transform: ["none", "perspective(8em) rotateX(-90deg)"] }, {
+				duration: 45,
+				ease: "linear",
+				delay: t ? 0 : o,
+				fill: "forwards"
+			});
+			if (r.push(a), await a.finished, !i) return;
+			e.textContent = n;
+			let s = g(e, { transform: ["perspective(8em) rotateX(90deg)", "none"] }, {
+				duration: 45,
+				ease: "linear"
+			});
+			if (a.cancel(), r.push(s), await s.finished, !i) return;
+		}
+	})), i && (a(), uh(e, a));
+}
+async function ph(e, t) {
+	$.get(e)?.();
+	let n = (e) => e.trim().split(/\s+/).filter(Boolean), r = n(e.textContent ?? ""), i = n(t), a = [], o = e.hasAttribute("style"), s = () => {
+		a.forEach((e) => e.cancel()), e.textContent = t, e.style.position = "", !o && !e.getAttribute("style") && e.removeAttribute("style");
+	};
+	if (m() || Math.max(r.length, i.length) > 80) {
+		e.textContent = t, await g(e, { opacity: [0, 1] }, {
+			duration: d.base,
+			calm: "in"
+		}).finished;
+		return;
+	}
+	lh(e, s);
+	let c = (e) => {
+		let t = document.createElement("span");
+		return t.style.display = "inline-block", t.textContent = e, t;
+	}, l = (t) => e.replaceChildren(...t.flatMap((e, t) => t ? [" ", e] : [e])), u = r.map(c);
+	l(u);
+	let f = u.map((e) => e.getBoundingClientRect()), p = function(e, t) {
+		let n = Array.from({ length: e.length + 1 }, () => Array.from({ length: t.length + 1 }).fill(0));
+		for (let r = e.length - 1; r >= 0; r--) for (let i = t.length - 1; i >= 0; i--) n[r][i] = e[r] === t[i] ? n[r + 1][i + 1] + 1 : Math.max(n[r + 1][i], n[r][i + 1]);
+		let r = t.map(() => -1);
+		for (let i = 0, a = 0; i < e.length && a < t.length;) e[i] === t[a] ? r[a++] = i++ : n[i + 1][a] >= n[i][a + 1] ? i++ : a++;
+		return r;
+	}(r, i), h = i.map(c);
+	l(h), /absolute|fixed|relative|sticky/.test(getComputedStyle(e).position) || (e.style.position = "relative");
+	let _ = e.getBoundingClientRect();
+	h.forEach((e, t) => {
+		let n = f[p[t]];
+		if (!n) {
+			a.push(g(e, [
+				{
+					opacity: 0,
+					backgroundColor: "color-mix(in oklab, var(--success-fill) 32%, transparent)"
+				},
+				{
+					opacity: 1,
+					backgroundColor: "color-mix(in oklab, var(--success-fill) 32%, transparent)",
+					offset: .3
+				},
+				{ opacity: 1 }
+			], { duration: 900 }));
+			return;
+		}
+		let r = e.getBoundingClientRect();
+		(Math.abs(n.left - r.left) >= .5 || Math.abs(n.top - r.top) >= .5) && a.push(g(e, { transform: [`translate(${n.left - r.left}px, ${n.top - r.top}px)`, "none"] }, { spring: "settle" }));
+	}), u.forEach((t, n) => {
+		if (p.includes(n)) return;
+		let r = f[n];
+		t.setAttribute("aria-hidden", "true"), t.style.cssText = `position:absolute;left:${r.left - _.left}px;top:${r.top - _.top}px;text-decoration:line-through;color:var(--danger);pointer-events:none`, e.append(t), a.push(g(t, { opacity: [1, 0] }, {
+			duration: d.base,
+			ease: "linear",
+			fill: "forwards"
+		}));
+	}), await Promise.all(a.map((e) => e.finished)), $.get(e) === s && ($.delete(e), s());
+}
+// src/components/aapm/motion/words/typography/live.ts
+function mh(e, t, n = {}) {
+	let { letter: r = 55, hold: i = 1600, rounds: a = 2 } = n, o = e.getAttribute("placeholder"), s, c = 0, l = 0, u = !1, d = !1;
+	function f() {
+		let n = t[c % t.length];
+		if (c >= t.length * a) {
+			g();
+			return;
+		}
+		if (m()) {
+			e.placeholder = n, c++, s = setTimeout(f, 4e3);
+			return;
+		}
+		l += u ? -1 : 1, e.placeholder = n.slice(0, l);
+		let o = u ? r / 2 : r;
+		!u && l === n.length ? (u = !0, o = i) : u && l === 0 && (u = !1, c++, o = 320), s = setTimeout(f, o);
+	}
+	let p = ul(e, (e) => {
+		clearTimeout(s), e && !d && t.length && (s = setTimeout(f, 400));
+	}), h = () => g();
+	e.addEventListener("focus", h), e.addEventListener("input", h), (e.value || document.activeElement === e) && g();
+	function g() {
+		d || (d = !0, clearTimeout(s), queueMicrotask(() => p()), e.removeEventListener("focus", h), e.removeEventListener("input", h), o === null ? e.removeAttribute("placeholder") : e.setAttribute("placeholder", o));
+	}
+	return g;
+}
+var hh = 6e4, gh = 60 * hh;
+function _h(e, t = {}) {
+	let { locale: n = "id-ID", now: r = "baru saja" } = t, i = q(), a = e.textContent, o = new Intl.RelativeTimeFormat(n, { numeric: "auto" }), s, c = (e, t = 0) => new Date(e.getFullYear(), e.getMonth(), e.getDate() + t).getTime();
+	function l(t = !1) {
+		clearTimeout(s);
+		let a = new Date(e.dateTime);
+		if (Number.isNaN(a.getTime())) return;
+		let { text: u, next: f } = function(e, t) {
+			let i = t.getTime() - e.getTime(), a = new Intl.DateTimeFormat(n, {
+				day: "numeric",
+				month: "short",
+				year: "numeric"
+			}).format(e), s = (e, t) => o.format(-e, t).replace(" yang lalu", " lalu");
+			return i < 0 ? {
+				text: a,
+				next: -i
+			} : i < hh ? {
+				text: r,
+				next: hh - i
+			} : i < gh ? {
+				text: s(Math.floor(i / hh), "minute"),
+				next: hh - i % hh
+			} : i < 24 * gh ? {
+				text: s(Math.floor(i / gh), "hour"),
+				next: gh - i % gh
+			} : c(e, 1) === c(t) ? {
+				text: o.format(-1, "day"),
+				next: c(t, 1) - t.getTime()
+			} : { text: a };
+		}(a, /* @__PURE__ */ new Date());
+		e.textContent !== u && (e.textContent = u, t || g(e, { opacity: [0, 1] }, {
+			duration: d.base,
+			calm: "in"
+		})), i.set(e, "title", new Intl.DateTimeFormat(n, {
+			dateStyle: "full",
+			timeStyle: "short"
+		}).format(a)), f !== void 0 && (s = setTimeout(l, Math.min(f + 20, 2 ** 31 - 1)));
+	}
+	let u = () => document.visibilityState === "visible" && l(), f = new MutationObserver(() => l());
+	return f.observe(e, {
+		attributes: !0,
+		attributeFilter: ["datetime"]
+	}), document.addEventListener("visibilitychange", u), l(!0), () => {
+		clearTimeout(s), f.disconnect(), document.removeEventListener("visibilitychange", u), i.restore(), e.textContent = a;
+	};
+}
+function eg(e, t, n = {}) {
+	let { hideAfter: r = 1e4, label: i = "Tampilkan nilai" } = n, a = e.querySelector("[data-mw-secret]"), o = e.querySelector("button");
+	if (!a || !o) return () => {};
+	let s = q(), c = a.textContent, l, u = 0, f = !1;
+	s.set(o, "aria-pressed", "false"), o.textContent?.trim() || s.set(o, "aria-label", i);
+	function p() {
+		u++, clearTimeout(l), s.set(o, "aria-busy", null), f && (f = !1, a.textContent = c, a.removeAttribute("data-mw-shown"), s.set(o, "aria-pressed", "false"), g(a, { opacity: [0, 1] }, {
+			duration: d.exit,
+			calm: "in"
+		}));
+	}
+	async function m() {
+		if (f) {
+			p();
+			return;
+		}
+		let e = ++u;
+		s.set(o, "aria-busy", "true");
+		try {
+			let n = await t();
+			if (e !== u) return;
+			f = !0, a.textContent = n, a.setAttribute("data-mw-shown", ""), s.set(o, "aria-pressed", "true"), g(a, {
+				opacity: [.4, 1],
+				filter: ["blur(6px)", "blur(0px)"]
+			}, {
+				duration: d.base,
+				calm: "in"
+			}), l = setTimeout(p, r);
+		} finally {
+			e === u && s.set(o, "aria-busy", null);
+		}
+	}
+	let h = () => document.visibilityState === "hidden" && p(), _ = () => void m();
+	return o.addEventListener("click", _), window.addEventListener("blur", p), document.addEventListener("visibilitychange", h), () => {
+		o.removeEventListener("click", _), window.removeEventListener("blur", p), document.removeEventListener("visibilitychange", h), u++, clearTimeout(l), a.textContent = c, a.removeAttribute("data-mw-shown"), s.restore();
+	};
+}
+function tg(e, t, n = {}) {
+	let { locale: r = "id-ID", prefix: i = "", suffix: a = "" } = n, o = [...e.childNodes], s = q(), c = i + new Intl.NumberFormat(r, { maximumFractionDigits: 2 }).format(t) + a, l = i + new Intl.NumberFormat(r, {
+		notation: "compact",
+		maximumFractionDigits: 2
+	}).format(t) + a, u = document.createElement("span");
+	u.setAttribute("aria-hidden", "true"), u.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;pointer-events:none;inset-inline-start:0;top:0;max-width:none", u.textContent = c;
+	let f = document.createElement("span");
+	f.setAttribute("aria-hidden", "true"), f.style.whiteSpace = "nowrap";
+	let p = document.createElement("span");
+	p.style.cssText = "display:block;position:relative;overflow:clip", p.append(B(c), f, u), e.replaceChildren(p), s.set(e, "title", c);
+	let m;
+	function h() {
+		let e = u.getBoundingClientRect().width <= p.clientWidth + .5;
+		if (e === m) return;
+		let t = m === void 0;
+		m = e, f.textContent = e ? c : l, t || g(f, { opacity: [0, 1] }, {
+			duration: d.base,
+			calm: "in"
+		});
+	}
+	h();
+	let _ = typeof ResizeObserver == "function" ? new ResizeObserver(h) : void 0;
+	return _?.observe(p), () => {
+		_?.disconnect(), e.replaceChildren(...o), s.restore();
+	};
+}
+// src/components/aapm/motion/words/typography/marks.ts
+function ng(e) {
+	let t = () => e.removeAttribute("data-mw-on"), n = ll(e, () => !m() && e.setAttribute("data-mw-on", ""), .8);
+	return e.addEventListener("animationend", t), () => {
+		n(), e.removeEventListener("animationend", t), t();
+	};
+}
+function rg(e) {
+	let t = `M${e[0].map((e) => e.toFixed(1)).join(" ")}`;
+	for (let n = 1; n < e.length; n++) {
+		let [r, i] = e[n - 1], [a, o] = e[n], s = e[n - 2] ?? e[n - 1], c = e[n + 1] ?? e[n];
+		t += `C${[
+			r + (a - s[0]) / 6,
+			i + (o - s[1]) / 6,
+			a - (c[0] - r) / 6,
+			o - (c[1] - i) / 6,
+			a,
+			o
+		].map((e) => e.toFixed(1)).join(" ")}`;
+	}
+	return t;
+}
+function ig(e, t, n = {}) {
+	J(e, "annotate");
+	let r = n.tone ?? "--primary", i = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	i.setAttribute("aria-hidden", "true"), i.setAttribute("data-mw-ink", t), i.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round", i.style.stroke = r.startsWith("--") ? `var(${r})` : r, i.style.strokeWidth = String(n.width ?? 2);
+	let a = !/absolute|fixed|relative|sticky/.test(getComputedStyle(e).position), o = e.hasAttribute("style");
+	a && (e.style.position = "relative");
+	let s = [], c = "", l = !1;
+	function u() {
+		let r = [...e.getClientRects()].filter((e) => e.width > 1), a = r.map((e) => `${Math.round(e.width)}x${Math.round(e.height)}`).join();
+		if (!l || !r.length || a === c) return;
+		let o = !c;
+		c = a, i.isConnected || e.append(i);
+		let u = i.getBoundingClientRect();
+		s.forEach((e) => e.cancel());
+		let d = function(e, t, n) {
+			let r = function(e) {
+				let t = e | 0;
+				return () => {
+					t = t + 0x6d2b79f5 | 0;
+					let e = Math.imul(t ^ t >>> 15, 1 | t);
+					return (((e = e + Math.imul(e ^ e >>> 7, 61 | e) ^ e) ^ e >>> 14) >>> 0) / 0x80000000 - 1;
+				};
+			}(n);
+			if (e === "underline" || e === "strike") return t.map(({ x: t, y: n, w: i, h: a }) => {
+				let o = e === "strike" ? n + a * .54 : n + a - 1;
+				return rg([
+					[t - 2, o + r()],
+					[t + i * .3, o + r() * 1.5],
+					[t + i * .7, o + r() * 1.5],
+					[t + i + 3, o + r() * 1.5]
+				]);
+			});
+			let i = Math.min(...t.map((e) => e.x)) - 6, a = Math.min(...t.map((e) => e.y)) - 3, o = Math.max(...t.map((e) => e.x + e.w)) + 6 - i, s = Math.max(...t.map((e) => e.y + e.h)) + 3 - a;
+			if (e === "box") {
+				let e = (e, t) => [e + r() * 1.5, t + r() * 1.5];
+				return [
+					rg([
+						e(i, a),
+						e(i + o / 2, a),
+						e(i + o, a)
+					]),
+					rg([e(i + o, a), e(i + o, a + s)]),
+					rg([
+						e(i + o, a + s),
+						e(i + o / 2, a + s),
+						e(i, a + s)
+					]),
+					rg([e(i, a + s), e(i, a - 1)])
+				];
+			}
+			return [rg(Array.from({ length: 15 }, (e, t) => {
+				let n = -2 + t / 14 * Math.PI * 2.16, c = 1 + t / 14 * .05 + r() * .012;
+				return [i + o / 2 + Math.cos(n) * o / 2 * c, a + s / 2 + Math.sin(n) * s / 2 * c];
+			}))];
+		}(t, r.map((e) => ({
+			x: e.left - u.left,
+			y: e.top - u.top,
+			w: e.width,
+			h: e.height
+		})), n.seed ?? 7).map((e) => {
+			let t = document.createElementNS("http://www.w3.org/2000/svg", "path");
+			return t.setAttribute("d", e), t.setAttribute("pathLength", "1"), t;
+		});
+		i.replaceChildren(...d), o && (s = d.map((e, t) => g(e, {
+			strokeDasharray: ["1 1", "1 1"],
+			strokeDashoffset: ["1", "0"]
+		}, {
+			duration: 360 / Math.max(1, d.length / 2),
+			ease: "through",
+			delay: v(t, d.length),
+			calm: "in"
+		})));
+	}
+	let d = ll(e, () => {
+		l = !0, u();
+	}, .8), f = typeof ResizeObserver == "function" ? new ResizeObserver(u) : void 0;
+	return f?.observe(e.parentElement ?? e), Y(e, "annotate", () => {
+		d(), f?.disconnect(), s.forEach((e) => e.cancel()), i.remove(), a && (e.style.position = ""), !o && !e.getAttribute("style") && e.removeAttribute("style");
+	});
+}
+var ag = "mw-match", og = /* @__PURE__ */ new Map(), sg = /* @__PURE__ */ new WeakMap(), cg = () => typeof CSS < "u" && "highlights" in CSS && typeof Highlight == "function";
+function lg() {
+	let e = [...og.values()].flat();
+	e.length ? CSS.highlights.set(ag, new Highlight(...e)) : CSS.highlights.delete(ag);
+}
+function ug(e) {
+	let t = "", n = [];
+	for (let r = 0; r < e.length; r++) for (let i of e[r].normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()) t += i, n.push(r);
+	return n.push(e.length), {
+		text: t,
+		at: n
+	};
+}
+function dg(e, t, n = {}) {
+	sg.get(e)?.();
+	let { skip: r = "script, style, textarea, [aria-hidden=\"true\"]", limit: i = 1e3 } = n, a = ug(t.trim()).text, o = [];
+	if (a) {
+		let t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+		for (let e = t.nextNode(); e && o.length < i; e = t.nextNode()) {
+			if (e.parentElement?.closest(r)) continue;
+			let { text: t, at: n } = ug(e.data);
+			for (let r = t.indexOf(a); r >= 0 && o.length < i; r = t.indexOf(a, r + a.length)) {
+				let t = document.createRange();
+				t.setStart(e, n[r]), t.setEnd(e, n[r + a.length - 1] + 1), o.push(t);
+			}
+		}
+	}
+	let s = [];
+	if (cg()) og.set(e, o), lg();
+	else for (let { startContainer: e, startOffset: t, endOffset: n } of o.map((e) => ({
+		startContainer: e.startContainer,
+		startOffset: e.startOffset,
+		endOffset: e.endOffset
+	})).reverse()) {
+		let r = e.splitText(t);
+		r.splitText(n - t);
+		let i = document.createElement("mark");
+		i.className = ag, r.replaceWith(i), i.append(r), s.push(i);
+	}
+	let c = () => {
+		if (sg.get(e) === c) {
+			sg.delete(e), og.delete(e) && lg();
+			for (let e of s) {
+				let t = e.parentNode;
+				e.replaceWith(...e.childNodes), t?.normalize();
+			}
+		}
+	};
+	return sg.set(e, c), {
+		count: o.length,
+		clear: c
+	};
+}
+// src/components/aapm/motion/words/wayfinding/keys.ts
+var fg = {
+	" ": "space",
+	spacebar: "space",
+	escape: "esc",
+	control: "ctrl",
+	os: "meta",
+	cmd: "meta",
+	command: "meta",
+	option: "alt",
+	arrowup: "up",
+	arrowdown: "down",
+	arrowleft: "left",
+	arrowright: "right",
+	return: "enter"
+}, pg = [
+	"ctrl",
+	"meta",
+	"alt",
+	"shift"
+], mg = () => typeof navigator < "u" && /mac|iphone|ipad|ipod/i.test(navigator.userAgentData?.platform || navigator.platform || "");
+function hg(e = document, t = {}) {
+	let n = t.apple ?? mg(), r = (e) => {
+		let t = e.toLowerCase();
+		return t === "mod" ? n ? "meta" : "ctrl" : fg[t] ?? t;
+	}, i = () => [...e.querySelectorAll("kbd[data-mw-key]")], a = (e) => (e.dataset.mwMod ?? "").split(/[\s+]+/).filter(Boolean), o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Map();
+	function c() {
+		for (let e of i()) {
+			let t = n ? "⌘" : "Ctrl";
+			e.dataset.mwKey.toLowerCase() === "mod" && e.textContent !== t && (s.has(e) || s.set(e, e.textContent), e.textContent = t);
+		}
+	}
+	function l() {
+		for (let e of i()) e.toggleAttribute("data-mw-down", o.has(r(e.dataset.mwKey)) && a(e).every((e) => o.has(r(e))));
+	}
+	let u = (e) => {
+		if (!e.key || e.target?.matches?.("input, textarea, select, [contenteditable]:not([contenteditable=\"false\"])") && !(e.ctrlKey || e.metaKey || e.altKey)) return;
+		let n = r(e.key);
+		if (o.add(n), l(), e.repeat || pg.includes(n)) return;
+		let s = {
+			ctrl: e.ctrlKey,
+			meta: e.metaKey,
+			alt: e.altKey,
+			shift: e.shiftKey
+		}, c = i().find((e) => {
+			if (r(e.dataset.mwKey) !== n) return !1;
+			let t = a(e).map(r);
+			return pg.every((e) => s[e] === t.includes(e) || e === "shift" && !t.includes(e) && !/^[a-z0-9]$/.test(n) && n.length === 1);
+		});
+		c && (t.prevent !== !1 && e.preventDefault(), t.onShortcut?.([...a(c), c.dataset.mwKey].join("+").toLowerCase(), c));
+	}, d = (e) => {
+		if (!e.key) return;
+		let t = r(e.key);
+		t === "meta" ? o.clear() : o.delete(t), l();
+	}, f = () => {
+		o.size && (o.clear(), l());
+	}, p = () => document.hidden && f(), m = typeof MutationObserver == "function" ? new MutationObserver((e) => e.some((e) => e.addedNodes.length) && c()) : void 0;
+	return c(), m?.observe(e === document ? document.body : e, {
+		childList: !0,
+		subtree: !0
+	}), window.addEventListener("keydown", u, !0), window.addEventListener("keyup", d, !0), window.addEventListener("blur", f), document.addEventListener("visibilitychange", p), () => {
+		m?.disconnect(), window.removeEventListener("keydown", u, !0), window.removeEventListener("keyup", d, !0), window.removeEventListener("blur", f), document.removeEventListener("visibilitychange", p), o.clear();
+		for (let e of i()) e.removeAttribute("data-mw-down");
+		for (let [e, t] of s) e.textContent = t;
+		s.clear();
+	};
+}
+// src/components/aapm/motion/words/wayfinding/places.ts
+function gg(e = document, t = {}) {
+	let { history: n = !0, tone: r = "--primary" } = t, i = /* @__PURE__ */ new Map(), a = () => {}, o = (e) => {
+		try {
+			return e.length > 1 ? document.getElementById(decodeURIComponent(e.slice(1))) : null;
+		} catch {
+			return null;
+		}
+	};
+	function s(e) {
+		let n = K(e), i = fc(n), o = t.bar ? Math.max(0, t.bar.getBoundingClientRect().bottom - i.top) : typeof t.offset == "function" ? t.offset() : t.offset ?? 0;
+		return mc(n, n.scrollTop + e.getBoundingClientRect().top - i.top - o), a(), a = gc(e), r && me(e, r), n;
+	}
+	let c = (e) => {
+		if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		let t = e.target.closest?.("a[href^=\"#\"]"), r = t?.getAttribute("href") ?? "", a = t && !t.target ? o(r) : null;
+		if (!a) return;
+		e.preventDefault();
+		let c = K(a), l = {
+			scroller: c,
+			top: c.scrollTop
+		};
+		s(a), n && location.hash !== r && (i.set(location.href, l), history.pushState(history.state, "", r));
+	}, l = () => {
+		let e = i.get(location.href), t = o(location.hash);
+		e?.scroller.isConnected ? mc(e.scroller, e.top) : t && i.size && s(t);
+	};
+	return e.addEventListener("click", c), window.addEventListener("popstate", l), () => {
+		e.removeEventListener("click", c), window.removeEventListener("popstate", l), a(), i.clear();
+	};
+}
+function _g(e, t, n = {}) {
+	let { rootMargin: r = "400px", say: i = "Baris berikutnya dimuat" } = n, a = {
+		more: "Muat lagi",
+		loading: "Memuat",
+		end: "Semua sudah dimuat",
+		failed: "Gagal memuat. Coba lagi",
+		...n.labels
+	}, o = !e.querySelector("[data-mw-load-busy]"), s = e.querySelector("[data-mw-load-busy]") ?? document.createElement("span");
+	o && (s.className = "aapm-web-ring", s.dataset.mwLoadBusy = "", s.setAttribute("aria-hidden", "true"));
+	let c = document.createElement("button");
+	c.type = "button", c.className = "mw-load-more-button";
+	let l = document.createElement("p");
+	l.className = "mw-load-more-note";
+	let u = B("", !0), d = e.getAttribute("data-mw-state"), f = "idle", p = !0, m, h = () => {};
+	function g(t) {
+		if (f = t, e.dataset.mwState = t, c.textContent = t === "failed" ? a.failed : t === "loading" ? a.loading : a.more, t === "loading" ? c.setAttribute("aria-disabled", "true") : c.removeAttribute("aria-disabled"), l.textContent = t === "end" ? a.end : "", t === "end") {
+			let e = c === document.activeElement;
+			c.remove(), e && (h = gc(l));
+		} else (!c.isConnected || !u.isConnected || o && !s.isConnected) && e.append(...o ? [s] : [], c, l, u);
+	}
+	async function _() {
+		if (f === "loading" || f === "end" || !p) return;
+		g("loading"), u.textContent = "";
+		let n;
+		try {
+			n = await t();
+		} catch {
+			n = "failed";
+		}
+		p && (g(n === "more" ? "idle" : n), u.textContent = n === "failed" ? a.failed : n === "end" ? a.end : typeof i == "function" ? i() : i, n === "end" ? m?.disconnect() : n === "more" && (m?.unobserve(e), m?.observe(e)));
+	}
+	let v = () => void _();
+	return typeof IntersectionObserver == "function" && (m = new IntersectionObserver((e) => {
+		f === "idle" && e.some((e) => e.isIntersecting) && _();
+	}, {
+		root: n.root ?? null,
+		rootMargin: r
+	})), c.addEventListener("click", v), e.append(...o ? [s] : [], c, l, u), g("idle"), m?.observe(e), () => {
+		p = !1, m?.disconnect(), c.removeEventListener("click", v), h(), c.remove(), l.remove(), u.remove(), o && s.remove(), d === null ? e.removeAttribute("data-mw-state") : e.setAttribute("data-mw-state", d);
+	};
+}
+function e_(e, t, n = {}) {
+	let { wait: r = 2e3, maxAge: i = 30, tone: a = "--primary" } = n, o = `mw-return:${t}`, s = n.scroller ?? K(e), c = () => {
+		try {
+			return window.sessionStorage;
+		} catch {}
+	}, l, u, d = () => {}, f = () => {
+		l?.disconnect(), l = void 0, clearTimeout(u);
+	};
+	function p(t) {
+		let n = ((t) => [...e.querySelectorAll("[data-mw-id]")].find((e) => e.dataset.mwId === t))(t.id);
+		if (!n) return !1;
+		f(), s.scrollTop = t.top;
+		let r = fc(s), i = n.getBoundingClientRect();
+		return (i.bottom < r.top || i.top > r.top + r.height) && (s.scrollTop += i.top + i.height / 2 - (r.top + r.height / 2)), a && me(n, a), document.activeElement && document.activeElement !== document.body || (d = gc(n.matches("a[href], button, [tabindex]") ? n : n.querySelector("a[href], button, [tabindex]") ?? n)), !0;
+	}
+	let m;
+	try {
+		m = JSON.parse(c()?.getItem(o) ?? "null") ?? void 0, c()?.removeItem(o);
+	} catch {}
+	let h = typeof performance < "u" ? performance.timeOrigin : 0, g = typeof performance < "u" && typeof performance.getEntriesByType == "function" ? performance.getEntriesByType("navigation")[0]?.type : void 0, _ = n.fresh ?? (() => !!m && m.at < h && (g === "navigate" || g === "reload"));
+	if (m && typeof m.id == "string" && Date.now() - m.at < i * 6e4 && !_() && !p(m)) {
+		let t = m;
+		(l = typeof MutationObserver == "function" ? new MutationObserver(() => p(t)) : void 0)?.observe(e, {
+			childList: !0,
+			subtree: !0
+		}), u = setTimeout(f, r);
+	}
+	let v = (t) => {
+		let n = t.target.closest?.("[data-mw-id]");
+		if (n && e.contains(n)) try {
+			c()?.setItem(o, JSON.stringify({
+				id: n.dataset.mwId,
+				top: s.scrollTop,
+				at: Date.now()
+			}));
+		} catch {}
+	};
+	return e.addEventListener("click", v, !0), () => {
+		f(), d(), e.removeEventListener("click", v, !0);
+	};
+}
+// src/components/aapm/motion/words/wayfinding/scroll.ts
+var t_ = (e) => Math.min(1, Math.max(0, e));
+function n_(e, t = K(e), n = {}) {
+	let { after: r = 2, near: i = .5 } = n, a = q(), o = hc(e, a, "scale(0.8)"), s = G(t) ? document : t, c = () => {}, l = null, u = !0;
+	o.hide(!0);
+	let d = pc(t, () => {
+		let n = t.clientHeight || window.innerHeight, a = t.scrollHeight - n, s = t.scrollTop;
+		l = e.querySelector("[data-mw-ring]"), l?.style.setProperty("stroke-dashoffset", String(+(1 - (a > 0 ? t_(s / a) : 0)).toFixed(4))), !o.shown && s > n * r ? o.show(u) : o.shown && s < n * i && (e.contains(document.activeElement) && f(), o.hide()), u = !1;
+	});
+	function f() {
+		let e = n.focus ?? s.querySelector("h1, h2, h3, h4, h5, h6, [role=\"heading\"]") ?? s.querySelector("main, [role=\"main\"]") ?? (G(t) ? null : t);
+		e && (c(), c = gc(e));
+	}
+	let p = () => {
+		mc(t, 0), f();
+	};
+	return e.addEventListener("click", p), () => {
+		e.removeEventListener("click", p), d(), o.stop(), c(), l?.style.removeProperty("stroke-dashoffset"), l && !l.getAttribute("style") && l.removeAttribute("style"), a.restore();
+	};
+}
+var r_ = () => typeof CSS < "u" && typeof CSS.supports == "function" && CSS.supports("animation-timeline: scroll()");
+function i_(e, t = K(e)) {
+	let n = q(), r = (t) => e.querySelector(`[data-mw-title-${t}]`), i = (t) => {
+		let n = 0, r = 0;
+		for (let i = t; i && i !== e; i = i.offsetParent) n += i.offsetLeft, r += i.offsetTop;
+		return {
+			x: n,
+			y: r + t.offsetHeight / 2
+		};
+	}, a = 0, o = !1;
+	function s() {
+		let s = r("big"), c = r("small");
+		if (!s || !c) return;
+		n.set(c, "aria-hidden", "true"), a = Math.max(0, e.offsetHeight - (r("bar")?.offsetHeight ?? e.offsetHeight - 64));
+		let l = i(s), u = i(c), d = Number.parseFloat(getComputedStyle(c).fontSize) / Number.parseFloat(getComputedStyle(s).fontSize);
+		e.style.setProperty("--mw-title-room", `${a}px`), e.style.setProperty("--mw-title-x", `${u.x - l.x}px`), e.style.setProperty("--mw-title-y", `${u.y - l.y}px`), e.style.setProperty("--mw-title-scale", String(Number.isFinite(d) && d > 0 ? +d.toFixed(4) : 1)), r_() && K(e) === t && (n.set(e, "data-mw-native", ""), o = getComputedStyle(e).animationName === "mw-large-title");
+	}
+	s();
+	let c = pc(t, () => {
+		let r = a > 0 ? t_(t.scrollTop / a) : 0;
+		!o || m() ? e.style.setProperty("--mw-title-p", String(+r.toFixed(4))) : e.style.removeProperty("--mw-title-p"), n.set(e, "data-mw-collapsed", r >= .999 ? "" : null);
+	}), l = typeof ResizeObserver == "function" ? new ResizeObserver(s) : void 0;
+	return l?.observe(e), () => {
+		c(), l?.disconnect();
+		for (let t of [
+			"room",
+			"x",
+			"y",
+			"scale",
+			"p"
+		]) e.style.removeProperty(`--mw-title-${t}`);
+		e.getAttribute("style") || e.removeAttribute("style"), n.restore();
+	};
+}
+function a_(e, t, n = {}) {
+	let r = n.host ?? n.root ?? document.documentElement, i = q(), a = hc(e, i, "translateY(100%)"), o = r.style.getPropertyValue("--mw-sticky-cta"), s = !0, c = !1, l = !0, u = () => r.style.setProperty("--mw-sticky-cta", a.shown ? `${e.offsetHeight}px` : "0px");
+	function d() {
+		let n = !s && !c;
+		if (n !== a.shown) {
+			if (n) a.show(l);
+			else {
+				if (e.contains(document.activeElement)) {
+					if (!s || !(t instanceof HTMLElement)) return;
+					t.focus({ preventScroll: !0 });
+				}
+				a.hide(l);
+			}
+			u();
+		}
+	}
+	a.hide(!0), u();
+	let f = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => {
+		for (let n of e) n.target === t ? s = n.isIntersecting : c = n.isIntersecting;
+		d(), l = !1;
+	}, { root: n.root ?? null }) : void 0;
+	f?.observe(t), n.until && f?.observe(n.until);
+	let p = typeof ResizeObserver == "function" ? new ResizeObserver(u) : void 0;
+	p?.observe(e);
+	let m = () => setTimeout(d);
+	return e.addEventListener("focusout", m), () => {
+		f?.disconnect(), p?.disconnect(), e.removeEventListener("focusout", m), a.stop(), o ? r.style.setProperty("--mw-sticky-cta", o) : r.style.removeProperty("--mw-sticky-cta"), r.getAttribute("style") || r.removeAttribute("style"), i.restore();
+	};
+}
+function o_(e, t = {}) {
+	let n = q(), r = t.root ?? K(e), i = () => [...e.querySelectorAll("[data-mw-step-item]")], a = /* @__PURE__ */ new Set(), o = -1, s = !1, c;
+	function l(r) {
+		let a = i();
+		a.forEach((e, t) => {
+			n.set(e, "data-mw-current", t === r ? "" : null), n.set(e, "aria-current", t === r ? "step" : null);
+		});
+		let s = [...e.querySelectorAll("[data-mw-step-layer]")], c = Math.min(r, s.length - 1);
+		s.forEach((e, t) => n.set(e, "data-mw-current", t === c ? "" : null)), n.set(e, "data-mw-step", String(r)), r !== o && a[r] && (o = r, t.onStep?.(r, a[r]));
+	}
+	let u = () => {
+		let e = fc(r);
+		return e.top + e.height / 2;
+	};
+	function d() {
+		let e = i();
+		if (!e.length || s) return;
+		let t = e.filter((e) => a.has(e)), n = u(), r = e[0], o = 1e400;
+		for (let i of t.length ? t : e) {
+			let e = i.getBoundingClientRect(), t = Math.abs(e.top + e.height / 2 - n);
+			t < o && (o = t, r = i);
+		}
+		l(e.indexOf(r));
+	}
+	let f = typeof IntersectionObserver == "function" ? new IntersectionObserver((e) => {
+		for (let t of e) t.isIntersecting ? a.add(t.target) : a.delete(t.target);
+		d();
+	}, {
+		root: G(r) ? null : r,
+		rootMargin: "-45% 0px -45% 0px"
+	}) : void 0;
+	function p() {
+		f?.disconnect(), a.clear();
+		for (let e of i()) f?.observe(e);
+	}
+	let h = typeof MutationObserver == "function" ? new MutationObserver((e) => {
+		e.some((e) => [...e.addedNodes, ...e.removedNodes].some((e) => e instanceof Element && (e.matches("[data-mw-step-item]") || e.querySelector("[data-mw-step-item]")))) && (p(), d());
+	}) : void 0;
+	h?.observe(e, {
+		childList: !0,
+		subtree: !0
+	});
+	let g = () => {
+		clearTimeout(c), s = !1;
+	}, _ = G(r) ? window : r, v = (t) => {
+		let n = t.target.closest?.("[data-mw-step-item]"), a = n && e.contains(n) ? i().indexOf(n) : -1;
+		if (a < 0) return;
+		g(), l(a), s = !0, c = setTimeout(g, m() ? 120 : 900);
+		let o = fc(r), u = n.getBoundingClientRect();
+		mc(r, r.scrollTop + u.top + u.height / 2 - (o.top + o.height / 2));
+	}, y = () => s && g();
+	return e.addEventListener("click", v), _.addEventListener("scrollend", y), p(), d(), () => {
+		f?.disconnect(), h?.disconnect(), g(), e.removeEventListener("click", v), _.removeEventListener("scrollend", y), n.restore();
+	};
+}
+function s_(e, t = K(e)) {
+	let n = q(), r = e.dataset.axis === "x", i = G(t) ? window : t, a = !1, o = !1, s = typeof IntersectionObserver != "function", c, l, u;
+	function f(t) {
+		let n = c = g(e, { transform: [
+			"none",
+			r ? "translateX(4px)" : "translateY(4px)",
+			"none"
+		] }, {
+			duration: d.travel,
+			ease: "through"
+		});
+		n.finished.then(() => {
+			c === n && (c = void 0, t > 1 && !a && !m() && f(t - 1));
+		});
+	}
+	function p() {
+		if (a) return;
+		if ((r ? Math.abs(t.scrollLeft) : t.scrollTop) > 1) {
+			{
+				a = !0, h(), c?.cancel();
+				let t = c = g(e, { opacity: [1, 0] }, {
+					duration: d.exit,
+					ease: "exit",
+					calm: "out",
+					fill: "forwards"
+				});
+				t.finished.then(() => {
+					c === t && (n.set(e, "data-mw-hidden", ""), t.cancel(), c = void 0);
+				});
+			}
+			return;
+		}
+		let i = (r ? t.scrollWidth - t.clientWidth : t.scrollHeight - t.clientHeight) > 1;
+		n.set(e, "data-mw-hidden", i ? null : ""), i && s && !o && (o = !0, f(2));
+	}
+	function h() {
+		i.removeEventListener("scroll", p), l?.disconnect(), u?.disconnect();
+	}
+	n.set(e, "aria-hidden", "true"), typeof ResizeObserver == "function" && (l = new ResizeObserver(p)), l?.observe(t);
+	for (let e of t.children) l?.observe(e);
+	return typeof IntersectionObserver == "function" && (u = new IntersectionObserver((e) => {
+		s = e.some((e) => e.isIntersecting), p();
+	})).observe(e), i.addEventListener("scroll", p, { passive: !0 }), p(), () => {
+		a = !0, h(), c?.cancel(), c = void 0, n.restore();
+	};
+}
+// src/components/aapm/motion/words/wayfinding/tabs.ts
+function c_(e) {
+	let t = q(), n = document.createElement("span");
+	n.className = "mw-tabbar-pill", n.setAttribute("aria-hidden", "true");
+	let r = null, i, a = (e) => e.querySelector("[data-mw-tab-icon], svg") ?? e;
+	function o(o) {
+		let s = e.querySelector("[aria-current=\"page\"]");
+		if (n.parentElement !== e && e.prepend(n), t.set(e, "data-mw-ready", ""), !s) {
+			n.hidden = !0, r = null;
+			return;
+		}
+		let c = n.getBoundingClientRect(), l = e.getBoundingClientRect(), u = a(s).getBoundingClientRect();
+		if (n.hidden = !1, e.style.setProperty("--mw-tab-x", `${+(u.left + u.width / 2 - l.left - e.clientLeft).toFixed(2)}px`), e.style.setProperty("--mw-tab-y", `${+(u.top + u.height / 2 - l.top - e.clientTop).toFixed(2)}px`), o && r && r !== s) {
+			i?.cancel();
+			let e = n.getBoundingClientRect();
+			i = g(n, { transform: [`translate(${c.left - e.left}px, ${c.top - e.top}px)`, "none"] }, {
+				spring: "snap",
+				calm: "in"
+			}), g(a(s), { transform: [
+				"none",
+				"translateY(-3px)",
+				"none"
+			] }, { duration: d.enter });
+		}
+		r = s;
+	}
+	o(!1);
+	let s = typeof MutationObserver == "function" ? new MutationObserver(() => o(!0)) : void 0;
+	s?.observe(e, {
+		attributes: !0,
+		attributeFilter: ["aria-current"],
+		childList: !0,
+		subtree: !0
+	});
+	let c = typeof ResizeObserver == "function" ? new ResizeObserver(() => o(!1)) : void 0;
+	return c?.observe(e), () => {
+		s?.disconnect(), c?.disconnect(), i?.cancel(), n.remove(), e.style.removeProperty("--mw-tab-x"), e.style.removeProperty("--mw-tab-y"), e.getAttribute("style") || e.removeAttribute("style"), t.restore();
+	};
+}
+var l_ = 0;
+function u_(e, t = {}) {
+	let { label: n = "Lainnya", selected: r = "[aria-selected=\"true\"], [aria-current]:not([aria-current=\"false\"]), [aria-pressed=\"true\"]" } = t, i = `mw-tab-menu-${++l_}`, a = document.createElement("button");
+	a.type = "button", a.className = "mw-tab-more", a.setAttribute("aria-haspopup", "menu"), a.setAttribute("aria-expanded", "false"), a.setAttribute("aria-controls", i), a.innerHTML = "<span></span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9L12 15L18 9\"/></svg>", a.firstElementChild.textContent = n;
+	let o = document.createElement("div");
+	o.id = i, o.className = "mw-tab-menu", o.setAttribute("role", "menu"), o.setAttribute("aria-label", n);
+	let s = typeof o.showPopover == "function";
+	s && o.setAttribute("popover", "manual");
+	let c = [], l = -1, u = !1, d = !1, f, p = () => [...e.children].filter((e) => !e.hidden);
+	function m() {
+		a.previousElementSibling !== e && e.after(a);
+		let t = p();
+		for (let e of t) e.removeAttribute("data-mw-overflowed");
+		a.hidden = !1;
+		let n = Number.parseFloat(getComputedStyle(e).columnGap) || 0, i = e.parentElement && Number.parseFloat(getComputedStyle(e.parentElement).columnGap) || 0, o = t.map((e) => e.getBoundingClientRect().width), s = e.clientWidth, u = a.getBoundingClientRect().width, d = [];
+		if (o.reduce((e, t) => e + t, 0) + n * Math.max(0, t.length - 1) > s + u + i + .5) {
+			let e = t.findIndex((e) => e.matches(r)), i = e >= 0 ? o[e] : 0, a = +(e >= 0), c = !1;
+			t.forEach((t, r) => {
+				if (r === e) return;
+				let l = o[r] + (a ? n : 0);
+				!c && i + l <= s + .5 ? (i += l, a++) : (c = !0, d.push(t));
+			});
+		}
+		for (let e of d) e.setAttribute("data-mw-overflowed", "");
+		d.length || (v(!1), a === document.activeElement && (t.find((e) => e.matches(r)) ?? t[0])?.focus()), a.hidden = d.length === 0, c = d, l = e.clientWidth;
+	}
+	let h = () => [...o.querySelectorAll("[role=\"menuitem\"]")];
+	function _(e = "first") {
+		if (u || !c.length) return;
+		u = !0, f?.cancel(), o.replaceChildren(...c.map((e) => {
+			let t = document.createElement("button");
+			return t.type = "button", t.setAttribute("role", "menuitem"), t.tabIndex = -1, t.textContent = e.getAttribute("aria-label") ?? e.textContent.trim(), e.matches(":disabled, [aria-disabled=\"true\"]") && t.setAttribute("aria-disabled", "true"), t.addEventListener("click", () => function(e, t) {
+				t.getAttribute("aria-disabled") !== "true" && (v(!0), e.click(), setTimeout(() => {
+					!d && document.activeElement === a && (m(), !e.hasAttribute("data-mw-overflowed") && e.isConnected && e.focus());
+				}));
+			}(e, t)), t;
+		})), document.body.append(o), s && o.showPopover();
+		let t = a.getBoundingClientRect(), n = o.getBoundingClientRect(), r = t.bottom + 4 + n.height <= window.innerHeight - 8 || t.top - 4 - n.height < 8;
+		o.style.left = `${Math.round(Math.max(8, Math.min(t.right - n.width, window.innerWidth - n.width - 8)))}px`, o.style.top = `${Math.round(r ? t.bottom + 4 : t.top - 4 - n.height)}px`, a.setAttribute("aria-expanded", "true"), f = g(o, {
+			opacity: [0, 1],
+			transform: [`translateY(${r ? -4 : 4}px) scale(0.98)`, "none"]
+		}, {
+			duration: 170,
+			calm: "in"
+		}), h().at(e === "first" ? 0 : -1)?.focus(), document.addEventListener("pointerdown", y, !0), window.addEventListener("resize", b), window.addEventListener("scroll", b, !0);
+	}
+	function v(e) {
+		if (!u) return;
+		u = !1, a.setAttribute("aria-expanded", "false"), document.removeEventListener("pointerdown", y, !0), window.removeEventListener("resize", b), window.removeEventListener("scroll", b, !0), (e || o.contains(document.activeElement)) && a.focus(), f?.cancel();
+		let t = f = g(o, { opacity: [1, 0] }, {
+			duration: 120,
+			ease: "exit",
+			calm: "out",
+			fill: "forwards"
+		});
+		t.finished.then(() => {
+			f === t && (f = void 0, o.remove(), t.cancel());
+		});
+	}
+	function y(e) {
+		!o.contains(e.target) && !a.contains(e.target) && v(!1);
+	}
+	function b(e) {
+		e.target instanceof Node && o.contains(e.target) || v(!1);
+	}
+	a.addEventListener("click", () => u ? v(!0) : _()), a.addEventListener("keydown", (e) => {
+		(e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), _(e.key === "ArrowDown" ? "first" : "last"));
+	}), o.addEventListener("keydown", (e) => {
+		let t = h(), n = t.indexOf(document.activeElement);
+		if (e.key === "ArrowDown") t[(n + 1) % t.length]?.focus();
+		else if (e.key === "ArrowUp") t[(n - 1 + t.length) % t.length]?.focus();
+		else if (e.key === "Home") t[0]?.focus();
+		else if (e.key === "End") t.at(-1)?.focus();
+		else if (e.key === "Escape" || e.key === "Tab") v(!0);
+		else return;
+		e.key !== "Tab" && e.preventDefault();
+	});
+	let x = 0, S = () => {
+		x ||= requestAnimationFrame(() => {
+			x = 0, m();
+		});
+	}, C = typeof ResizeObserver == "function" ? new ResizeObserver(() => e.clientWidth !== l && S()) : void 0, w = typeof MutationObserver == "function" ? new MutationObserver(S) : void 0;
+	return m(), C?.observe(e), w?.observe(e, {
+		attributes: !0,
+		attributeFilter: [
+			"aria-selected",
+			"aria-current",
+			"aria-pressed",
+			"hidden"
+		],
+		childList: !0,
+		subtree: !0,
+		characterData: !0
+	}), () => {
+		d = !0, cancelAnimationFrame(x), C?.disconnect(), w?.disconnect(), u && o.contains(document.activeElement) && p().find((e) => !e.hasAttribute("data-mw-overflowed"))?.focus(), u = !1, document.removeEventListener("pointerdown", y, !0), window.removeEventListener("resize", b), window.removeEventListener("scroll", b, !0), f?.cancel(), f = void 0, o.remove(), a.remove();
+		for (let t of e.children) t.removeAttribute("data-mw-overflowed");
+	};
+}
+// src/components/aapm/motion/words/wayfinding/tree.ts
+var d_ = 0;
+function f_(e, t = {}) {
+	let n = q(), r = (e) => [...e.children].find((e) => !e.matches("ul, ol")), i = (e) => [...e.parentElement?.children ?? []].find((e) => e.matches("ul, ol")), a = () => [...e.querySelectorAll("li")].map(r).filter((e) => !!e), o = (e) => e.getAttribute("aria-expanded") === "true", s = (t) => {
+		let n = t.parentElement?.parentElement;
+		return n && n !== e && n.parentElement ? r(n.parentElement) : void 0;
+	}, c = (e) => {
+		let t = 1;
+		for (let n = s(e); n; n = s(n)) t++;
+		return t;
+	}, l = /* @__PURE__ */ new WeakSet();
+	function u() {
+		n.set(e, "role", "tree");
+		let t = a(), r = t.find((e) => e.getAttribute("aria-selected") === "true") ?? t.find((e) => e.hasAttribute("aria-current")), s = t.find((e) => e.getAttribute("tabindex") === "0" && l.has(e)) ?? r ?? t[0];
+		for (let e of t) {
+			let t = e.parentElement, a = i(e), u = [...t.parentElement.children].filter((e) => e.matches("li"));
+			l.add(e), n.set(t, "role", "none"), n.set(e, "role", "treeitem"), n.set(e, "aria-level", String(c(e))), n.set(e, "aria-setsize", String(u.length)), n.set(e, "aria-posinset", String(u.indexOf(t) + 1)), n.set(e, "aria-selected", String(e === r)), n.set(e, "tabindex", e === s ? "0" : "-1"), a && (a.id || n.set(a, "id", `mw-tree-${++d_}`), n.set(a, "role", "group"), n.set(e, "aria-owns", a.id), n.set(e, "aria-expanded", String(o(e))), n.set(a, "inert", o(e) ? null : ""));
+		}
+	}
+	function d(e) {
+		if (e) {
+			for (let t of a()) n.set(t, "tabindex", t === e ? "0" : "-1");
+			e.focus();
+		}
+	}
+	function f(e, r = !o(e)) {
+		let a = i(e);
+		a && r !== o(e) && (!r && a.contains(document.activeElement) && d(e), n.set(e, "aria-expanded", String(r)), n.set(a, "inert", r ? null : ""), t.onToggle?.(e, r));
+	}
+	function p(e) {
+		for (let t of a()) n.set(t, "aria-selected", String(t === e));
+		t.onSelect?.(e);
+	}
+	let m = "", h, g = (t) => {
+		let n = t.target.closest?.("[role=\"treeitem\"]");
+		if (!n || !e.contains(n) || t.ctrlKey || t.metaKey || t.altKey) return;
+		let c = a().filter((t) => {
+			for (let n = t.parentElement?.parentElement; n && n !== e; n = n.parentElement?.parentElement) {
+				let e = n.parentElement && r(n.parentElement);
+				if (e && !o(e)) return !1;
+			}
+			return !0;
+		}), l = c.indexOf(n), u = i(n), g = !0;
+		if (t.key === "ArrowDown") d(c[l + 1]);
+		else if (t.key === "ArrowUp") d(c[l - 1]);
+		else if (t.key === "ArrowRight") u && !o(n) ? f(n, !0) : u && d(c[l + 1]);
+		else if (t.key === "ArrowLeft") u && o(n) ? f(n, !1) : d(s(n));
+		else if (t.key === "Home") d(c[0]);
+		else if (t.key === "End") d(c.at(-1));
+		else if (t.key === "*") for (let e of n.parentElement.parentElement.children) {
+			let t = r(e);
+			t && f(t, !0);
+		}
+		else if (t.key === "Enter" || t.key === " ") {
+			if (p(n), n.matches("a[href]") && t.key === "Enter") return;
+			f(n);
+		} else t.key.length === 1 && t.key.trim() ? (clearTimeout(h), m += t.key.toLowerCase(), h = setTimeout(() => m = "", 500), d([...c.slice(l + (m.length > 1 ? 0 : 1)), ...c.slice(0, l + 1)].find((e) => e.textContent.trim().toLowerCase().startsWith(m)))) : g = !1;
+		g && t.preventDefault();
+	}, _ = (t) => {
+		let r = t.target.closest?.("[role=\"treeitem\"]");
+		if (r && e.contains(r)) {
+			for (let e of a()) n.set(e, "tabindex", e === r ? "0" : "-1");
+			p(r), f(r);
+		}
+	}, v = typeof MutationObserver == "function" ? new MutationObserver(u) : void 0;
+	return u(), v?.observe(e, {
+		childList: !0,
+		subtree: !0
+	}), e.addEventListener("keydown", g), e.addEventListener("click", _), () => {
+		v?.disconnect(), clearTimeout(h), e.removeEventListener("keydown", g), e.removeEventListener("click", _), n.restore();
+	};
+}
+export { d as DURATION, p as EASE, se as GLYPHS, ce as SHAPES, S as SPRINGS, sa as ambientFrom, ig as annotate, lu as autoGrow, dn as autoHide, hu as autosave, n_ as backToTop, gs as barRace, fl as blurIn, uc as bulkBar, ge as bump, _c as carousel, k as celebrate, cu as charLimit, uu as clearable, ml as clipReveal, lm as closeTo, el as coachMarks, cd as compare, _p as confirmInline, hd as connection, N as connectorPath, rr as countdown, rc as crosshair, _l as curtain, tt as delta, dp as denyLock, cl as details, ph as diffText, oe as dock, es as donut, ca as dotGrid, I as drag, nd as dragBetween, ed as dragSelect, t as drawLines, ec as dropPin, j as dropZone, gl as emptyState, la as envFrame, sh as expandSearch, mm as fadeThrough, hp as favorite, su as fieldState, mu as firstError, tg as fitNumber, me as flash, r as flip, hm as flipCard, ee as flowLines, he as flyTo, dd as focusGlide, cs as gauge, C as growFrom, gp as heartbeat, nc as heatmap, ue as holdToConfirm, nl as hoverCard, ud as hoverPill, du as inlineEdit, m as isCalm, th as islandTo, gg as jumpTo, hg as keyHints, i_ as largeTitle, A as layoutDeck, hs as legend, ld as lens, ms as liveLine, pe as liveList, _h as liveTime, y as loadAnime, _g as loadMore, pi as loadMoreWords, md as longPress, ie as magnetic, dg as markMatches, gt as morph, ps as morphLine, en as morphPath, tr as morphText, ti as mountRibbon, nn as moveChild, cm as openFrom, od as panZoom, un as parallax, au as peekPassword, g as play, pa as printReceipt, de as pullToRefresh, mn as raiseBar, tu as rating, oh as readMore, fp as recording, sl as refuseDismiss, F as release, an as reorder, E as resize, dc as resizeColumns, ef as retry, e_ as returnPlace, fu as revealFields, T as revealFrom, gn as revealText, _e as ring, O as ripple, ar as rotateWords, or as routeProgress, lc as rowExpand, P as rubberband, _n as scramble, to as scrim, pn as scrollEdges, s_ as scrollHint, ln as scrollProgress, fn as scrollSpy, o_ as scrollSteps, pd as scrubNumber, eg as secret, nu as selectAll, D as setActionState, cp as setBattery, us as setBullet, op as setLevel, up as setLock, sp as setSignal, df as setStatus, hf as setSync, aa as setTone, w as shareElement, ng as shineOnce, nh as slidePanes, sd as snapCorner, cc as sortable, hn as sparkPath, nm as speedDial, fh as splitFlap, fd as splitter, ga as spotOn, ae as spotlight, i as springAt, u as springEase, s as springLinear, ol as stackSheets, lf as stages, v as staggerDelay, hl as staggerFrom, da as stamp, hi as startAapmWords, a_ as stickyCta, nr as streamText, ch as swapIcon, sf as swapSkeleton, ad as swipeBack, ne as swipeDismiss, id as swipePanes, te as swipeRow, c_ as tabBar, u_ as tabOverflow, iu as tagInput, _f as taskList, tp as threshold, z as tilt, n as travel, f_ as tree, mh as typePlaceholder, gu as unsavedBar, pu as uploadRow, pp as voiceLevel, rd as wheelPicker, ir as whenTimed, _u as wizard, sr as zoom };

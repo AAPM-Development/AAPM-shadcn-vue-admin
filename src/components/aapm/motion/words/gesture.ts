@@ -73,6 +73,8 @@ export function drag(el: HTMLElement, { axis, onStart, onMove, onEnd, handle = e
     id = e.pointerId
     origin = { x: e.clientX, y: e.clientY }
     trail = [{ t: e.timeStamp, p: 0 }]
+    // Followed on the window: a quick flick is past a narrow handle before its first move arrives.
+    follow(true)
   }
   const move = (e: PointerEvent) => {
     if (e.pointerId !== id)
@@ -81,6 +83,7 @@ export function drag(el: HTMLElement, { axis, onStart, onMove, onEnd, handle = e
     if (!active) {
       if (Math.abs(across(e)) > 10 && Math.abs(across(e)) > Math.abs(d)) {
         id = -1
+        follow(false)
         return
       }
       if (Math.abs(d) < 6)
@@ -97,6 +100,7 @@ export function drag(el: HTMLElement, { axis, onStart, onMove, onEnd, handle = e
     if (e.pointerId !== id)
       return
     id = -1
+    follow(false)
     if (!active)
       return
     active = false
@@ -112,12 +116,20 @@ export function drag(el: HTMLElement, { axis, onStart, onMove, onEnd, handle = e
     handle.addEventListener('click', swallow, { capture: true, once: true })
     setTimeout(() => handle.removeEventListener('click', swallow, { capture: true }), 0)
   }
-  const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up } as const
-  for (const [name, fn] of Object.entries(events))
-    handle.addEventListener(name, fn as EventListener)
+  function follow(on: boolean) {
+    for (const [name, fn] of [['pointermove', move], ['pointerup', up], ['pointercancel', up]] as const) {
+      if (on)
+        window.addEventListener(name, fn)
+      else
+        window.removeEventListener(name, fn)
+    }
+  }
+  handle.addEventListener('pointerdown', down)
   return () => {
-    for (const [name, fn] of Object.entries(events))
-      handle.removeEventListener(name, fn as EventListener)
+    handle.removeEventListener('pointerdown', down)
+    follow(false)
+    id = -1
+    active = false
   }
 }
 

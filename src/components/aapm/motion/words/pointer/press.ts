@@ -147,7 +147,7 @@ export function scrubNumber(label: HTMLElement, input: HTMLInputElement): Stop {
     const size = step * (event.shiftKey ? 10 : event.altKey ? 0.1 : 1)
     const digits = Math.max(0, ...[size, step].map(n => (String(+n.toFixed(6)).split('.')[1] ?? '').length))
     const raw = drag.from + Math.trunc(far / 4) * size
-    const next = Math.max(input.min === '' ? -Infinity : Number(input.min), Math.min(input.max === '' ? Infinity : Number(input.max), raw)).toFixed(digits)
+    const next = String(Number(Math.max(input.min === '' ? -Infinity : Number(input.min), Math.min(input.max === '' ? Infinity : Number(input.max), raw)).toFixed(digits)))
     if (next === input.value)
       return
     input.value = next

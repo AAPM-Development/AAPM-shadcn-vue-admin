@@ -35,13 +35,13 @@
   height: 2rem;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background:
-    conic-gradient(from 225deg at 32% 50%, var(--foreground) 90deg, transparent 0) 6px 50% / 9px 10px no-repeat,
-    conic-gradient(from 45deg at 68% 50%, var(--foreground) 90deg, transparent 0) calc(100% - 6px) 50% / 9px 10px
-      no-repeat,
-    var(--card);
+  background: var(--card);
+  color: var(--foreground);
+  font: 600 1.125rem/1.75rem var(--font-sans, sans-serif);
+  text-align: center;
   box-shadow: var(--elevation-pop);
-  content: '';
+  content: '\2039\2009\203a';
+  content: '\2039\2009\203a' / '';
   translate: -50% -50%;
 }
 :is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle]:focus-visible::after {

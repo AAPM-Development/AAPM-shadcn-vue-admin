@@ -7,8 +7,11 @@ import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { WORDS } from '@/components/aapm/motion/words/catalog'
+
 import type * as Declared from '../../../packages/aapm-theme/src/runtime/aapm-words'
 
+import { loadMoreWords, MORE_WORDS } from '../../../packages/aapm-theme/src/runtime/word-attributes'
 import * as words from '../../../packages/aapm-theme/src/runtime/words'
 
 const pkg = join(process.cwd(), 'packages/aapm-theme')
@@ -33,18 +36,91 @@ describe('@aapm/theme/words bundle', () => {
   })
 
   it('stays small: anime.js is a file of its own beside the module and beside the classic script', () => {
-    for (const [file, engine] of [['aapm-words.mjs', './aapm-words-anime.mjs'], ['aapm-words.js', './aapm-words-anime.js']] as const) {
-      // 106 words and the ribbon. A bundler ships only what a page imports; the classic script carries them all.
-      expect(gzipSync(dist(file)).length, file).toBeLessThan(28_000)
-      expect(dist(file).match(/import\([^)]*\)/g)?.map(call => call.slice(8, -2)), file).toEqual([engine])
-      expect(dist(engine)).not.toMatch(/\bimport\s*[({"']/)
+    for (const [file, type] of [['aapm-words.mjs', 'mjs'], ['aapm-words.js', 'js']] as const) {
+      const parts = ['anime', 'more'].map(part => `./aapm-words-${part}.${type}`)
+      expect(dist(file).match(/import\([^)]*\)/g)?.map(call => call.slice(8, -2)).sort(), file).toEqual(parts)
+      parts.forEach(part => expect(dist(part), part).not.toMatch(/\bimport\s*[({"']/))
     }
+    // The classic script carries the ribbon and the first two sets and fetches the third when a page uses one of its
+    // words. A bundler ships only what a page imports.
+    expect(gzipSync(dist('aapm-words.js')).length).toBeLessThan(28_000)
+    expect(gzipSync(dist('aapm-words-more.js')).length).toBeLessThan(68_000)
   })
 
   it('styles the words without touching the rest of the page', () => {
     const css = dist('aapm-words.css')
     expect(css).toContain('[data-aapm-ribbon] {')
     expect(css).not.toMatch(/@(?:apply|import|tailwind|theme|utility)\b|:root|^\s*(?:body|html|\*)\s*[{,]/m)
+  })
+})
+
+describe('the third set by attribute', () => {
+  const page: Record<string, string> = {
+    'live-time': '<time datetime="2026-10-12T08:30:00Z">12 Okt</time>',
+    'compare': '<div><img data-mw-before alt=""><img data-mw-after alt=""><span data-mw-handle></span></div>',
+    'lens': '<img src="/foto.png" alt="Kandang">',
+    'details': '<details><summary>Kapan?</summary><p>Pagi.</p></details>',
+    'nudge': '<dialog><button>Ya</button></dialog>',
+    'sort-rows': '<table><thead><tr><th data-mw-sort><button>Nama</button></th></tr></thead><tbody><tr><td>B</td></tr><tr><td>A</td></tr></tbody></table>',
+    'col-resize': '<table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>',
+    'row-expand': '<table><tbody><tr><td><button data-mw-expand>Buka</button></td></tr><tr data-mw-detail hidden><td><div><div>Isi</div></div></td></tr></tbody></table>',
+    'tree': '<ul><li><div aria-expanded="true">A</div><ul><li><div>B</div></li></ul></li></ul>',
+    'rating': '<fieldset><label><input type="radio" name="n" value="1"><svg></svg></label><label><input type="radio" name="n" value="2" checked><svg></svg></label></fieldset>',
+    'tag-input': '<div data-tags="Jagung | Dedak"><input></div>',
+    'placeholder-type': '<input placeholder="Cari" data-examples="faktur | kandang">',
+    'char-limit': '<textarea maxlength="40">Halo</textarea>',
+    'auto-grow': '<textarea>Halo</textarea>',
+    'clearable': '<input value="B">',
+    'scrub-number': '<label for="pakan">Pakan</label>',
+    'peek-password': '<button data-for="#sandi"></button>',
+    'conditional': '<div data-for="#kirim"><input name="alamat"></div>',
+    'check-mixed': '<input type="checkbox" data-for=".baris">',
+    'first-error': '<form><div data-mw-errors></div><input required></form>',
+    'carousel': '<div><div data-mw-track><i></i><i></i></div></div>',
+    'kanban': '<div><div data-mw-list aria-label="A"><b data-mw-card>1</b></div><div data-mw-list aria-label="B"></div></div>',
+    'resize-panels': '<hr>',
+    'flip-card': '<div><div data-mw-face="front"><button data-mw-flip>Balik</button></div><div data-mw-face="back"><button data-mw-flip>Balik</button></div></div>',
+    'fab-menu': '<div><button data-mw-dial>Tambah</button><button data-mw-dial-item>Panen</button></div>',
+    'jump-to': '<nav><a href="#bab">Bab</a></nav>',
+    'tab-bar': '<nav><a href="/a" aria-current="page"><svg></svg>A</a><a href="/b"><svg></svg>B</a></nav>',
+    'tab-overflow': '<div role="tablist"><button role="tab" aria-selected="true">A</button><button role="tab">B</button></div>',
+    'scroll-steps': '<div><div data-mw-step-pin><img data-mw-step-layer alt=""></div><div data-mw-step-item>1</div></div>',
+    'large-title': '<header><div data-mw-title-bar><span data-mw-title-small>A</span></div><p data-mw-title-big>A</p></header>',
+    'legend-toggle': '<div><i data-mw-series="a"></i><button data-mw-for="a">A</button></div>',
+    'wheel-picker': '<ul><li>06.00</li><li>07.00</li></ul>',
+    'drag-select': '<div><i data-mw-item>1</i><i data-mw-item>2</i></div>',
+  }
+  const around = '<input id="sandi" type="password"><input id="kirim" type="checkbox"><input id="pakan" type="number"><input class="baris" type="checkbox" checked><input class="baris" type="checkbox"><section id="bab"></section>'
+
+  afterEach(() => document.body.replaceChildren())
+
+  it('knows the name of every word it can fetch', async () => {
+    const { ATTRIBUTES } = await loadMoreWords()
+    expect(Object.keys(ATTRIBUTES)).toEqual(MORE_WORDS)
+    expect(MORE_WORDS.filter(id => !WORDS.some(word => word.id === id))).toEqual([])
+  })
+
+  it.each(MORE_WORDS)('%s takes back everything it wrote on the page', async (word) => {
+    const { ATTRIBUTES } = await loadMoreWords()
+    document.body.innerHTML = `<main>${page[word] ?? '<div><button>Satu</button><button>Dua</button></div>'}${around}</main>`
+    const before = document.body.innerHTML
+    const el = document.querySelector('main')!.firstElementChild as HTMLElement
+    const stop = ATTRIBUTES[word]!(el)
+    stop()
+    await new Promise(resolve => setTimeout(resolve))
+    expect(document.body.innerHTML).toBe(before)
+    // A second start and stop finds the page as the first one did.
+    ATTRIBUTES[word]!(el)()
+    await new Promise(resolve => setTimeout(resolve))
+    expect(document.body.innerHTML).toBe(before)
+  })
+
+  it('fetches a word when the page uses it, and lets go of it with the element', async () => {
+    document.body.innerHTML = '<form><input id="s" data-aapm-word="clearable" value="Kandang B"></form>'
+    const stop = words.startAapmWords()
+    await vi.waitFor(() => expect(document.querySelector('button')?.getAttribute('aria-label')).toBe('Kosongkan'))
+    stop()
+    expect(document.querySelector('button')).toBeNull()
   })
 })
 

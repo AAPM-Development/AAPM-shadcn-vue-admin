@@ -27,7 +27,7 @@ describe('aapm-kit installer', () => {
       expect(result.stderr).toBe('')
       expect(result.status).toBe(0)
       expect(result.stdout).toContain('web')
-      for (const file of ['aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-anime.js', 'aapm-fonts.css', 'fonts/inter-latin-wght-normal.woff2', 'brand/aapm-cloud-erp-stacked.svg', 'web/index.html', 'web/catalog.js', 'web/dialog.html'])
+      for (const file of ['aapm-tokens.css', 'aapm-web.css', 'aapm-web.js', 'aapm-words.css', 'aapm-words.js', 'aapm-words-more.js', 'aapm-words-anime.js', 'aapm-fonts.css', 'fonts/inter-latin-wght-normal.woff2', 'brand/aapm-cloud-erp-stacked.svg', 'web/index.html', 'web/catalog.js', 'web/dialog.html'])
         expect(bytes(join(destination, file)), file).toEqual(bytes(join(theme, 'dist', file)))
       expect(existsSync(join(destination, 'aapm-bootstrap.css'))).toBe(false)
     })

@@ -1,5 +1,3 @@
-import type { RibbonState } from '@/components/aapm/shell/ribbon'
-
 /**
  * Ribbon and words by attribute, for pages a server renders (Blade, CodeIgniter, Razor):
  *
@@ -9,10 +7,13 @@ import type { RibbonState } from '@/components/aapm/shell/ribbon'
  * It follows the page: a part that HTMX, Turbo or Livewire swaps in is mounted, one that leaves is cleaned up, one that
  * only moves is left alone.
  */
+import type { RibbonState } from '@/components/aapm/shell/ribbon'
+
 import { autoHide, bump, countdown, dock, dropZone, flash, GLYPHS, holdToConfirm, liveList, magnetic, morphPath, moveChild, parallax, pullToRefresh, raiseBar, reorder, revealText, ripple, rotateWords, routeProgress, scrollEdges, scrollProgress, scrollSpy, setActionState, spotlight, tilt, whenTimed, zoom } from '@/components/aapm/motion/words/core'
 import { mountRibbon } from '@/components/aapm/shell/ribbon'
 
 import { GIVE_UP_MS, leavesPage, sendsPage } from './web-messages'
+import { tell } from './word-event'
 
 type Stop = () => void
 interface Mounted { stop: Stop, sync?: () => void }
@@ -24,7 +25,8 @@ const MORPH_BUTTON = 'button[data-aapm-word~="morph-button"]'
 
 /**
  * Only words that need nothing but their element. What a word has to tell the page it sends as an event that bubbles
- * (`aapm-confirm`, `aapm-reorder`, `aapm-files`, `aapm-refresh`, `aapm-done`, `aapm-timeout`); where a plain page has an
+ * (`aapm-confirm`, `aapm-reorder`, `aapm-files`, `aapm-refresh`, `aapm-done`, `aapm-timeout`, `aapm-long-press`,
+ * `aapm-pick`, `aapm-select`, `aapm-move`, `aapm-favorite`, `aapm-tags`); where a plain page has an
  * obvious next step (send the form, reload, hide the toast) the word takes it unless the event is cancelled.
  */
 const WORDS: Record<string, (el: HTMLElement) => Stop> = {
@@ -64,11 +66,6 @@ const WORDS: Record<string, (el: HTMLElement) => Stop> = {
     return wait
   }),
   'route-progress': pageLine,
-}
-
-/** Tells the page; false when a listener cancelled it. */
-function tell(el: HTMLElement, name: string, detail?: object): boolean {
-  return el.dispatchEvent(new CustomEvent(name, { bubbles: true, cancelable: true, composed: true, detail }))
 }
 
 function seenOnce(el: HTMLElement, show: () => void): Stop {
@@ -155,6 +152,26 @@ function revealOnce(el: HTMLElement, by: 'lines' | 'words'): Stop {
   }
 }
 
+/** The words of `aapm-words-more`. Their names are known here, so that nothing is fetched for a page without them. */
+export const MORE_WORDS = 'blur-in empty-state shine-text annotate live-time back-to-top large-title jump-to scroll-steps carousel recording sort-rows row-expand col-resize legend-toggle tree tab-bar tab-overflow hover-pill details sheet-stack nudge resize-panels snap-corner flip-card fab-menu compare lens long-press wheel-picker drag-select kanban favorite rating tag-input placeholder-type char-limit auto-grow clearable scrub-number peek-password conditional check-mixed first-error'.split(' ')
+
+/** The third set: a chunk in a bundler, `aapm-words-more.js` beside the classic script, fetched on first use. */
+export const loadMoreWords = () => import('./words-more')
+
+function later(el: HTMLElement, word: string): Stop {
+  let stop: Stop = () => {}
+  let stopped = false
+  // Offline or blocked the page simply stays as it is.
+  loadMoreWords().then(({ ATTRIBUTES }) => {
+    if (!stopped && el.isConnected)
+      stop = ATTRIBUTES[word]!(el)
+  }, () => {})
+  return () => {
+    stopped = true
+    stop()
+  }
+}
+
 /** While it is busy a second press, or Enter in a field, does not send the form again. */
 function pressOnce(button: HTMLElement): Stop {
   const guard = (event: Event) => {
@@ -237,7 +254,7 @@ export function startAapmWords(): Stop {
       mounted.set(el, mountPageRibbon(el))
       return
     }
-    const stops = (el.dataset.aapmWord ?? '').split(/\s+/).flatMap(word => WORDS[word]?.(el) ?? [])
+    const stops = (el.dataset.aapmWord ?? '').split(/\s+/).flatMap(word => WORDS[word]?.(el) ?? (MORE_WORDS.includes(word) ? later(el, word) : []))
     mounted.set(el, { stop: () => stops.forEach(stop => stop()) })
   }
   function unmount(el: Element) {

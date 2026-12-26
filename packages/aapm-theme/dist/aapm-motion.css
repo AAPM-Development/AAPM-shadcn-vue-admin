@@ -5587,6 +5587,3624 @@ html[data-aapm-animation='off'] .mw-timer {
   }
 }
 
+/* MotionWords, the `surfaces` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/*
+ * Island: a status pill that becomes the size of what it says. Its surface is the ::before, so a change of size is a
+ * cut of that surface (script sets --mw-island-out and animates the four edges) and nothing inside is stretched.
+ */
+@property --mw-island-t {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --mw-island-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --mw-island-b {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --mw-island-l {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+:is(.mw-island, [data-aapm-word~='island']) {
+  --mw-island-radius: 999px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--mw-island-radius);
+  color: var(--background);
+  font-weight: 500;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:is(.mw-island, [data-aapm-word~='island'])::before {
+  position: absolute;
+  inset: var(--mw-island-out, 0px);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--foreground);
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-island, [data-aapm-word~='island'])[data-mw-morphing]::before {
+  clip-path: inset(
+    var(--mw-island-t) var(--mw-island-r) var(--mw-island-b) var(--mw-island-l) round var(--mw-island-radius)
+  );
+}
+/* What the pill said before, fading out where it stood */
+.mw-island-ghost.mw-island-ghost {
+  position: absolute;
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  gap: inherit;
+  min-height: 0;
+  margin: 0;
+  padding: inherit;
+  pointer-events: none;
+}
+.mw-island-ghost.mw-island-ghost::before {
+  content: none;
+}
+
+/* Speed dial: the actions sit above the button and are out of reach while it is closed */
+:is(.mw-fab-menu, [data-aapm-word~='fab-menu']) {
+  position: relative;
+  display: inline-flex;
+}
+:is(.mw-fab-menu, [data-aapm-word~='fab-menu']) > [data-mw-dial-list] {
+  position: absolute;
+  inset-block-end: calc(100% + 0.75rem);
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.mw-fab-menu, [data-aapm-word~='fab-menu']):not([data-mw-open]) > [data-mw-dial-list] {
+  pointer-events: none;
+}
+:is(.mw-fab-menu, [data-aapm-word~='fab-menu']):not([data-mw-open]) [data-mw-dial-item] {
+  visibility: hidden;
+}
+:is(.mw-fab-menu, [data-aapm-word~='fab-menu']) [data-mw-dial][aria-expanded='true'] :is(svg, [data-mw-dial-icon]) {
+  rotate: 45deg;
+}
+
+/* Search out of its button: the field lies over the button it came from */
+:is(.mw-search-expand, [data-aapm-word~='search-expand']) {
+  position: relative;
+  display: inline-flex;
+}
+:is(.mw-search-expand, [data-aapm-word~='search-expand']) > [data-mw-search-field] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--mw-search-width, 15rem);
+}
+[data-mw-search-open] {
+  visibility: hidden;
+}
+
+/*
+ * Flip card: both faces lie in one grid cell, so the card is as tall as the taller one. At rest (and for reduced
+ * motion) the faces swap by a short crossfade; the turn is added below for those who take motion.
+ */
+:is(.mw-flip, [data-aapm-word~='flip-card']) {
+  display: grid;
+}
+:is(.mw-flip, [data-aapm-word~='flip-card']) > [data-mw-face] {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition-timing-function: linear;
+  transition-duration: 160ms, 0s !important;
+  transition-property: opacity, visibility;
+}
+:is(.mw-flip, [data-aapm-word~='flip-card']):not([data-mw-flipped]) > [data-mw-face='back'],
+:is(.mw-flip, [data-aapm-word~='flip-card'])[data-mw-flipped] > [data-mw-face='front'] {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 160ms;
+}
+
+/* Confirm in place: the question stands where its button stood */
+[data-mw-confirming] {
+  display: none !important;
+}
+.mw-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0.1875rem 0.1875rem 0.1875rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.mw-confirm[data-mw-leaving] {
+  pointer-events: none;
+}
+.mw-confirm > span {
+  margin-inline-end: 0.25rem;
+}
+:is(.mw-confirm-yes, .mw-confirm-no) {
+  min-width: 2.75rem;
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--aapm-radius-control) - 2px);
+  font: inherit;
+  cursor: pointer;
+}
+.mw-confirm-yes {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+.mw-confirm-no {
+  border-color: var(--input);
+  background: var(--card);
+  color: var(--foreground);
+}
+:is(.mw-confirm-yes, .mw-confirm-no):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Swap icon: two icons in one box, the second shown while data-mw-on. At rest (and for reduced motion) they
+ * crossfade; the shrink and the grow are added below.
+ */
+:is(.mw-swap-icon, [data-aapm-word~='swap-icon']) {
+  display: inline-grid;
+  place-items: center;
+}
+:is(.mw-swap-icon, [data-aapm-word~='swap-icon']) > * {
+  grid-area: 1 / 1;
+  transition-timing-function: linear;
+  transition-duration: 160ms, 0s !important;
+  transition-property: opacity, visibility;
+}
+:is(.mw-swap-icon, [data-aapm-word~='swap-icon']):not([data-mw-on]) > :nth-child(2),
+:is(.mw-swap-icon, [data-aapm-word~='swap-icon'])[data-mw-on] > :nth-child(1) {
+  visibility: hidden;
+  opacity: 0;
+  transition-delay: 0s, 160ms;
+}
+
+/* Read more: the first lines, with a fade at the foot while there is more */
+:is(.mw-read-more, [data-aapm-word~='read-more']):not([data-mw-open]) {
+  max-height: calc(var(--mw-lines, 3) * 1lh);
+  overflow: hidden;
+}
+:is(.mw-read-more, [data-aapm-word~='read-more']):not([data-mw-open], [data-mw-fits]) {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.5lh), transparent);
+}
+[data-mw-unneeded] {
+  display: none !important;
+}
+
+/* A dialog that opens from its button. The surface is plain tokens; the way there is the script's. */
+dialog.mw-dialog-origin {
+  box-sizing: border-box;
+  width: min(100vw - 2rem, var(--mw-dialog-width, 26rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-card);
+  background: var(--popover);
+  box-shadow: var(--elevation-float);
+  color: var(--popover-foreground);
+}
+dialog.mw-dialog-origin::backdrop {
+  background: color-mix(in oklab, var(--background) 76%, transparent);
+}
+dialog.mw-dialog-origin[data-mw-closing]::backdrop {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off'])
+    :is(.mw-fab-menu, [data-aapm-word~='fab-menu'])
+    [data-mw-dial]
+    :is(svg, [data-mw-dial-icon]) {
+    transition: rotate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+
+  /* The turn: one rotation shared by both faces; the face turned away is hidden by its back, then out of reach */
+  html:not([data-aapm-animation='off']) :is(.mw-flip, [data-aapm-word~='flip-card']) {
+    perspective: 60rem;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-flip, [data-aapm-word~='flip-card']) > [data-mw-face] {
+    opacity: 1;
+    backface-visibility: hidden;
+    transition-timing-function: var(--mw-settle), linear;
+    transition-duration: var(--mw-settle-time), 0s !important;
+    transition-property: transform, visibility;
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-flip, [data-aapm-word~='flip-card']):not([data-mw-flipped])
+    > [data-mw-face='back'] {
+    transform: rotateY(180deg);
+    transition-delay: 0s, calc(var(--mw-settle-time) / 2);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-flip, [data-aapm-word~='flip-card'])[data-mw-flipped]
+    > [data-mw-face='front'] {
+    transform: rotateY(-180deg);
+    transition-delay: 0s, calc(var(--mw-settle-time) / 2);
+  }
+
+  /* The one that leaves shrinks first and quickly; the one that comes grows a moment later */
+  html:not([data-aapm-animation='off']) :is(.mw-swap-icon, [data-aapm-word~='swap-icon']) > * {
+    transition-timing-function: var(--aapm-ease-out), var(--aapm-ease-out), linear;
+    transition-delay: 70ms, 70ms, 0s;
+    transition-duration: var(--aapm-duration-base), var(--aapm-duration-base), 0s !important;
+    transition-property: opacity, scale, visibility;
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-swap-icon, [data-aapm-word~='swap-icon']):not([data-mw-on])
+    > :nth-child(2),
+  html:not([data-aapm-animation='off']) :is(.mw-swap-icon, [data-aapm-word~='swap-icon'])[data-mw-on] > :nth-child(1) {
+    scale: 0.6;
+    transition-timing-function: var(--aapm-ease-exit), var(--aapm-ease-exit), linear;
+    transition-delay: 0s, 0s, var(--aapm-duration-fast);
+    transition-duration: var(--aapm-duration-fast), var(--aapm-duration-fast), 0s !important;
+  }
+
+  html:not([data-aapm-animation='off']) dialog.mw-dialog-origin[open]::backdrop {
+    animation: mw-dialog-shade var(--aapm-duration-base) var(--aapm-ease-out) backwards;
+  }
+  html:not([data-aapm-animation='off']) dialog.mw-dialog-origin[data-mw-closing]::backdrop {
+    transition: opacity var(--aapm-duration-fast) var(--aapm-ease-exit);
+  }
+}
+
+@keyframes mw-dialog-shade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* MotionWords, the `entrances` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- hover-card ---------- */
+.mw-hover-card {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-panel);
+  background: var(--popover);
+  box-shadow: var(--elevation-pop);
+  color: var(--popover-foreground);
+}
+.mw-hover-card[hidden] {
+  display: none;
+}
+
+/* ---------- coach-mark: one bright hole in a dimmed page ---------- */
+.mw-coach {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: transparent;
+  color: var(--popover-foreground);
+}
+.mw-coach::backdrop {
+  background: transparent;
+}
+.mw-coach > [data-mw-coach='hole'] {
+  position: absolute;
+  border-radius: var(--aapm-radius-control);
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 0 200vmax color-mix(in oklab, var(--foreground) 55%, transparent);
+  transform-origin: 0 0;
+}
+:is(.dark, [data-theme='dark'], [data-bs-theme='dark']) .mw-coach > [data-mw-coach='hole'] {
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 0 200vmax color-mix(in oklab, var(--background) 78%, transparent);
+}
+.mw-coach > [data-mw-coach='card'] {
+  position: absolute;
+  display: grid;
+  gap: 0.375rem;
+  width: min(20rem, calc(100vw - 1.5rem));
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-panel);
+  background: var(--popover);
+  box-shadow: var(--elevation-float);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.mw-coach [data-mw-coach='count'],
+.mw-coach [data-mw-coach='text'] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.mw-coach [data-mw-coach='count'] {
+  font-size: 0.75rem;
+}
+.mw-coach [data-mw-coach='title'] {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.mw-coach [data-mw-coach='actions'] {
+  display: flex;
+  gap: 0.25rem;
+  margin-block-start: 0.5rem;
+}
+.mw-coach button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mw-coach button[hidden] {
+  display: none;
+}
+.mw-coach button:hover {
+  background: var(--muted);
+}
+.mw-coach button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-coach button[data-mw-coach='close'] {
+  margin-inline-end: auto;
+  margin-inline-start: -0.75rem;
+  color: var(--muted-foreground);
+}
+.mw-coach button[data-mw-coach='next'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ---------- carousel: the browser scrolls, the dots follow ---------- */
+[data-mw-track]:where(.mw-carousel *, [data-aapm-word~='carousel'] *) {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+[data-mw-track]:where(.mw-carousel *, [data-aapm-word~='carousel'] *) > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+:is(.mw-carousel, [data-aapm-word~='carousel']) :is([data-mw-prev], [data-mw-next])[aria-disabled='true'] {
+  opacity: 0.4;
+}
+.mw-carousel-dots {
+  display: flex;
+  justify-content: center;
+}
+.mw-carousel-dots > button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.mw-carousel-dots > button::before {
+  width: 1.25rem;
+  height: 0.5rem;
+  background: color-mix(in oklab, var(--foreground) 50%, transparent);
+  clip-path: inset(0 0.375rem round 99px);
+  content: '';
+}
+.mw-carousel-dots > button[aria-current]::before {
+  background: var(--primary);
+  clip-path: inset(0 0 round 99px);
+}
+.mw-carousel-dots > button:focus-visible {
+  border-radius: 99px;
+  outline: 2px solid var(--ring);
+}
+
+/* ---------- sheet-stack: a panel with others on top steps back ---------- */
+.mw-stack-sheet {
+  transform-origin: 50% 0;
+}
+.mw-stack-sheet[data-mw-depth] {
+  opacity: calc(1 - var(--mw-depth, 1) * 0.18);
+  transform: translateY(calc(var(--mw-depth, 1) * -10px)) scale(calc(1 - var(--mw-depth, 1) * 0.06));
+}
+.mw-stack-sheet[data-mw-depth='2'] {
+  --mw-depth: 2;
+}
+.mw-stack-sheet[data-mw-depth='3'] {
+  --mw-depth: 3;
+}
+
+/* ---------- nudge ---------- */
+[data-mw-refused]:where(dialog) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- details: the browser's own element ---------- */
+:is(.mw-details, [data-aapm-word~='details']) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+:is(.mw-details, [data-aapm-word~='details']) > summary::-webkit-details-marker {
+  display: none;
+}
+:is(.mw-details, [data-aapm-word~='details']) > summary::after {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.25rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  content: '';
+}
+:is(.mw-details, [data-aapm-word~='details'])[open]:not([data-mw-closing]) > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off']) [data-mw-wait] {
+    opacity: 0;
+  }
+  .mw-carousel-dots > button::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out),
+      background-color var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-stack-sheet {
+    transition:
+      transform var(--aapm-duration-slow) var(--aapm-ease-out),
+      opacity var(--aapm-duration-slow) var(--aapm-ease-out);
+  }
+  [data-mw-refused]:where(dialog) {
+    outline: none;
+  }
+  :is(.mw-details, [data-aapm-word~='details']) > summary::after {
+    transition:
+      rotate var(--aapm-duration-base) var(--aapm-ease-out),
+      translate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+}
+
+/* MotionWords, the `typography` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- strike: a gradient as wide as the text, so a line that wraps is struck line after line ---------- */
+:is(.mw-strike, [data-aapm-word~='strike']) {
+  background: linear-gradient(currentcolor 0 0) 0 56% / 0 1.5px no-repeat;
+}
+:is(.mw-strike, [data-aapm-word~='strike'])[data-done] {
+  background-size: 100% 1.5px;
+  color: var(--muted-foreground);
+}
+
+/* ---------- match-mark ---------- */
+::highlight(mw-match) {
+  background-color: color-mix(in oklab, var(--warning-fill) 45%, transparent);
+  color: var(--foreground);
+}
+mark.mw-match {
+  background: color-mix(in oklab, var(--warning-fill) 45%, transparent);
+  color: var(--foreground);
+}
+
+/* ---------- roll-label: the second line is drawn, not written, so it is not read twice ---------- */
+.mw-roll-label {
+  position: relative;
+  display: inline-grid;
+  overflow: clip;
+  line-height: 1.5;
+}
+.mw-roll-label > *,
+.mw-roll-label::after {
+  grid-area: 1 / 1;
+}
+.mw-roll-label::after {
+  opacity: 0;
+  content: attr(data-alt);
+  content: attr(data-alt) / '';
+  translate: 0 100%;
+}
+.mw-roll-label:is(:is(a, button):focus-visible *) > * {
+  opacity: 0;
+  translate: 0 -100%;
+}
+.mw-roll-label:is(:is(a, button):focus-visible *)::after {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (hover: hover) {
+  .mw-roll-label:is(:is(a, button):hover *) > * {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  .mw-roll-label:is(:is(a, button):hover *)::after {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- arrow-nudge: the tip moves on, its stem follows ---------- */
+.mw-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.mw-arrow-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+.mw-arrow-icon [data-mw-stem] {
+  transform-origin: 0 50%;
+  transform-box: fill-box;
+  transform: scaleX(0.55);
+}
+.mw-arrow:focus-visible .mw-arrow-icon [data-mw-tip] {
+  transform: translateX(3px);
+}
+.mw-arrow:focus-visible .mw-arrow-icon [data-mw-stem] {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  .mw-arrow:hover .mw-arrow-icon [data-mw-tip] {
+    transform: translateX(3px);
+  }
+  .mw-arrow:hover .mw-arrow-icon [data-mw-stem] {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off']) .mw-shine[data-mw-on] {
+    background: linear-gradient(
+        100deg,
+        currentcolor 42%,
+        color-mix(in oklab, var(--warning-fill) 80%, var(--background)) 50%,
+        currentcolor 58%
+      )
+      100% 0 / 300% 100% no-repeat;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: mw-shine 900ms var(--aapm-ease-out);
+  }
+  :is(.mw-strike, [data-aapm-word~='strike']) {
+    transition:
+      background-size 150ms var(--aapm-ease-exit),
+      color 150ms linear;
+  }
+  :is(.mw-strike, [data-aapm-word~='strike'])[data-done] {
+    transition:
+      background-size 250ms var(--aapm-ease-out),
+      color 250ms linear;
+  }
+  .mw-roll-label > *,
+  .mw-roll-label::after {
+    transition:
+      translate var(--aapm-duration-base) var(--aapm-ease-out),
+      opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-arrow-icon :is([data-mw-stem], [data-mw-tip]) {
+    transition: transform var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+}
+
+@keyframes mw-shine {
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* MotionWords, the `pointer` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- compare: --mw-at from 0 to 100 clips the upper picture and places the handle ---------- */
+:is(.mw-compare, [data-aapm-word~='compare']) {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > :is([data-mw-before], [data-mw-after]) {
+  grid-area: 1 / 1;
+  min-width: 0;
+  pointer-events: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-after] {
+  clip-path: inset(0 calc(100% - var(--mw-at, 50) * 1%) 0 0);
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle] {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--mw-at, 50) * 1%);
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 45%, transparent);
+  outline: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  font: 600 1.125rem/1.75rem var(--font-sans, sans-serif);
+  text-align: center;
+  box-shadow: var(--elevation-pop);
+  content: '\2039\2009\203a';
+  content: '\2039\2009\203a' / '';
+  translate: -50% -50%;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle]:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- lens ---------- */
+.mw-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  overflow: clip;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: var(--elevation-float);
+  pointer-events: none;
+}
+.mw-lens > span {
+  display: block;
+  background: center / contain no-repeat;
+  transform-origin: 0 0;
+}
+img:is(.mw-lens-on, [data-aapm-word~='lens']) {
+  cursor: zoom-in;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- resize-panels ---------- */
+:is(.mw-splitter, [data-aapm-word~='resize-panels']) {
+  position: relative;
+  width: 1px;
+  background: var(--border);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels'])::before {
+  position: absolute;
+  inset: 0 -0.5rem;
+  content: '';
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels'])::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.375rem;
+  height: 1.75rem;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--foreground) 45%, var(--card));
+  content: '';
+  translate: -50% -50%;
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels']):is(:hover, :focus-visible, [data-mw-dragging]) {
+  background: var(--primary);
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels']):is(:focus-visible, [data-mw-dragging])::after {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+
+/* ---------- hover-pill ---------- */
+.mw-hover-pill {
+  position: absolute;
+  z-index: -1;
+  background: var(--accent);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+/* ---------- focus-glide ---------- */
+.mw-focus-ring {
+  position: fixed;
+  z-index: 70;
+  border: 2px solid var(--ring);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+[data-mw-focus][data-mw-focus]:focus-visible {
+  outline-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- scrub-number ---------- */
+[data-mw-scrub] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-mw-scrub][data-mw-dragging] {
+  color: var(--primary);
+}
+
+/* ---------- lift: the higher shadow waits on a layer of its own and only fades ---------- */
+:is(.mw-lift, [data-aapm-word~='lift']) {
+  position: relative;
+  box-shadow: var(--elevation-card);
+}
+:is(.mw-lift, [data-aapm-word~='lift'])::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--elevation-pop);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-lift, [data-aapm-word~='lift']):focus-within::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  :is(.mw-lift, [data-aapm-word~='lift']):hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- long-press ---------- */
+[data-mw-long-press] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.mw-press-ring {
+  position: fixed;
+  z-index: 70;
+  width: 4rem;
+  height: 4rem;
+  color: var(--primary);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.mw-press-ring circle {
+  fill: color-mix(in oklab, var(--primary) 12%, transparent);
+  stroke: currentcolor;
+  stroke-dasharray: 1 1;
+  stroke-linecap: round;
+  stroke-width: 4;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mw-lift, [data-aapm-word~='lift']) {
+    transition: translate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  :is(.mw-lift, [data-aapm-word~='lift'])::after {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):focus-within {
+    translate: 0 -2px;
+  }
+  @media (hover: hover) {
+    html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):hover {
+      translate: 0 -2px;
+    }
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):active {
+    translate: 0 0;
+  }
+}
+
+/* MotionWords, the `manipulate` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- wheel-picker: five rows high, the chosen one between two lines ---------- */
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) {
+  --mw-row: 2.25rem;
+  position: relative;
+  height: calc(var(--mw-row) * 5);
+  margin: 0;
+  padding: calc(var(--mw-row) * 2) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  background: linear-gradient(var(--accent) 0 0) center / 100% var(--mw-row) no-repeat;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) > * {
+  display: grid;
+  place-items: center;
+  height: var(--mw-row);
+  scroll-snap-align: center;
+  cursor: pointer;
+  opacity: calc(1 - var(--mw-far, 0) * 0.16);
+  transform: scale(calc(1 - var(--mw-far, 0) * 0.08));
+  font-variant-numeric: tabular-nums;
+}
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) > [aria-selected='true'] {
+  font-weight: 600;
+}
+
+/* ---------- swipe-tabs ---------- */
+:is(.mw-panes, [data-aapm-word~='swipe-tabs']) {
+  display: flex;
+  touch-action: pan-y;
+}
+:is(.mw-panes, [data-aapm-word~='swipe-tabs']) > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* ---------- swipe-back ---------- */
+.mw-back-edge {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  touch-action: pan-y;
+}
+.mw-page[data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+}
+
+/* ---------- pan-zoom ---------- */
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom']) {
+  overflow: clip;
+  user-select: none;
+}
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom'])[data-mw-zoomed] {
+  cursor: grab;
+}
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom'])[data-mw-zoomed]:active {
+  cursor: grabbing;
+}
+
+/* ---------- drag-select ---------- */
+.mw-marquee-box {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid var(--primary);
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  pointer-events: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) {
+  user-select: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item] {
+  outline: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item][aria-selected='true'] {
+  background: color-mix(in oklab, var(--primary) 16%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- kanban ---------- */
+[data-mw-card] {
+  cursor: grab;
+  touch-action: none;
+}
+[data-mw-card][data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+  cursor: grabbing;
+  outline: 2px solid var(--ring);
+}
+.mw-card-gap {
+  border: 1.5px dashed color-mix(in oklab, var(--foreground) 45%, transparent);
+  border-radius: var(--aapm-radius-control);
+}
+[data-mw-sorting]:has([data-mw-card]) {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ---------- snap-corner ---------- */
+[data-mw-corner] {
+  cursor: grab;
+}
+[data-mw-corner][data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+  cursor: grabbing;
+}
+
+/* MotionWords, the `fields` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- rating: radios under stars; without the script :has() fills them ---------- */
+.mw-rating {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mw-rating label {
+  position: relative;
+  display: grid;
+  padding: 0.25rem;
+  border-radius: var(--aapm-radius-control);
+  cursor: pointer;
+}
+.mw-rating input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.mw-rating svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: transparent;
+  stroke: color-mix(in oklab, var(--foreground) 50%, var(--card));
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.mw-rating label[data-mw-on] svg,
+.mw-rating:not([data-mw-value]) label:has(input:checked) svg,
+.mw-rating:not([data-mw-value]) label:has(~ label input:checked) svg {
+  fill: var(--warning-fill);
+  stroke: color-mix(in oklab, var(--warning-fill) 55%, var(--foreground));
+}
+.mw-rating label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+}
+
+/* ---------- tag-input ---------- */
+.mw-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0.3125rem 0.375rem;
+  border: 1px solid var(--input);
+  border-radius: var(--aapm-radius-control);
+  background: var(--card);
+  cursor: text;
+}
+.mw-tags:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+}
+.mw-tags > input {
+  flex: 1 1 6rem;
+  min-width: 6rem;
+  height: 1.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.mw-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 1.5rem;
+  padding-inline-start: 0.5rem;
+  border-radius: calc(var(--aapm-radius-control) - 2px);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.8125rem;
+  cursor: default;
+}
+.mw-tag > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mw-tag > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.mw-tag > button:hover {
+  color: var(--foreground);
+}
+.mw-tag > button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.mw-tag svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.mw-tag[data-mw-marked] {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+/* ---------- peek-password ---------- */
+.mw-peek svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.mw-peek [data-mw-slash] {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1.05;
+}
+.mw-peek[data-mw-open] [data-mw-slash] {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- field-check ---------- */
+.mw-field {
+  position: relative;
+}
+.mw-field [data-mw-slot] {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+}
+.mw-field [data-mw-slot] > * {
+  grid-area: 1 / 1;
+}
+/* Taken out while it is not needed: an unseen loop still costs power. */
+.mw-field:not([data-mw-late]) [data-mw-busy] {
+  display: none;
+}
+.mw-field [data-mw-mark] {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.mw-field [data-mw-mark='invalid'] {
+  stroke: var(--danger);
+}
+.mw-field-note {
+  margin: 0.375rem 0 0;
+  color: var(--success);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.mw-field-note[data-mw-tone='invalid'] {
+  color: var(--danger);
+}
+.mw-field-note[data-mw-tone='idle'] {
+  color: var(--muted-foreground);
+}
+
+/* ---------- char-limit ---------- */
+.mw-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.mw-limit > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  rotate: -90deg;
+}
+.mw-limit > svg > :first-child {
+  stroke: color-mix(in oklab, var(--foreground) 16%, var(--card));
+}
+.mw-limit > svg > :last-child {
+  stroke-dasharray: 1 1;
+}
+.mw-limit[data-mw-tone='near'] {
+  color: var(--warning);
+}
+.mw-limit[data-mw-tone='near'] > svg {
+  stroke: var(--warning-fill);
+}
+.mw-limit[data-mw-tone='full'] {
+  color: var(--danger);
+  font-weight: 600;
+}
+.mw-limit[data-mw-tone='full'] > svg {
+  stroke: var(--danger);
+}
+
+/* ---------- clearable ---------- */
+.mw-clear {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  translate: 0 -50%;
+}
+.mw-clear:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+.mw-clear:focus-visible {
+  outline: 2px solid var(--ring);
+}
+.mw-clear svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+/* ---------- check-mixed: check and dash are one shape of six corners ---------- */
+.mw-check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 50%, var(--card));
+  border-radius: 5px;
+  appearance: none;
+  background: var(--card);
+  cursor: pointer;
+}
+.mw-check::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--primary-foreground);
+  clip-path: polygon(14% 48%, 0 65%, 0 65%, 0 65%, 14% 48%, 14% 48%);
+  content: '';
+}
+.mw-check:is(:checked, :indeterminate) {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.mw-check:checked::before {
+  clip-path: polygon(14% 48%, 0 65%, 42% 100%, 100% 16%, 84% 2%, 40% 71%);
+}
+.mw-check:indeterminate::before {
+  clip-path: polygon(4% 40%, 4% 60%, 50% 60%, 96% 60%, 96% 40%, 50% 40%);
+}
+.mw-check:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .mw-check {
+    appearance: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-rating svg {
+    transition:
+      fill var(--aapm-duration-fast) linear,
+      stroke var(--aapm-duration-fast) linear;
+  }
+  .mw-peek [data-mw-slash] {
+    transition: stroke-dashoffset var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-limit > svg > :last-child {
+    transition: stroke-dashoffset var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  .mw-check,
+  .mw-check::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out) var(--mw-check-delay, 0ms),
+      background-color var(--aapm-duration-fast) linear var(--mw-check-delay, 0ms),
+      border-color var(--aapm-duration-fast) linear var(--mw-check-delay, 0ms);
+  }
+}
+
+/* MotionWords, the `forms` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- inline-edit: the field has the box and the type of the text it replaces ---------- */
+.mw-edit {
+  position: relative;
+  margin-inline: -0.375rem;
+  padding-inline: 0.375rem;
+  border-radius: var(--aapm-radius-control);
+  cursor: text;
+}
+.mw-edit:not([data-mw-editing]) {
+  text-decoration: underline dashed color-mix(in oklab, currentcolor 45%, transparent) 1px;
+  text-underline-offset: 0.25em;
+}
+.mw-edit:not([data-mw-editing]):hover {
+  background: var(--accent);
+}
+.mw-edit:focus-visible,
+.mw-edit[data-mw-editing] {
+  outline: 2px solid var(--ring);
+}
+.mw-edit > input {
+  field-sizing: content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.mw-edit > input[aria-busy='true'] {
+  opacity: 0.6;
+}
+.mw-edit-note {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  width: max-content;
+  max-width: 16rem;
+  color: var(--danger);
+  font: 400 0.8125rem/1.4 var(--font-sans, inherit);
+}
+
+/* ---------- upload-row ---------- */
+.mw-upload {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+.mw-upload-state {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.mw-upload-state > svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.mw-upload-track {
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  overflow: clip;
+  border-radius: 99px;
+  background: var(--muted);
+}
+.mw-upload-track[hidden] {
+  display: none;
+}
+.mw-upload-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transform-origin: 0 50%;
+}
+.mw-upload-note {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.mw-upload-note:empty {
+  display: none;
+}
+[data-mw-upload='failed'] > .mw-upload-note {
+  color: var(--danger);
+}
+:is(.mw-upload-note, [data-mw-autosave]) > button {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:is(.mw-upload-note, [data-mw-autosave]) > button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- first-error ---------- */
+.mw-error-note {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+[data-mw-errors] {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 35%, var(--border));
+  border-radius: var(--aapm-radius-control);
+  background: var(--danger-soft);
+  font-size: 0.8125rem;
+}
+[data-mw-errors][hidden] {
+  display: none;
+}
+[data-mw-errors] > p {
+  margin: 0;
+  font-weight: 600;
+}
+[data-mw-errors] > ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-mw-errors] a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- autosave ---------- */
+[data-mw-autosave] {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+[data-mw-autosave][data-mw-state='failed'] {
+  color: var(--danger);
+}
+
+/* ---------- unsaved-bar ---------- */
+.mw-unsaved[data-mw-away] {
+  visibility: hidden;
+}
+
+/* ---------- wizard ---------- */
+.mw-wizard {
+  position: relative;
+}
+.mw-wizard [data-mw-step][hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-upload-track > span {
+    transition: transform var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+}
+
+/* MotionWords, the `progress` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* Skeleton to content: both in one grid cell; the skeleton leaves out of the flow, so the cell is the content's */
+.mw-skeleton-swap {
+  position: relative;
+  display: grid;
+}
+.mw-skeleton-swap > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.mw-skeleton-swap > [hidden] {
+  display: none !important;
+}
+.mw-skeleton-swap > [data-mw-leaving] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+/* Sync status: one icon box, four glyphs in the same place, a few words beside it. No data-state means idle. */
+:is(.mw-sync, [data-aapm-word~='sync']) {
+  --mw-sync-ink: var(--muted-foreground);
+  --mw-sync-box: var(--muted);
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='syncing'] {
+  --mw-sync-ink: var(--primary);
+  --mw-sync-box: color-mix(in oklab, var(--primary) 12%, transparent);
+  color: var(--foreground);
+}
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='done'] {
+  --mw-sync-ink: var(--success);
+  --mw-sync-box: var(--success-soft);
+  color: var(--foreground);
+}
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='offline'] {
+  --mw-sync-ink: var(--warning);
+  --mw-sync-box: var(--warning-soft);
+  color: var(--foreground);
+}
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='error'] {
+  --mw-sync-ink: var(--danger);
+  --mw-sync-box: var(--danger-soft);
+  color: var(--foreground);
+}
+[data-mw-sync-icon] {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--aapm-radius-control);
+  background-color: var(--mw-sync-box);
+  color: var(--mw-sync-ink);
+}
+[data-mw-sync-icon] > svg {
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+[data-mw-sync-icon] [data-mw-glyph] {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 12px 12px;
+}
+[data-mw-sync-icon] [data-mw-turn] {
+  transform-origin: 12px 12px;
+}
+[data-mw-sync-icon] [data-mw-glyph='done'] > path {
+  stroke-dasharray: 1;
+}
+:is(.mw-sync, [data-aapm-word~='sync']):is(:not([data-state]), [data-state='idle'], [data-state='syncing'])
+  [data-mw-glyph='arrows'],
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='done'] [data-mw-glyph='done'],
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='offline'] [data-mw-glyph='offline'],
+:is(.mw-sync, [data-aapm-word~='sync'])[data-state='error'] [data-mw-glyph='error'] {
+  opacity: 1;
+  transform: none;
+}
+[data-mw-sync-label] {
+  min-width: 0;
+}
+
+/* Offline banner: folded at rest; data-state="offline" opens it, "back" gives it the success tone on its way out */
+:is(.mw-offline, [data-aapm-word~='offline']) {
+  --mw-offline-ink: var(--warning);
+  display: grid;
+  grid-template-rows: 0fr;
+  background-color: var(--warning-soft);
+  color: var(--foreground);
+}
+:is(.mw-offline, [data-aapm-word~='offline']) > :first-child {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+:is(.mw-offline, [data-aapm-word~='offline'])[data-state] {
+  grid-template-rows: 1fr;
+}
+:is(.mw-offline, [data-aapm-word~='offline'])[data-state] > :first-child {
+  visibility: visible;
+}
+:is(.mw-offline, [data-aapm-word~='offline'])[data-state='back'] {
+  --mw-offline-ink: var(--success);
+  background-color: var(--success-soft);
+}
+:is(.mw-offline, [data-aapm-word~='offline']) [data-mw-tone] {
+  color: var(--mw-offline-ink);
+}
+
+/* Status chip: data-tone is the rest state. The surface colour is a registered property, so it can crossfade and
+   the copy that stands in for the surface during a change of size (setStatus) follows it. */
+@property --mw-status-surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+:is(.mw-status, [data-aapm-word~='status-change']) {
+  --mw-status-surface: var(--muted);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  height: 1.5rem;
+  padding-inline: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background-color: var(--mw-status-surface);
+  color: var(--foreground);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+:is(.mw-status, [data-aapm-word~='status-change'])[data-tone='info'] {
+  --mw-status-surface: var(--info-soft);
+  color: var(--info);
+}
+:is(.mw-status, [data-aapm-word~='status-change'])[data-tone='success'] {
+  --mw-status-surface: var(--success-soft);
+  color: var(--success);
+}
+:is(.mw-status, [data-aapm-word~='status-change'])[data-tone='warning'] {
+  --mw-status-surface: var(--warning-soft);
+  color: var(--warning);
+}
+:is(.mw-status, [data-aapm-word~='status-change'])[data-tone='danger'] {
+  --mw-status-surface: var(--danger-soft);
+  color: var(--danger);
+}
+:is(.mw-status, [data-aapm-word~='status-change']) > i {
+  flex: none;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: currentcolor;
+}
+:is(.mw-status, [data-aapm-word~='status-change'])[data-mw-resizing] {
+  background-color: transparent;
+}
+:is(.mw-status, [data-aapm-word~='status-change']) > [data-mw-surface] {
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--mw-status-surface);
+}
+
+/* Steps of one long job: <ol class="mw-tasks"><li data-state="running | done | failed">. No data-state: it waits. */
+.mw-tasks {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mw-tasks > li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: 0.625rem;
+  align-items: start;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.mw-tasks > li:is([data-state='running'], [data-state='done'], [data-state='failed']) {
+  color: var(--foreground);
+}
+.mw-tasks > li[data-state='running'] {
+  font-weight: 600;
+}
+.mw-tasks [data-mw-mark] {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.mw-tasks [data-mw-mark] > * {
+  grid-area: 1 / 1;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.mw-tasks [data-mw-mark] [data-mw-glyph] {
+  visibility: hidden;
+}
+.mw-tasks [data-mw-mark] path[data-mw-glyph] {
+  stroke-dasharray: 1;
+}
+.mw-tasks [data-mw-glyph='ring'] {
+  stroke: color-mix(in oklab, var(--muted-foreground) 72%, transparent);
+  stroke-width: 1.5;
+}
+.mw-tasks [data-mw-glyph='check'] {
+  stroke: var(--success);
+}
+.mw-tasks [data-mw-glyph='cross'] {
+  stroke: var(--danger);
+}
+/* The waiting mark is not rendered at all unless its step runs: nothing loops at rest. */
+.mw-tasks [data-mw-mark] > [data-mw-glyph='wait'] {
+  display: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.mw-tasks > li:not([data-state]) [data-mw-glyph='ring'],
+.mw-tasks > li[data-state='done'] [data-mw-glyph='check'],
+.mw-tasks > li[data-state='failed'] [data-mw-glyph='cross'] {
+  visibility: visible;
+}
+.mw-tasks > li[data-state='running'] [data-mw-mark] > [data-mw-glyph='wait'] {
+  display: block;
+  visibility: visible;
+}
+.mw-tasks[data-mw-paused] [data-mw-glyph='wait'] * {
+  animation-play-state: paused !important;
+}
+.mw-tasks [data-mw-task-error] {
+  grid-column: 2;
+  color: var(--danger);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+
+/* Progress in stages: each child is a stage; --mw-share (0 to 1) fills its bar, data-state="current | done" */
+:is(.mw-stages, [data-aapm-word~='progress-stages']) {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.25rem;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > * {
+  position: relative;
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  min-width: 0;
+  padding-block-start: 0.875rem;
+  background: linear-gradient(var(--muted) 0 0) 0 0 / 100% 0.375rem no-repeat;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > :first-child,
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > :first-child::before {
+  border-start-start-radius: 1rem;
+  border-end-start-radius: 1rem;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > :last-child,
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > :last-child::before {
+  border-start-end-radius: 1rem;
+  border-end-end-radius: 1rem;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > ::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+  background-color: var(--primary);
+  transform: scaleX(var(--mw-share, 0));
+  transform-origin: 0 50%;
+  content: '';
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']):dir(rtl) > ::before {
+  transform-origin: 100% 50%;
+}
+/* The tick of a finished stage, after its name. Black in a mask is opacity, not a colour. */
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > ::after {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--success);
+  transform: scale(0);
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5l2.5 2.5 4.5-5.5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > [data-state='current'] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > [data-state='done'] {
+  color: var(--success);
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > [data-state='done']::before {
+  background-color: var(--success-fill);
+}
+:is(.mw-stages, [data-aapm-word~='progress-stages']) > [data-state='done']::after {
+  transform: none;
+}
+
+/* Retry: the seconds change in place */
+[data-mw-countdown] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A figure past its limit: edge, tint and the reason. The line of the reason is kept free, so nothing shifts. */
+[data-mw-breach] {
+  border-color: var(--danger-fill);
+  background-color: color-mix(in oklab, var(--danger-fill) 8%, var(--mw-threshold-surface, var(--card)));
+}
+[data-mw-reason] {
+  min-height: 1lh;
+  color: var(--danger);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mw-sync-icon] {
+    transition:
+      background-color 200ms var(--aapm-ease-out),
+      color 200ms var(--aapm-ease-out);
+  }
+  [data-mw-sync-icon] [data-mw-glyph] {
+    transition:
+      opacity 120ms var(--aapm-ease-exit),
+      transform 120ms var(--aapm-ease-exit);
+  }
+  :is(.mw-sync, [data-aapm-word~='sync']):is(:not([data-state]), [data-state='idle'], [data-state='syncing'])
+    [data-mw-glyph='arrows'],
+  :is(.mw-sync, [data-aapm-word~='sync'])[data-state='done'] [data-mw-glyph='done'],
+  :is(.mw-sync, [data-aapm-word~='sync'])[data-state='offline'] [data-mw-glyph='offline'],
+  :is(.mw-sync, [data-aapm-word~='sync'])[data-state='error'] [data-mw-glyph='error'] {
+    transition:
+      opacity 200ms 40ms var(--aapm-ease-out),
+      transform 200ms 40ms var(--aapm-ease-out);
+  }
+  /* The one loop of the word: it lasts as long as the state, and rests while nobody can see it. */
+  :is(.mw-sync, [data-aapm-word~='sync'])[data-state='syncing'] [data-mw-turn] {
+    animation: mw-sync-turn 1.2s linear infinite;
+  }
+  :is(.mw-sync, [data-aapm-word~='sync'])[data-mw-paused] [data-mw-turn] {
+    animation-play-state: paused;
+  }
+  :is(.mw-offline, [data-aapm-word~='offline']) {
+    transition:
+      grid-template-rows 150ms var(--aapm-ease-exit),
+      background-color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-offline, [data-aapm-word~='offline']) > :first-child {
+    transition: visibility 150ms;
+  }
+  :is(.mw-offline, [data-aapm-word~='offline'])[data-state] {
+    transition:
+      grid-template-rows 250ms var(--aapm-ease-out),
+      background-color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-offline, [data-aapm-word~='offline']) [data-mw-tone] {
+    transition: color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-status, [data-aapm-word~='status-change']) {
+    transition:
+      --mw-status-surface 200ms var(--aapm-ease-out),
+      color 200ms var(--aapm-ease-out);
+  }
+  .mw-tasks > li {
+    transition: color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-stages, [data-aapm-word~='progress-stages']) > * {
+    transition: color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-stages, [data-aapm-word~='progress-stages']) > ::before {
+    transition:
+      transform 220ms var(--mw-delay, 0ms) var(--aapm-ease-out),
+      background-color 200ms var(--aapm-ease-out);
+  }
+  :is(.mw-stages, [data-aapm-word~='progress-stages']) > ::after {
+    transition: transform 200ms var(--aapm-ease-out);
+  }
+  [data-mw-breach] {
+    transition:
+      border-color 200ms var(--aapm-ease-out),
+      background-color 200ms var(--aapm-ease-out);
+  }
+}
+
+/* The page's own switch (Settings → Animation) stills the loop and the glides as the system setting does. */
+html[data-aapm-animation='off'] :is(.mw-sync, [data-aapm-word~='sync']) [data-mw-turn],
+html[data-aapm-animation='off'] .mw-tasks [data-mw-glyph='wait'] * {
+  animation: none;
+}
+html[data-aapm-animation='off']
+  :is(
+    [data-mw-sync-icon],
+    [data-mw-sync-icon] [data-mw-glyph],
+    .mw-offline,
+    [data-aapm-word~='offline'],
+    :is(.mw-offline, [data-aapm-word~='offline']) > *,
+    :is(.mw-offline, [data-aapm-word~='offline']) [data-mw-tone],
+    .mw-status,
+    [data-aapm-word~='status-change'],
+    .mw-tasks > li,
+    :is(.mw-stages, [data-aapm-word~='progress-stages']) > *,
+    [data-mw-breach]
+  ),
+html[data-aapm-animation='off'] :is(.mw-stages, [data-aapm-word~='progress-stages']) > ::before,
+html[data-aapm-animation='off'] :is(.mw-stages, [data-aapm-word~='progress-stages']) > ::after {
+  transition: none;
+}
+
+@keyframes mw-sync-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* MotionWords, the `sensors` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- fill-level ---------- */
+.mw-level {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--muted);
+}
+.mw-level > [data-mw-part='fill'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklab, var(--primary) 34%, var(--card));
+  transform: translateY(calc((1 - var(--mw-level, 0)) * 100%));
+}
+.mw-level[data-low] > [data-mw-part='fill'] {
+  background: color-mix(in oklab, var(--warning-fill) 62%, var(--card));
+}
+.mw-level > [data-mw-part='fill'] > svg {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 200%;
+  height: 0.5rem;
+  fill: color-mix(in oklab, var(--primary) 34%, var(--card));
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.mw-level[data-low] > [data-mw-part='fill'] > svg {
+  fill: color-mix(in oklab, var(--warning-fill) 62%, var(--card));
+}
+
+/* ---------- recording ---------- */
+.mw-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.mw-rec::before {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--danger);
+  content: '';
+}
+
+/* ---------- voice-level ---------- */
+.mw-voice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  height: 2rem;
+  color: var(--primary);
+}
+.mw-voice > i {
+  width: 0.25rem;
+  height: 100%;
+  border-radius: 99px;
+  background: currentcolor;
+  transform: scaleY(0.12);
+}
+
+/* ---------- favorite ---------- */
+.mw-fav {
+  position: relative;
+}
+.mw-fav > svg:first-child {
+  fill: transparent;
+  stroke: currentcolor;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.mw-fav[aria-pressed='true'] > svg:first-child {
+  fill: var(--warning-fill);
+  stroke: color-mix(in oklab, var(--warning-fill) 55%, var(--foreground));
+}
+.mw-fav > svg.mw-fav-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: var(--warning-fill);
+  stroke-linecap: round;
+  stroke-width: 2;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+/* ---------- lock ---------- */
+.mw-lock > svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+.mw-lock [data-mw-shackle] {
+  transform-origin: 17px 11px;
+}
+.mw-lock[data-mw-lock='open'] [data-mw-shackle] {
+  transform: translateY(-2.5px) rotate(14deg);
+}
+
+/* ---------- signal ---------- */
+.mw-signal {
+  position: relative;
+  display: inline-block;
+}
+.mw-signal > [data-mw-part='bars'] {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.1875rem;
+  height: 1.25rem;
+}
+.mw-signal i {
+  position: relative;
+  width: 0.3125rem;
+  overflow: clip;
+  border-radius: 1.5px;
+  background: color-mix(in oklab, var(--foreground) 18%, var(--card));
+}
+.mw-signal i:nth-child(1) {
+  height: 35%;
+}
+.mw-signal i:nth-child(2) {
+  height: 55%;
+}
+.mw-signal i:nth-child(3) {
+  height: 78%;
+}
+.mw-signal i:nth-child(4) {
+  height: 100%;
+}
+.mw-signal i::after {
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  content: '';
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+.mw-signal i[data-mw-on]::after {
+  transform: none;
+}
+.mw-signal[data-level='1'] i::after {
+  background: var(--warning-fill);
+}
+.mw-signal > [data-mw-part='none'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  opacity: 0;
+  stroke: var(--danger);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.mw-signal[data-level='0'] > [data-mw-part='none'] {
+  opacity: 1;
+}
+
+/* ---------- battery ---------- */
+.mw-battery {
+  position: relative;
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.375rem;
+}
+.mw-battery::after {
+  position: absolute;
+  top: 30%;
+  right: -0.25rem;
+  width: 0.1875rem;
+  height: 40%;
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in oklab, var(--foreground) 55%, var(--card));
+  content: '';
+}
+.mw-battery > [data-mw-part='body'] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 55%, var(--card));
+  border-radius: 5px;
+}
+.mw-battery > [data-mw-part='body'] > i {
+  position: absolute;
+  inset: 2px;
+  border-radius: 2px;
+  background: var(--success-fill);
+  transform: scaleX(var(--mw-level, 0));
+  transform-origin: 0 50%;
+}
+.mw-battery[data-low] > [data-mw-part='body'] > i {
+  background: var(--danger);
+}
+.mw-battery > [data-mw-part='body'] > b {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--card) 70%, transparent), transparent);
+}
+.mw-battery > [data-mw-part='bolt'] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 0.875rem;
+  opacity: 0;
+  fill: var(--foreground);
+  stroke: var(--card);
+  stroke-width: 1.5;
+  paint-order: stroke;
+  translate: -50% -50%;
+}
+.mw-battery[data-charging] > [data-mw-part='bolt'] {
+  opacity: 1;
+}
+
+/* ---------- heartbeat ---------- */
+.mw-beat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mw-beat [data-mw-dot] {
+  position: relative;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--success-fill);
+}
+.mw-beat[data-mw-beat='stale'] [data-mw-dot] {
+  background: color-mix(in oklab, var(--foreground) 45%, var(--card));
+}
+.mw-beat-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--success-fill);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-level > [data-mw-part='fill'] {
+    transition: transform 700ms var(--aapm-ease-out);
+  }
+  .mw-level > [data-mw-part='fill'] > svg {
+    transition: transform 500ms var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) .mw-level[data-mw-moving] > [data-mw-part='fill'] > svg {
+    transform: none;
+  }
+  html:not([data-aapm-animation='off']) .mw-level[data-mw-moving] path {
+    animation: mw-surface 1.1s linear infinite;
+  }
+  html:not([data-aapm-animation='off']) .mw-rec:not([data-mw-rest])::before {
+    animation: mw-breathe-dot 1.6s ease-in-out infinite alternate;
+  }
+  .mw-fav > svg:first-child {
+    transition:
+      fill var(--aapm-duration-fast) linear,
+      stroke var(--aapm-duration-fast) linear;
+  }
+  .mw-lock [data-mw-shackle] {
+    transition: transform var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-signal i::after {
+    transition: transform var(--aapm-duration-base) var(--aapm-ease-out) var(--mw-wait, 0ms);
+  }
+  .mw-signal > [data-mw-part='none'],
+  .mw-battery > [data-mw-part='bolt'] {
+    transition: opacity var(--aapm-duration-fast) linear;
+  }
+  .mw-battery > [data-mw-part='body'] > i {
+    transition: transform 400ms var(--aapm-ease-out);
+  }
+}
+
+@keyframes mw-surface {
+  to {
+    transform: translateX(-120px);
+  }
+}
+@keyframes mw-breathe-dot {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* MotionWords, the `wayfinding` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- Back to top: a round button with the share of the page that is read drawn around it ---------- */
+/* In a box of its own instead of the page: `--mw-place: absolute` */
+:is(.mw-back-top, [data-aapm-word~='back-to-top']) {
+  position: var(--mw-place, fixed);
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--elevation-pop);
+  color: var(--foreground);
+  cursor: pointer;
+}
+:is(.mw-back-top, [data-aapm-word~='back-to-top'])[data-mw-hidden] {
+  visibility: hidden;
+}
+:is(.mw-back-top, [data-aapm-word~='back-to-top']):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+:is(.mw-back-top, [data-aapm-word~='back-to-top']) > svg:has([data-mw-ring]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+  rotate: -90deg;
+  pointer-events: none;
+}
+:is(.mw-back-top, [data-aapm-word~='back-to-top']) [data-mw-ring] {
+  stroke: var(--primary);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: round;
+}
+
+/* ---------- Tree: nested lists, a branch folds by its real height ---------- */
+:is(.mw-tree, [data-aapm-word~='tree']),
+:is(.mw-tree, [data-aapm-word~='tree']) :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li {
+  display: grid;
+  grid-template-rows: auto 0fr;
+  min-width: 0;
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li:has(> [aria-expanded='true']) {
+  grid-template-rows: auto 1fr;
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > :is(ul, ol) {
+  position: relative;
+  min-height: 0;
+  padding-inline-start: 1.25rem;
+  overflow: clip;
+}
+/* The guide line of a branch, under the chevron of its row */
+:is(.mw-tree, [data-aapm-word~='tree']) li > :is(ul, ol)::before {
+  position: absolute;
+  inset-block: 0.125rem;
+  inset-inline-start: 0.9375rem;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > :not(ul, ol) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding-inline: 0.5rem 0.625rem;
+  border-radius: var(--aapm-radius-control);
+  color: var(--foreground);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+/* The chevron: every row keeps its room, only a branch draws it */
+:is(.mw-tree, [data-aapm-word~='tree']) li > :not(ul, ol)::before {
+  flex: none;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-inline: 0.25rem 0.3125rem;
+  border: solid transparent;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+  content: '';
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > [aria-expanded]::before {
+  border-color: var(--muted-foreground);
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > [aria-expanded='true']::before {
+  rotate: 45deg;
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > :not(ul, ol):hover {
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > [aria-selected='true'] {
+  background: var(--muted);
+  font-weight: 500;
+}
+:is(.mw-tree, [data-aapm-word~='tree']) li > :not(ul, ol):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+@media (pointer: coarse) {
+  :is(.mw-tree, [data-aapm-word~='tree']) li > :not(ul, ol) {
+    min-height: 2.75rem;
+  }
+}
+
+/* ---------- Load more: the end of a list, with a button that is also the state ---------- */
+:is(.mw-load-more, [data-aapm-word~='load-more']) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+}
+:is(.mw-load-more, [data-aapm-word~='load-more']) > [data-mw-load-busy] {
+  display: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+:is(.mw-load-more, [data-aapm-word~='load-more'])[data-mw-state='loading'] > [data-mw-load-busy] {
+  display: block;
+}
+.mw-load-more-button {
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--input);
+  border-radius: var(--aapm-radius-control);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mw-load-more-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-load-more-button[aria-disabled='true'] {
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: default;
+}
+[data-mw-state='failed'] > .mw-load-more-button {
+  border-color: color-mix(in oklab, var(--danger) 45%, var(--border));
+  color: var(--danger);
+}
+.mw-load-more-note {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.mw-load-more-note:empty {
+  display: none;
+}
+.mw-load-more-note:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+/* ---------- Large title: one number, 0 at the top and 1 once the large row has gone ---------- */
+@property --mw-title-p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+:is(.mw-large-title, [data-aapm-word~='large-title']) {
+  --mw-title-room: 4rem;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--mw-title-surface, var(--background));
+  /* The large row closes from below exactly as fast as the page comes up under it. */
+  clip-path: inset(0 0 calc(var(--mw-title-room) * var(--mw-title-p)) 0);
+}
+:is(.mw-large-title, [data-aapm-word~='large-title'])::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 1px;
+  background: var(--border);
+  opacity: var(--mw-title-p);
+  transform: translateY(calc(var(--mw-title-room) * var(--mw-title-p) * -1));
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-big] {
+  width: fit-content;
+  max-width: 100%;
+  opacity: clamp(0, calc((1 - var(--mw-title-p)) * 5), 1);
+  transform: translate(
+      calc(var(--mw-title-x, 0px) * var(--mw-title-p)),
+      calc(var(--mw-title-y, -3rem) * var(--mw-title-p))
+    )
+    scale(calc(1 - (1 - var(--mw-title-scale, 0.6)) * var(--mw-title-p)));
+  transform-origin: 0 50%;
+}
+:is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-small] {
+  opacity: clamp(0, calc(var(--mw-title-p) * 5 - 4), 1);
+}
+
+/* ---------- Tab bar of a phone ---------- */
+:is(.mw-tabbar, [data-aapm-word~='tab-bar']) {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--border);
+  background: var(--card);
+}
+:is(.mw-tabbar, [data-aapm-word~='tab-bar']) > :is(a, button) {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.125rem 0.25rem;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.mw-tabbar, [data-aapm-word~='tab-bar']) > [aria-current='page'] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+:is(.mw-tabbar, [data-aapm-word~='tab-bar']) > :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+/* The marker: one pill the script moves, or, before any script, a pill of the open link's own */
+.mw-tabbar-pill,
+:is(.mw-tabbar, [data-aapm-word~='tab-bar']):not([data-mw-ready]) > [aria-current='page']::before {
+  position: absolute;
+  inset-block-start: var(--mw-tab-y, 1.125rem);
+  inset-inline-start: var(--mw-tab-x, 50%);
+  width: 3.5rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 16%, transparent);
+  translate: -50% -50%;
+  pointer-events: none;
+  content: '';
+}
+.mw-tabbar-pill[hidden] {
+  display: none;
+}
+
+/* ---------- Key caps ---------- */
+:is(.mw-key, kbd[data-mw-key]) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.4375rem;
+  border: 1px solid var(--input);
+  border-radius: 0.375rem;
+  background: var(--card);
+  box-shadow: 0 1.5px 0 var(--input);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+:is(.mw-key, kbd[data-mw-key])[data-mw-down] {
+  background: var(--muted);
+  box-shadow: inset 0 1.5px 2px color-mix(in oklab, var(--foreground) 22%, transparent);
+  transform: translateY(1px);
+}
+
+/* ---------- Sticky action: the same button, kept in reach ---------- */
+:is(.mw-sticky-cta, [data-aapm-word~='sticky-cta']) {
+  position: var(--mw-place, fixed);
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--elevation-float);
+}
+:is(.mw-sticky-cta, [data-aapm-word~='sticky-cta'])[data-mw-hidden] {
+  visibility: hidden;
+}
+
+/* ---------- Scroll steps: a pinned picture whose layers follow the step being read ---------- */
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-pin] {
+  position: sticky;
+  inset-block-start: var(--mw-step-top, 1rem);
+  display: grid;
+  align-self: start;
+}
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-layer] {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-layer][data-mw-current],
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']):not([data-mw-step]) [data-mw-step-layer]:first-child {
+  opacity: 1;
+}
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-item] {
+  display: block;
+  width: 100%;
+  padding: 0 0 0 0.75rem;
+  border: 0;
+  border-inline-start: 2px solid var(--border);
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-item][data-mw-current] {
+  border-inline-start-color: var(--primary);
+  color: var(--foreground);
+}
+:is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-item]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Scroll scale: at rest it is simply a picture with soft corners ---------- */
+:is(.mw-scroll-scale, [data-aapm-word~='scroll-scale']) {
+  clip-path: inset(0 round var(--mw-scale-radius, var(--aapm-radius-card)));
+}
+
+/* ---------- Tab overflow: a row that hands what does not fit to a menu at its end ---------- */
+:where(:has(> :is(.mw-tab-overflow, [data-aapm-word~='tab-overflow']))) {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+:is(.mw-tab-overflow, [data-aapm-word~='tab-overflow']) {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+:is(.mw-tab-overflow, [data-aapm-word~='tab-overflow']) > * {
+  flex: none;
+}
+:is(.mw-tab-overflow, [data-aapm-word~='tab-overflow']) > [data-mw-overflowed] {
+  display: none !important;
+}
+.mw-tab-more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  padding-inline: 0.625rem 0.5rem;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mw-tab-more[hidden] {
+  display: none;
+}
+.mw-tab-more:is(:hover, [aria-expanded='true']) {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.mw-tab-more:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-tab-more[aria-expanded='true'] > svg {
+  rotate: 180deg;
+}
+.mw-tab-menu {
+  position: fixed;
+  inset: auto;
+  z-index: 60;
+  display: grid;
+  box-sizing: border-box;
+  min-width: 10rem;
+  max-width: min(18rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-panel);
+  background: var(--popover, var(--card));
+  box-shadow: var(--elevation-pop);
+  color: var(--popover-foreground, var(--foreground));
+  transform-origin: 100% 0;
+}
+.mw-tab-menu > [role='menuitem'] {
+  display: block;
+  min-height: 2.25rem;
+  padding-inline: 0.625rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mw-tab-menu > [role='menuitem']:is(:hover, :focus-visible) {
+  background: var(--muted);
+}
+.mw-tab-menu > [role='menuitem']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.mw-tab-menu > [role='menuitem'][aria-disabled='true'] {
+  color: var(--muted-foreground);
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .mw-tab-more,
+  .mw-tab-menu > [role='menuitem'] {
+    min-height: 2.75rem;
+  }
+}
+
+/* ---------- Scroll hint: a chevron at the edge of a box that holds more ---------- */
+:is(.mw-scroll-hint, [data-aapm-word~='scroll-hint']) {
+  position: absolute;
+  inset-block-end: 0.5rem;
+  inset-inline-start: calc(50% - 0.875rem);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--elevation-card);
+  color: var(--foreground);
+  pointer-events: none;
+}
+:is(.mw-scroll-hint, [data-aapm-word~='scroll-hint'])[data-axis='x'] {
+  inset-block: calc(50% - 0.875rem) auto;
+  inset-inline: auto 0.5rem;
+}
+:is(.mw-scroll-hint, [data-aapm-word~='scroll-hint'])[data-mw-hidden] {
+  visibility: hidden;
+}
+:is(.mw-scroll-hint, [data-aapm-word~='scroll-hint']):empty::before {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-block-start: -0.1875rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  content: '';
+}
+:is(.mw-scroll-hint, [data-aapm-word~='scroll-hint'])[data-axis='x']:empty::before {
+  margin: 0 0 0 -0.1875rem;
+  rotate: -45deg;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mw-tree, [data-aapm-word~='tree']) li {
+    transition: grid-template-rows 150ms var(--aapm-ease-exit);
+  }
+  :is(.mw-tree, [data-aapm-word~='tree']) li:has(> [aria-expanded='true']) {
+    transition: grid-template-rows var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  :is(.mw-tree, [data-aapm-word~='tree']) li > [aria-expanded]::before {
+    transition: rotate var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  :is(.mw-key, kbd[data-mw-key]) {
+    transition: transform 110ms var(--aapm-ease-out);
+  }
+  :is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-layer] {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-tab-more > svg {
+    transition: rotate var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+}
+
+/* Where the browser can tie an animation to the scroll position, the number and the picture come straight from it. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-aapm-animation='off']) :is(.mw-large-title, [data-aapm-word~='large-title'])[data-mw-native] {
+      animation: mw-large-title linear both;
+      animation-timeline: scroll(nearest block);
+      animation-range: 0 var(--mw-title-room);
+    }
+    html:not([data-aapm-animation='off']) :is(.mw-scroll-scale, [data-aapm-word~='scroll-scale']) {
+      animation: mw-scroll-scale linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+/*
+ * Calm: nothing travels. The large title stays where it is and the page covers it; the small one fades in once the
+ * large row has left. Pictures and branches change at once or by a short fade. The page's reset shortens every
+ * transition, so the fades that carry the feedback are restated here with their time.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-big] {
+    opacity: 1;
+    transform: none;
+  }
+  :is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-small] {
+    opacity: 0;
+    transition: opacity 160ms linear !important;
+  }
+  :is(.mw-large-title, [data-aapm-word~='large-title'])[data-mw-collapsed] [data-mw-title-small] {
+    opacity: 1;
+  }
+  :is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-layer] {
+    transition: opacity 160ms linear !important;
+  }
+}
+html[data-aapm-animation='off'] :is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-big] {
+  opacity: 1;
+  transform: none;
+}
+html[data-aapm-animation='off'] :is(.mw-large-title, [data-aapm-word~='large-title']) [data-mw-title-small] {
+  opacity: 0;
+  transition: opacity 160ms linear !important;
+}
+html[data-aapm-animation='off']
+  :is(.mw-large-title, [data-aapm-word~='large-title'])[data-mw-collapsed]
+  [data-mw-title-small] {
+  opacity: 1;
+}
+html[data-aapm-animation='off'] :is(.mw-scroll-steps, [data-aapm-word~='scroll-steps']) [data-mw-step-layer] {
+  transition: opacity 160ms linear !important;
+}
+html[data-aapm-animation='off'] :is(.mw-tree, [data-aapm-word~='tree']) li,
+html[data-aapm-animation='off'] :is(.mw-tree, [data-aapm-word~='tree']) li > [aria-expanded]::before,
+html[data-aapm-animation='off'] :is(.mw-key, kbd[data-mw-key]),
+html[data-aapm-animation='off'] .mw-tab-more > svg {
+  transition: none;
+}
+
+@keyframes mw-large-title {
+  from {
+    --mw-title-p: 0;
+  }
+  to {
+    --mw-title-p: 1;
+  }
+}
+@keyframes mw-scroll-scale {
+  from {
+    clip-path: inset(0 round 0);
+    transform: scale(0.92);
+  }
+  to {
+    clip-path: inset(0 round var(--mw-scale-radius, var(--aapm-radius-card)));
+    transform: none;
+  }
+}
+
+/* MotionWords, the `data` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- sort-rows: the arrow of a sortable header ---------- */
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button::after {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentcolor;
+  clip-path: polygon(50% 8%, 100% 88%, 0 88%);
+  opacity: 0.4;
+  content: '';
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[aria-sort='ascending'] > button::after {
+  opacity: 1;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[aria-sort='descending'] > button::after {
+  opacity: 1;
+  rotate: 180deg;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows'])[aria-busy='true'] > tbody {
+  opacity: 0.6;
+}
+
+/* ---------- row-expand: the detail row unfolds through the one wrapper in its cell ---------- */
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) {
+  padding: 0;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) > * {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) > * > * {
+  min-height: 0;
+  overflow: clip;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail][data-mw-folded] > :is(td, th) > * {
+  grid-template-rows: 0fr;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail][data-mw-folded] > :is(td, th) > * > * {
+  opacity: 0;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand'])
+  [data-mw-expand][aria-expanded='true']
+  > :is(svg, [data-mw-chevron]) {
+  rotate: 90deg;
+}
+
+/* ---------- bulk-bar: out of sight while nothing is ticked ---------- */
+:is(.mw-bulk, [data-aapm-word~='bulk-bar']):not([data-mw-open]) {
+  visibility: hidden;
+  opacity: 0;
+}
+:is(.mw-bulk, [data-aapm-word~='bulk-bar']) [data-mw-count] {
+  font-variant-numeric: tabular-nums;
+}
+:is(tr, li, [data-mw-row])[data-selected]:has(input[data-mw-select]) {
+  background-color: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+/* ---------- donut ---------- */
+:is(.mw-donut, [data-aapm-word~='donut']) {
+  overflow: visible;
+}
+[data-mw-donut] circle {
+  fill: none;
+}
+[data-mw-donut] [data-mw-track] {
+  stroke: var(--muted);
+}
+[data-mw-donut] [data-mw-segment] {
+  transform-origin: 50px 50px;
+  outline: none;
+}
+[data-mw-donut][data-mw-reading] [data-mw-segment]:not([data-mw-active]) {
+  opacity: 0.4;
+}
+[data-mw-donut] [data-mw-segment][data-mw-active] {
+  transform: scale(1.06);
+}
+[data-mw-donut] [data-mw-segment]:focus-visible {
+  filter: drop-shadow(0 0 1px var(--ring)) drop-shadow(0 0 1px var(--ring));
+}
+[data-mw-donut] [data-mw-caption] {
+  fill: var(--muted-foreground);
+  font-size: 7.5px;
+}
+[data-mw-donut] [data-mw-figure] {
+  fill: var(--foreground);
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- gauge ---------- */
+:is(.mw-gauge, [data-aapm-word~='gauge']) {
+  display: grid;
+  justify-items: center;
+  width: var(--mw-size, 11rem);
+  max-width: 100%;
+}
+[data-mw-gauge] {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+[data-mw-gauge] path {
+  fill: none;
+  stroke-width: 8;
+}
+[data-mw-gauge] [data-mw-track] {
+  stroke: var(--muted);
+}
+[data-mw-gauge] [data-mw-fill] {
+  stroke: var(--primary);
+}
+[data-mw-gauge] [data-mw-zone] {
+  stroke-width: 3;
+}
+[data-mw-gauge] [data-mw-needle] {
+  transform-origin: 60px 60px;
+}
+[data-mw-gauge] [data-mw-needle] > * {
+  fill: var(--foreground);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+:is(.mw-gauge, [data-aapm-word~='gauge']) > [data-mw-figure] {
+  margin-block-start: 0.375rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- heatmap: seven days to a column, every cell mixed from one token by --mw-v ---------- */
+:is(.mw-heat, [data-aapm-word~='heatmap']) {
+  display: grid;
+  grid-template-rows: repeat(7, var(--mw-cell, 0.875rem));
+  grid-auto-columns: var(--mw-cell, 0.875rem);
+  grid-auto-flow: column;
+  gap: 3px;
+  width: max-content;
+  max-width: 100%;
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell],
+.mw-heat-foot [data-mw-scale] > i {
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--mw-tone, var(--primary)) calc(8% + var(--mw-v, 0) * 92%), var(--muted));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell][data-mw-active] {
+  box-shadow: inset 0 0 0 2px var(--foreground);
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.mw-heat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.mw-heat-foot [data-mw-scale] {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mw-heat-foot [data-mw-scale] > i {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* ---------- crosshair: a line, a dot and a note over the chart (script sets their transforms) ---------- */
+:is(.mw-crosshair, [data-aapm-word~='crosshair']) {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.mw-crosshair, [data-aapm-word~='crosshair']):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-mw-cross] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-mw-cross][data-mw-on] {
+  opacity: 1;
+}
+[data-mw-cross] > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+[data-mw-cross-line] {
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: color-mix(in oklab, var(--foreground) 50%, transparent);
+}
+[data-mw-cross-dot] {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem 0 0 -0.3125rem;
+  border-radius: 50%;
+  background: var(--mw-tone, var(--primary));
+  box-shadow: 0 0 0 2px var(--card);
+}
+[data-mw-cross-tip] {
+  max-width: 75%;
+  padding: 0.25rem 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+  background: var(--popover);
+  box-shadow: var(--elevation-pop);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- legend-toggle: a hidden series lies flat on the baseline ---------- */
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-series] {
+  transform-origin: 50% var(--mw-baseline, 100%);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-series][data-mw-off] {
+  opacity: 0;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for] {
+  cursor: pointer;
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for][aria-pressed='false'] {
+  color: var(--muted-foreground);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-swatch] {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--mw-tone, currentcolor);
+  box-shadow: inset 0 0 0 1.5px var(--mw-tone, currentcolor);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for][aria-pressed='false'] [data-mw-swatch] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentcolor;
+}
+
+/* ---------- bar-race: the length of a bar is --mw-value, from 0 to 1 ---------- */
+:is(.mw-race, [data-aapm-word~='bar-race']) [data-mw-bar] {
+  transform: scaleX(var(--mw-value, 0));
+  transform-origin: 0 50%;
+}
+:is(.mw-race, [data-aapm-word~='bar-race']):dir(rtl) [data-mw-bar] {
+  transform-origin: 100% 50%;
+}
+:is(.mw-race, [data-aapm-word~='bar-race']) :is([data-mw-figure], [data-mw-rank]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- bullet: --mw-value against --mw-target, both from 0 to 1 ---------- */
+:is(.mw-bullet, [data-aapm-word~='bullet']) {
+  /* 100% once the value has reached the target, 0% below it: the tone needs no script. */
+  --mw-met: clamp(0%, calc((var(--mw-value, 0) - var(--mw-target, 1) + 0.0001) * 1000000%), 100%);
+  position: relative;
+  height: var(--mw-size, 0.625rem);
+  border-radius: 999px;
+  background: var(--muted);
+}
+:is(.mw-bullet, [data-aapm-word~='bullet'])::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(
+    in oklab,
+    var(--success-fill, var(--success)) var(--mw-met),
+    var(--warning-fill, var(--warning))
+  );
+  clip-path: inset(0 calc(100% - clamp(0, var(--mw-value, 0), 1) * 100%) 0 0 round 999px);
+  content: '';
+}
+:is(.mw-bullet, [data-aapm-word~='bullet']):dir(rtl)::before {
+  clip-path: inset(0 0 0 calc(100% - clamp(0, var(--mw-value, 0), 1) * 100%) round 999px);
+}
+:is(.mw-bullet, [data-aapm-word~='bullet'])::after {
+  position: absolute;
+  inset-block: -0.25rem;
+  inset-inline-start: calc(clamp(0, var(--mw-target, 0), 1) * 100%);
+  width: 2px;
+  margin-inline-start: -1px;
+  border-radius: 1px;
+  background: var(--foreground);
+  content: '';
+}
+
+/* ---------- live-line ---------- */
+:is(.mw-live, [data-aapm-word~='live-line']) {
+  overflow: hidden;
+}
+[data-mw-live] path {
+  fill: none;
+  stroke: var(--mw-tone, var(--chart-1));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+[data-mw-live] [data-mw-dot] {
+  stroke-width: 8;
+}
+
+/* ---------- pin-drop: the element is the spot on the ground, its child is the pin ---------- */
+:is(.mw-pin, [data-aapm-word~='pin-drop']) {
+  position: relative;
+  display: inline-grid;
+  place-items: end center;
+  color: var(--mw-tone, var(--primary));
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop']) > * {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::before,
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::before {
+  bottom: -0.1875rem;
+  width: 1rem;
+  height: 0.375rem;
+  margin-inline-start: -0.5rem;
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::after {
+  bottom: -0.4375rem;
+  width: 1.75rem;
+  height: 0.875rem;
+  margin-inline-start: -0.875rem;
+  border: 1.5px solid currentcolor;
+  opacity: 0;
+}
+
+/* ---------- col-resize: a grip at the end of every header cell ---------- */
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) :is(th, td) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) th {
+  position: relative;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 1rem;
+  cursor: col-resize;
+  touch-action: none;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]::after {
+  position: absolute;
+  inset-block: 25%;
+  inset-inline-end: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--foreground) 35%, transparent);
+  content: '';
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]:is(:hover, :focus-visible)::after,
+:is(.mw-col-resize, [data-aapm-word~='col-resize'])[data-mw-resizing] [data-mw-grip]:focus::after {
+  inset-block: 0;
+  background: var(--primary);
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize'])[data-mw-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+@media (pointer: coarse) {
+  :is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip] {
+    width: 1.5rem;
+  }
+}
+
+/* ---------- Motion: only for those who have not asked for less, and not when the page has switched it off ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off']) :is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button::after {
+    transition:
+      rotate var(--aapm-duration-base) var(--aapm-ease-out),
+      opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail]
+    > :is(td, th)
+    > * {
+    transition: grid-template-rows var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail]
+    > :is(td, th)
+    > *
+    > * {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  /* The way out is shorter than the way in. */
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail][data-mw-folded]
+    > :is(td, th)
+    > * {
+    transition: grid-template-rows 150ms var(--aapm-ease-exit);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail][data-mw-folded]
+    > :is(td, th)
+    > *
+    > * {
+    transition: opacity 110ms var(--aapm-ease-exit);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    [data-mw-expand]
+    > :is(svg, [data-mw-chevron]) {
+    transition: rotate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-donut] [data-mw-segment] {
+    transition:
+      transform var(--aapm-duration-fast) var(--aapm-ease-out),
+      opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-cross] {
+    transition: opacity 110ms var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-cross][data-mw-on] > * {
+    transition: transform 110ms var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-swatch] {
+    transition: background-color var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-bullet, [data-aapm-word~='bullet'])::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out),
+      background-color var(--aapm-duration-base) var(--aapm-ease-out);
+    animation: mw-bullet-grow 250ms var(--aapm-ease-out) backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-bullet, [data-aapm-word~='bullet'])::after {
+    animation: mw-bullet-tick 150ms var(--aapm-ease-out) 250ms backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-pin, [data-aapm-word~='pin-drop'])[data-mw-drop]::before {
+    animation: mw-pin-shadow 210ms var(--aapm-ease-exit) var(--mw-delay, 0ms) backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-pin, [data-aapm-word~='pin-drop'])[data-mw-drop]::after {
+    animation: mw-pin-ring 210ms var(--aapm-ease-out) calc(var(--mw-delay, 0ms) + 210ms);
+  }
+}
+
+/* Reduced motion: nothing travels. What opens still arrives with a short fade (the page's reset would cut it). */
+@media (prefers-reduced-motion: reduce) {
+  :is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail]:not([data-mw-folded]) > :is(td, th) > * > * {
+    transition: opacity 160ms linear !important;
+  }
+  [data-mw-cross][data-mw-on] {
+    transition: opacity 160ms linear !important;
+  }
+}
+html[data-aapm-animation='off']
+  :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+  tr[data-mw-detail]:not([data-mw-folded])
+  > :is(td, th)
+  > *
+  > *,
+html[data-aapm-animation='off'] [data-mw-cross][data-mw-on] {
+  transition: opacity 160ms linear;
+}
+
+@keyframes mw-bullet-grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+}
+@keyframes mw-bullet-tick {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes mw-pin-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes mw-pin-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* MotionWords, the `backdrop` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/*
+ * Tone shift and ambient: two layers behind the content. `::before` is what was, `::after` what comes; the script
+ * fades the upper one in, so no background is ever animated. Without a tone both are clear and the element's own
+ * background shows.
+ */
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift']) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::before,
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::before {
+  background-color: var(--mw-tone-from, transparent);
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::after {
+  background-color: var(--mw-tone-to, transparent);
+}
+/* The ink follows the tone's luminance: pure white or pure black is the only pair that reads on every colour. */
+:is(.mw-tone, [data-aapm-word~='tone-shift'])[data-mw-ink='light'] {
+  color: oklch(from var(--mw-tone-to) 1 0 h);
+}
+:is(.mw-tone, [data-aapm-word~='tone-shift'])[data-mw-ink='dark'] {
+  color: oklch(from var(--mw-tone-to) 0 0 h);
+}
+
+/* Dot grid: a plain grid, and a brighter copy of it that only shows through a hole near the pointer */
+:is(.mw-dots, [data-aapm-word~='dot-grid']) {
+  --mw-dot: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --mw-dot-lit: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  --mw-dot-gap: 1.125rem;
+  --mw-dot-reach: 6.5rem;
+  position: relative;
+  isolation: isolate;
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::before,
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(circle at center, var(--mw-dot) 1px, transparent 1.4px);
+  background-position: center;
+  background-size: var(--mw-dot-gap) var(--mw-dot-gap);
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  background-image: radial-gradient(circle at center, var(--mw-dot-lit) 1.25px, transparent 1.65px);
+  opacity: 0;
+  mask-image: radial-gradient(circle var(--mw-dot-reach) at var(--mw-x, 50%) var(--mw-y, 50%), #000, transparent);
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])[data-mw-near]::after {
+  opacity: 1;
+}
+
+/* Spot focus: the page dims except one box (the script cuts the hole), and the box itself is outlined */
+.mw-spot {
+  --mw-spot-veil: oklch(from var(--foreground) 0.12 0 h / 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--mw-spot-veil);
+  pointer-events: none;
+}
+[data-mw-spot] {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Scrim: a region being worked on. Its content dims at once, the page's waiting mark shows only after a moment */
+:is(.mw-scrim, [data-mw-scrim]) {
+  position: relative;
+}
+[data-mw-scrim-mark] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-mw-scrim] > :not([data-mw-scrim-mark]) {
+  opacity: 0.55;
+}
+[data-mw-scrim='wait'] > [data-mw-scrim-mark] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Stamp: a document mark that is text. `rotate` holds the tilt, so the landing (a transform) never fights it */
+:is(.mw-stamp, [data-aapm-word~='stamp']) {
+  --mw-stamp-ink: var(--success);
+  position: relative;
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border: 0.14em solid currentcolor;
+  border-radius: 0.3em;
+  outline: 1px solid currentcolor;
+  outline-offset: -0.34em;
+  color: var(--mw-stamp-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: var(--mw-stamp-tilt, -8deg);
+}
+:is(.mw-stamp, [data-aapm-word~='stamp'])[data-tone='danger'] {
+  --mw-stamp-ink: var(--danger);
+}
+:is(.mw-stamp, [data-aapm-word~='stamp'])[data-tone='warning'] {
+  --mw-stamp-ink: var(--warning);
+}
+.mw-stamp-ring {
+  position: absolute;
+  inset: -0.14em;
+  border: 0.14em solid currentcolor;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Receipt: a slip with a torn foot. The paper is a layer of its own, so the shadow follows the torn edge */
+:is(.mw-receipt, [data-aapm-word~='receipt']) {
+  --mw-receipt-paper: var(--card);
+  --mw-receipt-tooth: 0.375rem;
+  position: relative;
+  isolation: isolate;
+  padding-block-end: var(--mw-receipt-tooth);
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 0 0.5px color-mix(in oklab, var(--foreground) 34%, transparent))
+    drop-shadow(0 6px 10px color-mix(in oklab, var(--foreground) 12%, transparent));
+}
+:is(.mw-receipt, [data-aapm-word~='receipt'])::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mw-receipt-paper);
+  content: '';
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% /
+    calc(var(--mw-receipt-tooth) * 2) 100%;
+}
+
+/*
+ * Focus dim: in a small set, the one under the pointer or holding the keyboard focus keeps its ink. No script.
+ * `:has()` cannot be nested, so the parent asks for the focus anywhere inside and each child answers for itself.
+ */
+:is(.mw-focus-dim, [data-aapm-word~='focus-dim']) {
+  --mw-dim: 0.6;
+}
+:is(.mw-focus-dim, [data-aapm-word~='focus-dim']):has(:focus-visible) > :not(:focus-visible, :has(:focus-visible)) {
+  opacity: var(--mw-dim);
+}
+@media (hover: hover) {
+  :is(.mw-focus-dim, [data-aapm-word~='focus-dim']):has(> :hover) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+    opacity: var(--mw-dim);
+  }
+}
+
+/* Sheen: one band of light crosses the card when `data-mw-on` is set. The mark is the trigger, not the selection */
+:is(.mw-sheen, [data-aapm-word~='sheen']) {
+  --mw-sheen: color-mix(in oklab, var(--primary) 22%, transparent);
+  position: relative;
+  overflow: clip;
+}
+:is(.mw-sheen, [data-aapm-word~='sheen'])::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--mw-sheen) 50%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+/* Environment frame: a line around the viewport and a tab that names the state */
+.mw-env {
+  --mw-env-tone: var(--warning);
+  --mw-env-line: 3px;
+  position: fixed;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  z-index: 70;
+  display: grid;
+  place-items: start center;
+  border: var(--mw-env-line) solid var(--mw-env-tone);
+  pointer-events: none;
+}
+.mw-env[data-at='bottom'] {
+  place-items: end center;
+}
+.mw-env[data-tone='info'] {
+  --mw-env-tone: var(--info);
+}
+.mw-env[data-tone='danger'] {
+  --mw-env-tone: var(--danger);
+}
+.mw-env[data-tone='success'] {
+  --mw-env-tone: var(--success);
+}
+.mw-env[data-tone='primary'] {
+  --mw-env-tone: var(--primary);
+}
+.mw-env-tab {
+  max-width: calc(100% - 2rem);
+  padding: 0.1rem 0.625rem 0.2rem;
+  overflow: hidden;
+  border: var(--mw-env-line) solid var(--mw-env-tone);
+  border-block-start: 0;
+  border-radius: 0 0 var(--aapm-radius-control) var(--aapm-radius-control);
+  background: color-mix(in oklab, var(--mw-env-tone) 16%, var(--card));
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mw-env[data-at='bottom'] > .mw-env-tab {
+  border-block-start: var(--mw-env-line) solid var(--mw-env-tone);
+  border-block-end: 0;
+  border-radius: var(--aapm-radius-control) var(--aapm-radius-control) 0 0;
+}
+.mw-env-tab:empty {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mw-tone, [data-aapm-word~='tone-shift']) {
+    transition: color var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  :is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  /* Only the way in is eased: the veil lifts at once. */
+  [data-mw-scrim] > :not([data-mw-scrim-mark]) {
+    transition: opacity 200ms var(--aapm-ease-out);
+  }
+  [data-mw-scrim='wait'] > [data-mw-scrim-mark] {
+    transition: opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  :is(.mw-focus-dim, [data-aapm-word~='focus-dim']) > * {
+    transition: opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  :is(.mw-sheen, [data-aapm-word~='sheen'])[data-mw-on]::after {
+    animation: mw-sheen 420ms var(--aapm-ease-out);
+  }
+}
+
+/* The page's own switch (Settings → Animation) stills the band as the system setting does. */
+html[data-aapm-animation='off'] :is(.mw-sheen, [data-aapm-word~='sheen'])[data-mw-on]::after {
+  animation: none;
+}
+html[data-aapm-animation='off'] :is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  opacity: 0;
+}
+
+@keyframes mw-sheen {
+  from {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
 
 /* ── src/assets/scrollbar.css ── */
 /* Firefox only: once scrollbar-color is set, Chrome ignores the 8px ::-webkit-scrollbar rules below. */

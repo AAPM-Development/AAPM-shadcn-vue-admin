@@ -1,1 +1,171 @@
 /* MotionWords, the `forms` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- inline-edit: the field has the box and the type of the text it replaces ---------- */
+.mw-edit {
+  position: relative;
+  margin-inline: -0.375rem;
+  padding-inline: 0.375rem;
+  border-radius: var(--aapm-radius-control);
+  cursor: text;
+}
+.mw-edit:not([data-mw-editing]) {
+  text-decoration: underline dashed color-mix(in oklab, currentcolor 45%, transparent) 1px;
+  text-underline-offset: 0.25em;
+}
+.mw-edit:not([data-mw-editing]):hover {
+  background: var(--accent);
+}
+.mw-edit:focus-visible,
+.mw-edit[data-mw-editing] {
+  outline: 2px solid var(--ring);
+}
+.mw-edit > input {
+  field-sizing: content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.mw-edit > input[aria-busy='true'] {
+  opacity: 0.6;
+}
+.mw-edit-note {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  width: max-content;
+  max-width: 16rem;
+  color: var(--danger);
+  font: 400 0.8125rem/1.4 var(--font-sans, inherit);
+}
+
+/* ---------- upload-row ---------- */
+.mw-upload {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+}
+.mw-upload-state {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.mw-upload-state > svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+.mw-upload-track {
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  overflow: clip;
+  border-radius: 99px;
+  background: var(--muted);
+}
+.mw-upload-track[hidden] {
+  display: none;
+}
+.mw-upload-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+  transform-origin: 0 50%;
+}
+.mw-upload-note {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.mw-upload-note:empty {
+  display: none;
+}
+[data-mw-upload='failed'] > .mw-upload-note {
+  color: var(--danger);
+}
+:is(.mw-upload-note, [data-mw-autosave]) > button {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:is(.mw-upload-note, [data-mw-autosave]) > button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- first-error ---------- */
+.mw-error-note {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+[data-mw-errors] {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--danger) 35%, var(--border));
+  border-radius: var(--aapm-radius-control);
+  background: var(--danger-soft);
+  font-size: 0.8125rem;
+}
+[data-mw-errors][hidden] {
+  display: none;
+}
+[data-mw-errors] > p {
+  margin: 0;
+  font-weight: 600;
+}
+[data-mw-errors] > ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+[data-mw-errors] a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- autosave ---------- */
+[data-mw-autosave] {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+[data-mw-autosave][data-mw-state='failed'] {
+  color: var(--danger);
+}
+
+/* ---------- unsaved-bar ---------- */
+.mw-unsaved[data-mw-away] {
+  visibility: hidden;
+}
+
+/* ---------- wizard ---------- */
+.mw-wizard {
+  position: relative;
+}
+.mw-wizard [data-mw-step][hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mw-upload-track > span {
+    transition: transform var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+}

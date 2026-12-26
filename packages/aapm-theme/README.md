@@ -86,6 +86,24 @@ The brand ribbon, the AAPM loader and the motion vocabulary of the template, for
 | `zoom`, `highlight`, `rotate-words`          | A picture that opens large (`data-zoom-src`), a marker behind a phrase, a slot that turns through `data-words="a\|b"`                                 |
 | `pull-refresh`                               | Touch: pull the list down to reload the page, or cancel `aapm-refresh` and pass your promise to `detail.wait`                                         |
 
+**The third set** is a file of its own, `aapm-words-more.js` (63 kB gzipped). The runtime fetches it from beside `aapm-words.js` the first time a page uses one of these attributes, and never otherwise:
+
+| Attribute | What it does |
+| --- | --- |
+| `sort-rows`, `row-expand`, `col-resize` on a `<table>` | Rows glide to their sorted place (`th[data-mw-sort]`), a `tr[data-mw-detail]` unfolds, columns take the width they are given (`data-key` remembers it) |
+| `tree`, `tab-bar`, `tab-overflow`, `hover-pill` | A tree with the keyboard of a tree, a bar whose marker travels, tabs that move into a menu when they do not fit, a highlight that follows |
+| `details`, `sheet-stack`, `nudge`, `carousel`, `flip-card`, `fab-menu` | The browser's own `<details>` unfolding, panels over panels, a `<dialog>` that wants an answer, slides, a card with a back, a button that opens its actions |
+| `resize-panels`, `compare`, `lens`, `snap-corner` | A divider (`data-min`, `data-max`, `data-key`), before and after, a magnifier, a button that lives in a corner |
+| `kanban`, `drag-select`, `wheel-picker`, `long-press`, `favorite` | Send `aapm-move`, `aapm-select`, `aapm-pick`, `aapm-long-press` and `aapm-favorite` with what happened in `detail` |
+| `first-error` on a `<form>` | Messages beside the fields, a summary in `[data-mw-errors]`, and the first mistake in view and focused |
+| `rating`, `tag-input`, `char-limit`, `auto-grow`, `clearable`, `placeholder-type` | Fields: stars over radios, tags (`data-tags`, posted as `data-name`), a ring for `maxlength`, a textarea as tall as its text, a clear button, examples (`data-examples="a\|b"`) |
+| `peek-password`, `conditional`, `check-mixed` with `data-for` | `data-for` is a selector for the other half: the password, the control that opens the fields, the boxes under the master |
+| `scrub-number` on a `<label>` | Drag the label to change its number |
+| `back-to-top`, `large-title`, `jump-to`, `scroll-steps`, `legend-toggle` | The way back up, a title that moves into its bar, links that land below a sticky bar, a picture per step, series that switch off |
+| `blur-in`, `shine-text`, `annotate`, `empty-state`, `live-time`, `recording` | Once when seen: focus, a glint, a pen stroke (`data-kind="circle"`), a drawing. A `<time>` that stays true, the length of a recording |
+
+The words that need more than an element (`dragBetween` with your own data, `autosave`, `unsavedBar`, `wizard`, `donut`, `gauge`, `heatmap`, `setLevel`…) are functions: `const { gauge } = await AapmWords.loadMoreWords()`, or `import { gauge } from '@aapm/theme/words'`.
+
 Several words go together, separated by a space. A form that leaves for another page sets the ribbon behind it to busy, for at most 20 seconds. If your own script sends the form (`fetch`, `hx-post`, `wire:submit`), set `data-busy` on the canvas and call `AapmWords.setActionState(button, 'busy')`, then take both back with the answer. `const stop = AapmWords.startAapmWords()` returns the running cleanup; `data-manual` on the script tag leaves the start to you.
 
 **Livewire** rewrites the page after every answer, as the server last knew it. Put `wire:ignore` around what lives in the browser: the ribbon with its pause button, and every amount. An amount shows `1.000.000,00`, and `wire:model` would send exactly that, so take the plain figure from `aapm-change`. A date works with `wire:model` as it is. Tried with Livewire 4 on Laravel 13:
@@ -116,7 +134,7 @@ useEffect(() => ripple(button.current), [])
 useEffect(() => mountRibbon(canvas.current, { tone: '--chart-3' }).stop, [])
 ```
 
-The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `shareElement`, `revealFrom`, `flyTo`, `delta`, `swipeRow`, `streamText`, `celebrate`, `flowLines`…) is in the types. Words that only need a class (`mw-typing`, `mw-scan`, `mw-strength`, `mw-steps`, `mw-spark`, `mw-highlight`) are in `words.css`. A word that has something to tell the page sends an event that bubbles; where a plain page has an obvious next step (send the form, reload, hide the toast) the word takes it unless you cancel the event. `aapm-words.js` is about 24 kB gzipped; with a bundler you only ship the words you import. anime.js is a file of its own (31 kB) that `revealText`, `scramble`, `drawLines` and `travel` fetch on first use: a chunk in a bundler, and beside a classic script `aapm-words-anime.js`, found from the script's own URL. Copy both files. Opened from disk (`file://`) a browser refuses that second file, and the text stays as it is.
+The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `shareElement`, `revealFrom`, `flyTo`, `delta`, `swipeRow`, `streamText`, `celebrate`, `flowLines`…) is in the types. Words that only need a class (`mw-typing`, `mw-scan`, `mw-strength`, `mw-steps`, `mw-spark`, `mw-highlight`) are in `words.css`. A word that has something to tell the page sends an event that bubbles; where a plain page has an obvious next step (send the form, reload, hide the toast) the word takes it unless you cancel the event. `aapm-words.js` is about 24 kB gzipped, `aapm-words-more.js` 63 kB more on pages that use it; with a bundler you only ship the words you import. anime.js is a file of its own (31 kB) that `revealText`, `scramble`, `drawLines` and `travel` fetch on first use: a chunk in a bundler, and beside a classic script `aapm-words-anime.js`, found from the script's own URL. Copy all three files. Opened from disk (`file://`) a browser refuses these files, and the page stays as it is.
 
 **The loader**: `<span class="aapm-web-ring" role="img" aria-label="Memuat data"></span>` from `aapm-web.css`; inside an `aapm-web-button` it becomes the small mark in the colour of the label. With Bootstrap, `.spinner-border` draws it.
 
@@ -146,7 +164,7 @@ The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `share
 | `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                          |
 | `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                                                                   |
 | `dist/aapm-web.js`                        | Optional behaviour: application frame, number and date fields, document lines, messages, Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                 |
-| `dist/aapm-words.js` · `.mjs` · `.css`    | Brand ribbon and MotionWords [without Vue](#ribbon-loader-and-motionwords-without-vue); `aapm-words-anime.*` is anime.js, fetched on first use                    |
+| `dist/aapm-words.js` · `.mjs` · `.css`    | Brand ribbon and MotionWords [without Vue](#ribbon-loader-and-motionwords-without-vue); `aapm-words-more.*` (third set) and `aapm-words-anime.*` (anime.js) are fetched on first use                    |
 | `dist/brand/`                             | The Cloud ERP lockup (light and dark) and the white AAPM mark for a sign-in page                                                                                  |
 | `dist/web/`                               | 28 copyable HTML fragments and their searchable offline catalog.                                                                                                  |
 | `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                     |

@@ -255,13 +255,21 @@ async function checkWords(browser, url, reducedMotion) {
       return button.querySelectorAll('.mw-wave').length
     }
     const swapped = await waves('<button type="button" data-aapm-word="ripple">Simpan</button>')
+    // A word of the third set comes from its own file or chunk, wherever this stack put that.
+    document.querySelector('#isi').innerHTML = '<ul data-aapm-word="tree"><li><div aria-expanded="false">Blok A</div><ul><li><div>Kandang 1</div></li></ul></li></ul>'
+    for (let tries = 0; tries < 100 && !document.querySelector('[role="treeitem"]'); tries++)
+      await new Promise(resolve => setTimeout(resolve, 50))
+    const fetched = document.querySelectorAll('[role="treeitem"]').length
+    document.querySelector('#isi').innerHTML = '<button type="button" data-aapm-word="ripple">Simpan</button>'
+    await new Promise(resolve => setTimeout(resolve))
     startAapmWords()()
-    return { moved: window.movedLines, final: path.getAttribute('d') === GLYPHS.check, shapes: shapes.size, swapped, stopped: await waves() }
+    return { fetched, moved: window.movedLines, final: path.getAttribute('d') === GLYPHS.check, shapes: shapes.size, swapped, stopped: await waves() }
   })
   assert.equal(seen.moved > 0, !calm, 'Lines move, or stand still under reduced motion')
   assert.ok(seen.final, 'A morph ends on the exact path')
   assert.ok(calm ? seen.shapes <= 1 : seen.shapes > 2, 'A morph passes through other shapes, or jumps under reduced motion')
   assert.deepEqual([seen.swapped, seen.stopped], [calm ? 0 : 1, 0], 'A swapped-in word works once, and not after stop()')
+  assert.ok(seen.fetched >= 1, 'A word of the third set is fetched when the page uses it')
   assert.equal(new Set(engine).size, calm ? 0 : 1, 'anime.js loads on first use only')
   assert.deepEqual(errors, [])
   await context.close()

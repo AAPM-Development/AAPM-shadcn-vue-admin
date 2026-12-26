@@ -158,7 +158,7 @@ useWord(computed(() => floating.value?.$el), el => snapCorner(el, { margin: 12 }
   </WordCard>
 
   <WordCard id="snap-corner" hint="Lempar tombolnya ke sudut lain">
-    <div class="relative h-44 w-full max-w-72 overflow-clip rounded-xl border bg-background p-4 text-sm text-muted-foreground">
+    <div class="relative grid h-44 w-full max-w-72 place-content-center overflow-clip rounded-xl border bg-background p-4 text-center text-sm text-muted-foreground">
       Panen pagi 27.450 butir, sore belum dicatat.
       <Button ref="floating" size="icon" class="absolute rounded-full" aria-label="Bantuan, Alt dan panah memindahkan">
         <AapmIcon name="help" :size="20" />
