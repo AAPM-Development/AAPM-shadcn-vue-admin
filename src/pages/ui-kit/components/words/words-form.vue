@@ -12,10 +12,9 @@ import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 
 import WordCard from './word-card.vue'
+import SetFields from './words-form-fields.vue'
+import SetForms from './words-form-forms.vue'
 import WordsFormMore from './words-form-more.vue'
-
-const SetFields = defineAsyncComponent(() => import('./words-form-fields.vue'))
-const SetForms = defineAsyncComponent(() => import('./words-form-forms.vue'))
 
 const pin = ref<string[]>([])
 const lamp = shallowRef(true)
@@ -69,7 +68,8 @@ const field = useTemplateRef<HTMLElement>('field')
       <p class="flex items-baseline justify-between text-sm">
         Umur ayam <RollingNumber :value="age[0]!" suffix=" minggu" class="font-semibold" />
       </p>
-      <Slider v-model="age" :min="18" :max="90" aria-label="Umur ayam" />
+      <!-- The kit names the root; a screen reader stands on the thumb. -->
+      <Slider v-model="age" :min="18" :max="90" @vue:mounted="({ el }) => el?.querySelector('[role=slider]')?.setAttribute('aria-label', 'Umur ayam')" />
     </div>
   </WordCard>
   <WordCard id="number-stepper" hint="Tambah atau kurangi">

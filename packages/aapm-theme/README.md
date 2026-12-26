@@ -88,19 +88,19 @@ The brand ribbon, the AAPM loader and the motion vocabulary of the template, for
 
 **The third set** is a file of its own, `aapm-words-more.js` (63 kB gzipped). The runtime fetches it from beside `aapm-words.js` the first time a page uses one of these attributes, and never otherwise:
 
-| Attribute | What it does |
-| --- | --- |
-| `sort-rows`, `row-expand`, `col-resize` on a `<table>` | Rows glide to their sorted place (`th[data-mw-sort]`), a `tr[data-mw-detail]` unfolds, columns take the width they are given (`data-key` remembers it) |
-| `tree`, `tab-bar`, `tab-overflow`, `hover-pill` | A tree with the keyboard of a tree, a bar whose marker travels, tabs that move into a menu when they do not fit, a highlight that follows |
-| `details`, `sheet-stack`, `nudge`, `carousel`, `flip-card`, `fab-menu` | The browser's own `<details>` unfolding, panels over panels, a `<dialog>` that wants an answer, slides, a card with a back, a button that opens its actions |
-| `resize-panels`, `compare`, `lens`, `snap-corner` | A divider (`data-min`, `data-max`, `data-key`), before and after, a magnifier, a button that lives in a corner |
-| `kanban`, `drag-select`, `wheel-picker`, `long-press`, `favorite` | Send `aapm-move`, `aapm-select`, `aapm-pick`, `aapm-long-press` and `aapm-favorite` with what happened in `detail` |
-| `first-error` on a `<form>` | Messages beside the fields, a summary in `[data-mw-errors]`, and the first mistake in view and focused |
+| Attribute                                                                         | What it does                                                                                                                                                                    |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sort-rows`, `row-expand`, `col-resize` on a `<table>`                            | Rows glide to their sorted place (`th[data-mw-sort]`), a `tr[data-mw-detail]` unfolds, columns take the width they are given (`data-key` remembers it)                          |
+| `tree`, `tab-bar`, `tab-overflow`, `hover-pill`                                   | A tree with the keyboard of a tree, a bar whose marker travels, tabs that move into a menu when they do not fit, a highlight that follows                                       |
+| `details`, `sheet-stack`, `nudge`, `carousel`, `flip-card`, `fab-menu`            | The browser's own `<details>` unfolding, panels over panels, a `<dialog>` that wants an answer, slides, a card with a back, a button that opens its actions                     |
+| `resize-panels`, `compare`, `lens`, `snap-corner`                                 | A divider (`data-min`, `data-max`, `data-key`), before and after, a magnifier, a button that lives in a corner                                                                  |
+| `kanban`, `drag-select`, `wheel-picker`, `long-press`, `favorite`                 | Send `aapm-move`, `aapm-select`, `aapm-pick`, `aapm-long-press` and `aapm-favorite` with what happened in `detail`                                                              |
+| `first-error` on a `<form>`                                                       | Messages beside the fields, a summary in `[data-mw-errors]`, and the first mistake in view and focused                                                                          |
 | `rating`, `tag-input`, `char-limit`, `auto-grow`, `clearable`, `placeholder-type` | Fields: stars over radios, tags (`data-tags`, posted as `data-name`), a ring for `maxlength`, a textarea as tall as its text, a clear button, examples (`data-examples="a\|b"`) |
-| `peek-password`, `conditional`, `check-mixed` with `data-for` | `data-for` is a selector for the other half: the password, the control that opens the fields, the boxes under the master |
-| `scrub-number` on a `<label>` | Drag the label to change its number |
-| `back-to-top`, `large-title`, `jump-to`, `scroll-steps`, `legend-toggle` | The way back up, a title that moves into its bar, links that land below a sticky bar, a picture per step, series that switch off |
-| `blur-in`, `shine-text`, `annotate`, `empty-state`, `live-time`, `recording` | Once when seen: focus, a glint, a pen stroke (`data-kind="circle"`), a drawing. A `<time>` that stays true, the length of a recording |
+| `peek-password`, `conditional`, `check-mixed` with `data-for`                     | `data-for` is a selector for the other half: the password, the control that opens the fields, the boxes under the master                                                        |
+| `scrub-number` on a `<label>`                                                     | Drag the label to change its number                                                                                                                                             |
+| `back-to-top`, `large-title`, `jump-to`, `scroll-steps`, `legend-toggle`          | The way back up, a title that moves into its bar, links that land below a sticky bar, a picture per step, series that switch off                                                |
+| `blur-in`, `shine-text`, `annotate`, `empty-state`, `live-time`, `recording`      | Once when seen: focus, a glint, a pen stroke (`data-kind="circle"`), a drawing. A `<time>` that stays true, the length of a recording                                           |
 
 The words that need more than an element (`dragBetween` with your own data, `autosave`, `unsavedBar`, `wizard`, `donut`, `gauge`, `heatmap`, `setLevel`…) are functions: `const { gauge } = await AapmWords.loadMoreWords()`, or `import { gauge } from '@aapm/theme/words'`.
 
@@ -159,27 +159,27 @@ The rest of the vocabulary (`morphPath`, `morphText`, `flip`, `growFrom`, `share
 
 ## Files
 
-| File                                      | Contains                                                                                                                                                          |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                          |
-| `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                                                                   |
-| `dist/aapm-web.js`                        | Optional behaviour: application frame, number and date fields, document lines, messages, Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                 |
-| `dist/aapm-words.js` · `.mjs` · `.css`    | Brand ribbon and MotionWords [without Vue](#ribbon-loader-and-motionwords-without-vue); `aapm-words-more.*` (third set) and `aapm-words-anime.*` (anime.js) are fetched on first use                    |
-| `dist/brand/`                             | The Cloud ERP lockup (light and dark) and the white AAPM mark for a sign-in page                                                                                  |
-| `dist/web/`                               | 28 copyable HTML fragments and their searchable offline catalog.                                                                                                  |
-| `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                     |
-| `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                                                                          |
-| `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                                                                                 |
-| `dist/aapm-recipes.css`                   | ERP recipes: bumper, solid KPI, egg identity and heat tables, sticky tables, corner wait, tabs, active nav. Also inside `aapm-theme.css` and `aapm-bootstrap.css` |
-| `dist/_aapm.scss`                         | Sass variables for Bootstrap source builds, plus `$aapm-light`, `$aapm-dark`, `$aapm-palette` maps                                                                |
-| `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…)                                                   |
-| `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                                                                           |
-| `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                                                                            |
-| `dist/aapm-tokens.json`                   | resolved values in the legacy `$type` / `$value` token format                                                                                                     |
-| `dist/aapm-native-tokens.json`            | Resolved light/dark values for non-web UIs, independent of language and framework.                                                                                |
-| `dist/native/<platform>/`                 | Source files for React Native, Jetpack Compose, SwiftUI, Flutter and WPF: tokens, springs, loader, motion and a guide                                             |
-| `dist/aapm-design-tokens.json`            | Structured DTCG 2025.10 tokens, including alpha colors, dimensions, durations and layered shadow.                                                                 |
-| `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                                                                              |
+| File                                      | Contains                                                                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `dist/aapm-tokens.css`                    | CSS custom properties only (`--primary`, `--muted-foreground`, `--success`, `--chart-1`, tones, egg types `--egg-tl-0xx`…), light + dark                                             |
+| `dist/aapm-web.css`                       | Opt-in, reset-free `aapm-web-*` component styles. Load after `aapm-tokens.css`.                                                                                                      |
+| `dist/aapm-web.js`                        | Optional behaviour: application frame, number and date fields, document lines, messages, Tabs and Dialog; `@aapm/theme/web-init` or a script tag.                                    |
+| `dist/aapm-words.js` · `.mjs` · `.css`    | Brand ribbon and MotionWords [without Vue](#ribbon-loader-and-motionwords-without-vue); `aapm-words-more.*` (third set) and `aapm-words-anime.*` (anime.js) are fetched on first use |
+| `dist/brand/`                             | The Cloud ERP lockup (light and dark) and the white AAPM mark for a sign-in page                                                                                                     |
+| `dist/web/`                               | 28 copyable HTML fragments and their searchable offline catalog.                                                                                                                     |
+| `dist/aapm-layout.css`                    | the layout layer only: overflow guards, `aapm-` primitives, z-index layers (needs the tokens)                                                                                        |
+| `dist/aapm-theme.css`                     | tokens + base (body font and colours, focus ring, `.aapm-chip`, reduced motion) + layout                                                                                             |
+| `dist/aapm-bootstrap.css`                 | theme + Bootstrap 5.3 adapter. Load **after** `bootstrap.min.css`                                                                                                                    |
+| `dist/aapm-recipes.css`                   | ERP recipes: bumper, solid KPI, egg identity and heat tables, sticky tables, corner wait, tabs, active nav. Also inside `aapm-theme.css` and `aapm-bootstrap.css`                    |
+| `dist/_aapm.scss`                         | Sass variables for Bootstrap source builds, plus `$aapm-light`, `$aapm-dark`, `$aapm-palette` maps                                                                                   |
+| `dist/aapm-tailwind.css`                  | theme + the Tailwind 4 theme (`bg-primary`, `text-muted-foreground`, `rounded-card`, `shadow-card`, `eyebrow`…)                                                                      |
+| `dist/tailwind-preset.cjs`                | Tailwind 3 preset with the **same class names** as the Tailwind 4 theme                                                                                                              |
+| `dist/aapm-tokens.mjs` · `.cjs` · `.d.ts` | resolved values (`#rrggbb`, px, ms, bezier points) for JS, TypeScript and React Native                                                                                               |
+| `dist/aapm-tokens.json`                   | resolved values in the legacy `$type` / `$value` token format                                                                                                                        |
+| `dist/aapm-native-tokens.json`            | Resolved light/dark values for non-web UIs, independent of language and framework.                                                                                                   |
+| `dist/native/<platform>/`                 | Source files for React Native, Jetpack Compose, SwiftUI, Flutter and WPF: tokens, springs, loader, motion and a guide                                                                |
+| `dist/aapm-design-tokens.json`            | Structured DTCG 2025.10 tokens, including alpha colors, dimensions, durations and layered shadow.                                                                                    |
+| `dist/status-pages/*.html`                | the AAPM status pages (egg numerals): 400 to 504, `maintenance.html`, `offline.html`                                                                                                 |
 
 **Dark mode** follows any of `class="dark"` (Vue app, next-themes `attribute="class"`, Tailwind),
 `data-theme="dark"` (next-themes default, DaisyUI) or `data-bs-theme="dark"` (Bootstrap) on `<html>`.

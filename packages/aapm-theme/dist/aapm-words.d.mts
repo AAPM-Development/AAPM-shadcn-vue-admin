@@ -273,7 +273,7 @@ export interface SlidePanesOptions {
  * shown. The order of the children is the order of the tabs (a pane that is not in the page keeps its place through
  * the comment a framework leaves for it). Right to left pages mirror the direction. Calm mode: a short fade in.
  */
-export declare function slidePanes(container: HTMLElement, { distance, limit }?: SlidePanesOptions): Stop
+export declare function slidePanes(container: HTMLElement, options?: SlidePanesOptions): Stop
 export interface ReadMoreOptions {
   /** Lines shown while closed. */
   lines?: number
@@ -926,7 +926,7 @@ export declare function retry(panel: HTMLElement, attempt: () => Promise<unknown
  * Call it the moment the data arrives: there is no minimum time. To load again, the page sets the three attributes
  * back. `follow` names what glides when it is not simply the wrapper's following siblings.
  */
-export declare function swapSkeleton(skeleton: HTMLElement, content: HTMLElement, { follow }?: {
+export declare function swapSkeleton(skeleton: HTMLElement, content: HTMLElement, options?: {
   follow?: HTMLElement[]
 }): Promise<void>
 /**
@@ -936,7 +936,7 @@ export declare function swapSkeleton(skeleton: HTMLElement, content: HTMLElement
  * `--mw-share` on each stage, so server HTML can render any moment of it. The whole is one `progressbar`: the
  * overall share as `aria-valuenow`, the stage and its own share as `aria-valuetext` ("Periksa, 40%").
  */
-export declare function stages(el: HTMLElement, { doneText }?: {
+export declare function stages(el: HTMLElement, options?: {
   doneText?: string
 }): {
   set: (index: number, share: number) => void
@@ -1475,7 +1475,7 @@ export interface EnvOptions {
  * Shows the frame (`.mw-env`) and its tab (`role="status"`, so the label is spoken once). `stop()` fades it out, a
  * little faster than it came, and removes it. Inside the safe areas of a phone.
  */
-export declare function envFrame(label: string, { tone, at }?: EnvOptions): Stop
+export declare function envFrame(label: string, options?: EnvOptions): Stop
 /**
  * The mark (`.mw-stamp`) lands: from 1.6 times its size and unseen to its place, at the tilt the class gives it, with
  * one short ring of ink spreading from its edge. 240 ms in all. Calm mode fades it in. The tilt is the `rotate`
@@ -1502,7 +1502,7 @@ export interface SpotOptions {
  * and resize, and lets go on any key, any press, a scroll of more than a screen, or after `hold`. It takes no pointer
  * events and moves no focus, so nothing has to be dismissed. In calm mode the target gets an outline instead.
  */
-export declare function spotOn(target: Element, { hold, pad, label, onRelease }?: SpotOptions): Stop
+export declare function spotOn(target: Element, options?: SpotOptions): Stop
 export interface ScrimOptions {
   /** Milliseconds before the waiting mark shows. Work that ends sooner never shows one. Default 300. */
   delay?: number
@@ -1513,7 +1513,7 @@ export interface ScrimOptions {
  * The focus rests on the region meanwhile and returns to where it was when the veil lifts, which happens at once.
  * Children a framework renders during the wait are veiled as they come.
  */
-export declare function scrim(region: HTMLElement, on: boolean, { delay }?: ScrimOptions): void
+export declare function scrim(region: HTMLElement, on: boolean, options?: ScrimOptions): void
 /**
  * The surface (`.mw-tone`) takes a tone: a token name (`--chart-2`) or any CSS colour. A second call during the first
  * continues from the mix on screen. The text keeps 4.5:1: `data-mw-ink="light" | "dark"` follows the tone's
@@ -1532,4 +1532,4 @@ export interface AmbientOptions {
  * `--mw-ambient` for the page to use. A picture that cannot be read (another origin without CORS) leaves the token
  * colour in place.
  */
-export declare function ambientFrom(img: HTMLImageElement, surface: HTMLElement, { share, onSample }?: AmbientOptions): Stop
+export declare function ambientFrom(img: HTMLImageElement, surface: HTMLElement, options?: AmbientOptions): Stop

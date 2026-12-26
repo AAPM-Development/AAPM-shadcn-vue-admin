@@ -6275,14 +6275,17 @@ function fp(e) {
 	let s, c = (e) => String(e).padStart(2, "0");
 	function l() {
 		let e = Math.max(0, Date.now() - r), t = Math.floor(e / 1e3), n = Math.floor(t / 3600);
-		a.textContent = `${n ? `${n}:` : ""}${c(Math.floor(t / 60) % 60)}:${c(t % 60)}`, s = setTimeout(l, 1e3 - e % 1e3 + 5);
+		return a.textContent = `${n ? `${n}:` : ""}${c(Math.floor(t / 60) % 60)}:${c(t % 60)}`, 1e3 - e % 1e3 + 5;
+	}
+	function u() {
+		s = setTimeout(u, l());
 	}
 	t.set(a, "role", "timer");
-	let u = ul(e, (n) => {
-		clearTimeout(s), t.set(e, "data-mw-rest", n ? null : ""), n && l();
+	let d = ul(e, (n) => {
+		clearTimeout(s), t.set(e, "data-mw-rest", n ? null : ""), n && u();
 	});
 	return l(), Y(e, "recording", () => {
-		clearTimeout(s), u(), t.restore(), i ? i.textContent = o : a.remove();
+		clearTimeout(s), d(), t.restore(), i ? i.textContent = o : a.remove();
 	});
 }
 function pp(e, t) {
@@ -7800,8 +7803,9 @@ function u_(e, t = {}) {
 	o.id = i, o.className = "mw-tab-menu", o.setAttribute("role", "menu"), o.setAttribute("aria-label", n);
 	let s = typeof o.showPopover == "function";
 	s && o.setAttribute("popover", "manual");
-	let c = [], l = -1, u = !1, d = !1, f, p = () => [...e.children].filter((e) => !e.hidden);
-	function m() {
+	let c = [], l = -1, u = !1, d = !1, f, p = () => [...e.children].filter((e) => !e.hidden), m = e.parentElement;
+	m?.setAttribute("data-mw-tab-row", "");
+	function h() {
 		a.previousElementSibling !== e && e.after(a);
 		let t = p();
 		for (let e of t) e.removeAttribute("data-mw-overflowed");
@@ -7816,16 +7820,16 @@ function u_(e, t = {}) {
 			});
 		}
 		for (let e of d) e.setAttribute("data-mw-overflowed", "");
-		d.length || (v(!1), a === document.activeElement && (t.find((e) => e.matches(r)) ?? t[0])?.focus()), a.hidden = d.length === 0, c = d, l = e.clientWidth;
+		d.length || (y(!1), a === document.activeElement && (t.find((e) => e.matches(r)) ?? t[0])?.focus()), a.hidden = d.length === 0, c = d, l = e.clientWidth;
 	}
-	let h = () => [...o.querySelectorAll("[role=\"menuitem\"]")];
-	function _(e = "first") {
+	let _ = () => [...o.querySelectorAll("[role=\"menuitem\"]")];
+	function v(e = "first") {
 		if (u || !c.length) return;
 		u = !0, f?.cancel(), o.replaceChildren(...c.map((e) => {
 			let t = document.createElement("button");
 			return t.type = "button", t.setAttribute("role", "menuitem"), t.tabIndex = -1, t.textContent = e.getAttribute("aria-label") ?? e.textContent.trim(), e.matches(":disabled, [aria-disabled=\"true\"]") && t.setAttribute("aria-disabled", "true"), t.addEventListener("click", () => function(e, t) {
-				t.getAttribute("aria-disabled") !== "true" && (v(!0), e.click(), setTimeout(() => {
-					!d && document.activeElement === a && (m(), !e.hasAttribute("data-mw-overflowed") && e.isConnected && e.focus());
+				t.getAttribute("aria-disabled") !== "true" && (y(!0), e.click(), setTimeout(() => {
+					!d && document.activeElement === a && (h(), !e.hasAttribute("data-mw-overflowed") && e.isConnected && e.focus());
 				}));
 			}(e, t)), t;
 		})), document.body.append(o), s && o.showPopover();
@@ -7836,11 +7840,11 @@ function u_(e, t = {}) {
 		}, {
 			duration: 170,
 			calm: "in"
-		}), h().at(e === "first" ? 0 : -1)?.focus(), document.addEventListener("pointerdown", y, !0), window.addEventListener("resize", b), window.addEventListener("scroll", b, !0);
+		}), _().at(e === "first" ? 0 : -1)?.focus(), document.addEventListener("pointerdown", b, !0), window.addEventListener("resize", x), window.addEventListener("scroll", x, !0);
 	}
-	function v(e) {
+	function y(e) {
 		if (!u) return;
-		u = !1, a.setAttribute("aria-expanded", "false"), document.removeEventListener("pointerdown", y, !0), window.removeEventListener("resize", b), window.removeEventListener("scroll", b, !0), (e || o.contains(document.activeElement)) && a.focus(), f?.cancel();
+		u = !1, a.setAttribute("aria-expanded", "false"), document.removeEventListener("pointerdown", b, !0), window.removeEventListener("resize", x), window.removeEventListener("scroll", x, !0), (e || o.contains(document.activeElement)) && a.focus(), f?.cancel();
 		let t = f = g(o, { opacity: [1, 0] }, {
 			duration: 120,
 			ease: "exit",
@@ -7851,30 +7855,30 @@ function u_(e, t = {}) {
 			f === t && (f = void 0, o.remove(), t.cancel());
 		});
 	}
-	function y(e) {
-		!o.contains(e.target) && !a.contains(e.target) && v(!1);
-	}
 	function b(e) {
-		e.target instanceof Node && o.contains(e.target) || v(!1);
+		!o.contains(e.target) && !a.contains(e.target) && y(!1);
 	}
-	a.addEventListener("click", () => u ? v(!0) : _()), a.addEventListener("keydown", (e) => {
-		(e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), _(e.key === "ArrowDown" ? "first" : "last"));
+	function x(e) {
+		e.target instanceof Node && o.contains(e.target) || y(!1);
+	}
+	a.addEventListener("click", () => u ? y(!0) : v()), a.addEventListener("keydown", (e) => {
+		(e.key === "ArrowDown" || e.key === "ArrowUp") && (e.preventDefault(), v(e.key === "ArrowDown" ? "first" : "last"));
 	}), o.addEventListener("keydown", (e) => {
-		let t = h(), n = t.indexOf(document.activeElement);
+		let t = _(), n = t.indexOf(document.activeElement);
 		if (e.key === "ArrowDown") t[(n + 1) % t.length]?.focus();
 		else if (e.key === "ArrowUp") t[(n - 1 + t.length) % t.length]?.focus();
 		else if (e.key === "Home") t[0]?.focus();
 		else if (e.key === "End") t.at(-1)?.focus();
-		else if (e.key === "Escape" || e.key === "Tab") v(!0);
+		else if (e.key === "Escape" || e.key === "Tab") y(!0);
 		else return;
 		e.key !== "Tab" && e.preventDefault();
 	});
-	let x = 0, S = () => {
-		x ||= requestAnimationFrame(() => {
-			x = 0, m();
+	let S = 0, C = () => {
+		S ||= requestAnimationFrame(() => {
+			S = 0, h();
 		});
-	}, C = typeof ResizeObserver == "function" ? new ResizeObserver(() => e.clientWidth !== l && S()) : void 0, w = typeof MutationObserver == "function" ? new MutationObserver(S) : void 0;
-	return m(), C?.observe(e), w?.observe(e, {
+	}, w = typeof ResizeObserver == "function" ? new ResizeObserver(() => e.clientWidth !== l && C()) : void 0, T = typeof MutationObserver == "function" ? new MutationObserver(C) : void 0;
+	return h(), w?.observe(e), T?.observe(e, {
 		attributes: !0,
 		attributeFilter: [
 			"aria-selected",
@@ -7886,7 +7890,7 @@ function u_(e, t = {}) {
 		subtree: !0,
 		characterData: !0
 	}), () => {
-		d = !0, cancelAnimationFrame(x), C?.disconnect(), w?.disconnect(), u && o.contains(document.activeElement) && p().find((e) => !e.hasAttribute("data-mw-overflowed"))?.focus(), u = !1, document.removeEventListener("pointerdown", y, !0), window.removeEventListener("resize", b), window.removeEventListener("scroll", b, !0), f?.cancel(), f = void 0, o.remove(), a.remove();
+		d = !0, cancelAnimationFrame(S), w?.disconnect(), T?.disconnect(), u && o.contains(document.activeElement) && p().find((e) => !e.hasAttribute("data-mw-overflowed"))?.focus(), u = !1, document.removeEventListener("pointerdown", b, !0), window.removeEventListener("resize", x), window.removeEventListener("scroll", x, !0), f?.cancel(), f = void 0, o.remove(), a.remove(), m?.removeAttribute("data-mw-tab-row");
 		for (let t of e.children) t.removeAttribute("data-mw-overflowed");
 	};
 }

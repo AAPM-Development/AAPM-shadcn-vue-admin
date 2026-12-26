@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button'
 
 import WordCard from './word-card.vue'
 import WordsTeksMore from './words-teks-more.vue'
-
-const SetTypography = defineAsyncComponent(() => import('./words-teks-typography.vue'))
+import SetTypography from './words-teks-typography.vue'
 
 const lines = useTemplateRef<HTMLElement>('lines')
 const words = useTemplateRef<HTMLElement>('words')

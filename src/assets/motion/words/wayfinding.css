@@ -364,7 +364,7 @@
 }
 
 /* ---------- Tab overflow: a row that hands what does not fit to a menu at its end ---------- */
-:where(:has(> :is(.mw-tab-overflow, [data-aapm-word~='tab-overflow']))) {
+:where([data-mw-tab-row]) {
   display: flex;
   align-items: center;
   gap: 0.25rem;

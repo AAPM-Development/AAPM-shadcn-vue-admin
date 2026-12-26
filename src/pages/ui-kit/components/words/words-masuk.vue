@@ -13,9 +13,8 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 
 import WordCard from './word-card.vue'
+import SetEntrances from './words-masuk-entrances.vue'
 import WordsMasukMore from './words-masuk-more.vue'
-
-const SetEntrances = defineAsyncComponent(() => import('./words-masuk-entrances.vue'))
 
 const ROWS = ['Penerimaan jagung', 'Pemakaian pakan', 'Panen telur', 'Pengiriman']
 

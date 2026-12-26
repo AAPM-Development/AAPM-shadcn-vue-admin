@@ -25,12 +25,16 @@ export function recording(el: HTMLElement): Stop {
     el.append(time)
   let timer: ReturnType<typeof setTimeout> | undefined
   const two = (n: number) => String(n).padStart(2, '0')
-  function tick() {
+  /** Writes the time and says how long until the next second. */
+  function show(): number {
     const ms = Math.max(0, Date.now() - start)
     const all = Math.floor(ms / 1000)
     const hours = Math.floor(all / 3600)
     time.textContent = `${hours ? `${hours}:` : ''}${two(Math.floor(all / 60) % 60)}:${two(all % 60)}`
-    timer = setTimeout(tick, 1000 - ms % 1000 + 5)
+    return 1000 - ms % 1000 + 5
+  }
+  function tick() {
+    timer = setTimeout(tick, show())
   }
   // A timer is not read out every second: that is what the role is for.
   marks.set(time, 'role', 'timer')
@@ -40,7 +44,8 @@ export function recording(el: HTMLElement): Stop {
     if (visible)
       tick()
   })
-  tick()
+  // Only the clock in `onView` runs on; this is for a page that opens with it out of view.
+  show()
   return keep(el, 'recording', () => {
     clearTimeout(timer)
     watch()

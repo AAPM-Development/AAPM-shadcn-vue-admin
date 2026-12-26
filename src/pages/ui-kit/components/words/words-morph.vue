@@ -8,8 +8,7 @@ import { Button } from '@/components/ui/button'
 
 import WordCard from './word-card.vue'
 import WordsMorphMore from './words-morph-more.vue'
-
-const SetSurfaces = defineAsyncComponent(() => import('./words-morph-surfaces.vue'))
+import SetSurfaces from './words-morph-surfaces.vue'
 
 /* Morph icon */
 const playing = shallowRef(false)

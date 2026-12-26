@@ -104,7 +104,7 @@ useWord(row, el => longPress(el, () => (open.value = true)))
 
   <WordCard id="scrub-number" hint="Geser tulisan Jatah pakan">
     <div class="grid w-full max-w-56 gap-2 text-sm">
-      <label ref="scrub" for="mw-jatah" class="flex w-fit items-center gap-1.5 font-medium">Jatah pakan <span class="text-muted-foreground" aria-hidden="true">↔</span></label>
+      <label ref="scrub" for="mw-jatah" class="flex w-fit items-center gap-1.5 font-medium">Jatah pakan <span class="text-muted-foreground" aria-hidden="true">‹ ›</span></label>
       <Input id="mw-jatah" ref="amount" v-model="ration" type="number" min="80" max="140" step="1" class="numeric" />
       <p class="numeric text-muted-foreground">
         {{ Number(ration).toLocaleString('id-ID') }} gram per ekor, {{ Math.round(Number(ration) * 7.2).toLocaleString('id-ID') }} kg sehari

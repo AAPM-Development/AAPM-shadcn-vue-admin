@@ -105,12 +105,14 @@ describe('micro-interaction coverage (assets/motion.css)', () => {
   })
 
   it('keeps every feature stylesheet\'s motion behind prefers-reduced-motion', () => {
-    for (const file of readdirSync(MOTION_DIR).filter(f => f.endsWith('.css'))) {
+    for (const file of readdirSync(MOTION_DIR, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.css'))) {
       const text = readFileSync(join(MOTION_DIR, file), 'utf8')
       // Outside the no-preference blocks there may be state styling, but no animation / transition.
       const outside = text.split(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/).join('')
       const offenders = outside.split('\n').filter(line => /^\s*(?:animation|transition)\s*:/.test(line) && !/:\s*none/.test(line))
-      expect(offenders, file).toEqual([])
+      // Calm mode keeps two things: a short fade, and `mw-timer-calm`, the clock a timed message closes by.
+      const calm = /^\s*(?:transition: opacity 1[4-8]0ms linear(?: !important)?;|animation: mw-timer-calm )/
+      expect(offenders.filter(line => !calm.test(line)), file).toEqual([])
     }
   })
 })

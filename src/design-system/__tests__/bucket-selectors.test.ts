@@ -102,6 +102,6 @@ describe('dist/aapm-bootstrap.css', () => {
     const unfiltered = selectorLists(css).flatMap(splitList).filter(s => readable(s) && isUniversal(s) && !filtered(s))
     expect(unfiltered.length).toBe(stats.unfiltered)
     // `*`, `::selection`, `::before` …: written to reach every element, so no bucket can narrow them
-    expect([...new Set(unfiltered.map(s => splitRightmost(s).compound))].sort()).toEqual(['*', '*::after', '*::before', '::backdrop', '::selection', ':after', ':before'])
+    expect([...new Set(unfiltered.map(s => splitRightmost(s).compound))].sort()).toEqual(['*', '*::after', '*::before', '::backdrop', '::highlight(mw-match)', '::selection', ':after', ':before'])
   })
 })

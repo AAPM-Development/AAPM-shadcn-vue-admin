@@ -6,7 +6,8 @@ import { WORD_GROUPS, WORDS } from '@/components/aapm/motion/words/catalog'
 
 const dir = 'src/pages/ui-kit/components/words'
 const pages = readdirSync(dir).filter(file => /^words-.*\.vue$/.test(file)).map(file => ({ file, text: readFileSync(join(dir, file), 'utf8') }))
-const css = readFileSync('src/assets/motion/words.css', 'utf8')
+const sheets = 'src/assets/motion'
+const css = ['words.css', ...readdirSync(join(sheets, 'words')).map(file => `words/${file}`)].map(file => readFileSync(join(sheets, file), 'utf8')).join('\n')
 
 describe('motion word catalog', () => {
   it('names every word once', () => {

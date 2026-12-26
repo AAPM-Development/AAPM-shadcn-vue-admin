@@ -12,8 +12,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import WordCard from './word-card.vue'
 import WordsAlurMore from './words-alur-more.vue'
-
-const SetWayfinding = defineAsyncComponent(() => import('./words-alur-wayfinding.vue'))
+import SetWayfinding from './words-alur-wayfinding.vue'
 
 const page = shallowRef(2)
 const pages = [1, 2, 3, 4, 5]
@@ -168,13 +167,13 @@ const calm = isCalm()
       <div class="h-1 bg-muted">
         <div ref="line" class="h-full bg-primary" />
       </div>
-      <div ref="paper" data-lenis-prevent tabindex="0" aria-label="Contoh dokumen" class="grid h-40 gap-3 overflow-y-auto p-4">
+      <div ref="paper" data-lenis-prevent tabindex="0" role="region" aria-label="Contoh dokumen" class="grid h-40 gap-3 overflow-y-auto p-4">
         <span v-for="n in 16" :key="n" class="h-3 rounded bg-muted" :class="n % 5 ? 'w-full' : 'w-1/2'" />
       </div>
     </div>
   </WordCard>
   <WordCard id="parallax-layers" hint="Gulir isinya">
-    <div ref="scenery" data-lenis-prevent tabindex="0" aria-label="Contoh parallax" class="relative h-44 w-full max-w-72 overflow-y-auto rounded-xl border">
+    <div ref="scenery" data-lenis-prevent tabindex="0" role="region" aria-label="Contoh parallax" class="relative h-44 w-full max-w-72 overflow-y-auto rounded-xl border">
       <div class="h-6" />
       <div ref="depth" class="relative h-40 overflow-clip bg-success-soft">
         <span data-depth="0.2" class="absolute -start-6 top-14 h-40 w-52 rounded-full bg-(--aapm-green-400)/50" />

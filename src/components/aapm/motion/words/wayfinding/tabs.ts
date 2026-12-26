@@ -107,6 +107,9 @@ export function tabOverflow(list: HTMLElement, options: TabOverflowOptions = {})
   let stopped = false
   let run: Playing | undefined
   const items = () => ([...list.children] as HTMLElement[]).filter(el => !el.hidden)
+  // The row and its button share one line: the CSS lays out whatever holds them.
+  const row = list.parentElement
+  row?.setAttribute('data-mw-tab-row', '')
 
   /** Reads every width with everything in the row, then takes out what does not fit. */
   function layout() {
@@ -285,6 +288,7 @@ export function tabOverflow(list: HTMLElement, options: TabOverflowOptions = {})
     run = undefined
     menu.remove()
     more.remove()
+    row?.removeAttribute('data-mw-tab-row')
     for (const el of list.children)
       el.removeAttribute('data-mw-overflowed')
   }
