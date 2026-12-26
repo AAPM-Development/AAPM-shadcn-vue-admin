@@ -24,6 +24,8 @@ const SECTIONS: Record<WordGroup, Component> = {
   form: section(() => import('./components/words/words-form.vue')),
   status: section(() => import('./components/words/words-status.vue')),
   alur: section(() => import('./components/words/words-alur.vue')),
+  data: section(() => import('./components/words/words-data.vue')),
+  latar: section(() => import('./components/words/words-latar.vue')),
 }
 const groups = Object.keys(WORD_GROUPS) as WordGroup[]
 

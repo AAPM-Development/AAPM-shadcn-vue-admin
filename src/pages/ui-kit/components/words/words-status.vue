@@ -10,6 +10,9 @@ import { Skeleton } from '@/components/ui/skeleton'
 import WordCard from './word-card.vue'
 import WordsStatusMore from './words-status-more.vue'
 
+const SetProgress = defineAsyncComponent(() => import('./words-status-progress.vue'))
+const SetSensors = defineAsyncComponent(() => import('./words-status-sensors.vue'))
+
 const ready = shallowRef(false)
 let wait = 0
 function load() {
@@ -188,4 +191,6 @@ function analyse() {
     </div>
   </WordCard>
   <WordsStatusMore />
+  <SetProgress />
+  <SetSensors />
 </template>

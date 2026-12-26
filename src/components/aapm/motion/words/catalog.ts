@@ -1,3 +1,16 @@
+import { BACKDROP_WORDS } from './backdrop/catalog'
+import { DATA_WORDS } from './data/catalog'
+import { ENTRANCES_WORDS } from './entrances/catalog'
+import { FIELDS_WORDS } from './fields/catalog'
+import { FORMS_WORDS } from './forms/catalog'
+import { MANIPULATE_WORDS } from './manipulate/catalog'
+import { POINTER_WORDS } from './pointer/catalog'
+import { PROGRESS_WORDS } from './progress/catalog'
+import { SENSORS_WORDS } from './sensors/catalog'
+import { SURFACES_WORDS } from './surfaces/catalog'
+import { TYPOGRAPHY_WORDS } from './typography/catalog'
+import { WAYFINDING_WORDS } from './wayfinding/catalog'
+
 /** Every motion word of the AAPM theme: when to use it, when not to, and the one line that calls it. */
 export const WORD_GROUPS = {
   morph: 'Morph dan ruang',
@@ -7,6 +20,8 @@ export const WORD_GROUPS = {
   form: 'Formulir',
   status: 'Status',
   alur: 'Navigasi dan alur',
+  data: 'Tabel dan grafik',
+  latar: 'Latar dan sorotan',
 } as const
 export type WordGroup = keyof typeof WORD_GROUPS
 
@@ -119,5 +134,18 @@ export const WORDS = [
   { id: 'scroll-edges', group: 'alur', name: 'Tepi gulir', use: 'Tabel lebar, deretan tab atau chip: tepi memudar selama masih ada isi ke arah itu.', avoid: 'Kotak yang tidak bergulir.', code: 'useWord(scroller, scrollEdges)' },
   { id: 'raise-bar', group: 'alur', name: 'Bar menyatu', use: 'Bar rata dengan halaman saat di paling atas, lalu menjadi lembaran begitu halaman bergulir.', avoid: 'Bar yang ikut bergerak atau berubah ukuran. Cukup dua keadaan.', code: 'useWord(bar, raiseBar)' },
   { id: 'reduced', group: 'alur', name: 'Gerak dikurangi', use: 'Selalu ada. Perpindahan diganti pudar singkat, umpan balik tetap ada.', avoid: 'Menghapus umpan balik sama sekali.', code: 'isCalm()' },
+  // The third set: one folder per family, each with its own catalog.
+  ...SURFACES_WORDS,
+  ...ENTRANCES_WORDS,
+  ...TYPOGRAPHY_WORDS,
+  ...POINTER_WORDS,
+  ...MANIPULATE_WORDS,
+  ...FIELDS_WORDS,
+  ...FORMS_WORDS,
+  ...PROGRESS_WORDS,
+  ...SENSORS_WORDS,
+  ...WAYFINDING_WORDS,
+  ...DATA_WORDS,
+  ...BACKDROP_WORDS,
 ] as const satisfies readonly MotionWord[]
 export type WordId = (typeof WORDS)[number]['id']

@@ -1,0 +1,19 @@
+import type { MotionWord } from '../catalog'
+
+/** When to use each word of the `data` set, when not to, and the one line that calls it. */
+export const DATA_WORDS = [
+  { id: 'sort-rows', group: 'data', name: 'Urut baris', use: 'Tabel yang diurutkan dari kepala kolomnya: tiap baris meluncur ke tempat barunya sehingga mata bisa mengikutinya.', avoid: 'Tabel yang urutannya punya arti sendiri, seperti jurnal. Biarkan urutannya tetap.', code: 'useWord(table, sortable)' },
+  { id: 'row-expand', group: 'data', name: 'Baris membuka', use: 'Rincian satu baris yang cukup dilihat sebentar, tanpa pindah halaman.', avoid: 'Rincian yang panjang atau bisa disunting. Buka halaman atau panelnya.', code: 'useWord(table, rowExpand)' },
+  { id: 'bulk-bar', group: 'data', name: 'Bar pilihan', use: 'Aksi untuk beberapa baris sekaligus: bar naik dengan jumlah terpilih, Shift mengambil satu rentang.', avoid: 'Aksi untuk satu baris saja. Taruh di menu barisnya.', code: 'bulkBar(bar, table)' },
+  { id: 'donut', group: 'data', name: 'Donat', use: 'Pembagian satu total ke paling banyak lima bagian, dengan angka tiap bagian saat ditunjuk.', avoid: 'Membandingkan nilai yang hampir sama. Batang lebih mudah dibaca.', code: 'donut(svg, values)' },
+  { id: 'gauge', group: 'data', name: 'Meteran', use: 'Satu nilai terhadap zona amannya, seperti suhu kandang: jarum berputar ke nilai baru.', avoid: 'Nilai tanpa batas atas atau tanpa zona. Cukup tampilkan angkanya.', code: 'gauge(el, 28.4, { max: 40, zones })' },
+  { id: 'heatmap', group: 'data', name: 'Peta panas', use: 'Pola harian selama beberapa pekan: hari yang kuat dan lemah langsung terlihat.', avoid: 'Membaca angka persis. Pakai tabel.', code: 'heatmap(el, days)' },
+  { id: 'crosshair', group: 'data', name: 'Garis baca', use: 'Membaca nilai tiap titik di grafik garis dengan penunjuk, jari, atau tombol panah.', avoid: 'Grafik kecil tanpa sumbu di dalam kartu. Pakai Garis tumbuh.', code: 'crosshair(chart, points)' },
+  { id: 'chart-morph', group: 'data', name: 'Grafik berganti', use: 'Rentang waktu grafik diganti: garis lama berubah menjadi garis baru, bukan berkedip.', avoid: 'Dua ukuran yang berbeda satuannya. Garis yang berubah memberi kesan keduanya sebanding.', code: 'morphLine(path, values, { area })' },
+  { id: 'legend-toggle', group: 'data', name: 'Legenda hidup', use: 'Grafik dengan beberapa seri: seri yang dimatikan turun ke garis dasar, sisanya lebih mudah dibaca.', avoid: 'Grafik dengan satu seri. Tidak ada yang perlu dipilih.', code: 'useWord(chart, legend)' },
+  { id: 'bar-race', group: 'data', name: 'Balap batang', use: 'Peringkat yang berganti, misalnya kandang terbaik pekan ini: batang memanjang dan baris bertukar tempat.', avoid: 'Urutan yang tidak pernah berubah, atau lebih dari sepuluh baris.', code: 'barRace(list).update({ a: 91.2 })' },
+  { id: 'bullet', group: 'data', name: 'Target dan capaian', use: 'Satu capaian terhadap targetnya di ruang sempit, seperti baris tabel atau kartu KPI.', avoid: 'Kemajuan pekerjaan yang sedang berjalan. Pakai Progres bertahap.', code: 'setBullet(el, 0.82, 0.9)' },
+  { id: 'live-line', group: 'data', name: 'Garis langsung', use: 'Pembacaan sensor yang terus datang: garis bergeser selangkah setiap ada nilai baru.', avoid: 'Data yang datang sekali sehari. Gambar grafik biasa.', code: 'liveLine(svg).push(28.4)' },
+  { id: 'pin-drop', group: 'data', name: 'Pin jatuh', use: 'Lokasi yang baru ditambahkan atau baru ditemukan di peta.', avoid: 'Puluhan pin sekaligus. Tampilkan langsung tanpa gerak.', code: 'dropPin(pin)' },
+  { id: 'col-resize', group: 'data', name: 'Lebar kolom', use: 'Tabel kerja yang lebar kolomnya diatur sendiri oleh pemakainya, dengan tetikus atau papan ketik.', avoid: 'Layar ponsel atau tabel tiga kolom. Biarkan lebarnya otomatis.', code: '<table class="mw-col-resize">…</table>' },
+] as const satisfies readonly MotionWord[]

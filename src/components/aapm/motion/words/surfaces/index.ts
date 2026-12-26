@@ -1,0 +1,11 @@
+/** Motion words of the `surfaces` set. Framework-free: every export works on plain elements. */
+export { confirmInline, type ConfirmInlineOptions } from './confirm'
+export { speedDial } from './dial'
+export { closeTo, openFrom } from './dialog'
+export { fadeThrough } from './fade-through'
+export { flipCard } from './flip-card'
+export { islandTo } from './island'
+export { slidePanes, type SlidePanesOptions } from './panes'
+export { readMore, type ReadMoreOptions } from './read-more'
+export { expandSearch } from './search'
+export { swapIcon } from './swap-icon'

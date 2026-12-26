@@ -1,0 +1,13 @@
+import type { MotionWord } from '../catalog'
+
+/** When to use each word of the `progress` set, when not to, and the one line that calls it. */
+export const PROGRESS_WORDS = [
+  { id: 'skeleton-swap', group: 'status', name: 'Kerangka ke isi', use: 'Data sudah tiba: kerangka memudar, isinya muncul di tempat yang sama, dan bagian di bawahnya bergeser halus bila tingginya berbeda.', avoid: 'Menahan isi demi animasi. Muat di bawah 300 ms tidak perlu kerangka.', code: 'await swapSkeleton(skeleton, content)' },
+  { id: 'sync', group: 'status', name: 'Status sinkron', use: 'Simpan otomatis dan sinkron data lapangan: satu kotak ikon dan beberapa kata untuk menyinkronkan, selesai, luring, dan gagal.', avoid: 'Hasil satu tombol simpan. Pakai Morph tombol.', code: 'setSync(el, \'syncing\')' },
+  { id: 'offline', group: 'status', name: 'Banner luring', use: 'Koneksi putus: banner terbuka dan memberi tahu data tetap aman, lalu menutup sendiri setelah tersambung lagi.', avoid: 'Kegagalan satu permintaan. Pakai Coba lagi di tempatnya.', code: 'useWord(banner, connection)' },
+  { id: 'status-change', group: 'status', name: 'Status berganti', use: 'Status sebuah baris berubah selagi dilihat: faktur dari menunggu menjadi lunas, tanpa lompatan.', avoid: 'Chip yang tidak pernah berubah, dan mengganti status seluruh tabel sekaligus.', code: 'setStatus(chip, \'success\', \'Lunas\')' },
+  { id: 'checklist', group: 'status', name: 'Langkah proses', use: 'Satu pekerjaan panjang dengan beberapa langkah, misalnya impor berkas: terlihat mana yang berjalan, selesai, dan gagal.', avoid: 'Langkah karangan untuk mengisi waktu. Formulir bertahap pakai Langkah formulir.', code: 'const job = taskList(list); job.start(0)' },
+  { id: 'progress-stages', group: 'status', name: 'Progres bertahap', use: 'Kemajuan yang terdiri dari beberapa tahap bernama: unggah, periksa, simpan. Tiap ruas terisi bergiliran.', avoid: 'Pekerjaan satu tahap. Pakai Progress.', code: 'const bar = stages(el); bar.set(1, 0.4)' },
+  { id: 'retry', group: 'status', name: 'Coba lagi', use: 'Memuat data gagal: panel mencoba lagi sendiri dengan hitung mundur yang terlihat, bisa dipercepat atau dihentikan.', avoid: 'Kesalahan isian atau izin. Mencoba lagi tidak akan menolong.', code: 'retry(panel, () => load())' },
+  { id: 'threshold', group: 'status', name: 'Lewat ambang', use: 'Angka sensor atau KPI melewati batasnya: kartu berubah warna, berdenyut sekali, dan menulis alasannya.', avoid: 'Berdenyut terus selama di luar batas. Keadaan darurat perlu dialog.', code: 'threshold(card, 31.2, { max: 30 }, { unit: \'°C\' })' },
+] as const satisfies readonly MotionWord[]

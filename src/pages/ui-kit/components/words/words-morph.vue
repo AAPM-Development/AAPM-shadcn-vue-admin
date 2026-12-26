@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button'
 import WordCard from './word-card.vue'
 import WordsMorphMore from './words-morph-more.vue'
 
+const SetSurfaces = defineAsyncComponent(() => import('./words-morph-surfaces.vue'))
+
 /* Morph icon */
 const playing = shallowRef(false)
 const menu = shallowRef(false)
@@ -249,4 +251,5 @@ async function go(to: boolean) {
     </div>
   </WordCard>
   <WordsMorphMore />
+  <SetSurfaces />
 </template>

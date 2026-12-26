@@ -9,6 +9,9 @@ import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carouse
 import WordCard from './word-card.vue'
 import WordsSentuhMore from './words-sentuh-more.vue'
 
+const SetPointer = defineAsyncComponent(() => import('./words-sentuh-pointer.vue'))
+const SetManipulate = defineAsyncComponent(() => import('./words-sentuh-manipulate.vue'))
+
 const wave = useTemplateRef<HTMLElement>('wave')
 useWord(wave, ripple)
 
@@ -191,4 +194,6 @@ onBeforeUnmount(() => stopTop())
     </div>
   </WordCard>
   <WordsSentuhMore />
+  <SetPointer />
+  <SetManipulate />
 </template>

@@ -11,3 +11,15 @@
 @import './charts.css';
 @import './words.css';
 @import './wait.css';
+@import './words/surfaces.css';
+@import './words/entrances.css';
+@import './words/typography.css';
+@import './words/pointer.css';
+@import './words/manipulate.css';
+@import './words/fields.css';
+@import './words/forms.css';
+@import './words/progress.css';
+@import './words/sensors.css';
+@import './words/wayfinding.css';
+@import './words/data.css';
+@import './words/backdrop.css';

@@ -1,0 +1,534 @@
+/* MotionWords, the `data` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- sort-rows: the arrow of a sortable header ---------- */
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  cursor: pointer;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button::after {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: currentcolor;
+  clip-path: polygon(50% 8%, 100% 88%, 0 88%);
+  opacity: 0.4;
+  content: '';
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[aria-sort='ascending'] > button::after {
+  opacity: 1;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows']) th[aria-sort='descending'] > button::after {
+  opacity: 1;
+  rotate: 180deg;
+}
+:is(.mw-sort, [data-aapm-word~='sort-rows'])[aria-busy='true'] > tbody {
+  opacity: 0.6;
+}
+
+/* ---------- row-expand: the detail row unfolds through the one wrapper in its cell ---------- */
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) {
+  padding: 0;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) > * {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail] > :is(td, th) > * > * {
+  min-height: 0;
+  overflow: clip;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail][data-mw-folded] > :is(td, th) > * {
+  grid-template-rows: 0fr;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail][data-mw-folded] > :is(td, th) > * > * {
+  opacity: 0;
+}
+:is(.mw-row-expand, [data-aapm-word~='row-expand'])
+  [data-mw-expand][aria-expanded='true']
+  > :is(svg, [data-mw-chevron]) {
+  rotate: 90deg;
+}
+
+/* ---------- bulk-bar: out of sight while nothing is ticked ---------- */
+:is(.mw-bulk, [data-aapm-word~='bulk-bar']):not([data-mw-open]) {
+  visibility: hidden;
+  opacity: 0;
+}
+:is(.mw-bulk, [data-aapm-word~='bulk-bar']) [data-mw-count] {
+  font-variant-numeric: tabular-nums;
+}
+:is(tr, li, [data-mw-row])[data-selected]:has(input[data-mw-select]) {
+  background-color: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+/* ---------- donut ---------- */
+:is(.mw-donut, [data-aapm-word~='donut']) {
+  overflow: visible;
+}
+[data-mw-donut] circle {
+  fill: none;
+}
+[data-mw-donut] [data-mw-track] {
+  stroke: var(--muted);
+}
+[data-mw-donut] [data-mw-segment] {
+  transform-origin: 50px 50px;
+  outline: none;
+}
+[data-mw-donut][data-mw-reading] [data-mw-segment]:not([data-mw-active]) {
+  opacity: 0.4;
+}
+[data-mw-donut] [data-mw-segment][data-mw-active] {
+  transform: scale(1.06);
+}
+[data-mw-donut] [data-mw-segment]:focus-visible {
+  filter: drop-shadow(0 0 1px var(--ring)) drop-shadow(0 0 1px var(--ring));
+}
+[data-mw-donut] [data-mw-caption] {
+  fill: var(--muted-foreground);
+  font-size: 7.5px;
+}
+[data-mw-donut] [data-mw-figure] {
+  fill: var(--foreground);
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- gauge ---------- */
+:is(.mw-gauge, [data-aapm-word~='gauge']) {
+  display: grid;
+  justify-items: center;
+  width: var(--mw-size, 11rem);
+  max-width: 100%;
+}
+[data-mw-gauge] {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+[data-mw-gauge] path {
+  fill: none;
+  stroke-width: 8;
+}
+[data-mw-gauge] [data-mw-track] {
+  stroke: var(--muted);
+}
+[data-mw-gauge] [data-mw-fill] {
+  stroke: var(--primary);
+}
+[data-mw-gauge] [data-mw-zone] {
+  stroke-width: 3;
+}
+[data-mw-gauge] [data-mw-needle] {
+  transform-origin: 60px 60px;
+}
+[data-mw-gauge] [data-mw-needle] > * {
+  fill: var(--foreground);
+  stroke: var(--card);
+  stroke-width: 1;
+}
+:is(.mw-gauge, [data-aapm-word~='gauge']) > [data-mw-figure] {
+  margin-block-start: 0.375rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- heatmap: seven days to a column, every cell mixed from one token by --mw-v ---------- */
+:is(.mw-heat, [data-aapm-word~='heatmap']) {
+  display: grid;
+  grid-template-rows: repeat(7, var(--mw-cell, 0.875rem));
+  grid-auto-columns: var(--mw-cell, 0.875rem);
+  grid-auto-flow: column;
+  gap: 3px;
+  width: max-content;
+  max-width: 100%;
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell],
+.mw-heat-foot [data-mw-scale] > i {
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--mw-tone, var(--primary)) calc(8% + var(--mw-v, 0) * 92%), var(--muted));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell][data-mw-active] {
+  box-shadow: inset 0 0 0 2px var(--foreground);
+}
+:is(.mw-heat, [data-aapm-word~='heatmap']) > [data-mw-cell]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+.mw-heat-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.mw-heat-foot [data-mw-scale] {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mw-heat-foot [data-mw-scale] > i {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+/* ---------- crosshair: a line, a dot and a note over the chart (script sets their transforms) ---------- */
+:is(.mw-crosshair, [data-aapm-word~='crosshair']) {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.mw-crosshair, [data-aapm-word~='crosshair']):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-mw-cross] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-mw-cross][data-mw-on] {
+  opacity: 1;
+}
+[data-mw-cross] > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+[data-mw-cross-line] {
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: color-mix(in oklab, var(--foreground) 50%, transparent);
+}
+[data-mw-cross-dot] {
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem 0 0 -0.3125rem;
+  border-radius: 50%;
+  background: var(--mw-tone, var(--primary));
+  box-shadow: 0 0 0 2px var(--card);
+}
+[data-mw-cross-tip] {
+  max-width: 75%;
+  padding: 0.25rem 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-control);
+  background: var(--popover);
+  box-shadow: var(--elevation-pop);
+  color: var(--popover-foreground);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- legend-toggle: a hidden series lies flat on the baseline ---------- */
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-series] {
+  transform-origin: 50% var(--mw-baseline, 100%);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-series][data-mw-off] {
+  opacity: 0;
+  transform: scaleY(0);
+  pointer-events: none;
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for] {
+  cursor: pointer;
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for][aria-pressed='false'] {
+  color: var(--muted-foreground);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-swatch] {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--mw-tone, currentcolor);
+  box-shadow: inset 0 0 0 1.5px var(--mw-tone, currentcolor);
+}
+:is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-for][aria-pressed='false'] [data-mw-swatch] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentcolor;
+}
+
+/* ---------- bar-race: the length of a bar is --mw-value, from 0 to 1 ---------- */
+:is(.mw-race, [data-aapm-word~='bar-race']) [data-mw-bar] {
+  transform: scaleX(var(--mw-value, 0));
+  transform-origin: 0 50%;
+}
+:is(.mw-race, [data-aapm-word~='bar-race']):dir(rtl) [data-mw-bar] {
+  transform-origin: 100% 50%;
+}
+:is(.mw-race, [data-aapm-word~='bar-race']) :is([data-mw-figure], [data-mw-rank]) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- bullet: --mw-value against --mw-target, both from 0 to 1 ---------- */
+:is(.mw-bullet, [data-aapm-word~='bullet']) {
+  /* 100% once the value has reached the target, 0% below it: the tone needs no script. */
+  --mw-met: clamp(0%, calc((var(--mw-value, 0) - var(--mw-target, 1) + 0.0001) * 1000000%), 100%);
+  position: relative;
+  height: var(--mw-size, 0.625rem);
+  border-radius: 999px;
+  background: var(--muted);
+}
+:is(.mw-bullet, [data-aapm-word~='bullet'])::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(
+    in oklab,
+    var(--success-fill, var(--success)) var(--mw-met),
+    var(--warning-fill, var(--warning))
+  );
+  clip-path: inset(0 calc(100% - clamp(0, var(--mw-value, 0), 1) * 100%) 0 0 round 999px);
+  content: '';
+}
+:is(.mw-bullet, [data-aapm-word~='bullet']):dir(rtl)::before {
+  clip-path: inset(0 0 0 calc(100% - clamp(0, var(--mw-value, 0), 1) * 100%) round 999px);
+}
+:is(.mw-bullet, [data-aapm-word~='bullet'])::after {
+  position: absolute;
+  inset-block: -0.25rem;
+  inset-inline-start: calc(clamp(0, var(--mw-target, 0), 1) * 100%);
+  width: 2px;
+  margin-inline-start: -1px;
+  border-radius: 1px;
+  background: var(--foreground);
+  content: '';
+}
+
+/* ---------- live-line ---------- */
+:is(.mw-live, [data-aapm-word~='live-line']) {
+  overflow: hidden;
+}
+[data-mw-live] path {
+  fill: none;
+  stroke: var(--mw-tone, var(--chart-1));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+[data-mw-live] [data-mw-dot] {
+  stroke-width: 8;
+}
+
+/* ---------- pin-drop: the element is the spot on the ground, its child is the pin ---------- */
+:is(.mw-pin, [data-aapm-word~='pin-drop']) {
+  position: relative;
+  display: inline-grid;
+  place-items: end center;
+  color: var(--mw-tone, var(--primary));
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop']) > * {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::before,
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::before {
+  bottom: -0.1875rem;
+  width: 1rem;
+  height: 0.375rem;
+  margin-inline-start: -0.5rem;
+  background: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+:is(.mw-pin, [data-aapm-word~='pin-drop'])::after {
+  bottom: -0.4375rem;
+  width: 1.75rem;
+  height: 0.875rem;
+  margin-inline-start: -0.875rem;
+  border: 1.5px solid currentcolor;
+  opacity: 0;
+}
+
+/* ---------- col-resize: a grip at the end of every header cell ---------- */
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) :is(th, td) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) th {
+  position: relative;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 1rem;
+  cursor: col-resize;
+  touch-action: none;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]::after {
+  position: absolute;
+  inset-block: 25%;
+  inset-inline-end: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--foreground) 35%, transparent);
+  content: '';
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]:is(:hover, :focus-visible)::after,
+:is(.mw-col-resize, [data-aapm-word~='col-resize'])[data-mw-resizing] [data-mw-grip]:focus::after {
+  inset-block: 0;
+  background: var(--primary);
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+:is(.mw-col-resize, [data-aapm-word~='col-resize'])[data-mw-resizing] {
+  cursor: col-resize;
+  user-select: none;
+}
+@media (pointer: coarse) {
+  :is(.mw-col-resize, [data-aapm-word~='col-resize']) [data-mw-grip] {
+    width: 1.5rem;
+  }
+}
+
+/* ---------- Motion: only for those who have not asked for less, and not when the page has switched it off ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off']) :is(.mw-sort, [data-aapm-word~='sort-rows']) th[data-mw-sort] > button::after {
+    transition:
+      rotate var(--aapm-duration-base) var(--aapm-ease-out),
+      opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail]
+    > :is(td, th)
+    > * {
+    transition: grid-template-rows var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail]
+    > :is(td, th)
+    > *
+    > * {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  /* The way out is shorter than the way in. */
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail][data-mw-folded]
+    > :is(td, th)
+    > * {
+    transition: grid-template-rows 150ms var(--aapm-ease-exit);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    tr[data-mw-detail][data-mw-folded]
+    > :is(td, th)
+    > *
+    > * {
+    transition: opacity 110ms var(--aapm-ease-exit);
+  }
+  html:not([data-aapm-animation='off'])
+    :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+    [data-mw-expand]
+    > :is(svg, [data-mw-chevron]) {
+    transition: rotate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-donut] [data-mw-segment] {
+    transition:
+      transform var(--aapm-duration-fast) var(--aapm-ease-out),
+      opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-cross] {
+    transition: opacity 110ms var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) [data-mw-cross][data-mw-on] > * {
+    transition: transform 110ms var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-legend, [data-aapm-word~='legend-toggle']) [data-mw-swatch] {
+    transition: background-color var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-bullet, [data-aapm-word~='bullet'])::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out),
+      background-color var(--aapm-duration-base) var(--aapm-ease-out);
+    animation: mw-bullet-grow 250ms var(--aapm-ease-out) backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-bullet, [data-aapm-word~='bullet'])::after {
+    animation: mw-bullet-tick 150ms var(--aapm-ease-out) 250ms backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-pin, [data-aapm-word~='pin-drop'])[data-mw-drop]::before {
+    animation: mw-pin-shadow 210ms var(--aapm-ease-exit) var(--mw-delay, 0ms) backwards;
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-pin, [data-aapm-word~='pin-drop'])[data-mw-drop]::after {
+    animation: mw-pin-ring 210ms var(--aapm-ease-out) calc(var(--mw-delay, 0ms) + 210ms);
+  }
+}
+
+/* Reduced motion: nothing travels. What opens still arrives with a short fade (the page's reset would cut it). */
+@media (prefers-reduced-motion: reduce) {
+  :is(.mw-row-expand, [data-aapm-word~='row-expand']) tr[data-mw-detail]:not([data-mw-folded]) > :is(td, th) > * > * {
+    transition: opacity 160ms linear !important;
+  }
+  [data-mw-cross][data-mw-on] {
+    transition: opacity 160ms linear !important;
+  }
+}
+html[data-aapm-animation='off']
+  :is(.mw-row-expand, [data-aapm-word~='row-expand'])
+  tr[data-mw-detail]:not([data-mw-folded])
+  > :is(td, th)
+  > *
+  > *,
+html[data-aapm-animation='off'] [data-mw-cross][data-mw-on] {
+  transition: opacity 160ms linear;
+}
+
+@keyframes mw-bullet-grow {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+}
+@keyframes mw-bullet-tick {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes mw-pin-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes mw-pin-ring {
+  from {
+    opacity: 0.6;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}

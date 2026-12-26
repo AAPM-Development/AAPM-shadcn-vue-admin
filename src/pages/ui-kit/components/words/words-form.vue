@@ -14,6 +14,9 @@ import { Switch } from '@/components/ui/switch'
 import WordCard from './word-card.vue'
 import WordsFormMore from './words-form-more.vue'
 
+const SetFields = defineAsyncComponent(() => import('./words-form-fields.vue'))
+const SetForms = defineAsyncComponent(() => import('./words-form-forms.vue'))
+
 const pin = ref<string[]>([])
 const lamp = shallowRef(true)
 const age = ref([28])
@@ -115,4 +118,6 @@ const field = useTemplateRef<HTMLElement>('field')
     </div>
   </WordCard>
   <WordsFormMore />
+  <SetFields />
+  <SetForms />
 </template>

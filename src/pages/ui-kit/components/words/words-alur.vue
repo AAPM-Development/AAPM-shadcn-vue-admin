@@ -13,6 +13,8 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import WordCard from './word-card.vue'
 import WordsAlurMore from './words-alur-more.vue'
 
+const SetWayfinding = defineAsyncComponent(() => import('./words-alur-wayfinding.vue'))
+
 const page = shallowRef(2)
 const pages = [1, 2, 3, 4, 5]
 const crumbs = shallowRef(false)
@@ -213,4 +215,5 @@ const calm = isCalm()
     </div>
   </WordCard>
   <WordsAlurMore />
+  <SetWayfinding />
 </template>

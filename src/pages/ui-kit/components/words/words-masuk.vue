@@ -15,6 +15,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import WordCard from './word-card.vue'
 import WordsMasukMore from './words-masuk-more.vue'
 
+const SetEntrances = defineAsyncComponent(() => import('./words-masuk-entrances.vue'))
+
 const ROWS = ['Penerimaan jagung', 'Pemakaian pakan', 'Panen telur', 'Pengiriman']
 
 const list = useTemplateRef<HTMLElement>('list')
@@ -222,4 +224,5 @@ function load() {
     </div>
   </WordCard>
   <WordsMasukMore />
+  <SetEntrances />
 </template>

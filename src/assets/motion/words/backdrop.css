@@ -1,0 +1,278 @@
+/* MotionWords, the `backdrop` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/*
+ * Tone shift and ambient: two layers behind the content. `::before` is what was, `::after` what comes; the script
+ * fades the upper one in, so no background is ever animated. Without a tone both are clear and the element's own
+ * background shows.
+ */
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift']) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::before,
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::before {
+  background-color: var(--mw-tone-from, transparent);
+}
+:is(.mw-tone, .mw-ambient, [data-aapm-word~='tone-shift'])::after {
+  background-color: var(--mw-tone-to, transparent);
+}
+/* The ink follows the tone's luminance: pure white or pure black is the only pair that reads on every colour. */
+:is(.mw-tone, [data-aapm-word~='tone-shift'])[data-mw-ink='light'] {
+  color: oklch(from var(--mw-tone-to) 1 0 h);
+}
+:is(.mw-tone, [data-aapm-word~='tone-shift'])[data-mw-ink='dark'] {
+  color: oklch(from var(--mw-tone-to) 0 0 h);
+}
+
+/* Dot grid: a plain grid, and a brighter copy of it that only shows through a hole near the pointer */
+:is(.mw-dots, [data-aapm-word~='dot-grid']) {
+  --mw-dot: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --mw-dot-lit: color-mix(in oklab, var(--primary) 85%, var(--foreground));
+  --mw-dot-gap: 1.125rem;
+  --mw-dot-reach: 6.5rem;
+  position: relative;
+  isolation: isolate;
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::before,
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: radial-gradient(circle at center, var(--mw-dot) 1px, transparent 1.4px);
+  background-position: center;
+  background-size: var(--mw-dot-gap) var(--mw-dot-gap);
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  background-image: radial-gradient(circle at center, var(--mw-dot-lit) 1.25px, transparent 1.65px);
+  opacity: 0;
+  mask-image: radial-gradient(circle var(--mw-dot-reach) at var(--mw-x, 50%) var(--mw-y, 50%), #000, transparent);
+}
+:is(.mw-dots, [data-aapm-word~='dot-grid'])[data-mw-near]::after {
+  opacity: 1;
+}
+
+/* Spot focus: the page dims except one box (the script cuts the hole), and the box itself is outlined */
+.mw-spot {
+  --mw-spot-veil: oklch(from var(--foreground) 0.12 0 h / 0.5);
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--mw-spot-veil);
+  pointer-events: none;
+}
+[data-mw-spot] {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Scrim: a region being worked on. Its content dims at once, the page's waiting mark shows only after a moment */
+:is(.mw-scrim, [data-mw-scrim]) {
+  position: relative;
+}
+[data-mw-scrim-mark] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-mw-scrim] > :not([data-mw-scrim-mark]) {
+  opacity: 0.55;
+}
+[data-mw-scrim='wait'] > [data-mw-scrim-mark] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Stamp: a document mark that is text. `rotate` holds the tilt, so the landing (a transform) never fights it */
+:is(.mw-stamp, [data-aapm-word~='stamp']) {
+  --mw-stamp-ink: var(--success);
+  position: relative;
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  border: 0.14em solid currentcolor;
+  border-radius: 0.3em;
+  outline: 1px solid currentcolor;
+  outline-offset: -0.34em;
+  color: var(--mw-stamp-ink);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: var(--mw-stamp-tilt, -8deg);
+}
+:is(.mw-stamp, [data-aapm-word~='stamp'])[data-tone='danger'] {
+  --mw-stamp-ink: var(--danger);
+}
+:is(.mw-stamp, [data-aapm-word~='stamp'])[data-tone='warning'] {
+  --mw-stamp-ink: var(--warning);
+}
+.mw-stamp-ring {
+  position: absolute;
+  inset: -0.14em;
+  border: 0.14em solid currentcolor;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Receipt: a slip with a torn foot. The paper is a layer of its own, so the shadow follows the torn edge */
+:is(.mw-receipt, [data-aapm-word~='receipt']) {
+  --mw-receipt-paper: var(--card);
+  --mw-receipt-tooth: 0.375rem;
+  position: relative;
+  isolation: isolate;
+  padding-block-end: var(--mw-receipt-tooth);
+  font-variant-numeric: tabular-nums;
+  filter: drop-shadow(0 0 0.5px color-mix(in oklab, var(--foreground) 34%, transparent))
+    drop-shadow(0 6px 10px color-mix(in oklab, var(--foreground) 12%, transparent));
+}
+:is(.mw-receipt, [data-aapm-word~='receipt'])::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mw-receipt-paper);
+  content: '';
+  mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% /
+    calc(var(--mw-receipt-tooth) * 2) 100%;
+}
+
+/*
+ * Focus dim: in a small set, the one under the pointer or holding the keyboard focus keeps its ink. No script.
+ * `:has()` cannot be nested, so the parent asks for the focus anywhere inside and each child answers for itself.
+ */
+:is(.mw-focus-dim, [data-aapm-word~='focus-dim']) {
+  --mw-dim: 0.6;
+}
+:is(.mw-focus-dim, [data-aapm-word~='focus-dim']):has(:focus-visible) > :not(:focus-visible, :has(:focus-visible)) {
+  opacity: var(--mw-dim);
+}
+@media (hover: hover) {
+  :is(.mw-focus-dim, [data-aapm-word~='focus-dim']):has(> :hover) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+    opacity: var(--mw-dim);
+  }
+}
+
+/* Sheen: one band of light crosses the card when `data-mw-on` is set. The mark is the trigger, not the selection */
+:is(.mw-sheen, [data-aapm-word~='sheen']) {
+  --mw-sheen: color-mix(in oklab, var(--primary) 22%, transparent);
+  position: relative;
+  overflow: clip;
+}
+:is(.mw-sheen, [data-aapm-word~='sheen'])::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--mw-sheen) 50%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+/* Environment frame: a line around the viewport and a tab that names the state */
+.mw-env {
+  --mw-env-tone: var(--warning);
+  --mw-env-line: 3px;
+  position: fixed;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
+  z-index: 70;
+  display: grid;
+  place-items: start center;
+  border: var(--mw-env-line) solid var(--mw-env-tone);
+  pointer-events: none;
+}
+.mw-env[data-at='bottom'] {
+  place-items: end center;
+}
+.mw-env[data-tone='info'] {
+  --mw-env-tone: var(--info);
+}
+.mw-env[data-tone='danger'] {
+  --mw-env-tone: var(--danger);
+}
+.mw-env[data-tone='success'] {
+  --mw-env-tone: var(--success);
+}
+.mw-env[data-tone='primary'] {
+  --mw-env-tone: var(--primary);
+}
+.mw-env-tab {
+  max-width: calc(100% - 2rem);
+  padding: 0.1rem 0.625rem 0.2rem;
+  overflow: hidden;
+  border: var(--mw-env-line) solid var(--mw-env-tone);
+  border-block-start: 0;
+  border-radius: 0 0 var(--aapm-radius-control) var(--aapm-radius-control);
+  background: color-mix(in oklab, var(--mw-env-tone) 16%, var(--card));
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mw-env[data-at='bottom'] > .mw-env-tab {
+  border-block-start: var(--mw-env-line) solid var(--mw-env-tone);
+  border-block-end: 0;
+  border-radius: var(--aapm-radius-control) var(--aapm-radius-control) 0 0;
+}
+.mw-env-tab:empty {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mw-tone, [data-aapm-word~='tone-shift']) {
+    transition: color var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  :is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  /* Only the way in is eased: the veil lifts at once. */
+  [data-mw-scrim] > :not([data-mw-scrim-mark]) {
+    transition: opacity 200ms var(--aapm-ease-out);
+  }
+  [data-mw-scrim='wait'] > [data-mw-scrim-mark] {
+    transition: opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  :is(.mw-focus-dim, [data-aapm-word~='focus-dim']) > * {
+    transition: opacity var(--aapm-duration-fast) var(--aapm-ease-out);
+  }
+  :is(.mw-sheen, [data-aapm-word~='sheen'])[data-mw-on]::after {
+    animation: mw-sheen 420ms var(--aapm-ease-out);
+  }
+}
+
+/* The page's own switch (Settings → Animation) stills the band as the system setting does. */
+html[data-aapm-animation='off'] :is(.mw-sheen, [data-aapm-word~='sheen'])[data-mw-on]::after {
+  animation: none;
+}
+html[data-aapm-animation='off'] :is(.mw-dots, [data-aapm-word~='dot-grid'])::after {
+  opacity: 0;
+}
+
+@keyframes mw-sheen {
+  from {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
