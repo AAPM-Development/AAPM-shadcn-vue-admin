@@ -1,1 +1,206 @@
 /* MotionWords, the `pointer` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- compare: --mw-at from 0 to 100 clips the upper picture and places the handle ---------- */
+:is(.mw-compare, [data-aapm-word~='compare']) {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > :is([data-mw-before], [data-mw-after]) {
+  grid-area: 1 / 1;
+  min-width: 0;
+  pointer-events: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-after] {
+  clip-path: inset(0 calc(100% - var(--mw-at, 50) * 1%) 0 0);
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle] {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--mw-at, 50) * 1%);
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 45%, transparent);
+  outline: none;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle]::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background:
+    conic-gradient(from 225deg at 32% 50%, var(--foreground) 90deg, transparent 0) 6px 50% / 9px 10px no-repeat,
+    conic-gradient(from 45deg at 68% 50%, var(--foreground) 90deg, transparent 0) calc(100% - 6px) 50% / 9px 10px
+      no-repeat,
+    var(--card);
+  box-shadow: var(--elevation-pop);
+  content: '';
+  translate: -50% -50%;
+}
+:is(.mw-compare, [data-aapm-word~='compare']) > [data-mw-handle]:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- lens ---------- */
+.mw-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  overflow: clip;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: var(--elevation-float);
+  pointer-events: none;
+}
+.mw-lens > span {
+  display: block;
+  background: center / contain no-repeat;
+  transform-origin: 0 0;
+}
+img:is(.mw-lens-on, [data-aapm-word~='lens']) {
+  cursor: zoom-in;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- resize-panels ---------- */
+:is(.mw-splitter, [data-aapm-word~='resize-panels']) {
+  position: relative;
+  width: 1px;
+  background: var(--border);
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels'])::before {
+  position: absolute;
+  inset: 0 -0.5rem;
+  content: '';
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels'])::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.375rem;
+  height: 1.75rem;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--foreground) 45%, var(--card));
+  content: '';
+  translate: -50% -50%;
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels']):is(:hover, :focus-visible, [data-mw-dragging]) {
+  background: var(--primary);
+}
+:is(.mw-splitter, [data-aapm-word~='resize-panels']):is(:focus-visible, [data-mw-dragging])::after {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+
+/* ---------- hover-pill ---------- */
+.mw-hover-pill {
+  position: absolute;
+  z-index: -1;
+  background: var(--accent);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+/* ---------- focus-glide ---------- */
+.mw-focus-ring {
+  position: fixed;
+  z-index: 70;
+  border: 2px solid var(--ring);
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+[data-mw-focus][data-mw-focus]:focus-visible {
+  outline-color: transparent;
+  box-shadow: none;
+}
+
+/* ---------- scrub-number ---------- */
+[data-mw-scrub] {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+[data-mw-scrub][data-mw-dragging] {
+  color: var(--primary);
+}
+
+/* ---------- lift: the higher shadow waits on a layer of its own and only fades ---------- */
+:is(.mw-lift, [data-aapm-word~='lift']) {
+  position: relative;
+  box-shadow: var(--elevation-card);
+}
+:is(.mw-lift, [data-aapm-word~='lift'])::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--elevation-pop);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+:is(.mw-lift, [data-aapm-word~='lift']):focus-within::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  :is(.mw-lift, [data-aapm-word~='lift']):hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- long-press ---------- */
+[data-mw-long-press] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.mw-press-ring {
+  position: fixed;
+  z-index: 70;
+  width: 4rem;
+  height: 4rem;
+  color: var(--primary);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.mw-press-ring circle {
+  fill: color-mix(in oklab, var(--primary) 12%, transparent);
+  stroke: currentcolor;
+  stroke-dasharray: 1 1;
+  stroke-linecap: round;
+  stroke-width: 4;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mw-lift, [data-aapm-word~='lift']) {
+    transition: translate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  :is(.mw-lift, [data-aapm-word~='lift'])::after {
+    transition: opacity var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):focus-within {
+    translate: 0 -2px;
+  }
+  @media (hover: hover) {
+    html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):hover {
+      translate: 0 -2px;
+    }
+  }
+  html:not([data-aapm-animation='off']) :is(.mw-lift, [data-aapm-word~='lift']):active {
+    translate: 0 0;
+  }
+}

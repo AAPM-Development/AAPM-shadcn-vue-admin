@@ -1,1 +1,116 @@
 /* MotionWords, the `manipulate` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- wheel-picker: five rows high, the chosen one between two lines ---------- */
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) {
+  --mw-row: 2.25rem;
+  position: relative;
+  height: calc(var(--mw-row) * 5);
+  margin: 0;
+  padding: calc(var(--mw-row) * 2) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  background: linear-gradient(var(--accent) 0 0) center / 100% var(--mw-row) no-repeat;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) > * {
+  display: grid;
+  place-items: center;
+  height: var(--mw-row);
+  scroll-snap-align: center;
+  cursor: pointer;
+  opacity: calc(1 - var(--mw-far, 0) * 0.16);
+  transform: scale(calc(1 - var(--mw-far, 0) * 0.08));
+  font-variant-numeric: tabular-nums;
+}
+:is(.mw-wheel, [data-aapm-word~='wheel-picker']) > [aria-selected='true'] {
+  font-weight: 600;
+}
+
+/* ---------- swipe-tabs ---------- */
+:is(.mw-panes, [data-aapm-word~='swipe-tabs']) {
+  display: flex;
+  touch-action: pan-y;
+}
+:is(.mw-panes, [data-aapm-word~='swipe-tabs']) > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* ---------- swipe-back ---------- */
+.mw-back-edge {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  touch-action: pan-y;
+}
+.mw-page[data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+}
+
+/* ---------- pan-zoom ---------- */
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom']) {
+  overflow: clip;
+  user-select: none;
+}
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom'])[data-mw-zoomed] {
+  cursor: grab;
+}
+:is(.mw-pan-zoom, [data-aapm-word~='pan-zoom'])[data-mw-zoomed]:active {
+  cursor: grabbing;
+}
+
+/* ---------- drag-select ---------- */
+.mw-marquee-box {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid var(--primary);
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  pointer-events: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) {
+  user-select: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item] {
+  outline: none;
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item][aria-selected='true'] {
+  background: color-mix(in oklab, var(--primary) 16%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+:is(.mw-select, [data-aapm-word~='drag-select']) [data-mw-item]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- kanban ---------- */
+[data-mw-card] {
+  cursor: grab;
+  touch-action: none;
+}
+[data-mw-card][data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+  cursor: grabbing;
+  outline: 2px solid var(--ring);
+}
+.mw-card-gap {
+  border: 1.5px dashed color-mix(in oklab, var(--foreground) 45%, transparent);
+  border-radius: var(--aapm-radius-control);
+}
+[data-mw-sorting]:has([data-mw-card]) {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ---------- snap-corner ---------- */
+[data-mw-corner] {
+  cursor: grab;
+}
+[data-mw-corner][data-mw-dragging] {
+  box-shadow: var(--elevation-float);
+  cursor: grabbing;
+}

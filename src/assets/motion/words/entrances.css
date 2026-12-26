@@ -1,1 +1,227 @@
 /* MotionWords, the `entrances` set: rest state first, motion only inside `no-preference`, colours from tokens. */
+
+/* ---------- hover-card ---------- */
+.mw-hover-card {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-panel);
+  background: var(--popover);
+  box-shadow: var(--elevation-pop);
+  color: var(--popover-foreground);
+}
+.mw-hover-card[hidden] {
+  display: none;
+}
+
+/* ---------- coach-mark: one bright hole in a dimmed page ---------- */
+.mw-coach {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: transparent;
+  color: var(--popover-foreground);
+}
+.mw-coach::backdrop {
+  background: transparent;
+}
+.mw-coach > [data-mw-coach='hole'] {
+  position: absolute;
+  border-radius: var(--aapm-radius-control);
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 0 200vmax color-mix(in oklab, var(--foreground) 55%, transparent);
+  transform-origin: 0 0;
+}
+.dark .mw-coach > [data-mw-coach='hole'] {
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 0 200vmax color-mix(in oklab, var(--background) 78%, transparent);
+}
+.mw-coach > [data-mw-coach='card'] {
+  position: absolute;
+  display: grid;
+  gap: 0.375rem;
+  width: min(20rem, calc(100vw - 1.5rem));
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--aapm-radius-panel);
+  background: var(--popover);
+  box-shadow: var(--elevation-float);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.mw-coach [data-mw-coach='count'],
+.mw-coach [data-mw-coach='text'] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.mw-coach [data-mw-coach='count'] {
+  font-size: 0.75rem;
+}
+.mw-coach [data-mw-coach='title'] {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.mw-coach [data-mw-coach='actions'] {
+  display: flex;
+  gap: 0.25rem;
+  margin-block-start: 0.5rem;
+}
+.mw-coach button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--aapm-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.mw-coach button[hidden] {
+  display: none;
+}
+.mw-coach button:hover {
+  background: var(--muted);
+}
+.mw-coach button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mw-coach button[data-mw-coach='close'] {
+  margin-inline-end: auto;
+  margin-inline-start: -0.75rem;
+  color: var(--muted-foreground);
+}
+.mw-coach button[data-mw-coach='next'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ---------- carousel: the browser scrolls, the dots follow ---------- */
+[data-mw-track]:where(.mw-carousel *, [data-aapm-word~='carousel'] *) {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+[data-mw-track]:where(.mw-carousel *, [data-aapm-word~='carousel'] *) > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+:is(.mw-carousel, [data-aapm-word~='carousel']) :is([data-mw-prev], [data-mw-next])[aria-disabled='true'] {
+  opacity: 0.4;
+}
+.mw-carousel-dots {
+  display: flex;
+  justify-content: center;
+}
+.mw-carousel-dots > button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.mw-carousel-dots > button::before {
+  width: 1.25rem;
+  height: 0.5rem;
+  background: color-mix(in oklab, var(--foreground) 50%, transparent);
+  clip-path: inset(0 0.375rem round 99px);
+  content: '';
+}
+.mw-carousel-dots > button[aria-current]::before {
+  background: var(--primary);
+  clip-path: inset(0 0 round 99px);
+}
+.mw-carousel-dots > button:focus-visible {
+  border-radius: 99px;
+  outline: 2px solid var(--ring);
+}
+
+/* ---------- sheet-stack: a panel with others on top steps back ---------- */
+.mw-stack-sheet {
+  transform-origin: 50% 0;
+}
+.mw-stack-sheet[data-mw-depth] {
+  opacity: calc(1 - var(--mw-depth, 1) * 0.18);
+  transform: translateY(calc(var(--mw-depth, 1) * -10px)) scale(calc(1 - var(--mw-depth, 1) * 0.06));
+}
+.mw-stack-sheet[data-mw-depth='2'] {
+  --mw-depth: 2;
+}
+.mw-stack-sheet[data-mw-depth='3'] {
+  --mw-depth: 3;
+}
+
+/* ---------- nudge ---------- */
+[data-mw-refused]:where(dialog) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ---------- details: the browser's own element ---------- */
+:is(.mw-details, [data-aapm-word~='details']) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+:is(.mw-details, [data-aapm-word~='details']) > summary::-webkit-details-marker {
+  display: none;
+}
+:is(.mw-details, [data-aapm-word~='details']) > summary::after {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.25rem;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  content: '';
+}
+:is(.mw-details, [data-aapm-word~='details'])[open]:not([data-mw-closing]) > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-aapm-animation='off']) [data-mw-wait] {
+    opacity: 0;
+  }
+  .mw-carousel-dots > button::before {
+    transition:
+      clip-path var(--aapm-duration-base) var(--aapm-ease-out),
+      background-color var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+  .mw-stack-sheet {
+    transition:
+      transform var(--aapm-duration-slow) var(--aapm-ease-out),
+      opacity var(--aapm-duration-slow) var(--aapm-ease-out);
+  }
+  [data-mw-refused]:where(dialog) {
+    outline: none;
+  }
+  :is(.mw-details, [data-aapm-word~='details']) > summary::after {
+    transition:
+      rotate var(--aapm-duration-base) var(--aapm-ease-out),
+      translate var(--aapm-duration-base) var(--aapm-ease-out);
+  }
+}
